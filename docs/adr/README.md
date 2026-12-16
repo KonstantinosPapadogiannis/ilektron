@@ -8,7 +8,7 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 |---|---|---|
 | [0001](0001-monorepo.md) | One monorepo: uv workspace + pnpm web app | Accepted |
 | [0002](0002-postgres-postgis-pgvector.md) | PostgreSQL 16 with PostGIS and pgvector in one image | Accepted |
-| [0003](0003-pmtiles-basemap.md) | Self-hosted PMTiles basemap with MapLibre | Proposed |
+| [0003](0003-pmtiles-basemap.md) | Self-hosted PMTiles basemap with MapLibre | Accepted (extract), style in Φ5 |
 | [0004](0004-osrm-routing-and-geocoding.md) | Self-hosted OSRM (MLD); geocoding on our own data | Accepted |
 | [0005](0005-css-modules.md) | CSS Modules with global tokens, no Tailwind | Accepted |
 | [0006](0006-myfah-ingestion.md) | ΜΥΦΑΗ ingestion: conditional GET, staged swap, transitions only | Proposed |

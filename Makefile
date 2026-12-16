@@ -6,7 +6,7 @@ COMPOSE := docker compose -f infra/compose.yaml
 UV := uv
 WEB := pnpm --dir apps/web
 
-.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing
+.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing tiles
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -23,6 +23,9 @@ down: ## Stop the stack (volumes kept)
 routing: ## Build the OSRM graph if missing, then start OSRM on :8714
 	@test -f data/osrm/greece-latest.osrm.properties || infra/osrm/prepare.sh
 	$(COMPOSE) --profile routing up -d --wait osrm
+
+tiles: ## Extract the Greece basemap (PMTiles) into data/tiles if missing
+	@test -e data/tiles/greece.pmtiles || infra/tiles/fetch.sh
 
 logs: ## Follow logs
 	$(COMPOSE) logs -f --tail=100
