@@ -1,0 +1,26 @@
+.top { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--white); border-bottom: 1px solid var(--line); }
+.inner { display: flex; align-items: center; gap: 40px; height: var(--header-h); }
+
+.mark { display: inline-flex; align-items: baseline; font: italic 900 31px/1 var(--display); text-decoration: none; letter-spacing: 0; }
+
+.nav { display: flex; gap: 26px; margin-right: auto; }
+.nav a { font-size: 15px; font-weight: 450; text-decoration: none; padding-block: 6px; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+.end { display: flex; align-items: center; gap: 16px; }
+.lang { display: flex; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.lang button { border: 0; background: transparent; padding: 0 10px; min-height: 34px; min-width: 40px; font-size: 13px; font-weight: 560; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+/* Mobile menu arrives with the full home page (Φ5); until then the mockup hides the nav. */
+@media (max-width: 1100px) {
+  .nav { display: none; }
+}
+@media (max-width: 860px) {
+  .inner { gap: 12px; }
+  .end { margin-left: auto; gap: 10px; }
+  .end :global(.btn) { min-height: 40px; padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .end :global(.btn) { display: none; }
+}

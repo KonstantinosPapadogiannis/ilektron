@@ -1,0 +1,118 @@
+# Ilektron dev stack. Every published port binds to 127.0.0.1 (block in ADR/plan §1.5).
+name: ilektron
+
+x-python: &python
+  build:
+    context: ..
+    dockerfile: infra/python/Dockerfile
+  env_file:
+    - path: ${ILEKTRON_ENV_FILE:-${HOME}/.config/ilektron/env}
+      required: false
+  environment: &python-env
+    ILEKTRON_ENV: ${ILEKTRON_ENV:-dev}
+    ILEKTRON_POSTGRES_HOST: db
+    ILEKTRON_POSTGRES_PORT: "5432"
+    ILEKTRON_REDIS_URL: redis://redis:6379/0
+  volumes:
+    - ../packages:/app/packages:ro
+    - ../services:/app/services:ro
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_healthy }
+  restart: unless-stopped
+
+services:
+  db:
+    build: ./postgres
+    image: ilektron/postgres:16-pgvector-postgis
+    environment:
+      POSTGRES_DB: ilektron
+      POSTGRES_USER: ilektron
+      POSTGRES_PASSWORD: ${ILEKTRON_POSTGRES_PASSWORD:-ilektron_dev}
+    ports: ["127.0.0.1:5442:5432"]
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ilektron -d ilektron"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "60", "1", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports: ["127.0.0.1:6389:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.20
+    ports: ["127.0.0.1:8725:8025", "127.0.0.1:1125:1025"]
+    restart: unless-stopped
+
+  api:
+    <<: *python
+    build:
+      context: ..
+      dockerfile: infra/python/Dockerfile
+      args: { SERVICE: api }
+    image: ilektron/api:dev
+    working_dir: /app/services/api
+    command: >-
+      uvicorn ilektron_api.main:app --host 0.0.0.0 --port 8710 --root-path /api
+      --reload --reload-dir /app/services/api --reload-dir /app/packages
+      --proxy-headers --forwarded-allow-ips 172.16.0.0/12
+    ports: ["127.0.0.1:8710:8710"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    <<: *python
+    build:
+      context: ..
+      dockerfile: infra/python/Dockerfile
+      args: { SERVICE: worker }
+    image: ilektron/worker:dev
+    environment:
+      <<: *python-env
+      ILEKTRON_WORKER_METRICS_HOST: 0.0.0.0
+    command: ["python", "-m", "ilektron_worker.main"]
+    ports: ["127.0.0.1:8713:8713"]
+
+  caddy:
+    image: caddy:2.10-alpine
+    network_mode: host
+    environment:
+      ILEKTRON_CSP_HEADER: ${ILEKTRON_CSP_HEADER:-Content-Security-Policy-Report-Only}
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    restart: unless-stopped
+
+  # Road routing for Greece (M2/M3). Graph built by infra/osrm/prepare.sh into data/osrm.
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:v26.6.1-amd64-alpine
+    profiles: [routing]
+    command: ["osrm-routed", "--algorithm", "mld", "--max-table-size", "1000", "/data/greece-latest.osrm"]
+    ports: ["127.0.0.1:8714:5000"]
+    volumes: ["../data/osrm:/data:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- 'http://127.0.0.1:5000/nearest/v1/driving/23.7275,37.9838' | grep -q '\"code\":\"Ok\"'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  redis-data:
+  caddy-data:

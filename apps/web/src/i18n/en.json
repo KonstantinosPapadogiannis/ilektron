@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "ilektron: charging for rental and leasing fleets"
+  },
+  "skip": "Skip to content",
+  "header": {
+    "markLabel": "ilektron, home",
+    "navLabel": "Main",
+    "langLabel": "Language",
+    "cta": "Book a demo"
+  },
+  "nav": {
+    "plan": "Charging plan",
+    "points": "Handover points",
+    "fleet": "Fleet models",
+    "networks": "Networks",
+    "drivers": "For drivers"
+  },
+  "home": {
+    "h1a": "Handover at 14:00",
+    "h1b": "at the airport.",
+    "h1c": "Where does it charge first?",
+    "lede": "For rental, leasing and car-sharing companies running electric cars. Pick a handover point and a model. ilektron finds the compatible chargers around that point and works out how many minutes the charge takes, using that model’s own charging curve."
+  },
+  "footer": {
+    "navLabel": "Footer",
+    "product": "Product",
+    "for": "Who it’s for",
+    "rental": "Rental companies",
+    "leasing": "Leasing and long-term rental",
+    "sharing": "Car sharing and car subscription",
+    "data": "Data",
+    "myfah": "MYFAH (Greek charge point registry)",
+    "dataLegal": "Data: MYFAH, Greek Ministry of Infrastructure and Transport (CC BY 4.0). Each charge point operator is responsible for the accuracy of its data.",
+    "trademarks": "Charging network and manufacturer names and logos belong to their owners. They appear only to show which network a station belongs to and which model is being calculated. They don’t imply any partnership."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link may be out of date or mistyped.",
+    "home": "Back to the home page"
+  }
+}

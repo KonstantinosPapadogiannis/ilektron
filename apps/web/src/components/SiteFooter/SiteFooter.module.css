@@ -1,0 +1,15 @@
+.foot { background: var(--ink); color: var(--white); padding: 72px 0 40px; }
+.top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--night-line); }
+.mark { font: italic 900 clamp(4rem, 9vw, 6rem)/0.9 var(--display); }
+.nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.nav h2 { font: 500 13px/1.4 var(--text); color: var(--night-text); margin-bottom: 14px; }
+.nav a { display: block; padding-block: 5px; font-size: 15px; text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.nav a:focus-visible { outline-color: var(--signal); }
+.legal { padding-top: 28px; display: grid; gap: 10px; max-width: 92ch; font-size: 13.5px; line-height: 1.6; color: var(--night-text); }
+.copy { margin-top: 10px; color: var(--white); }
+
+@media (max-width: 860px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

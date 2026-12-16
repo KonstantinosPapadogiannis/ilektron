@@ -1,0 +1,7 @@
+/* Self-hosted, Greek subsets included. Weights match the mockup:
+   display 600/700 roman, 800/900 italic; text is variable 300–600 (uses 450 and 560). */
+@import "@fontsource/fira-sans-extra-condensed/600.css";
+@import "@fontsource/fira-sans-extra-condensed/700.css";
+@import "@fontsource/fira-sans-extra-condensed/800-italic.css";
+@import "@fontsource/fira-sans-extra-condensed/900-italic.css";
+@import "@fontsource-variable/geologica/index.css";

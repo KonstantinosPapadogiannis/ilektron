@@ -1,0 +1,18 @@
+# Architecture decision records
+
+One file per decision, numbered in order. Format: context, decision, consequences.
+Status is `Proposed` until the phase that implements it lands, then `Accepted`;
+a replaced decision becomes `Superseded by NNNN` and stays in place.
+
+| ADR | Decision | Status |
+|---|---|---|
+| [0001](0001-monorepo.md) | One monorepo: uv workspace + pnpm web app | Accepted |
+| [0002](0002-postgres-postgis-pgvector.md) | PostgreSQL 16 with PostGIS and pgvector in one image | Accepted |
+| [0003](0003-pmtiles-basemap.md) | Self-hosted PMTiles basemap with MapLibre | Proposed |
+| [0004](0004-osrm-routing-and-geocoding.md) | Self-hosted OSRM (MLD); geocoding on our own data | Accepted |
+| [0005](0005-css-modules.md) | CSS Modules with global tokens, no Tailwind | Accepted |
+| [0006](0006-myfah-ingestion.md) | ΜΥΦΑΗ ingestion: conditional GET, staged swap, transitions only | Proposed |
+| [0007](0007-anthropic-models-and-cost-caps.md) | Anthropic models and cost caps | Proposed |
+| [0008](0008-ocpi-step-size.md) | OCPI `step_size` rounding | Proposed |
+| [0009](0009-quota-ceil.md) | Fleet quota rounds up (`ceil`) | Proposed |
+| [0010](0010-mcp-personal-tokens.md) | MCP auth with personal access tokens | Proposed |

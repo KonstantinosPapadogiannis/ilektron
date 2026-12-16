@@ -26,15 +26,19 @@ build/
 playwright-report/
 test-results/
 
-# data downloads and generated artefacts
-data/raw/
-data/cache/
+# data downloads and generated artefacts (sources in corpus/manifest.yaml, models/models.lock)
+data/
 *.pmtiles
 *.osm.pbf
 *.osrm*
 models/*.onnx
+models/**/*.onnx
 *.dump
 *.sql.gz
+
+# local check output (screenshots, eval html)
+artifacts/
+eval/reports/*.html
 
 # os / editors
 .DS_Store

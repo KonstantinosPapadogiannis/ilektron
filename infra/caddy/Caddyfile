@@ -1,0 +1,38 @@
+{
+	admin off
+	default_bind 127.0.0.1
+	auto_https off
+}
+
+:8740 {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=()"
+		Cross-Origin-Opener-Policy same-origin
+		-Server
+	}
+
+	# Dev: report-only, because Vite's React preamble is an inline script.
+	# Demo build: enforced (ILEKTRON_CSP_HEADER=Content-Security-Policy).
+	header {$ILEKTRON_CSP_HEADER:Content-Security-Policy-Report-Only} "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws://localhost:8740; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+
+	handle_path /api/* {
+		# Internal only (path is already stripped of /api here).
+		@internal path /metrics /metrics/*
+		respond @internal 404
+		reverse_proxy 127.0.0.1:8710
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:5273
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
