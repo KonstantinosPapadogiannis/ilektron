@@ -45,3 +45,6 @@ eval/reports/*.html
 .idea/
 .vscode/
 *.swp
+
+# design mockups: vendored map libraries (design/mockup-states/fetch-vendor.sh)
+design/vendor/

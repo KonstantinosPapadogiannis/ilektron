@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ilektron: καταστάσεις φόρτωσης και αποτυχίας</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Geologica:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../mockup-approved/styles.css">
+  <link rel="stylesheet" href="../vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="states.css">
+  <script>
+    // ?state=lists | plan | failed. Every element with data-show lists the states it belongs to.
+    document.documentElement.dataset.state = new URLSearchParams(location.search).get('state') || 'lists';
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="top__inner wrap">
+      <a class="mark" href="#" aria-label="ilektron, αρχική"><span class="mark__i">ı</span>lektron</a>
+      <nav class="nav" aria-label="Κύρια">
+        <a href="#plan">Πλάνο φόρτισης</a>
+        <a href="#points">Σημεία παράδοσης</a>
+        <a href="#fleet">Μοντέλα στόλου</a>
+        <a href="#networks">Δίκτυα</a>
+        <a href="#drivers">Για οδηγούς</a>
+      </nav>
+      <div class="top__end">
+        <div class="lang" role="group" aria-label="Γλώσσα">
+          <button type="button" aria-pressed="true">EL</button>
+          <button type="button" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--ink" href="#contact">Ζητήστε παρουσίαση</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title">
+          <span class="line"><span>Φεύγει στις 14:00</span></span>
+          <span class="line"><span>από το αεροδρόμιο.</span></span>
+          <span class="line"><span>Πού φορτίζει μέχρι τότε;</span></span>
+        </h1>
+        <p class="hero__lede">Για εταιρείες ενοικίασης, leasing και car sharing με ηλεκτρικά αυτοκίνητα. Διαλέγετε σημείο παράδοσης και μοντέλο. Το ilektron βρίσκει τους συμβατούς φορτιστές γύρω από το σημείο και υπολογίζει πόσα λεπτά θέλει η φόρτιση, με την καμπύλη φόρτισης του συγκεκριμένου μοντέλου.</p>
+
+        <form class="planner" id="planner" novalidate>
+          <div class="field field--point">
+            <label for="f-point">Σημείο παράδοσης</label>
+            <select id="f-point" data-show="lists" disabled aria-busy="true"><option>Φορτώνουν τα σημεία…</option></select>
+            <select id="f-point-ok" data-show="plan"><option>Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»</option></select>
+            <select id="f-point-off" data-show="failed" disabled aria-describedby="planner-fail"><option>Δεν φορτώθηκαν</option></select>
+          </div>
+          <div class="field field--car">
+            <label for="f-car">Όχημα</label>
+            <select id="f-car" data-show="lists" disabled aria-busy="true"><option>Φορτώνουν τα μοντέλα…</option></select>
+            <select id="f-car-ok" data-show="plan"><option>Tesla Model Y Long Range AWD Launch Series</option></select>
+            <select id="f-car-off" data-show="failed" disabled aria-describedby="planner-fail"><option>Δεν φορτώθηκαν</option></select>
+          </div>
+          <div class="field field--soc">
+            <label for="f-from">Μπαταρία τώρα</label>
+            <div class="soc"><input id="f-from" type="number" value="20" aria-describedby="soc-hint"><span aria-hidden="true">%</span></div>
+          </div>
+          <div class="field field--soc">
+            <label for="f-to">Στόχος</label>
+            <div class="soc"><input id="f-to" type="number" value="80" aria-describedby="soc-hint"><span aria-hidden="true">%</span></div>
+          </div>
+          <p class="planner__hint" id="soc-hint">Πάνω από το 80% η φόρτιση DC πέφτει απότομα. Για παράδοση, το 80% είναι συνήθως αρκετό.</p>
+          <div class="planner__fail" id="planner-fail" role="alert" data-show="failed">
+            <svg class="fail-mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.5v7" stroke="#fff" stroke-width="2.4"/><circle cx="10" cy="15" r="1.4" fill="#fff"/></svg>
+            <p><b>Δεν φορτώθηκαν τα σημεία παράδοσης και τα μοντέλα.</b> Χωρίς αυτά δεν υπολογίζεται πλάνο.</p>
+            <button class="btn btn--line btn--sm" type="button">Ξαναδοκιμάστε</button>
+          </div>
+          <button class="btn btn--signal planner__go" type="submit" data-show="plan" disabled>
+            <span class="spin" aria-hidden="true"></span>Υπολογίζουμε
+          </button>
+          <button class="btn btn--signal planner__go" type="submit" data-show="lists failed" disabled>Βρες φορτιστή</button>
+        </form>
+      </div>
+
+      <figure class="hero__photo">
+        <img src="../mockup-approved/img/handover-charger.jpg" width="1200" height="1800" alt="Δύο άνθρωποι στον φορτιστή ενός πάρκινγκ, ο ένας συνδέει το καλώδιο σε λευκό Peugeot e-208">
+        <!-- No sticker until /stations/summary answers: it slaps on with the number, or never appears. -->
+      </figure>
+    </section>
+
+    <section class="slip-wrap wrap" id="plan" aria-labelledby="slip-title" tabindex="-1">
+      <article class="slip" aria-busy="true">
+        <header class="slip__stub">
+          <h2 id="slip-title" class="slip__title">Φύλλο φόρτισης</h2>
+          <dl class="stub">
+            <div><dt>Όχημα</dt>
+              <dd><span class="blank" data-show="lists failed"></span><span data-show="plan" class="ink-in">Tesla Model Y Long Range AWD Launch Series</span></dd></div>
+            <div><dt>Παράδοση</dt>
+              <dd><span class="blank" data-show="lists failed"></span><span data-show="plan" class="ink-in">Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»</span></dd></div>
+            <div><dt>Φόρτιση</dt>
+              <dd class="stub__soc"><span class="blank blank--short" data-show="lists failed"></span><span data-show="plan" class="ink-in">20 → 80%</span></dd></div>
+            <div><dt>Ενέργεια</dt>
+              <dd><span class="blank blank--short" data-show="lists failed"></span><span class="bar bar--short" data-show="plan"></span></dd></div>
+            <div><dt>Αυτονομία που προστίθεται</dt>
+              <dd><span class="blank blank--short" data-show="lists failed"></span><span class="bar bar--short" data-show="plan"></span></dd></div>
+          </dl>
+        </header>
+
+        <div class="slip__body">
+          <div class="slip__list">
+            <p class="slip__status" aria-live="polite" data-show="lists">Φορτώνουν τα σημεία και τα μοντέλα…</p>
+            <p class="slip__status" aria-live="polite" data-show="plan">Ψάχνουμε φορτιστές σε 15 χλμ. από το σημείο…</p>
+            <div class="slip__empty" data-show="failed">
+              <p class="slip__empty-title">Το φύλλο είναι ακόμη κενό.</p>
+              <p>Συμπληρώνεται μόλις φορτωθούν τα σημεία παράδοσης και τα μοντέλα.</p>
+              <button class="btn btn--line btn--sm" type="button">Ξαναδοκιμάστε</button>
+            </div>
+            <ol class="ghosts" aria-hidden="true">
+              <li class="ghost"><span class="g g--rank"></span><span class="g g--net"></span><span class="g-info"><span class="g g--name"></span><span class="g g--meta"></span><span class="g-tags"><span class="g g--tag"></span><span class="g g--tag"></span></span></span><span class="g g--min"></span></li>
+              <li class="ghost"><span class="g g--rank"></span><span class="g g--net"></span><span class="g-info"><span class="g g--name g--name-b"></span><span class="g g--meta"></span><span class="g-tags"><span class="g g--tag"></span><span class="g g--tag"></span></span></span><span class="g g--min"></span></li>
+              <li class="ghost"><span class="g g--rank"></span><span class="g g--net"></span><span class="g-info"><span class="g g--name g--name-c"></span><span class="g g--meta"></span><span class="g-tags"><span class="g g--tag"></span></span></span><span class="g g--min"></span></li>
+              <li class="ghost"><span class="g g--rank"></span><span class="g g--net"></span><span class="g-info"><span class="g g--name g--name-b"></span><span class="g g--meta"></span><span class="g-tags"><span class="g g--tag"></span></span></span><span class="g g--min"></span></li>
+            </ol>
+          </div>
+          <div class="slip__map">
+            <div class="map" id="map" role="region" aria-label="Χάρτης φορτιστών"></div>
+            <a class="credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="map.js"></script>
+</body>
+</html>
