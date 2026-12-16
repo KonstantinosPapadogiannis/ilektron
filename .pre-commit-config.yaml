@@ -1,9 +1,10 @@
 # Runs on every commit. gitleaks goes first: a leaked key is the one mistake
 # we cannot take back once it reaches a remote.
 default_install_hook_types: [pre-commit]
-# design/ holds the approved mockup and logo files with recorded provenance;
-# they stay byte-for-byte as delivered.
-exclude: ^design/
+# design/ and the copied assets in apps/web/public/{img,logos} have their
+# sha256 recorded (design/mockup-approved/LOGOS.md, LOGOS.md); they stay
+# byte-for-byte as delivered, so no hook may rewrite them.
+exclude: ^(design/|apps/web/public/(img|logos)/)
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1

@@ -37,7 +37,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn--line:hover { background: var(--asphalt); }
 .btn[disabled] { opacity: 0.55; cursor: progress; }
 
+/* Global keyframes: CSS Modules must reference them as global(name), or the name gets hashed. */
 @keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes unveil { from { clip-path: inset(0 0 100% 0); transform: scale(1.04); } to { clip-path: inset(0); transform: none; } }
+@keyframes slap { from { opacity: 0; transform: rotate(-16deg) scale(1.18); } to { opacity: 1; transform: rotate(-4.5deg) scale(1); } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+@keyframes shimmer { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+@keyframes flip { 0% { transform: scaleY(1); } 50% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
