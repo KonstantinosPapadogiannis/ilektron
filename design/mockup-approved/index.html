@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ilektron: φόρτιση για στόλους ενοικίασης και leasing</title>
+  <meta name="description" content="Για κάθε ηλεκτρικό του στόλου σας, ο φορτιστής κοντά στο σημείο παράδοσης και ο χρόνος φόρτισης από την καμπύλη του ίδιου του μοντέλου.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Crect x='12' y='5' width='8' height='6' fill='%23FFD000'/%3E%3Cpath d='M13 14h7l-3 13h-7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Geologica:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#plan" data-i18n="skip">Μετάβαση στο πλάνο φόρτισης</a>
+
+  <header class="top">
+    <div class="top__inner wrap">
+      <a class="mark" href="#" aria-label="ilektron, αρχική">
+        <span class="mark__i">ı</span>lektron
+      </a>
+      <nav class="nav" aria-label="Κύρια" data-i18n-aria="navLabel">
+        <a href="#plan" data-i18n="navPlan">Πλάνο φόρτισης</a>
+        <a href="#points" data-i18n="navPoints">Σημεία παράδοσης</a>
+        <a href="#fleet" data-i18n="navFleet">Μοντέλα στόλου</a>
+        <a href="#networks" data-i18n="navNetworks">Δίκτυα</a>
+        <a href="#drivers" data-i18n="navDrivers">Για οδηγούς</a>
+      </nav>
+      <div class="top__end">
+        <div class="lang" role="group" aria-label="Γλώσσα" data-i18n-aria="langLabel">
+          <button type="button" data-lang="el" aria-pressed="true">EL</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn--ink" href="#contact" data-i18n="ctaTop">Ζητήστε παρουσίαση</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the question a rental desk asks every morning, answered by the planner below it -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title">
+          <span class="line"><span data-i18n="h1a">Φεύγει στις 14:00</span></span>
+          <span class="line"><span data-i18n="h1b">από το αεροδρόμιο.</span></span>
+          <span class="line"><span data-i18n="h1c">Πού φορτίζει μέχρι τότε;</span></span>
+        </h1>
+        <p class="hero__lede" data-i18n="lede">Για εταιρείες ενοικίασης, leasing και car sharing με ηλεκτρικά αυτοκίνητα. Διαλέγετε σημείο παράδοσης και μοντέλο. Το ilektron βρίσκει τους συμβατούς φορτιστές γύρω από το σημείο και υπολογίζει πόσα λεπτά θέλει η φόρτιση, με την καμπύλη φόρτισης του συγκεκριμένου μοντέλου.</p>
+
+        <form class="planner" id="planner" novalidate>
+          <div class="field field--point">
+            <label for="f-point" data-i18n="fPoint">Σημείο παράδοσης</label>
+            <select id="f-point" name="point" required>
+              <option value="" data-i18n="loadingPoints">Φορτώνουν τα σημεία…</option>
+            </select>
+          </div>
+          <div class="field field--car">
+            <label for="f-car" data-i18n="fCar">Όχημα</label>
+            <select id="f-car" name="vehicle" required>
+              <option value="" data-i18n="loadingCars">Φορτώνουν τα μοντέλα…</option>
+            </select>
+          </div>
+          <div class="field field--soc">
+            <label for="f-from" data-i18n="fFrom">Μπαταρία τώρα</label>
+            <div class="soc"><input id="f-from" name="soc_from" type="number" inputmode="numeric" min="0" max="95" step="5" value="20" aria-describedby="soc-hint"><span aria-hidden="true">%</span></div>
+          </div>
+          <div class="field field--soc">
+            <label for="f-to" data-i18n="fTo">Στόχος</label>
+            <div class="soc"><input id="f-to" name="soc_to" type="number" inputmode="numeric" min="10" max="100" step="5" value="80" aria-describedby="soc-hint"><span aria-hidden="true">%</span></div>
+          </div>
+          <p class="planner__hint" id="soc-hint" data-i18n="socHint">Πάνω από το 80% η φόρτιση DC πέφτει απότομα. Για παράδοση, το 80% είναι συνήθως αρκετό.</p>
+          <p class="planner__error" id="planner-error" role="alert" hidden></p>
+          <button class="btn btn--signal planner__go" type="submit" data-i18n="fGo">Βρες φορτιστή</button>
+        </form>
+      </div>
+
+      <figure class="hero__photo">
+        <img src="img/handover-charger.jpg" width="1200" height="1800" alt="Δύο άνθρωποι στον φορτιστή ενός πάρκινγκ, ο ένας συνδέει το καλώδιο σε λευκό Peugeot e-208" data-i18n-alt="heroAlt" fetchpriority="high">
+        <p class="sticker" id="sticker" aria-live="polite">
+          <strong id="sticker-total">4.591</strong>
+          <span data-i18n="stickerText">φορτιστές σε όλη την Ελλάδα, στον χάρτη μας</span>
+        </p>
+      </figure>
+    </section>
+
+    <!-- Result: a handover slip, the thing a desk agent would print and hand to the driver -->
+    <section class="slip-wrap wrap" id="plan" aria-labelledby="slip-title" tabindex="-1">
+      <article class="slip" aria-busy="true">
+        <header class="slip__stub">
+          <h2 id="slip-title" class="slip__title" data-i18n="slipTitle">Φύλλο φόρτισης</h2>
+          <dl class="stub">
+            <div><dt data-i18n="stubCar">Όχημα</dt><dd id="s-car">…</dd></div>
+            <div><dt data-i18n="stubPoint">Παράδοση</dt><dd id="s-point">…</dd></div>
+            <div><dt data-i18n="stubCharge">Φόρτιση</dt><dd id="s-soc">…</dd></div>
+            <div><dt data-i18n="stubEnergy">Ενέργεια</dt><dd id="s-energy">…</dd></div>
+            <div><dt data-i18n="stubRange">Αυτονομία που προστίθεται</dt><dd id="s-range">…</dd></div>
+          </dl>
+          <p class="stub__note" id="s-note"></p>
+        </header>
+        <div class="slip__body">
+          <div class="slip__list">
+            <p class="slip__status" id="slip-status" aria-live="polite" data-i18n="computing">Υπολογίζουμε…</p>
+            <ol class="options" id="options"></ol>
+          </div>
+          <div class="slip__map" id="map" role="region" aria-label="Χάρτης φορτιστών" data-i18n-aria="mapLabel"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Handover points, as a departures board -->
+    <section class="points" id="points" aria-labelledby="points-title">
+      <figure class="points__photo">
+        <img src="img/piraeus.jpg" width="2000" height="1125" loading="lazy" alt="Ο Πειραιάς από ψηλά, με τη μαρίνα και το λιμάνι" data-i18n-alt="piraeusAlt">
+      </figure>
+      <div class="wrap points__inner">
+        <div class="points__head">
+          <h2 id="points-title" data-i18n="pointsTitle">Πού παραδίδετε σήμερα;</h2>
+          <p data-i18n="pointsText">Αεροδρόμια, λιμάνια και σταθμοί όπου γίνονται οι περισσότερες παραλαβές. Δίπλα σε κάθε σημείο, πόσοι φορτιστές υπάρχουν σε ακτίνα 10 χλμ. Πατήστε ένα σημείο για να βγει το πλάνο φόρτισης.</p>
+        </div>
+        <div class="board" role="table" aria-label="Φορτιστές ανά σημείο παράδοσης" data-i18n-aria="boardLabel">
+          <div class="board__row board__row--head" role="row">
+            <span role="columnheader" data-i18n="bPoint">Σημείο</span>
+            <span role="columnheader" data-i18n="bAll">Φορτιστές</span>
+            <span role="columnheader" data-i18n="bDc">DC</span>
+            <span role="columnheader" data-i18n="bFast">DC 50 kW+</span>
+            <span role="columnheader" class="sr-only" data-i18n="bAction">Ενέργεια</span>
+          </div>
+          <div id="board-rows" role="rowgroup">
+            <div class="board__loading" role="row"><span role="cell" data-i18n="loadingBoard">Φορτώνει ο πίνακας…</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet models: the reason the planner needs per-model curves -->
+    <section class="fleet wrap" id="fleet" aria-labelledby="fleet-title">
+      <div class="fleet__intro">
+        <figure class="fleet__photo">
+          <img src="img/airport-rental.jpg" width="1800" height="1200" loading="lazy" alt="Ταξιδιώτισσα με βαλίτσα περπατά ανάμεσα σε σταθμευμένα αυτοκίνητα ενοικίασης κάτω από στέγαστρα" data-i18n-alt="rentalAlt">
+        </figure>
+        <div class="fleet__text">
+          <h2 id="fleet-title" data-i18n="fleetTitle">Κάθε μοντέλο φορτίζει αλλιώς</h2>
+          <p id="fleet-compare" class="fleet__compare"></p>
+          <p data-i18n="fleetText2">Γι’ αυτό δεν δουλεύουμε με μέσους όρους. Για κάθε μοντέλο κρατάμε τη μπαταρία, τις πρίζες και την καμπύλη φόρτισης DC, και υπολογίζουμε τον χρόνο ανά 1% φόρτισης, με όριο την ισχύ του φορτιστή.</p>
+        </div>
+      </div>
+
+      <div class="models">
+        <div class="models__head" aria-hidden="true">
+          <span data-i18n="mModel">Μοντέλο</span>
+          <span data-i18n="mBattery">Μπαταρία</span>
+          <span data-i18n="mDc">Μέγ. DC</span>
+          <span data-i18n="mCurve">Καμπύλη DC</span>
+          <span data-i18n="mTime">20→80% σε 150 kW</span>
+        </div>
+        <ul class="models__list" id="models" aria-label="Μοντέλα ηλεκτρικών για στόλους" data-i18n-aria="modelsLabel">
+          <li class="models__loading" data-i18n="loadingModels">Φορτώνουν τα μοντέλα…</li>
+        </ul>
+        <button class="btn btn--line models__more" id="models-more" type="button" hidden></button>
+      </div>
+    </section>
+
+    <!-- Networks with their real station counts -->
+    <section class="networks" id="networks" aria-labelledby="networks-title">
+      <div class="wrap networks__inner">
+        <div class="networks__head">
+          <h2 id="networks-title" data-i18n="netTitle">Όλα τα δίκτυα σε έναν χάρτη</h2>
+          <p data-i18n="netText">Ο οδηγός σας δεν χρειάζεται πέντε εφαρμογές για να βρει φορτιστή. Βλέπουμε τους σταθμούς όλων των δικτύων που είναι καταχωρισμένοι στο OpenStreetMap, μαζί με την ισχύ και τις πρίζες τους.</p>
+          <p class="networks__stamp" id="osm-stamp"></p>
+        </div>
+        <table class="nets">
+          <caption class="sr-only" data-i18n="netCaption">Δίκτυα φόρτισης στην Ελλάδα, με αριθμό σταθμών</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="nName">Δίκτυο</th>
+              <th scope="col" class="num col-count" data-i18n="nStations">Σταθμοί</th>
+              <th scope="col" class="num col-dc" data-i18n="nDc">Με DC</th>
+              <th scope="col" class="num" data-i18n="nMax">Μέγιστη ισχύς</th>
+            </tr>
+          </thead>
+          <tbody id="nets">
+            <tr><td colspan="4" data-i18n="loadingNets">Φορτώνουν τα δίκτυα…</td></tr>
+          </tbody>
+        </table>
+        <aside class="strongest" aria-labelledby="strongest-title">
+          <h3 id="strongest-title" data-i18n="strongTitle">Οι πιο ισχυροί φορτιστές στην Ελλάδα</h3>
+          <ol id="strongest"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Drivers -->
+    <section class="drivers" id="drivers" aria-labelledby="drivers-title">
+      <div class="wrap drivers__inner">
+        <div class="drivers__text">
+          <h2 id="drivers-title" data-i18n="drvTitle">Ο οδηγός ξέρει από πριν πού θα φορτίσει</h2>
+          <p data-i18n="drvText1">Μαζί με τα κλειδιά παίρνει το φύλλο φόρτισης: τον σταθμό, την πρίζα που ταιριάζει στο αυτοκίνητό του, πόσο απέχει και πόσα λεπτά θα μείνει στη φόρτιση.</p>
+          <p data-i18n="drvText2">Με ένα πάτημα ανοίγει η διαδρομή στους χάρτες του κινητού του. Δεν ψάχνει φορτιστή στον δρόμο και δεν φτάνει σε πρίζα που δεν ταιριάζει.</p>
+          <dl class="drivers__facts" id="driver-facts"></dl>
+        </div>
+        <figure class="drivers__photo">
+          <img src="img/driver-id4.jpg" width="1600" height="1067" loading="lazy" alt="Οδηγός ακουμπά σε Volkswagen ID.4 που φορτίζει σε επιτοίχιο φορτιστή" data-i18n-alt="driverAlt">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Enquiry -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact__inner">
+        <figure class="contact__photo">
+          <img src="img/athens-taxi.jpg" width="1200" height="1799" loading="lazy" alt="Κίτρινο ταξί σε διασταύρωση στο κέντρο της Αθήνας, ανάμεσα σε νεοκλασικά κτίρια" data-i18n-alt="taxiAlt">
+        </figure>
+        <div class="contact__form">
+          <h2 id="contact-title" data-i18n="ctTitle">Πείτε μας για τον στόλο σας</h2>
+          <p data-i18n="ctText">Πόσα ηλεκτρικά έχετε και από πού τα παραδίδετε. Σας στέλνουμε πλάνο φόρτισης για τα δικά σας σημεία και τα δικά σας μοντέλα.</p>
+          <form id="enquiry" novalidate>
+            <div class="grid2">
+              <div class="field">
+                <label for="e-name" data-i18n="eName">Ονοματεπώνυμο</label>
+                <input id="e-name" name="name" autocomplete="name" required minlength="2" maxlength="120">
+                <p class="field__err" id="e-name-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="e-company" data-i18n="eCompany">Εταιρεία</label>
+                <input id="e-company" name="company" autocomplete="organization" maxlength="160">
+              </div>
+              <div class="field">
+                <label for="e-email" data-i18n="eEmail">Email</label>
+                <input id="e-email" name="email" type="email" autocomplete="email" required>
+                <p class="field__err" id="e-email-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="e-phone"><span data-i18n="ePhone">Τηλέφωνο</span> <span class="opt" data-i18n="optional">(προαιρετικό)</span></label>
+                <input id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+              </div>
+            </div>
+            <fieldset class="fleetsize">
+              <legend data-i18n="eFleet">Ηλεκτρικά στον στόλο</legend>
+              <label><input type="radio" name="fleet_size" value="1-10"><span>1–10</span></label>
+              <label><input type="radio" name="fleet_size" value="11-50"><span>11–50</span></label>
+              <label><input type="radio" name="fleet_size" value="51-200"><span>51–200</span></label>
+              <label><input type="radio" name="fleet_size" value="200+"><span>200+</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="e-msg"><span data-i18n="eMsg">Σημεία παράδοσης και ό,τι άλλο θέλετε να ξέρουμε</span> <span class="opt" data-i18n="optional">(προαιρετικό)</span></label>
+              <textarea id="e-msg" name="message" rows="4" maxlength="2000"></textarea>
+            </div>
+            <div class="contact__send">
+              <button class="btn btn--ink" type="submit" id="e-submit" data-i18n="eSend">Αποστολή</button>
+              <p class="contact__status" id="e-status" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__top">
+        <p class="foot__mark" aria-hidden="true"><span class="mark__i">ı</span>lektron</p>
+        <nav class="foot__nav" aria-label="Υποσέλιδο" data-i18n-aria="footNavLabel">
+          <div>
+            <h2 data-i18n="fProduct">Προϊόν</h2>
+            <a href="#plan" data-i18n="navPlan">Πλάνο φόρτισης</a>
+            <a href="#points" data-i18n="navPoints">Σημεία παράδοσης</a>
+            <a href="#fleet" data-i18n="navFleet">Μοντέλα στόλου</a>
+            <a href="#networks" data-i18n="navNetworks">Δίκτυα</a>
+          </div>
+          <div>
+            <h2 data-i18n="fFor">Για ποιους</h2>
+            <a href="#contact" data-i18n="fRental">Εταιρείες ενοικίασης</a>
+            <a href="#contact" data-i18n="fLeasing">Leasing και μακροχρόνια μίσθωση</a>
+            <a href="#contact" data-i18n="fSharing">Car sharing και συνδρομή αυτοκινήτου</a>
+            <a href="#drivers" data-i18n="navDrivers">Για οδηγούς</a>
+          </div>
+          <div>
+            <h2 data-i18n="fData">Δεδομένα</h2>
+            <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a>
+            <a href="https://github.com/KilowattApp/open-ev-data" rel="noopener" target="_blank">Open EV Data</a>
+            <a href="https://stadiamaps.com/" rel="noopener" target="_blank">Stadia Maps</a>
+            <a href="https://openmaptiles.org/" rel="noopener" target="_blank">OpenMapTiles</a>
+            <a href="https://unsplash.com/license" rel="noopener" target="_blank" data-i18n="fPhotos">Φωτογραφίες Unsplash</a>
+          </div>
+        </nav>
+      </div>
+      <div class="foot__legal">
+        <p id="foot-data" data-i18n="footData">Σταθμοί φόρτισης: © συντελεστές του OpenStreetMap, άδεια ODbL. Προδιαγραφές οχημάτων: Open EV Data, άδεια MIT. Χαρτογραφικό υπόβαθρο: © Stadia Maps, © OpenMapTiles.</p>
+        <p data-i18n="footLive">Δεν δείχνουμε ακόμη διαθεσιμότητα σε πραγματικό χρόνο. Ένας σταθμός μπορεί να είναι κατειλημμένος ή εκτός λειτουργίας όταν φτάσει ο οδηγός.</p>
+        <p data-i18n="footTm">Τα ονόματα και τα σήματα των δικτύων φόρτισης και των κατασκευαστών ανήκουν στους κατόχους τους και εμφανίζονται μόνο για να δείξουν σε ποιο δίκτυο ανήκει κάθε σταθμός και ποιο μοντέλο υπολογίζεται. Δεν υπονοούν συνεργασία.</p>
+        <p class="foot__copy">© 2026 ilektron</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
