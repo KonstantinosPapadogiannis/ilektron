@@ -22,6 +22,8 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/setupTests.ts"],
+    // Every test that stubs fetch gets the real one back afterwards.
+    unstubGlobals: true,
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
     css: { modules: { classNameStrategy: "non-scoped" } },
   },

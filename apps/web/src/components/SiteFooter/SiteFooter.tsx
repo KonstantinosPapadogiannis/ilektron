@@ -6,11 +6,13 @@ import { useLocale } from "@/i18n/useLocale";
 
 import styles from "./SiteFooter.module.css";
 
-// Every source we show data from, with the attribution its licence asks for.
+// Every source we show data or photos from, with the attribution its licence asks for.
 const SOURCES = [
   { key: "footer.myfah", href: "https://electrokinisi.yme.gov.gr/public/HelpMyfah/PublicData/" },
   { label: "Open EV Data", href: "https://github.com/KilowattApp/open-ev-data" },
   { label: "OpenStreetMap", href: "https://www.openstreetmap.org/copyright" },
+  { label: "Protomaps", href: "https://protomaps.com" },
+  { key: "footer.photos", href: "https://unsplash.com/license" },
 ] as const;
 
 export function SiteFooter() {
@@ -51,6 +53,7 @@ export function SiteFooter() {
         </div>
         <div className={styles.legal}>
           <p>{t("footer.dataLegal")}</p>
+          <p>{t("footer.live")}</p>
           <p>{t("footer.trademarks")}</p>
           <p className={styles.copy}>© 2026 ilektron</p>
         </div>

@@ -1,0 +1,23 @@
+.planner {
+  margin-top: 32px; padding: 20px; border: 2px solid var(--ink); border-radius: 12px; background: var(--white);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; align-items: end;
+  grid-template-areas: "point point car car" "from to go go" "hint hint hint hint" "error error error error";
+}
+.point { grid-area: point; }
+.car { grid-area: car; }
+.from { grid-area: from; }
+.to { grid-area: to; }
+.go { grid-area: go; min-height: 50px; font-size: 16px; }
+.hint { grid-area: hint; font-size: 13.5px; color: var(--kerb); }
+.error { grid-area: error; font-size: 14px; font-weight: 500; color: var(--error); }
+.retry { margin-top: 10px; }
+.planner label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.soc { position: relative; }
+.soc input { padding-right: 30px; font-variant-numeric: tabular-nums; }
+.soc span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--kerb); pointer-events: none; }
+
+@media (max-width: 860px) {
+  .planner { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px;
+    grid-template-areas: "point point" "car car" "from to" "hint hint" "error error" "go go"; }
+}
