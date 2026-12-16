@@ -81,7 +81,14 @@
     "directionsLabel": "Οδηγίες προς {{name}} στους Χάρτες Google",
     "socRange": "{{from}} → {{to}}%",
     "rangeAdd": "+{{km}} χλμ.",
-    "stationFallback": "Σταθμός φόρτισης"
+    "stationFallback": "Σταθμός φόρτισης",
+    "mapCredit": "© OpenStreetMap"
+  },
+  "sockets": {
+    "T2": "Type 2",
+    "T2_COMBO": "CCS2",
+    "CHADEMO": "CHAdeMO",
+    "DOMESTIC_F": "Schuko"
   },
   "points": {
     "photoAlt": "Ο Πειραιάς από ψηλά, με τη μαρίνα και το λιμάνι",

@@ -1,6 +1,68 @@
-import { Hero } from "@/components/Hero/Hero";
+import { useMemo, useRef, useState } from "react";
 
-// The rest of the approved mockup (slip, points board, fleet, networks, drivers, contact) follows in T4–T8.
+import { Hero } from "@/components/Hero/Hero";
+import { Planner, type PlannerHandle, type PlanTrigger } from "@/components/Planner/Planner";
+import { Slip, type SlipPhase } from "@/components/Slip/Slip";
+import { useFleetVehicles, useHandoverPlan, useHandoverPoints } from "@/lib/api/queries";
+import { PLAN_RADIUS_KM, planRequest, WIDE_RADIUS_KM } from "@/lib/plan";
+import type { PlanQuery } from "@/lib/planner";
+
+// The rest of the approved mockup (points board, fleet, networks, drivers, contact) follows in T5–T8.
 export function Home() {
-  return <Hero />;
+  const planner = useRef<PlannerHandle>(null);
+  const slip = useRef<HTMLElement>(null);
+  const [query, setQuery] = useState<PlanQuery | null>(null);
+  const [radiusKm, setRadiusKm] = useState(PLAN_RADIUS_KM);
+  const [locating, setLocating] = useState(false);
+
+  const request = useMemo(() => (query ? planRequest(query, radiusKm) : null), [query, radiusKm]);
+  const plan = useHandoverPlan(request);
+  const points = useHandoverPoints();
+  const vehicles = useFleetVehicles();
+  const listsFailed = (points.isError && !points.data) || (vehicles.isError && !vehicles.data);
+
+  const phase: SlipPhase = locating
+    ? "locating"
+    : plan.isFetching
+      ? "computing"
+      : plan.isError
+        ? "error"
+        : plan.data
+          ? "done"
+          : listsFailed
+            ? "listsFailed"
+            : "waiting";
+
+  function onPlan(next: PlanQuery, trigger: PlanTrigger) {
+    setQuery(next);
+    setRadiusKm(PLAN_RADIUS_KM);
+    // A plan the user asked for brings the slip into view; the one made on load does not.
+    if (trigger === "user") {
+      slip.current?.scrollIntoView?.({ block: "start" });
+      slip.current?.focus({ preventScroll: true });
+    }
+  }
+
+  return (
+    <>
+      <Hero>
+        <Planner
+          ref={planner}
+          autoPlan
+          busy={plan.isFetching}
+          onPlan={onPlan}
+          onLocatingChange={setLocating}
+        />
+      </Hero>
+      <Slip
+        ref={slip}
+        phase={phase}
+        query={query}
+        radiusKm={radiusKm}
+        plan={plan.data}
+        onRetry={() => void plan.refetch()}
+        onWiden={() => setRadiusKm(WIDE_RADIUS_KM)}
+      />
+    </>
+  );
 }

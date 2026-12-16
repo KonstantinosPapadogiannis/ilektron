@@ -1,13 +1,15 @@
 import { useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
-import type { Locale } from "@/i18n";
+import { homePath, type Locale } from "@/i18n";
 
 export function Layout({ lang }: { lang: Locale }) {
   const { t, i18n } = useTranslation();
+  // On the home page the skip link goes straight to the charging slip, as in the mockup.
+  const onHome = useLocation().pathname.replace(/(.)\/$/, "$1") === homePath(lang);
 
   // Runs before paint so the first frame already has the right language.
   useLayoutEffect(() => {
@@ -21,8 +23,8 @@ export function Layout({ lang }: { lang: Locale }) {
 
   return (
     <>
-      <a className="skip" href="#main">
-        {t("skip")}
+      <a className="skip" href={onHome ? "#plan" : "#main"}>
+        {onHome ? t("home.skipToPlan") : t("skip")}
       </a>
       <SiteHeader />
       <main id="main" tabIndex={-1}>

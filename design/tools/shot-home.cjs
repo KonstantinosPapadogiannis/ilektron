@@ -1,14 +1,33 @@
 // usage: node shot-home.cjs <width> <out-prefix> [--fixture] [--path=/en]
 // Screenshots the home page behind Caddy (:8740), fold and full page, and prints the horizontal
-// overflow and any console errors. Without --fixture the page talks to the real API.
+// overflow and any console errors. Also crops the charging slip (#plan) to <out-prefix>-slip.png. Without --fixture the page talks to the real API.
 // --fixture answers /api/v1 with the values the approved reference shows (design/reference-*-fold.png),
 // for layout comparison only: they are not live data and the shots must be labelled as fixtures.
 const { chromium } = require('/home/papadooo/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');
 
 const FIXTURE = {
   '/handover/points': [{ id: 'ath-airport', name: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»', name_en: 'Athens International Airport' }],
-  '/vehicles': [{ id: 'f971d26b-2207-45d1-869b-6721d0b38a9b', brand: 'Tesla', model: 'Model Y', variant: 'Long Range AWD' }],
+  '/vehicles': [{ id: 'f971d26b-2207-45d1-869b-6721d0b38a9b', brand: 'Tesla', model: 'Model Y', variant: 'Long Range AWD Launch Series' }],
   '/stations/summary': { total: 4591 },
+  // The reference slip; station coordinates are read off the reference map, not surveyed.
+  '/handover/plan': {
+    origin: { id: 'ath-airport', lat: 37.9364, lon: 23.9445 },
+    soc_from: 20, soc_to: 80, energy_kwh: 45, range_added_km: 269, stations_considered: 213,
+    options: [
+      { station: { name: 'DEI blue - ΔΑΑ Στάθμευση μικρής διάρκειας Β', brand: 'DEI Blue', location: { coordinates: [23.945, 37.9378] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
+        distance_m: 168, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
+      { station: { name: 'DEI blue - ΔΑΑ Στάθμευση μικρής διάρκειας 1', brand: 'DEI Blue', location: { coordinates: [23.944, 37.9352] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
+        distance_m: 140, current: 'DC', socket: 'T2_COMBO', station_kw: 160, minutes: 18 },
+      { station: { name: 'nrg - Shell 118 Αεροδρόμιο', brand: 'nrg incharge', location: { coordinates: [23.9298, 37.9278] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
+        distance_m: 1600, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
+      { station: { name: 'nrg - AVIN Μαρκόπουλο', brand: 'nrg incharge', location: { coordinates: [23.94, 37.8933] }, opening_hours: '24/7', address: { city: 'Μαρκόπουλο' }, access: null },
+        distance_m: 5420, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
+      { station: { name: 'nrg - My market Σπάτα', brand: 'nrg incharge', location: { coordinates: [23.9063, 37.966] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
+        distance_m: 4800, current: 'DC', socket: 'T2_COMBO', station_kw: 150, minutes: 19 },
+      { station: { name: 'nrg - Shell 483', brand: 'nrg incharge', location: { coordinates: [23.8791, 37.8886] }, opening_hours: '24/7', address: { city: 'Κορωπί' }, access: null },
+        distance_m: 8400, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
+    ],
+  },
 };
 
 (async () => {
@@ -45,6 +64,13 @@ const FIXTURE = {
   await p.waitForTimeout(400);
   await p.screenshot({ path: `${out}-full.png`, fullPage: true });
   await p.screenshot({ path: `${out}-fold.png` });
+  // The charging slip on its own, for side-by-side comparison with the reference crop.
+  // Clipped from the page at the top, so the sticky header does not land on top of it.
+  const box = await p.evaluate(() => {
+    const r = document.getElementById('plan')?.getBoundingClientRect();
+    return r && { x: r.x, y: r.y + window.scrollY, width: r.width, height: r.height };
+  });
+  if (box) await p.screenshot({ path: `${out}-slip.png`, fullPage: true, clip: box });
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   console.log(JSON.stringify({ width, path, fixture, height: h, overflow, logs }, null, 1));
   await b.close();

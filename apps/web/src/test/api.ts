@@ -26,7 +26,8 @@ function toResponse(reply: Reply): Response {
  * A function route runs on every request, so it can answer differently each time or never.
  */
 export function stubApi(routes: Record<string, Route>) {
-  const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+  // `init` is unused here but typed, so tests can read a request's method and body from the calls.
+  const fetchMock = vi.fn(async (input: RequestInfo | URL, _init?: RequestInit) => {
     const { pathname } = new URL(input instanceof Request ? input.url : String(input), "http://localhost");
     const route = pathname.startsWith(API_BASE) ? routes[pathname.slice(API_BASE.length)] : undefined;
     if (route === undefined) return problem(404);

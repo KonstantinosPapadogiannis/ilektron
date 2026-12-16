@@ -26,6 +26,19 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
   return (await res.json()) as T;
 }
 
+/** POSTs `body` as JSON. For computations such as /handover/plan, which change nothing on the server. */
+export async function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const timeout = AbortSignal.timeout(TIMEOUT_MS);
+  const res = await fetch(`${API_BASE}${path}`, {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+  });
+  if (!res.ok) throw new ApiError(res.status, await problemCode(res));
+  return (await res.json()) as T;
+}
+
 async function problemCode(res: Response): Promise<string | null> {
   try {
     const body: unknown = await res.json();

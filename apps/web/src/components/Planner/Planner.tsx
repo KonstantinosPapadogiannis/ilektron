@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useLocale } from "@/i18n/useLocale";
@@ -40,7 +40,31 @@ function pick(choice: string, offered: readonly string[], preferred: string): st
   return offered[0] ?? "";
 }
 
-export function Planner({ onPlan }: { onPlan?: (query: PlanQuery) => void }) {
+/** "auto": the first plan, made on load; "user": a submit or a call through the handle. */
+export type PlanTrigger = "auto" | "user";
+
+/** What other sections may change before planning, e.g. a point on the board or a model in the fleet. */
+export interface PlanChange {
+  point?: string;
+  vehicle?: string;
+}
+
+export interface PlannerHandle {
+  /** Selects `change` in the form, if offered, and plans as if the user had pressed the button. */
+  plan(change?: PlanChange): void;
+}
+
+interface PlannerProps {
+  ref?: Ref<PlannerHandle>;
+  onPlan?: (query: PlanQuery, trigger: PlanTrigger) => void;
+  /** Plans once with the defaults as soon as the points and models are in, as the mockup does. */
+  autoPlan?: boolean;
+  /** A plan is being worked out: the button waits. */
+  busy?: boolean;
+  onLocatingChange?: (locating: boolean) => void;
+}
+
+export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatingChange }: PlannerProps) {
   const { t } = useTranslation();
   const locale = useLocale();
   const id = useId();
@@ -53,6 +77,7 @@ export function Planner({ onPlan }: { onPlan?: (query: PlanQuery) => void }) {
   const [to, setTo] = useState(String(SOC.to.initial));
   const [message, setMessage] = useState<Message | null>(null);
   const [locating, setLocating] = useState(false);
+  const autoPlanned = useRef(false);
 
   // "My location" is offered once the points are in, as in the mockup.
   const pointIds = points.data ? [...points.data.map((p) => p.id), GEO_OPTION] : [];
@@ -81,38 +106,63 @@ export function Planner({ onPlan }: { onPlan?: (query: PlanQuery) => void }) {
     setMessage(socMessage(checkSoc(parseSoc(nextFrom), parseSoc(nextTo))));
   }
 
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function locate(on: boolean) {
+    setLocating(on);
+    onLocatingChange?.(on);
+  }
+
+  async function plan(change: PlanChange, trigger: PlanTrigger) {
     if (locating) return;
+    // A change that is not offered (yet) is ignored rather than planned with something else.
+    const chosenPoint = change.point && pointIds.includes(change.point) ? change.point : point;
+    const chosenVehicle = change.vehicle && vehicles.data?.some((v) => v.id === change.vehicle) ? change.vehicle : vehicle;
+    if (chosenPoint !== point) setPointChoice(chosenPoint);
+    if (chosenVehicle !== vehicle) setVehicleChoice(chosenVehicle);
+
     const invalid = socMessage(soc);
     setMessage(invalid);
-    if (invalid || !point || !vehicle) return;
+    if (invalid || !chosenPoint || !chosenVehicle) return;
 
-    const rest = { vehicleId: vehicle, socFrom: parseSoc(from), socTo: parseSoc(to) };
-    if (point !== GEO_OPTION) {
-      onPlan?.({ origin: { kind: "point", id: point }, ...rest });
+    const rest = { vehicleId: chosenVehicle, socFrom: parseSoc(from), socTo: parseSoc(to) };
+    if (chosenPoint !== GEO_OPTION) {
+      onPlan?.({ origin: { kind: "point", id: chosenPoint }, ...rest }, trigger);
       return;
     }
 
     let pos: LatLon;
-    setLocating(true);
+    locate(true);
     try {
       pos = await getPosition();
     } catch {
       setMessage("planner.errGeo");
       return;
     } finally {
-      setLocating(false);
+      locate(false);
     }
     if (!inGreece(pos)) {
       setMessage("planner.errGeoOut");
       return;
     }
-    onPlan?.({ origin: { kind: "geo", lat: roundCoord(pos.lat), lon: roundCoord(pos.lon) }, ...rest });
+    onPlan?.({ origin: { kind: "geo", lat: roundCoord(pos.lat), lon: roundCoord(pos.lon) }, ...rest }, trigger);
+  }
+
+  // No dependency list: the handle and the effect below must see this render's choices.
+  useImperativeHandle(ref, () => ({ plan: (change = {}) => void plan(change, "user") }));
+
+  const ready = Boolean(points.data && vehicles.data);
+  useEffect(() => {
+    if (!autoPlan || autoPlanned.current || !ready) return;
+    autoPlanned.current = true;
+    void plan({}, "auto");
+  });
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    void plan({}, "user");
   }
 
   return (
-    <form className={styles.planner} noValidate aria-busy={locating} onSubmit={submit}>
+    <form className={styles.planner} noValidate aria-busy={locating || busy} onSubmit={submit}>
       <div className={`${forms.field} ${styles.point}`}>
         <label htmlFor={`${id}-point`}>{t("planner.point")}</label>
         <select
@@ -217,7 +267,7 @@ export function Planner({ onPlan }: { onPlan?: (query: PlanQuery) => void }) {
           </button>
         )}
       </div>
-      <button className={`btn btn--signal ${styles.go}`} type="submit" disabled={locating}>
+      <button className={`btn btn--signal ${styles.go}`} type="submit" disabled={locating || busy}>
         {t("planner.go")}
       </button>
     </form>

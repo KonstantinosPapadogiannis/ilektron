@@ -48,3 +48,15 @@ it("shows a localized 404 for unknown paths", () => {
   renderAt("/en/nowhere");
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Page not found");
 });
+
+it("points the skip link at the charging slip on the home page only", () => {
+  const { unmount } = renderAt("/en/");
+  const toPlan = screen.getByRole("link", { name: i18n.t("home.skipToPlan", { lng: "en" }) });
+  expect(toPlan).toHaveAttribute("href", "#plan");
+  expect(document.getElementById("plan")).toHaveAttribute("tabindex", "-1");
+  unmount();
+
+  renderAt("/nowhere");
+  expect(screen.getByRole("link", { name: i18n.t("skip", { lng: "el" }) })).toHaveAttribute("href", "#main");
+  expect(document.getElementById("plan")).toBeNull();
+});

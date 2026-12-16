@@ -1,4 +1,5 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
+import { createRef } from "react";
 import userEvent from "@testing-library/user-event";
 
 import i18n from "@/i18n";
@@ -8,7 +9,7 @@ import { GEO_OPTION, type PlanQuery } from "@/lib/planner";
 import { never, stubApi } from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
 
-import { Planner } from "./Planner";
+import { Planner, type PlannerHandle } from "./Planner";
 
 const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...options });
 
@@ -178,12 +179,10 @@ it("plans from the chosen point", async () => {
   await user.clear(from);
   await user.type(from, "35");
   await user.click(go);
-  expect(onPlan).toHaveBeenCalledExactlyOnceWith({
-    origin: { kind: "point", id: "pir-port" },
-    vehicleId: DEFAULT_VEHICLE,
-    socFrom: 35,
-    socTo: 80,
-  });
+  expect(onPlan).toHaveBeenCalledExactlyOnceWith(
+    { origin: { kind: "point", id: "pir-port" }, vehicleId: DEFAULT_VEHICLE, socFrom: 35, socTo: 80 },
+    "user",
+  );
 });
 
 it("does not plan with invalid levels", async () => {
@@ -209,12 +208,10 @@ it("plans from the device's location, rounded to five decimals", async () => {
   await user.selectOptions(point, GEO_OPTION);
   await user.click(go);
   await waitFor(() => expect(onPlan).toHaveBeenCalledOnce());
-  expect(onPlan).toHaveBeenCalledWith({
-    origin: { kind: "geo", lat: 37.98381, lon: 23.72754 },
-    vehicleId: DEFAULT_VEHICLE,
-    socFrom: 20,
-    socTo: 80,
-  });
+  expect(onPlan).toHaveBeenCalledWith(
+    { origin: { kind: "geo", lat: 37.98381, lon: 23.72754 }, vehicleId: DEFAULT_VEHICLE, socFrom: 20, socTo: 80 },
+    "user",
+  );
 });
 
 it.each([
@@ -257,5 +254,78 @@ it("holds the button while it waits for the location", async () => {
   await act(async () => answer?.(at(40.6401, 22.9444)));
   expect(go).toBeEnabled();
   expect(go.closest("form")).toHaveAttribute("aria-busy", "false");
-  expect(onPlan).toHaveBeenCalledWith(expect.objectContaining({ origin: { kind: "geo", lat: 40.6401, lon: 22.9444 } }));
+  expect(onPlan).toHaveBeenCalledWith(
+    expect.objectContaining({ origin: { kind: "geo", lat: 40.6401, lon: 22.9444 } }),
+    "user",
+  );
+});
+
+it("plans once with the defaults when asked to, as soon as both lists are in", async () => {
+  let points: (reply: HandoverPoint[]) => void = () => {};
+  stubApi({ ...LOADED, "/handover/points": () => new Promise((resolve) => (points = resolve)) });
+  const onPlan = vi.fn<(query: PlanQuery, trigger: string) => void>();
+  const user = userEvent.setup();
+  renderWithProviders(<Planner autoPlan onPlan={onPlan} />);
+
+  await screen.findByRole("option", { name: "Tesla Model Y Long Range AWD" });
+  expect(onPlan).not.toHaveBeenCalled();
+
+  await act(async () => points(POINTS));
+  await waitFor(() => expect(onPlan).toHaveBeenCalledOnce());
+  expect(onPlan).toHaveBeenCalledWith(
+    { origin: { kind: "point", id: "ath-airport" }, vehicleId: DEFAULT_VEHICLE, socFrom: 20, socTo: 80 },
+    "auto",
+  );
+
+  // Later renders do not plan again.
+  await user.type(fields().to, "5");
+  expect(onPlan).toHaveBeenCalledOnce();
+});
+
+it("holds the button while a plan is being worked out", async () => {
+  stubApi(LOADED);
+  renderWithProviders(<Planner busy />);
+  const { go } = await loaded();
+  expect(go).toBeDisabled();
+  expect(go.closest("form")).toHaveAttribute("aria-busy", "true");
+});
+
+it("lets other sections choose a point or a model and plan with it", async () => {
+  stubApi(LOADED);
+  const ref = createRef<PlannerHandle>();
+  const onPlan = vi.fn<(query: PlanQuery, trigger: string) => void>();
+  renderWithProviders(<Planner ref={ref} onPlan={onPlan} />);
+  const { point, car } = await loaded();
+
+  act(() => ref.current?.plan({ point: "pir-port", vehicle: "test-kona" }));
+  expect(point).toHaveValue("pir-port");
+  expect(car).toHaveValue("test-kona");
+  expect(onPlan).toHaveBeenCalledExactlyOnceWith(
+    { origin: { kind: "point", id: "pir-port" }, vehicleId: "test-kona", socFrom: 20, socTo: 80 },
+    "user",
+  );
+
+  // A point that is not offered is ignored, not swapped for another.
+  act(() => ref.current?.plan({ point: "nowhere" }));
+  expect(point).toHaveValue("pir-port");
+  expect(onPlan).toHaveBeenLastCalledWith(expect.objectContaining({ origin: { kind: "point", id: "pir-port" } }), "user");
+});
+
+it("reports when it starts and stops looking for the location", async () => {
+  let answer: PositionCallback | undefined;
+  stubGeolocation((ok) => {
+    answer = ok;
+  });
+  stubApi(LOADED);
+  const onLocatingChange = vi.fn<(locating: boolean) => void>();
+  const user = userEvent.setup();
+  renderWithProviders(<Planner onLocatingChange={onLocatingChange} />);
+  const { point, go } = await loaded();
+
+  await user.selectOptions(point, GEO_OPTION);
+  await user.click(go);
+  expect(onLocatingChange).toHaveBeenLastCalledWith(true);
+  await act(async () => answer?.(at(40.6401, 22.9444)));
+  expect(onLocatingChange).toHaveBeenLastCalledWith(false);
+  expect(onLocatingChange).toHaveBeenCalledTimes(2);
 });

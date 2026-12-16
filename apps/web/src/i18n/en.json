@@ -81,7 +81,14 @@
     "directionsLabel": "Directions to {{name}} in Google Maps",
     "socRange": "{{from}} → {{to}}%",
     "rangeAdd": "+{{km}} km",
-    "stationFallback": "Charging station"
+    "stationFallback": "Charging station",
+    "mapCredit": "© OpenStreetMap"
+  },
+  "sockets": {
+    "T2": "Type 2",
+    "T2_COMBO": "CCS2",
+    "CHADEMO": "CHAdeMO",
+    "DOMESTIC_F": "Schuko"
   },
   "points": {
     "photoAlt": "Piraeus from above, with the marina and the port",

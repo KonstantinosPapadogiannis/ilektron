@@ -1,0 +1,305 @@
+import { act, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+
+import i18n from "@/i18n";
+import type { HandoverPlan, HandoverPoint, PlanOption, PlanStation, Vehicle } from "@/lib/api/types";
+import { DEFAULT_VEHICLE } from "@/lib/fleet";
+import { GEO_OPTION } from "@/lib/planner";
+import { never, problem, stubApi } from "@/test/api";
+import { renderWithProviders } from "@/test/providers";
+
+import { Home } from "./Home";
+
+const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...options });
+
+const POINTS: HandoverPoint[] = [
+  { id: "ath-airport", name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»", name_en: "Athens International Airport" },
+  { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null },
+];
+
+const VEHICLES: Vehicle[] = [
+  {
+    id: DEFAULT_VEHICLE,
+    brand: "Tesla",
+    model: "Model Y",
+    variant: "Long Range AWD",
+    usable_kwh: 0,
+    consumption_kwh_100km: 0,
+    dc_max_kw: null,
+    dc_curve: null,
+  },
+];
+
+function option(over: Partial<Omit<PlanOption, "station">> & { station?: Partial<PlanStation> }): PlanOption {
+  const { station, ...rest } = over;
+  return {
+    distance_m: 168,
+    current: "DC",
+    socket: "T2_COMBO",
+    station_kw: 180,
+    minutes: 16,
+    ...rest,
+    station: {
+      name: "ΔΑΑ Στάθμευση μικρής διάρκειας Β",
+      name_en: null,
+      brand: "DEI Blue",
+      location: { coordinates: [23.946, 37.9372] },
+      opening_hours: "24/7",
+      address: { city: "Σπάτα" },
+      access: null,
+      ...station,
+    },
+  };
+}
+
+// Test data shaped like the reference slip; not live values.
+const PLAN: HandoverPlan = {
+  origin: { id: "ath-airport", lat: 37.9364, lon: 23.9445 },
+  soc_from: 20,
+  soc_to: 80,
+  energy_kwh: 45,
+  range_added_km: 269,
+  stations_considered: 213,
+  options: [
+    option({}),
+    option({
+      distance_m: 1600,
+      station: {
+        name: "Shell 118 Αεροδρόμιο",
+        brand: "nrg incharge",
+        opening_hours: "Mo-Fr 07:00-23:00",
+        access: "customers",
+        location: { coordinates: [23.928, 37.9295] },
+      },
+    }),
+    option({
+      distance_m: 5420,
+      current: "AC",
+      socket: "T2",
+      station_kw: 22,
+      minutes: 95,
+      station: { name: null, brand: null, opening_hours: null, address: null, location: { coordinates: [23.925, 37.889] } },
+    }),
+  ],
+};
+
+const LISTS = { "/handover/points": POINTS, "/vehicles": VEHICLES };
+
+function planBodies(fetchMock: ReturnType<typeof stubApi>) {
+  return fetchMock.mock.calls
+    .filter(([url]) => String(url) === "/api/v1/handover/plan")
+    .map(([, init]) => {
+      expect(init?.method).toBe("POST");
+      return JSON.parse(String(init?.body)) as Record<string, unknown>;
+    });
+}
+
+const slip = () => screen.getByRole("region", { name: i18n.t("slip.title") });
+const slipStatus = () => slip().querySelector("[aria-live]");
+const stub = (term: string) => within(slip()).getByText(el(term)).nextElementSibling;
+const rows = () => within(slip()).queryAllByRole("listitem").filter((li) => !li.getAttribute("aria-hidden"));
+
+async function planned() {
+  await waitFor(() => expect(rows()).toHaveLength(PLAN.options.length));
+}
+
+afterEach(() => {
+  Reflect.deleteProperty(navigator, "geolocation");
+});
+
+it("plans with the defaults as soon as the lists are in and fills the slip", async () => {
+  const fetchMock = stubApi({ ...LISTS, "/handover/plan": PLAN });
+  renderWithProviders(<Home />);
+  await planned();
+
+  expect(planBodies(fetchMock)).toEqual([
+    { vehicle_id: DEFAULT_VEHICLE, soc_from: 20, soc_to: 80, radius_km: 15, limit: 6, point: "ath-airport" },
+  ]);
+
+  const section = slip();
+  expect(section).toHaveAttribute("id", "plan");
+  expect(section).toHaveAttribute("tabindex", "-1");
+  expect(within(section).getByRole("heading", { level: 2 })).toHaveTextContent(el("slip.title"));
+  expect(section.querySelector("article")).toHaveAttribute("aria-busy", "false");
+  // The plan made on load does not pull the page down to the slip.
+  expect(section).not.toHaveFocus();
+
+  expect(stub("slip.car")).toHaveTextContent("Tesla Model Y Long Range AWD");
+  expect(stub("slip.point")).toHaveTextContent("Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»");
+  expect(stub("slip.charge")).toHaveTextContent("20 → 80%");
+  expect(stub("slip.energy")).toHaveTextContent("45 kWh");
+  expect(stub("slip.range")).toHaveTextContent("+269 χλμ.");
+  expect(within(section).getByText(/^Ελέγξαμε 213 σταθμούς σε ακτίνα 15 χλμ\./)).toBeInTheDocument();
+  expect(slipStatus()).toHaveTextContent(el("slip.ready"));
+});
+
+it("prints each option as the mockup does", async () => {
+  stubApi({ ...LISTS, "/handover/plan": PLAN });
+  renderWithProviders(<Home />);
+  await planned();
+  const [first, second, third] = rows() as [HTMLElement, HTMLElement, HTMLElement];
+
+  const logo = within(first).getByRole("img", { name: "DEI Blue" });
+  expect(logo).toHaveAttribute("src", "/logos/networks/deiblue.svg");
+  expect(logo).toHaveClass("light");
+  expect(first).toHaveTextContent("ΔΑΑ Στάθμευση μικρής διάρκειας Β");
+  expect(first).toHaveTextContent("Σπάτα, 170 μ. από το σημείο.");
+  const directions = within(first).getByRole("link", {
+    name: el("slip.directionsLabel", { name: "ΔΑΑ Στάθμευση μικρής διάρκειας Β" }),
+  });
+  expect(directions).toHaveAttribute("href", "https://www.google.com/maps/dir/?api=1&destination=37.9372,23.946");
+  expect(directions).toHaveAttribute("target", "_blank");
+  expect([...first.querySelectorAll(".tag")].map((tag) => tag.textContent)).toEqual([
+    el("slip.pick"),
+    "CCS2 DC 180 kW",
+    el("slip.open247"),
+  ]);
+  expect(first.querySelector(".min")).toHaveTextContent("16 λεπτά");
+
+  expect(within(second).getByRole("img", { name: "nrg incharge" })).not.toHaveClass("light");
+  expect(second).toHaveTextContent("Σπάτα, 1,6 χλμ. από το σημείο.");
+  expect([...second.querySelectorAll(".tag")].map((tag) => tag.textContent)).toEqual([
+    "CCS2 DC 180 kW",
+    el("slip.hours", { hours: "Mo-Fr 07:00-23:00" }),
+    el("slip.customers"),
+  ]);
+
+  // No name, network, city or hours in the data.
+  expect(within(third).queryByRole("img")).not.toBeInTheDocument();
+  expect(third.querySelector(".name")).toHaveTextContent(el("slip.stationFallback"));
+  expect(third).toHaveTextContent(/^3.*5,4 χλμ\. από το σημείο\./);
+  expect([...third.querySelectorAll(".tag")].map((tag) => tag.textContent)).toEqual(["Type 2 AC 22 kW"]);
+  expect(third.querySelector(".tagDc")).toBeNull();
+});
+
+it("shows what it is doing while the plan is worked out, and holds the button", async () => {
+  stubApi({ ...LISTS, "/handover/plan": never });
+  renderWithProviders(<Home />);
+
+  await waitFor(() => expect(stub("slip.car")).toHaveTextContent("Tesla Model Y Long Range AWD"));
+  expect(slipStatus()).toHaveTextContent(el("slip.computing"));
+  expect(slip().querySelector("article")).toHaveAttribute("aria-busy", "true");
+  expect(slip().querySelectorAll(".skeleton")).toHaveLength(3);
+  expect(stub("slip.energy")).toHaveTextContent("…");
+  expect(screen.getByRole("button", { name: el("planner.go") })).toBeDisabled();
+});
+
+it("says when the plan fails and tries again on request", async () => {
+  let requests = 0;
+  stubApi({ ...LISTS, "/handover/plan": () => (++requests === 1 ? problem(500) : PLAN) });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+
+  const retry = await within(slip()).findByRole("button", { name: el("common.retry") });
+  expect(slipStatus()).toHaveTextContent(el("common.error"));
+  expect(rows()).toHaveLength(0);
+  expect(screen.getByRole("button", { name: el("planner.go") })).toBeEnabled();
+
+  await user.click(retry);
+  await planned();
+  expect(requests).toBe(2);
+});
+
+it("offers a wider search when nothing is in range, and only once", async () => {
+  const fetchMock = stubApi({ ...LISTS, "/handover/plan": { ...PLAN, options: [] } });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+
+  const widen = await within(slip()).findByRole("button", { name: el("slip.widen", { km: "40" }) });
+  expect(slipStatus()).toHaveTextContent(el("slip.empty", { km: "15" }));
+  await user.click(widen);
+
+  await waitFor(() => expect(slipStatus()).toHaveTextContent(el("slip.empty", { km: "40" })));
+  expect(planBodies(fetchMock).map((body) => body.radius_km)).toEqual([15, 40]);
+  expect(within(slip()).queryByRole("button")).not.toBeInTheDocument();
+  expect(within(slip()).getByText(/^Ελέγξαμε 213 σταθμούς σε ακτίνα 40 χλμ\./)).toBeInTheDocument();
+});
+
+it("says the data did not load when the lists fail, without asking for a plan", async () => {
+  const fetchMock = stubApi({ "/vehicles": VEHICLES });
+  renderWithProviders(<Home />);
+
+  await waitFor(() => expect(slipStatus()).toHaveTextContent(el("common.loadFail")));
+  expect(slip().querySelector("article")).toHaveAttribute("aria-busy", "false");
+  expect(planBodies(fetchMock)).toHaveLength(0);
+});
+
+it("brings the slip into view when the user plans", async () => {
+  const fetchMock = stubApi({ ...LISTS, "/handover/plan": PLAN });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+  await planned();
+
+  await user.selectOptions(screen.getByLabelText(el("planner.point")), "pir-port");
+  await user.click(screen.getByRole("button", { name: el("planner.go") }));
+  expect(slip()).toHaveFocus();
+  await planned();
+  expect(planBodies(fetchMock).at(-1)).toMatchObject({ point: "pir-port", radius_km: 15 });
+  expect(stub("slip.point")).toHaveTextContent("Λιμάνι Πειραιά");
+});
+
+it("says it is finding the device, then plans from there", async () => {
+  let answer: PositionCallback | undefined;
+  Object.defineProperty(navigator, "geolocation", {
+    value: { getCurrentPosition: (ok: PositionCallback) => (answer = ok) },
+    configurable: true,
+  });
+  const fetchMock = stubApi({ ...LISTS, "/handover/plan": PLAN });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+  await planned();
+
+  await user.selectOptions(screen.getByLabelText(el("planner.point")), GEO_OPTION);
+  await user.click(screen.getByRole("button", { name: el("planner.go") }));
+  expect(slipStatus()).toHaveTextContent(el("planner.locating"));
+  expect(slip().querySelector("article")).toHaveAttribute("aria-busy", "true");
+
+  await act(async () => answer?.({ coords: { latitude: 37.9838096, longitude: 23.7275388 } } as GeolocationPosition));
+  await planned();
+  expect(planBodies(fetchMock).at(-1)).toMatchObject({ lat: 37.98381, lon: 23.72754 });
+  expect(planBodies(fetchMock).at(-1)).not.toHaveProperty("point");
+  expect(stub("slip.point")).toHaveTextContent(el("planner.yourLocation"));
+  expect(rows()[0]).toHaveTextContent(`170 μ. ${el("slip.fromYou")}.`);
+});
+
+it("lights up the pin of the row under the pointer", async () => {
+  stubApi({ ...LISTS, "/handover/plan": PLAN });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+  await planned();
+
+  const map = within(slip()).getByRole("region", { name: el("slip.mapLabel") });
+  const pin = (rank: number) => within(map).getByText(String(rank), { selector: ".pin" });
+  expect(pin(2)).toHaveClass("pinDc");
+  expect(pin(3)).toHaveClass("pinAc");
+  expect(map.querySelector(".pinOrigin")).toHaveAttribute("title", "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»");
+  expect(map.querySelector(".pinActive")).toBeNull();
+
+  await user.hover(rows()[1]!);
+  expect(rows()[1]).toHaveClass("active");
+  expect(pin(2)).toHaveClass("pinActive");
+  await user.unhover(rows()[1]!);
+  expect(pin(2)).not.toHaveClass("pinActive");
+
+  await user.hover(pin(3));
+  expect(rows()[2]).toHaveClass("active");
+  expect(within(map).getByRole("link", { name: el("slip.mapCredit") })).toHaveAttribute(
+    "href",
+    "https://www.openstreetmap.org/copyright",
+  );
+});
+
+it("uses the English texts and number format under /en", async () => {
+  await i18n.changeLanguage("en");
+  stubApi({ ...LISTS, "/handover/plan": PLAN });
+  renderWithProviders(<Home />, { route: "/en" });
+  await planned();
+
+  const section = slip();
+  expect(section).toHaveAccessibleName("Charging slip");
+  expect(within(section).getByText("Handover").nextElementSibling).toHaveTextContent("Athens International Airport");
+  expect(within(section).getByText("Range added").nextElementSibling).toHaveTextContent("+269 km");
+  expect(rows()[1]).toHaveTextContent("Σπάτα, 1.6 km from the point.");
+  expect(rows()[2]!.querySelector(".min")).toHaveTextContent("95 min");
+  await i18n.changeLanguage("el");
+});

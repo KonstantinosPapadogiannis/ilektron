@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { FLEET } from "@/lib/fleet";
 
-import { apiGet } from "./client";
-import type { HandoverPoint, StationsSummary, Vehicle } from "./types";
+import { apiGet, apiPost } from "./client";
+import type { HandoverPlan, HandoverPoint, PlanRequest, StationsSummary, Vehicle } from "./types";
 
 export function useHandoverPoints() {
   return useQuery({
@@ -24,5 +24,17 @@ export function useStationsSummary() {
   return useQuery({
     queryKey: ["stations", "summary"],
     queryFn: ({ signal }) => apiGet<StationsSummary>("/stations/summary", signal),
+  });
+}
+
+/**
+ * The charging slip for `request`; idle while it is null. A query rather than a mutation:
+ * the plan changes nothing on the server, so the same request may be answered from the cache.
+ */
+export function useHandoverPlan(request: PlanRequest | null) {
+  return useQuery({
+    queryKey: ["handover", "plan", request],
+    queryFn: ({ signal }) => apiPost<HandoverPlan>("/handover/plan", request, signal),
+    enabled: request !== null,
   });
 }

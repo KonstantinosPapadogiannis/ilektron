@@ -1,8 +1,6 @@
 .hero {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px);
   padding-top: clamp(32px, 5vw, 64px); align-items: start;
-  /* Stands in for the slip's top padding (.slip-wrap in the mockup) until the slip arrives in T4. */
-  padding-bottom: clamp(48px, 7vw, 88px);
 }
 .title { font: italic 900 clamp(2.9rem, 5.4vw, 4.75rem)/0.94 var(--display); letter-spacing: -0.005em; }
 .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; padding-right: 0.08em; }
