@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "ilektron: charging for rental and leasing fleets"
+    "title": "ilektron: charging for rental and leasing fleets",
+    "description": "For every EV in your fleet, the charger near the handover point and the charging time from that model’s own charging curve."
   },
   "skip": "Skip to content",
   "header": {
@@ -16,11 +17,154 @@
     "networks": "Networks",
     "drivers": "For drivers"
   },
+  "units": {
+    "min": "min",
+    "km": "km",
+    "m": "m",
+    "kw": "kW"
+  },
+  "common": {
+    "error": "We couldn’t reach the server. Check the connection and try again.",
+    "retry": "Try again",
+    "loadFail": "The data didn’t load. Check that the server is running.",
+    "acOnly": "AC only"
+  },
   "home": {
+    "skipToPlan": "Skip to the charging plan",
     "h1a": "Handover at 14:00",
     "h1b": "at the airport.",
     "h1c": "Where does it charge first?",
     "lede": "For rental, leasing and car-sharing companies running electric cars. Pick a handover point and a model. ilektron finds the compatible chargers around that point and works out how many minutes the charge takes, using that model’s own charging curve."
+  },
+  "planner": {
+    "point": "Handover point",
+    "loadingPoints": "Loading points…",
+    "myLocation": "My location",
+    "car": "Vehicle",
+    "loadingCars": "Loading models…",
+    "from": "Battery now",
+    "to": "Target",
+    "socHint": "Above 80% DC charging slows down sharply. For a handover, 80% is usually enough.",
+    "go": "Find a charger",
+    "errSoc": "The target has to be above the current battery level.",
+    "errSocRange": "Battery now goes from {{fromMin}} to {{fromMax}}% and the target from {{toMin}} to {{toMax}}%.",
+    "errGeo": "We couldn’t get your location. Allow access or pick a point from the list.",
+    "errGeoOut": "Your location is outside Greece. Pick a point from the list.",
+    "locating": "Finding your location…",
+    "yourLocation": "Your location"
+  },
+  "hero": {
+    "photoAlt": "Two people at a car park charger, one plugging the cable into a white Peugeot e-208",
+    "sticker": "charging stations across Greece, live from MYFAH"
+  },
+  "slip": {
+    "title": "Charging slip",
+    "car": "Vehicle",
+    "point": "Handover",
+    "charge": "Charge",
+    "energy": "Energy",
+    "range": "Range added",
+    "computing": "Working it out…",
+    "mapLabel": "Charger map",
+    "ready": "Quickest stops near the point",
+    "note_one": "We checked {{count, number}} station within {{km}} km. They are ranked by charging minutes and the distance to the station.",
+    "note_other": "We checked {{count, number}} stations within {{km}} km. They are ranked by charging minutes and the distance to the station.",
+    "empty": "No charger with a socket for this model within {{km}} km of the point.",
+    "widen": "Search {{km}} km",
+    "pick": "Our pick",
+    "open247": "Open 24/7",
+    "customers": "Customers only",
+    "hours": "Hours {{hours}}",
+    "fromPoint": "from the point",
+    "fromYou": "from you",
+    "directions": "Directions",
+    "directionsLabel": "Directions to {{name}} in Google Maps",
+    "socRange": "{{from}} → {{to}}%",
+    "rangeAdd": "+{{km}} km",
+    "stationFallback": "Charging station"
+  },
+  "points": {
+    "photoAlt": "Piraeus from above, with the marina and the port",
+    "title": "Where are you handing over today?",
+    "text": "Airports, ports and stations where most pick-ups happen. Next to each point, how many chargers there are within {{km}} km. Pick a point to get its charging plan.",
+    "boardLabel": "Chargers per handover point",
+    "colPoint": "Point",
+    "colAll": "Chargers",
+    "colDc": "DC",
+    "colFast": "DC 50 kW+",
+    "colAction": "Action",
+    "loading": "Loading the board…",
+    "go": "Plan",
+    "goLabel": "Charging plan for {{name}}",
+    "cellAll_one": "{{count, number}} charger",
+    "cellAll_other": "{{count, number}} chargers",
+    "cellDc": "{{count, number}} with DC",
+    "cellFast": "{{count, number}} DC from 50 kW"
+  },
+  "fleet": {
+    "photoAlt": "A traveller with a suitcase walks between parked rental cars under canopies",
+    "title": "Every model charges differently",
+    "compare": "On the same {{stationKw}} kW charger, a <b>{{a}}</b> goes from {{from}}% to {{to}}% in <b>{{aMinutes}} minutes</b>. A <b>{{b}}</b>, with a battery {{ratio}} times smaller, needs <b>{{bMinutes}} minutes</b>, because it can’t take more than {{bKw}} kW.",
+    "text": "So we don’t work with averages. For each model we keep the battery, the sockets and the DC charging curve, and we work out the time for every 1% of charge, capped by the charger’s power.",
+    "colModel": "Model",
+    "colBattery": "Battery",
+    "colDc": "Max DC",
+    "colCurve": "DC curve",
+    "colTime": "{{from}}→{{to}}% at {{stationKw}} kW",
+    "listLabel": "Electric models for fleets",
+    "loading": "Loading models…",
+    "curveEst": "estimated curve",
+    "planLabel": "Charging plan for {{name}}",
+    "time_one": "{{count, number}} minute, +{{km}} km of range",
+    "time_other": "{{count, number}} minutes, +{{km}} km of range",
+    "more": "All models ({{count, number}})",
+    "less": "Fewer models"
+  },
+  "networks": {
+    "title": "Every network on one map",
+    "text": "Your driver doesn’t need five apps to find a charger. We see the stations of every network registered in MYFAH, the Greek national charging registry, with their power, sockets and status.",
+    "stamp_one": "MYFAH data, last updated {{updated}}, {{count, number}} station.",
+    "stamp_other": "MYFAH data, last updated {{updated}}, {{count, number}} stations.",
+    "caption": "Charging networks in Greece, by number of stations",
+    "colName": "Network",
+    "colStations": "Stations",
+    "colDc": "With DC",
+    "colMax": "Max power",
+    "loading": "Loading networks…",
+    "otherNets_one": "{{count, number}} more network with fewer stations: {{list}}.",
+    "otherNets_other": "{{count, number}} more networks with fewer stations: {{list}}.",
+    "strongTitle": "The most powerful chargers in Greece"
+  },
+  "drivers": {
+    "title": "The driver knows where to charge before setting off",
+    "text1": "Along with the keys they get the charging slip: the station, the socket that fits their car, how far it is and how many minutes they’ll be charging.",
+    "text2": "One tap opens the route in their phone’s maps. No hunting for a charger on the road, no arriving at a socket that doesn’t fit.",
+    "photoAlt": "A driver leans on a Volkswagen ID.4 charging at a wall box",
+    "facts": {
+      "dc_150kw_plus": "stations with a 150 kW+ charger",
+      "dc_50kw_plus": "stations with DC from 50 kW",
+      "ccs_points": "CCS2 sockets across the country"
+    }
+  },
+  "contact": {
+    "photoAlt": "A yellow taxi at a junction in central Athens, between neoclassical buildings",
+    "title": "Tell us about your fleet",
+    "text": "How many EVs you run and where you hand them over. We’ll send you a charging plan for your own points and your own models.",
+    "name": "Full name",
+    "company": "Company",
+    "email": "Email",
+    "phone": "Phone",
+    "optional": "(optional)",
+    "fleet": "EVs in the fleet",
+    "message": "Handover points and anything else we should know",
+    "send": "Send",
+    "sending": "Sending…",
+    "errName": "Enter your full name.",
+    "errEmailEmpty": "Enter your email so we can reply.",
+    "errEmail": "That email doesn’t look right. Check it.",
+    "sentTitle": "Got it",
+    "sentText": "We’ll reply to {{email}}.",
+    "sendErr": "Not sent. The server didn’t answer, try again shortly."
   },
   "footer": {
     "navLabel": "Footer",
@@ -31,7 +175,9 @@
     "sharing": "Car sharing and car subscription",
     "data": "Data",
     "myfah": "MYFAH (Greek charge point registry)",
-    "dataLegal": "Data: MYFAH, Greek Ministry of Infrastructure and Transport (CC BY 4.0). Each charge point operator is responsible for the accuracy of its data.",
+    "photos": "Unsplash photos",
+    "dataLegal": "Data: MYFAH, Greek Ministry of Infrastructure and Transport (CC BY 4.0). Each charge point operator is responsible for the accuracy of its data. Vehicle specs: Open EV Data, MIT licence. Base map: © OpenStreetMap contributors, ODbL licence; Protomaps.",
+    "live": "Each charger’s status is the one its operator reports to MYFAH, shown with the time of the last update. A station may still be busy or out of order when the driver arrives.",
     "trademarks": "Charging network and manufacturer names and logos belong to their owners. They appear only to show which network a station belongs to and which model is being calculated. They don’t imply any partnership."
   },
   "notFound": {
