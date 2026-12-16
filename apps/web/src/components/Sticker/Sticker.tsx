@@ -6,18 +6,20 @@ import { formatNumber } from "@/lib/format";
 
 import styles from "./Sticker.module.css";
 
-/** The live station count from ΜΥΦΑΗ, stuck on the hero photo. */
+/**
+ * The live station count from ΜΥΦΑΗ, stuck on the hero photo. It is decoration that carries a
+ * number, so it slaps on with the number or never appears: no placeholder, no error.
+ */
 export function Sticker() {
   const { t } = useTranslation();
   const locale = useLocale();
   const summary = useStationsSummary();
-  const failed = summary.isError && !summary.data;
+  if (!summary.data) return null;
 
   return (
-    <p className={styles.sticker} aria-live="polite" aria-busy={summary.isPending}>
-      {summary.data && <strong className={styles.total}>{formatNumber(summary.data.total, locale)}</strong>}
-      {summary.isPending && <span className={`${styles.total} ${styles.skeleton}`} aria-hidden="true" />}
-      <span className={styles.text}>{failed ? t("common.loadFail") : t("hero.sticker")}</span>
+    <p className={styles.sticker}>
+      <strong className={styles.total}>{formatNumber(summary.data.total, locale)}</strong>
+      <span className={styles.text}>{t("hero.sticker")}</span>
     </p>
   );
 }

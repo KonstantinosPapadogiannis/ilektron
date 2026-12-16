@@ -89,7 +89,11 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
   const pointsFailed = points.isError && !points.data;
   const vehiclesFailed = vehicles.isError && !vehicles.data;
   const loadFailed = pointsFailed || vehiclesFailed;
-  const shown = message ? t(message, SOC_RANGE) : loadFailed ? t("common.loadFail") : "";
+  // A message about the user's own input wins; the lists' failure shows when there is none.
+  const showFail = !message && loadFailed;
+  const failText = pointsFailed && vehiclesFailed ? "planner.failBoth" : pointsFailed ? "planner.failPoints" : "planner.failCars";
+
+  const ready = Boolean(points.data && vehicles.data);
 
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
@@ -149,7 +153,6 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
   // No dependency list: the handle and the effect below must see this render's choices.
   useImperativeHandle(ref, () => ({ plan: (change = {}) => void plan(change, "user") }));
 
-  const ready = Boolean(points.data && vehicles.data);
   useEffect(() => {
     if (!autoPlan || autoPlanned.current || !ready) return;
     autoPlanned.current = true;
@@ -169,12 +172,15 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
           id={`${id}-point`}
           name="point"
           required
-          disabled={pointsFailed}
+          disabled={!points.data}
+          aria-busy={points.isPending}
+          aria-describedby={pointsFailed ? errorId : undefined}
+          className={pointsFailed ? styles.off : undefined}
           value={point}
           onChange={(e) => setPointChoice(e.target.value)}
         >
           {points.isPending && <option value="">{t("planner.loadingPoints")}</option>}
-          {pointsFailed && <option value="" />}
+          {pointsFailed && <option value="">{t("planner.notLoaded")}</option>}
           {points.data?.map((p) => (
             <option key={p.id} value={p.id}>
               {pointName(p, locale)}
@@ -190,12 +196,15 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
           id={`${id}-car`}
           name="vehicle"
           required
-          disabled={vehiclesFailed}
+          disabled={!vehicles.data}
+          aria-busy={vehicles.isPending}
+          aria-describedby={vehiclesFailed ? errorId : undefined}
+          className={vehiclesFailed ? styles.off : undefined}
           value={vehicle}
           onChange={(e) => setVehicleChoice(e.target.value)}
         >
           {vehicles.isPending && <option value="">{t("planner.loadingCars")}</option>}
-          {vehiclesFailed && <option value="" />}
+          {vehiclesFailed && <option value="">{t("planner.notLoaded")}</option>}
           {vehicles.data &&
             groupByBrand(vehicles.data, locale).map(([brand, list]) => (
               <optgroup key={brand} label={brand}>
@@ -252,14 +261,27 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
       <p className={styles.hint} id={hintId}>
         {t("planner.socHint")}
       </p>
-      <div className={styles.error}>
+      {/* One live region from the start, so a message that appears in it is announced. */}
+      <div className={`${styles.error} ${showFail ? styles.fail : ""}`}>
+        {showFail && (
+          <svg className={styles.mark} viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+            <circle cx="10" cy="10" r="10" />
+            <path d="M10 4.5v7" stroke="#fff" strokeWidth="2.4" />
+            <circle cx="10" cy="15" r="1.4" fill="#fff" />
+          </svg>
+        )}
         <p id={errorId} role="alert">
-          {shown}
+          {message && t(message, SOC_RANGE)}
+          {showFail && (
+            <>
+              <b>{t(failText)}</b> {t("planner.failWhy")}
+            </>
+          )}
         </p>
-        {!message && loadFailed && (
+        {showFail && (
           <button
             type="button"
-            className={`btn btn--line ${styles.retry}`}
+            className={`btn btn--line ${styles.small}`}
             disabled={points.isFetching || vehicles.isFetching}
             onClick={retry}
           >
@@ -267,8 +289,14 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
           </button>
         )}
       </div>
-      <button className={`btn btn--signal ${styles.go}`} type="submit" disabled={locating || busy}>
-        {t("planner.go")}
+      {/* Flat grey until it can work; yellow with a spinner while a plan or the location is on its way. */}
+      <button
+        className={`btn btn--signal ${styles.go} ${locating || busy ? styles.working : ""}`}
+        type="submit"
+        disabled={locating || busy || !ready}
+      >
+        {(locating || busy) && <span className={styles.spin} aria-hidden="true" />}
+        {locating ? t("planner.locating") : busy ? t("slip.computing") : t("planner.go")}
       </button>
     </form>
   );

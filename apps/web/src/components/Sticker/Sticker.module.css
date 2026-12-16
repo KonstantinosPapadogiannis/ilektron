@@ -6,12 +6,6 @@
 }
 .total { display: block; font: italic 900 52px/0.9 var(--display); }
 .text { display: block; margin-top: 6px; font-size: 14px; line-height: 1.35; font-weight: 500; }
-/* Holds the number's place while /stations/summary loads: about "4.591" wide. */
-.skeleton {
-  width: 2.1em; height: 0.9em;
-  background: rgba(0, 0, 0, 0.1) linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent) 0 0 / 50% 100% no-repeat;
-  animation: global(shimmer) 1.2s linear infinite;
-}
 
 @media (max-width: 860px) {
   .sticker { left: auto; right: 16px; bottom: -26px; max-width: 200px; padding: 10px 14px 12px; }

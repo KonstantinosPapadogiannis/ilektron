@@ -177,11 +177,13 @@ it("shows what it is doing while the plan is worked out, and holds the button", 
   renderWithProviders(<Home />);
 
   await waitFor(() => expect(stub("slip.car")).toHaveTextContent("Tesla Model Y Long Range AWD"));
-  expect(slipStatus()).toHaveTextContent(el("slip.computing"));
+  expect(slipStatus()).toHaveTextContent(el("slip.searchingPoint", { km: "15" }));
   expect(slip().querySelector("article")).toHaveAttribute("aria-busy", "true");
-  expect(slip().querySelectorAll(".skeleton")).toHaveLength(3);
-  expect(stub("slip.energy")).toHaveTextContent("…");
-  expect(screen.getByRole("button", { name: el("planner.go") })).toBeDisabled();
+  // The rows the plan will fill, and a bar where each computed number will go.
+  expect(slip().querySelectorAll(".ghost")).toHaveLength(4);
+  expect(stub("slip.energy")?.querySelector(".bar")).toBeInTheDocument();
+  expect(stub("slip.energy")).toHaveTextContent("");
+  expect(screen.getByRole("button", { name: el("slip.computing") })).toBeDisabled();
 });
 
 it("says when the plan fails and tries again on request", async () => {
@@ -191,8 +193,12 @@ it("says when the plan fails and tries again on request", async () => {
   renderWithProviders(<Home />);
 
   const retry = await within(slip()).findByRole("button", { name: el("common.retry") });
+  expect(slipStatus()).toHaveTextContent(el("slip.failTitle"));
   expect(slipStatus()).toHaveTextContent(el("common.error"));
   expect(rows()).toHaveLength(0);
+  // Nothing is coming: the empty rows stay still.
+  expect(slip().querySelector("article")).toHaveAttribute("aria-busy", "false");
+  expect(slip().querySelectorAll(".ghost")).toHaveLength(4);
   expect(screen.getByRole("button", { name: el("planner.go") })).toBeEnabled();
 
   await user.click(retry);
@@ -216,12 +222,26 @@ it("offers a wider search when nothing is in range, and only once", async () => 
 });
 
 it("says the data did not load when the lists fail, without asking for a plan", async () => {
-  const fetchMock = stubApi({ "/vehicles": VEHICLES });
+  let pointRequests = 0;
+  const fetchMock = stubApi({
+    ...LISTS,
+    "/handover/points": () => (++pointRequests === 1 ? 404 : POINTS),
+    "/handover/plan": PLAN,
+  });
+  const user = userEvent.setup();
   renderWithProviders(<Home />);
 
-  await waitFor(() => expect(slipStatus()).toHaveTextContent(el("common.loadFail")));
+  await waitFor(() => expect(slipStatus()).toHaveTextContent(el("slip.blankTitle")));
+  expect(slipStatus()).toHaveTextContent(el("slip.blankText"));
   expect(slip().querySelector("article")).toHaveAttribute("aria-busy", "false");
+  expect(stub("slip.energy")?.querySelector(".blank")).toBeInTheDocument();
   expect(planBodies(fetchMock)).toHaveLength(0);
+
+  // The slip's own button fetches the list that failed, and the first plan follows.
+  await user.click(within(slip()).getByRole("button", { name: el("common.retry") }));
+  await planned();
+  expect(pointRequests).toBe(2);
+  expect(fetchMock.mock.calls.filter(([url]) => String(url).startsWith("/api/v1/vehicles"))).toHaveLength(1);
 });
 
 it("brings the slip into view when the user plans", async () => {

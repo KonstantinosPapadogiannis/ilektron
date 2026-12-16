@@ -21,8 +21,11 @@ repos:
       - id: check-toml
       - id: check-json
         exclude: ^apps/web/tsconfig\.json$
+      # Vendored basemap glyphs, sprites and their licences stay byte for byte as upstream ships them.
       - id: end-of-file-fixer
+        exclude: ^apps/web/public/map/(fonts|sprites)/
       - id: trailing-whitespace
+        exclude: ^apps/web/public/map/(fonts|sprites)/
       - id: check-merge-conflict
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.7

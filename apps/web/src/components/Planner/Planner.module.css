@@ -10,8 +10,42 @@
 .go { grid-area: go; min-height: 50px; font-size: 16px; }
 .hint { grid-area: hint; font-size: 13.5px; color: var(--kerb); }
 .error { grid-area: error; font-size: 14px; font-weight: 500; color: var(--error); }
-.retry { margin-top: 10px; }
 .planner label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The lists did not load: one message under a dashed rule, with what it blocks and one action. */
+.fail {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  margin-top: 2px; padding-top: 14px; border-top: 1.5px dashed var(--line);
+}
+.fail p { font-size: 14.5px; font-weight: 400; line-height: 1.45; color: var(--kerb); }
+.fail b { display: block; color: var(--error); font-weight: 600; }
+.mark { fill: var(--error); align-self: start; margin-top: 2px; }
+.planner .small { min-height: 40px; padding: 0 14px; font-size: 14px; border-width: 1.5px; }
+
+/* A list on its way says so, with the sweep the slip rows use. */
+.planner select:disabled[aria-busy="true"] {
+  color: var(--kerb); border-color: var(--line); cursor: progress;
+  background: var(--white) linear-gradient(90deg, transparent, #f0f1f2, transparent) 0 0 / 50% 100% no-repeat;
+  animation: global(shimmer) 1.4s linear infinite;
+}
+/* A list that did not arrive is drawn as a blank, dashed like the slip's perforation. */
+.planner select.off:disabled {
+  color: var(--kerb); border-style: dashed; border-color: var(--field); background-color: var(--white); background-image: none;
+}
+
+/* Flat grey until the lists are in; yellow with a spinner while it works. */
+.planner .go:disabled, .planner .go:disabled:hover {
+  opacity: 1; cursor: not-allowed; transform: none; box-shadow: none;
+  background: var(--asphalt); border-color: var(--line); color: var(--kerb);
+}
+.planner .go.working:disabled {
+  cursor: progress; background: var(--signal); border-color: var(--ink); color: var(--ink); box-shadow: 0 3px 0 var(--ink);
+}
+.spin {
+  width: 16px; height: 16px; flex: none; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent;
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .soc { position: relative; }
 .soc input { padding-right: 30px; font-variant-numeric: tabular-nums; }
@@ -20,4 +54,6 @@
 @media (max-width: 860px) {
   .planner { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px;
     grid-template-areas: "point point" "car car" "from to" "hint hint" "error error" "go go"; }
+  .fail { grid-template-columns: auto minmax(0, 1fr); }
+  .fail button { grid-column: 2; justify-self: start; }
 }

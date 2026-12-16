@@ -51,7 +51,12 @@
     "errGeo": "We couldn’t get your location. Allow access or pick a point from the list.",
     "errGeoOut": "Your location is outside Greece. Pick a point from the list.",
     "locating": "Finding your location…",
-    "yourLocation": "Your location"
+    "yourLocation": "Your location",
+    "notLoaded": "Not loaded",
+    "failPoints": "The handover points didn’t load.",
+    "failCars": "The car models didn’t load.",
+    "failBoth": "The handover points and car models didn’t load.",
+    "failWhy": "Without them no plan can be worked out."
   },
   "hero": {
     "photoAlt": "Two people at a car park charger, one plugging the cable into a white Peugeot e-208",
@@ -82,7 +87,19 @@
     "socRange": "{{from}} → {{to}}%",
     "rangeAdd": "+{{km}} km",
     "stationFallback": "Charging station",
-    "mapCredit": "© OpenStreetMap"
+    "mapCredit": "© OpenStreetMap",
+    "waiting": "Loading the points and car models…",
+    "searchingPoint": "Looking for chargers within {{km}} km of the point…",
+    "searchingYou": "Looking for chargers within {{km}} km of you…",
+    "blankTitle": "The slip is still blank.",
+    "blankText": "It fills in once the handover points and car models load.",
+    "failTitle": "The plan couldn’t be worked out.",
+    "mapKeys": "Map: move with the arrow keys, zoom with + and −",
+    "mapZoomIn": "Zoom in",
+    "mapZoomOut": "Zoom out",
+    "mapScrollWindows": "Hold Ctrl and scroll to zoom the map.",
+    "mapScrollMac": "Hold ⌘ and scroll to zoom the map.",
+    "mapTouch": "Use two fingers to move the map."
   },
   "sockets": {
     "T2": "Type 2",

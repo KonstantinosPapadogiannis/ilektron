@@ -94,6 +94,7 @@ services:
       ILEKTRON_CSP_HEADER: ${ILEKTRON_CSP_HEADER:-Content-Security-Policy-Report-Only}
     volumes:
       - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../data/tiles:/srv/tiles:ro
       - caddy-data:/data
     restart: unless-stopped
 

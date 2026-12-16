@@ -39,13 +39,16 @@ function renderPlanner(route = "/") {
   return onPlan;
 }
 
+const GO_NAMES = [el("planner.go"), el("slip.computing"), el("planner.locating")];
+
 function fields() {
   return {
     point: screen.getByLabelText<HTMLSelectElement>(el("planner.point")),
     car: screen.getByLabelText<HTMLSelectElement>(el("planner.car")),
     from: screen.getByLabelText<HTMLInputElement>(el("planner.from")),
     to: screen.getByLabelText<HTMLInputElement>(el("planner.to")),
-    go: screen.getByRole("button", { name: el("planner.go") }),
+    // The submit button names what it is doing while it works.
+    go: screen.getByRole("button", { name: (name) => GO_NAMES.includes(name) }),
     alert: screen.getByRole("alert"),
   };
 }
@@ -69,9 +72,14 @@ afterEach(() => {
 it("shows what is loading until the points and models arrive", () => {
   stubApi({ "/handover/points": never, "/vehicles": never });
   renderPlanner();
-  const { point, car, alert } = fields();
+  const { point, car, go, alert } = fields();
   expect(point).toHaveDisplayValue(el("planner.loadingPoints"));
   expect(car).toHaveDisplayValue(el("planner.loadingCars"));
+  expect(point).toBeDisabled();
+  expect(point).toHaveAttribute("aria-busy", "true");
+  expect(car).toHaveAttribute("aria-busy", "true");
+  // Nothing to plan with yet.
+  expect(go).toBeDisabled();
   expect(alert).toBeEmptyDOMElement();
   expect(screen.queryByRole("button", { name: el("common.retry") })).not.toBeInTheDocument();
 });
@@ -123,8 +131,11 @@ it("says when a list fails to load and retries only that list", async () => {
 
   const retry = await screen.findByRole("button", { name: el("common.retry") });
   const { point, car, alert } = fields();
-  expect(alert).toHaveTextContent(el("common.loadFail"));
+  expect(alert).toHaveTextContent(el("planner.failPoints"));
   expect(point).toBeDisabled();
+  expect(point).toHaveDisplayValue(el("planner.notLoaded"));
+  expect(point).toHaveAttribute("aria-describedby", alert.id);
+  expect(car).not.toHaveAttribute("aria-describedby");
   await waitFor(() => expect(car).toHaveValue(DEFAULT_VEHICLE));
   expect(car).toBeEnabled();
 

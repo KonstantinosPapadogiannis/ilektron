@@ -61,6 +61,10 @@ export function Home() {
         radiusKm={radiusKm}
         plan={plan.data}
         onRetry={() => void plan.refetch()}
+        onRetryLists={() => {
+          if (points.isError && !points.data) void points.refetch();
+          if (vehicles.isError && !vehicles.data) void vehicles.refetch();
+        }}
         onWiden={() => setRadiusKm(WIDE_RADIUS_KM)}
       />
     </>

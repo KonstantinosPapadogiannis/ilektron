@@ -27,6 +27,12 @@
 		reverse_proxy 127.0.0.1:8710
 	}
 
+	# The basemap extract (`make tiles`), read by MapLibre with range requests.
+	handle_path /tiles/* {
+		root * /srv/tiles
+		file_server
+	}
+
 	handle {
 		reverse_proxy 127.0.0.1:5273
 	}
