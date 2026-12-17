@@ -28,3 +28,19 @@ def decode_cursor(token: str) -> tuple[datetime, str]:
         return datetime.fromisoformat(iso), location_id
     except Exception as exc:
         raise InvalidCursor(f"invalid cursor: {token!r}") from exc
+
+
+def encode_history_cursor(observed_at: datetime, evse_id: int) -> str:
+    """Same shape as ``encode_cursor``, for ``/stations/{id}/history`` -- that list
+    orders and filters on ``(observed_at, evse_id)`` instead of ``(last_updated, id)``."""
+    raw = f"{observed_at.isoformat()}{_SEP}{evse_id}".encode()
+    return base64.urlsafe_b64encode(raw).decode("ascii")
+
+
+def decode_history_cursor(token: str) -> tuple[datetime, int]:
+    try:
+        raw = base64.urlsafe_b64decode(token.encode("ascii")).decode("utf-8")
+        iso, evse_id = raw.split(_SEP)
+        return datetime.fromisoformat(iso), int(evse_id)
+    except Exception as exc:
+        raise InvalidCursor(f"invalid cursor: {token!r}") from exc

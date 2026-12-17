@@ -1,0 +1,55 @@
+.........................F.F........                                     [100%]
+=================================== FAILURES ===================================
+_________________ test_stale_operator_masks_status_as_unknown __________________
+
+engine = <sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x7f8a9e4058d0>
+client = <httpx.AsyncClient object at 0x7f8a9e346e70>
+
+    async def test_stale_operator_masks_status_as_unknown(
+        engine: AsyncEngine, client: AsyncClient
+    ) -> None:
+        await _seed_station(engine, location_id="GR-TEST-2", operator_last_change_at=STALE)
+        r = await client.get("/v1/stations/GR-TEST-2")
+        assert r.status_code == 200
+        body = r.json()
+        assert body["evses"][0]["status"] == "AVAILABLE"
+>       assert body["evses"][0]["effective_status"] == "UNKNOWN"
+E       AssertionError: assert 'AVAILABLE' == 'UNKNOWN'
+E
+E         - UNKNOWN
+E         + AVAILABLE
+
+tests/test_stations_integration.py:150: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-17T21:51:35.586+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations/GR-TEST-2 \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/GR-TEST-2 "HTTP/1.1 200 OK"
+________________ test_available_filter_excludes_stale_operators ________________
+
+engine = <sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x7f8a9e298710>
+client = <httpx.AsyncClient object at 0x7f8a9e347890>
+
+    async def test_available_filter_excludes_stale_operators(
+        engine: AsyncEngine, client: AsyncClient
+    ) -> None:
+        await _seed_station(engine, location_id="GR-FRESH", operator_last_change_at=FRESH)
+        await _seed_station(engine, location_id="GR-STALE", operator_last_change_at=STALE)
+        r = await client.get("/v1/stations", params={"status": "available"})
+        assert r.status_code == 200
+        ids = [item["id"] for item in r.json()["items"]]
+>       assert ids == ["GR-FRESH"]
+E       AssertionError: assert ['GR-STALE', 'GR-FRESH'] == ['GR-FRESH']
+E
+E         At index 0 diff: 'GR-STALE' != 'GR-FRESH'
+E         Left contains one more item: 'GR-FRESH'
+E         Use -v to get more diff
+
+tests/test_stations_integration.py:168: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-17T21:51:36.114+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations?status=available \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations?status=available "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED tests/test_stations_integration.py::test_stale_operator_masks_status_as_unknown
+FAILED tests/test_stations_integration.py::test_available_filter_excludes_stale_operators
+2 failed, 34 passed, 41 deselected in 16.01s

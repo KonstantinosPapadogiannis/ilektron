@@ -22,16 +22,27 @@ from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import Row, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from ilektron_api.stations.cursor import InvalidCursor, decode_cursor, encode_cursor
+from ilektron_api.stations.cursor import (
+    InvalidCursor,
+    decode_cursor,
+    decode_history_cursor,
+    encode_cursor,
+    encode_history_cursor,
+)
 from ilektron_api.stations.schemas import (
     ConnectorOut,
+    ConnectorTariffOut,
     EvseOut,
     GeoFeature,
     GeoFeatureCollection,
     GeoPoint,
     GeoProperties,
+    StationHistoryOut,
     StationOut,
     StationPage,
+    StationTariffsOut,
+    StatusEventOut,
+    SummaryOut,
 )
 from ilektron_api.stations.staleness import effective_status
 from ilektron_common.problem import ProblemError
@@ -181,6 +192,44 @@ async def list_stations(
     return StationPage(items=stations, next_cursor=next_cursor)
 
 
+@router.get("/summary", response_model=SummaryOut)
+async def stations_summary(session: Annotated[AsyncSession, Depends(get_session)]) -> SummaryOut:
+    now = datetime.now(UTC)
+    rows = (
+        await session.execute(
+            text(
+                f"""
+                SELECT l.id AS location_id, b.display_name AS brand,
+                       e.id AS evse_id, e.status AS evse_status,
+                       oh.last_change_at AS operator_last_change_at
+                {_STATION_JOINS}
+                """
+            )
+        )
+    ).all()
+
+    stations_by_brand: dict[str, int] = {}
+    evses_by_effective_status: dict[str, int] = {}
+    seen_locations: set[str] = set()
+    seen_evses: set[int] = set()
+    for row in rows:
+        if row.location_id not in seen_locations:
+            seen_locations.add(row.location_id)
+            brand = row.brand or "χωρίς δίκτυο"
+            stations_by_brand[brand] = stations_by_brand.get(brand, 0) + 1
+        if row.evse_id not in seen_evses:
+            seen_evses.add(row.evse_id)
+            es = effective_status(row.evse_status, row.operator_last_change_at, now)
+            evses_by_effective_status[es.status] = evses_by_effective_status.get(es.status, 0) + 1
+
+    return SummaryOut(
+        total_stations=len(seen_locations),
+        total_evses=len(seen_evses),
+        evses_by_effective_status=evses_by_effective_status,
+        stations_by_brand=stations_by_brand,
+    )
+
+
 def _parse_bbox(bbox: str) -> tuple[float, float, float, float]:
     parts = bbox.split(",")
     if len(parts) != 4:
@@ -269,3 +318,129 @@ async def get_station(
             404, "not_found", "Station not found", instance=f"/v1/stations/{station_id}"
         )
     return _rows_to_stations(rows, now)[0]
+
+
+async def _station_exists(session: AsyncSession, station_id: str) -> bool:
+    row = (
+        await session.execute(
+            text(
+                "SELECT 1 FROM locations WHERE id = :station_id"
+                " AND publish AND NOT is_test AND removed_at IS NULL"
+            ),
+            {"station_id": station_id},
+        )
+    ).first()
+    return row is not None
+
+
+@router.get("/{station_id}/tariffs", response_model=StationTariffsOut)
+async def get_station_tariffs(
+    station_id: str, session: Annotated[AsyncSession, Depends(get_session)]
+) -> StationTariffsOut:
+    """The connectors' current tariffs (plan §2.4), reusing the M1 tariff model without
+    pricing a session -- ``connector_tariffs`` carries every current tariff per
+    connector (no "active" flag, decision N3), so a connector with more than one
+    (the DEI Blue dual-tariff case) lists all of them in ``position`` order."""
+    if not await _station_exists(session, station_id):
+        raise ProblemError(
+            404, "not_found", "Station not found", instance=f"/v1/stations/{station_id}/tariffs"
+        )
+    rows = (
+        await session.execute(
+            text(
+                """
+                SELECT c.id AS connector_id, ct.position, t.id AS tariff_id,
+                       t.currency, t.type, t.elements
+                FROM locations l
+                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
+                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
+                JOIN connector_tariffs ct ON ct.connector_id = c.id
+                JOIN tariffs t ON t.id = ct.tariff_id
+                WHERE l.id = :station_id
+                ORDER BY c.id, ct.position
+                """
+            ),
+            {"station_id": station_id},
+        )
+    ).all()
+    return StationTariffsOut(
+        station_id=station_id,
+        tariffs=[
+            ConnectorTariffOut(
+                connector_id=r.connector_id,
+                position=r.position,
+                tariff_id=r.tariff_id,
+                currency=r.currency,
+                type=r.type,
+                elements=r.elements,
+            )
+            for r in rows
+        ],
+    )
+
+
+@router.get("/{station_id}/history", response_model=StationHistoryOut)
+async def get_station_history(
+    station_id: str,
+    session: Annotated[AsyncSession, Depends(get_session)],
+    limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
+    cursor: str | None = None,
+) -> StationHistoryOut:
+    """``status_events`` for every EVSE of this station, newest first (plan §2.4). Keyset
+    pagination on ``(observed_at, evse_id)`` mirrors ADR 0012's cursor for ``/stations``,
+    the same tie-break reason: many events share one ``observed_at`` (a sync run writes
+    them all at once), so ``evse_id`` makes the cursor exact."""
+    if not await _station_exists(session, station_id):
+        raise ProblemError(
+            404, "not_found", "Station not found", instance=f"/v1/stations/{station_id}/history"
+        )
+
+    params: dict[str, Any] = {"station_id": station_id}
+    where_extra = ""
+    if cursor is not None:
+        try:
+            cursor_observed_at, cursor_evse_id = decode_history_cursor(cursor)
+        except InvalidCursor as exc:
+            raise ProblemError(400, "invalid_cursor", "Invalid cursor") from exc
+        where_extra = " AND (se.observed_at, se.evse_id) < (:cursor_observed_at, :cursor_evse_id)"
+        params["cursor_observed_at"] = cursor_observed_at
+        params["cursor_evse_id"] = cursor_evse_id
+
+    # where_extra only ever interpolates the fixed cursor clause above, never a value --
+    # all values go through bind params, same as list_stations's identical pattern.
+    rows = (
+        await session.execute(
+            text(
+                f"""
+                SELECT se.evse_id, se.observed_at, se.status, se.previous_status
+                FROM status_events se
+                JOIN evses e ON e.id = se.evse_id
+                WHERE e.location_id = :station_id
+                {where_extra}
+                ORDER BY se.observed_at DESC, se.evse_id DESC
+                LIMIT :fetch_limit
+                """  # noqa: S608
+            ),
+            {**params, "fetch_limit": limit + 1},
+        )
+    ).all()
+
+    next_cursor = (
+        encode_history_cursor(rows[limit - 1].observed_at, rows[limit - 1].evse_id)
+        if len(rows) > limit
+        else None
+    )
+    page = rows[:limit]
+    return StationHistoryOut(
+        station_id=station_id,
+        events=[
+            StatusEventOut(
+                evse_id=r.evse_id,
+                observed_at=r.observed_at,
+                status=r.status,
+                previous_status=r.previous_status,
+            )
+            for r in page
+        ],
+        next_cursor=next_cursor,
+    )

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -67,3 +68,42 @@ class GeoFeature(BaseModel):
 class GeoFeatureCollection(BaseModel):
     type: str = "FeatureCollection"
     features: list[GeoFeature]
+
+
+class SummaryOut(BaseModel):
+    total_stations: int
+    total_evses: int
+    evses_by_effective_status: dict[str, int]
+    stations_by_brand: dict[str, int]
+
+
+class ConnectorTariffOut(BaseModel):
+    """``elements`` is the OCPI tariff structure as stored (``tariffs.elements``,
+    a list of ``{price_components, restrictions}``) -- the same shape the M1 engine
+    reads via ``TariffElementRule.from_raw``, passed through rather than reshaped, so
+    this endpoint and the pricing engine can never drift apart on what a tariff means."""
+
+    connector_id: int
+    position: int
+    tariff_id: int
+    currency: str
+    type: str
+    elements: list[dict[str, Any]]
+
+
+class StationTariffsOut(BaseModel):
+    station_id: str
+    tariffs: list[ConnectorTariffOut]
+
+
+class StatusEventOut(BaseModel):
+    evse_id: int
+    observed_at: datetime
+    status: str
+    previous_status: str | None
+
+
+class StationHistoryOut(BaseModel):
+    station_id: str
+    events: list[StatusEventOut]
+    next_cursor: str | None

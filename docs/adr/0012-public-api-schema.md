@@ -1,6 +1,7 @@
 # 0012. Public API schema: pagination, staleness masking, errors
 
-Status: Proposed. Implemented in Φ1-T5 (stations/EVSEs only; the rest of §2.4 follows in Φ3).
+Status: Accepted. Implemented in Φ1-T5 (stations/EVSEs) and Φ3-T1 (summary, networks,
+search, meta, tariffs, history).
 
 ## Context
 `GET /api/v1/stations` and `GET /api/v1/stations/{id}` are the first public endpoints
@@ -48,6 +49,8 @@ is `404 not_found`; it never 500s on a missing id and never falls back to a gues
   (`brands.yaml`, not yet implemented) — the API exposes `brand: null` rather than
   inventing a name from `operator`/`owner_name`, matching the project rule against
   fabricated data.
-- `/stations/geo`, `/stations/summary`, `/stations/{id}/tariffs`, `/stations/{id}/history`,
-  `/networks`, `/search` are out of this task's scope and follow the same conventions
-  when Φ3 adds them.
+- `/stations/geo` (Φ1-T6) and `/stations/summary`, `/stations/{id}/tariffs`,
+  `/stations/{id}/history`, `/networks`, `/search` (Φ3-T1) all follow these same
+  conventions: problem+json errors, the same keyset cursor shape (history's own cursor
+  orders on `(observed_at, evse_id)` instead of `(last_updated, id)`), and
+  `effective_status`/`stale` wherever live status is involved.

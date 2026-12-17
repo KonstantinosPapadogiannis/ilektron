@@ -10,6 +10,9 @@ from redis.asyncio import Redis
 from ilektron_api.cost.router import router as cost_router
 from ilektron_api.errors import install_error_handlers
 from ilektron_api.health import router as health_router
+from ilektron_api.meta.router import router as meta_router
+from ilektron_api.networks.router import router as networks_router
+from ilektron_api.search.router import router as search_router
 from ilektron_api.stations.router import router as stations_router
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import Settings, get_settings
@@ -45,6 +48,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router)
     app.include_router(stations_router)
     app.include_router(cost_router)
+    app.include_router(networks_router)
+    app.include_router(search_router)
+    app.include_router(meta_router)
     app.mount("/metrics", make_asgi_app())
     return app
 
