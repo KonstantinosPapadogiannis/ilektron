@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from prometheus_client import make_asgi_app
 from redis.asyncio import Redis
 
+from ilektron_api.cost.router import router as cost_router
 from ilektron_api.errors import install_error_handlers
 from ilektron_api.health import router as health_router
 from ilektron_api.stations.router import router as stations_router
@@ -43,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
     app.include_router(health_router)
     app.include_router(stations_router)
+    app.include_router(cost_router)
     app.mount("/metrics", make_asgi_app())
     return app
 

@@ -1,6 +1,6 @@
 # 0008. OCPI `step_size` rounding
 
-Status: Proposed. Implemented in Φ2.
+Status: Implemented in Φ2. See also ADR 0013 (period splitting within a dimension).
 
 ## Context
 OCPI 2.2.1 says billing is rounded up to `step_size` but is ambiguous when several
