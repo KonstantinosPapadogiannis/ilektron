@@ -11,11 +11,12 @@ it was, and a ``failed`` run is recorded in a transaction of its own.
   record never removes good data.
 - Dynamic (status and tariffs): applied to known, not removed ``(location_id, uid)``
   pairs only. Locations, EVSEs and connectors the static file does not have are counted
-  in ``sync_runs.counts`` and never created. Tariffs are stored by content hash.
+  in ``sync_runs.counts`` and never created. Tariffs are stored by content hash. Each
+  EVSE status transition becomes a ``status_events`` row and moves its operator's
+  ``operator_heartbeats.last_change_at`` (Φ1-T4); conditional GET lives in ``fetch.py``.
 
 A file whose valid locations are fewer than 90 % of the active ones is ``rejected``:
-nothing but the run row is written. Status history (``status_events``), the stale rule
-and conditional GET are Φ1-T3/T4; this module does not touch them.
+nothing but the run row is written.
 """
 
 from __future__ import annotations
@@ -78,24 +79,40 @@ def _json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
 
+async def _reserve_run(conn: Any, kind: FeedKind, started_at: datetime) -> int:
+    """Insert a placeholder ``sync_runs`` row and return its id, so ``status_events``
+    written during ``apply`` has a real row to reference from the start (the non-null
+    columns get throwaway values that ``_record_run`` always overwrites before the
+    transaction commits; the FK is ``NOT DEFERRABLE``, so the row must exist first)."""
+    run_id: int = await conn.fetchval(
+        "INSERT INTO sync_runs (feed, started_at, finished_at, outcome, duration_ms)"
+        " VALUES ($1, $2, $2, 'failed', 0) RETURNING id",
+        kind,
+        started_at,
+    )
+    return run_id
+
+
 async def _record_run(
     conn: Any,
     kind: FeedKind,
     outcome: str,
     *,
+    run_id: int,
     started_at: datetime,
     started: float,
     fetch: FetchInfo,
     counts: dict[str, int],
     error: str | None = None,
 ) -> int:
-    run_id: int = await conn.fetchval(
+    await conn.execute(
         """
-        INSERT INTO sync_runs (feed, started_at, finished_at, outcome, http_status, etag,
-                               last_modified, bytes, counts, duration_ms, error)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, $10, $11)
-        RETURNING id
+        UPDATE sync_runs SET feed = $2, started_at = $3, finished_at = $4, outcome = $5,
+               http_status = $6, etag = $7, last_modified = $8, bytes = $9, counts = $10::jsonb,
+               duration_ms = $11, error = $12
+        WHERE id = $1
         """,
+        run_id,
         kind,
         started_at,
         datetime.now(UTC),
@@ -126,6 +143,7 @@ async def record_failed_run(
             conn,
             kind,
             "failed",
+            run_id=await _reserve_run(conn, kind, started_at),
             started_at=started_at,
             started=started if started is not None else time.perf_counter(),
             fetch=fetch or FetchInfo(),
@@ -148,6 +166,7 @@ async def record_not_modified_run(
             conn,
             kind,
             "not_modified",
+            run_id=await _reserve_run(conn, kind, started_at),
             started_at=started_at,
             started=started if started is not None else time.perf_counter(),
             fetch=fetch,
@@ -187,12 +206,14 @@ async def _swap(
             try:
                 async with conn.transaction():
                     await conn.execute("SELECT pg_advisory_xact_lock($1)", SWAP_LOCK_KEY)
+                    run_id = await _reserve_run(conn, kind, started_at)
                     await _check_drop(conn, len(feed.locations), counts)
-                    await apply(conn, feed, counts, started_at)
-                    run_id = await _record_run(
+                    await apply(conn, feed, counts, started_at, run_id)
+                    await _record_run(
                         conn,
                         kind,
                         "ok",
+                        run_id=run_id,
                         started_at=started_at,
                         started=started,
                         fetch=fetch,
@@ -205,6 +226,7 @@ async def _swap(
                         conn,
                         kind,
                         "rejected",
+                        run_id=await _reserve_run(conn, kind, started_at),
                         started_at=started_at,
                         started=started,
                         fetch=fetch,
@@ -498,7 +520,7 @@ async def swap_static(
 ) -> SwapResult:
     tests = frozenset(test_location_ids)
 
-    async def apply(conn: Any, f: Any, counts: dict[str, int], now: datetime) -> None:
+    async def apply(conn: Any, f: Any, counts: dict[str, int], now: datetime, run_id: int) -> None:
         await _apply_static(conn, f, counts, now, tests)
 
     return await _swap(engine, "static", feed, apply, started_at=started_at, fetch=fetch)
@@ -543,7 +565,7 @@ def _tariff_rows(
 
 
 async def _apply_dynamic(
-    conn: Any, feed: ParsedFeed[DynamicLocation], counts: dict[str, int], now: datetime
+    conn: Any, feed: ParsedFeed[DynamicLocation], counts: dict[str, int], now: datetime, run_id: int
 ) -> None:
     evses: list[tuple[Any, ...]] = []
     connectors: list[tuple[Any, ...]] = []
@@ -619,10 +641,26 @@ async def _apply_dynamic(
     counts["connectors_known"] = known_connectors
     counts["connectors_unknown"] = len(connectors) - known_connectors
 
-    # status_since moves only on a transition; transitions become events in Φ1-T4.
-    counts["status_changes"] = await conn.fetchval(
-        "SELECT count(*) FROM known_evses k JOIN evses e USING (id)"
-        " WHERE e.status IS DISTINCT FROM k.status"
+    # status_since moves only on a transition; each one also becomes a status_events
+    # row and moves its operator's heartbeat (stale rule, decision N1).
+    await conn.execute(
+        """
+        CREATE TEMP TABLE transitions ON COMMIT DROP AS
+        SELECT e.id AS evse_id, e.status AS previous_status, k.status, k.last_updated,
+               l.operator_id
+        FROM known_evses k JOIN evses e ON e.id = k.id JOIN locations l ON l.id = e.location_id
+        WHERE e.status IS DISTINCT FROM k.status
+        """
+    )
+    counts["status_changes"] = await conn.fetchval("SELECT count(*) FROM transitions")
+    await conn.execute(
+        """
+        INSERT INTO status_events (evse_id, observed_at, status, previous_status,
+                                   source_last_updated, sync_run_id)
+        SELECT evse_id, $1, status, previous_status, last_updated, $2 FROM transitions
+        """,
+        now,
+        run_id,
     )
     await conn.execute(
         """
@@ -634,6 +672,24 @@ async def _apply_dynamic(
             status_seen_at = $1
         FROM known_evses k
         WHERE e.id = k.id
+        """,
+        now,
+    )
+    await conn.execute(
+        """
+        WITH operators_seen AS (
+            SELECT DISTINCT l.operator_id FROM known_evses k
+            JOIN evses e ON e.id = k.id JOIN locations l ON l.id = e.location_id
+        ), changed AS (
+            SELECT operator_id, max(last_updated) AS last_change_at FROM transitions
+            GROUP BY operator_id
+        )
+        INSERT INTO operator_heartbeats (operator_id, last_change_at, checked_at)
+        SELECT o.operator_id, c.last_change_at, $1 FROM operators_seen o
+        LEFT JOIN changed c USING (operator_id)
+        ON CONFLICT (operator_id) DO UPDATE SET
+            last_change_at = coalesce(excluded.last_change_at, operator_heartbeats.last_change_at),
+            checked_at = excluded.checked_at
         """,
         now,
     )

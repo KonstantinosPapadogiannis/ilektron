@@ -1,0 +1,19 @@
+static swap: ok {'received': 17, 'valid': 17, 'record_errors': 0, 'active_locations_before': 17, 'operators_new': 0, 'locations_restored': 0, 'locations_new': 0, 'locations_removed': 0, 'evses_restored': 0, 'evses_new': 0, 'evses_removed': 0, 'connectors_restored': 0, 'connectors_new': 0, 'connectors_removed': 0, 'locations_held': 0, 'evses': 122, 'connectors': 128}
+dynamic swap: ok {'received': 17, 'valid': 17, 'record_errors': 0, 'active_locations_before': 17, 'locations_unknown': 1, 'evses': 122, 'evses_known': 120, 'evses_unknown': 2, 'connectors': 128, 'connectors_known': 126, 'connectors_unknown': 2, 'status_changes': 25, 'tariffs': 15, 'tariffs_new': 15, 'tariff_links_removed': 0, 'tariff_links_added': 148, 'tariff_links': 148}
+
+-- status_events --
+{'observed_at': datetime.datetime(2026, 12, 17, 13, 54, 41, 74136, tzinfo=datetime.timezone.utc), 'status': 'CHARGING', 'previous_status': 'AVAILABLE', 'source_last_updated': datetime.datetime(2026, 12, 17, 12, 5, tzinfo=datetime.timezone.utc)}
+
+-- operator_heartbeats (DEI Blue) --
+{'name_raw': 'DEI Blue', 'last_change_at': datetime.datetime(2026, 12, 17, 12, 5, tzinfo=datetime.timezone.utc), 'checked_at': datetime.datetime(2026, 12, 17, 13, 54, 41, 74136, tzinfo=datetime.timezone.utc)}
+
+is_stale(last_change_at=2026-12-17 12:05:00+00:00, now=2026-12-17 14:10:00+00:00) = True
+
+-- status_events partitions --
+{'relname': 'status_events_2025_12', 'bound': "FOR VALUES FROM ('2025-12-01 00:00:00+00') TO ('2026-01-01 00:00:00+00')"}
+{'relname': 'status_events_2026_12', 'bound': "FOR VALUES FROM ('2026-12-01 00:00:00+00') TO ('2027-01-01 00:00:00+00')"}
+{'relname': 'status_events_2027_01', 'bound': "FOR VALUES FROM ('2027-01-01 00:00:00+00') TO ('2027-02-01 00:00:00+00')"}
+{'relname': 'status_events_2027_02', 'bound': "FOR VALUES FROM ('2027-02-01 00:00:00+00') TO ('2027-03-01 00:00:00+00')"}
+
+-- ensure_partitions, same month (no-op) --
+{'created': 0, 'dropped': 0}

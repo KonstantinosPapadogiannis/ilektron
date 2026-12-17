@@ -66,6 +66,23 @@ def _without(doc: dict[str, Any], *ids: str) -> dict[str, Any]:
     return doc
 
 
+def _frozen_dynamic() -> dict[str, Any]:
+    """A dynamic doc with every known EVSE's status forced back to the static seed's,
+    so a swap against it is a genuine no-op transition-wise -- the real fixture has 26
+    EVSEs whose status already differs from the static one (used elsewhere to test
+    ordinary status updates), which would read as spurious transitions here."""
+    doc = _doc(RAW_DYNAMIC)
+    static_status = {
+        (loc["id"], e["uid"]): e["status"] for loc in RAW_STATIC["Locations"] for e in loc["evses"]
+    }
+    for loc in doc["Locations"]:
+        for e in loc["evses"]:
+            status = static_status.get((loc["id"], e["uid"]))
+            if status is not None:
+                e["status"] = status
+    return doc
+
+
 async def _static(engine: AsyncEngine, doc: dict[str, Any], **kw: Any) -> SwapResult:
     return await swap_static(engine, parse_static(_bytes(doc)), **kw)
 
@@ -398,6 +415,126 @@ async def test_a_status_transition_moves_status_since(engine: AsyncEngine) -> No
     assert row["status"] == "CHARGING"
     assert row["status_since"] == row["last_updated"]
     assert row["status_since"].isoformat() == "2026-12-17T12:05:00+00:00"
+
+
+async def test_a_status_transition_writes_a_status_event(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    _assert_ok(await _dynamic(engine, _frozen_dynamic()))
+    assert await _val(engine, "SELECT count(*) FROM status_events") == 0
+
+    doc = _frozen_dynamic()
+    evse = _location(doc, PLAIN)["evses"][1]
+    assert evse["status"] == "AVAILABLE"
+    evse.update(status="CHARGING", last_updated="2026-12-17T12:05:00")
+    counts = _assert_ok(await _dynamic(engine, doc))
+    assert counts["status_changes"] == 1
+
+    run_id = await _val(engine, "SELECT id FROM sync_runs WHERE outcome = 'ok' ORDER BY id DESC")
+    rows = await _fetch(
+        engine,
+        """
+        SELECT se.status, se.previous_status, se.source_last_updated, se.sync_run_id
+        FROM status_events se JOIN evses e ON e.id = se.evse_id
+        WHERE e.location_id = $1 AND e.ocpi_uid = $2
+        """,
+        PLAIN,
+        evse["uid"],
+    )
+    assert rows == [
+        {
+            "status": "CHARGING",
+            "previous_status": "AVAILABLE",
+            "source_last_updated": datetime(2026, 12, 17, 12, 5, tzinfo=UTC),
+            "sync_run_id": run_id,
+        }
+    ]
+
+    # A same-status run (the idempotent case) writes no new event.
+    again = _assert_ok(await _dynamic(engine, doc))
+    assert again["status_changes"] == 0
+    assert await _val(engine, "SELECT count(*) FROM status_events") == 1
+
+    # A second real transition adds a second row; the first is never overwritten.
+    evse.update(status="OUTOFORDER", last_updated="2026-12-17T12:10:00")
+    _assert_ok(await _dynamic(engine, doc))
+    rows = await _fetch(
+        engine,
+        """
+        SELECT se.status, se.previous_status FROM status_events se JOIN evses e ON e.id = se.evse_id
+        WHERE e.location_id = $1 AND e.ocpi_uid = $2 ORDER BY se.observed_at
+        """,
+        PLAIN,
+        evse["uid"],
+    )
+    assert rows == [
+        {"status": "CHARGING", "previous_status": "AVAILABLE"},
+        {"status": "OUTOFORDER", "previous_status": "CHARGING"},
+    ]
+
+
+async def test_an_evses_first_appearance_writes_no_status_event(engine: AsyncEngine) -> None:
+    # The static seed sets the initial status (Φ1-T2); it is not a transition the
+    # dynamic swap has seen, so it must not get an event of its own.
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    assert await _val(engine, "SELECT count(*) FROM status_events") == 0
+    _assert_ok(await _dynamic(engine, _frozen_dynamic()))
+    assert await _val(engine, "SELECT count(*) FROM status_events") == 0
+
+
+async def test_operator_heartbeat_moves_only_on_a_real_change(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    operator_id = await _val(engine, "SELECT operator_id FROM locations WHERE id = $1", PLAIN)
+
+    # First dynamic pass: every EVSE gets status_seen_at but nothing has transitioned
+    # yet (the static seed already matches), so the heartbeat has no last_change_at.
+    _assert_ok(await _dynamic(engine, _frozen_dynamic()))
+    hb = (
+        await _fetch(
+            engine,
+            "SELECT last_change_at, checked_at FROM operator_heartbeats WHERE operator_id = $1",
+            operator_id,
+        )
+    )[0]
+    assert hb["last_change_at"] is None
+    first_checked_at = hb["checked_at"]
+
+    # A no-op pass: checked_at moves (we ran), last_change_at does not (nothing changed).
+    doc = _frozen_dynamic()
+    _assert_ok(await _dynamic(engine, doc))
+    hb = (
+        await _fetch(
+            engine,
+            "SELECT last_change_at, checked_at FROM operator_heartbeats WHERE operator_id = $1",
+            operator_id,
+        )
+    )[0]
+    assert hb["last_change_at"] is None
+    assert hb["checked_at"] > first_checked_at
+
+    # A real transition on this operator's EVSE: last_change_at becomes the source's
+    # last_updated of that transition.
+    evse = _location(doc, PLAIN)["evses"][1]
+    evse.update(status="CHARGING", last_updated="2026-12-17T12:05:00")
+    _assert_ok(await _dynamic(engine, doc))
+    hb = (
+        await _fetch(
+            engine,
+            "SELECT last_change_at FROM operator_heartbeats WHERE operator_id = $1",
+            operator_id,
+        )
+    )[0]
+    assert hb["last_change_at"] == datetime(2026, 12, 17, 12, 5, tzinfo=UTC)
+
+
+async def test_every_known_operator_gets_a_heartbeat_row(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    operators = await _val(engine, "SELECT count(*) FROM operators")
+    _assert_ok(await _dynamic(engine, _doc(RAW_DYNAMIC)))
+    assert await _val(engine, "SELECT count(*) FROM operator_heartbeats") == operators
+
+    # Idempotent: a second pass does not duplicate rows.
+    _assert_ok(await _dynamic(engine, _doc(RAW_DYNAMIC)))
+    assert await _val(engine, "SELECT count(*) FROM operator_heartbeats") == operators
 
 
 async def test_a_price_change_adds_a_tariff_and_moves_the_link(engine: AsyncEngine) -> None:

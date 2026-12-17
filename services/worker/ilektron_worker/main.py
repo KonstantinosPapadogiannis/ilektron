@@ -1,10 +1,11 @@
 """Worker entry point.
 
 Runs the scheduler and exposes ``/metrics`` on the metrics port (8713, loopback
-only). Jobs are registered by ``register_jobs``: the heartbeat, and the MYFAH sync jobs
-of Φ1-T3 — dynamic every 5 minutes (N2), static on startup and then hourly (ADR 0006).
-Each job has ``max_instances=1``, so a slow run is skipped rather than overlapped (the
-swap's own advisory lock would also serialize them, but skipping avoids a backlog of
+only). Jobs are registered by ``register_jobs``: the heartbeat, the MYFAH sync jobs of
+Φ1-T3 — dynamic every 5 minutes (N2), static on startup and then hourly (ADR 0006) — and
+the daily ``status_events`` partition maintenance of Φ1-T4 (decision 12). Each job has
+``max_instances=1``, so a slow run is skipped rather than overlapped (the swap's own
+advisory lock would also serialize the sync jobs, but skipping avoids a backlog of
 waiting GETs); ``coalesce=True`` collapses any missed firings into one.
 """
 
@@ -14,6 +15,7 @@ import asyncio
 import logging
 import signal
 import time
+from datetime import UTC, datetime
 
 import httpx
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -23,6 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import get_settings
 from ilektron_db.session import make_engine
+from ilektron_worker.collector.retention import ensure_partitions
 from ilektron_worker.collector.sync import sync_feed
 from ilektron_worker.exclusions import load_test_location_ids
 from ilektron_worker.ocpi.parse import FeedKind
@@ -47,6 +50,11 @@ async def _run_sync(
         "sync run",
         extra={"feed": feed, "outcome": result.outcome, "run_id": result.run_id},
     )
+
+
+async def _run_retention(engine: AsyncEngine) -> None:
+    counts = await ensure_partitions(engine, now=datetime.now(UTC))
+    log.info("partition maintenance", extra=counts)
 
 
 def register_jobs(
@@ -78,6 +86,15 @@ def register_jobs(
         hours=1,
         id="sync-static",
         args=(engine, client, "static", test_location_ids),
+        max_instances=1,
+        coalesce=True,
+    )
+    scheduler.add_job(
+        _run_retention,
+        "interval",
+        hours=24,
+        id="retention",
+        args=(engine,),
         max_instances=1,
         coalesce=True,
     )
