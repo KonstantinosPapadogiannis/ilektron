@@ -14,6 +14,8 @@ values repeat across locations. Data is CC BY 4.0 and must be attributed.
 - Validate shape and counts; reject a file whose location count drops by more
   than 10 %. Load into staging and swap in one transaction; removed rows get
   `removed_at`.
+- Tariffs have no `id` or `last_updated` in the registry; a tariff is identified by the
+  SHA-256 of its normalised content (`content_hash`), so `"6"` and `"6.0"` VAT match.
 - EVSE identity is `(location_id, uid)`; `status_events` keys on the internal
   `evses.id` and gets a row only on a status transition.
 - Stale rule per operator (decision N1).

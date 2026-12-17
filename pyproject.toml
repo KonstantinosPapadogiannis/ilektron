@@ -47,4 +47,4 @@ markers = ["integration: needs the running Postgres and Redis from `make up`"]
 python_version = "3.12"
 strict = true
 ignore_missing_imports = true
-files = ["packages/py-common/ilektron_common"]
+files = ["packages/py-common/ilektron_common", "services/worker/ilektron_worker/ocpi"]

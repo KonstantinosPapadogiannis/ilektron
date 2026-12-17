@@ -1,0 +1,5022 @@
+﻿{
+ "Locations": [
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs32622-L",
+   "publish": true,
+   "name": "Y003 Vari - Voula - Vouliagmeni Town Hall",
+   "address": "Vari - Voula - Vouliagmeni Town Hall ",
+   "city": "Voula",
+   "postal_code": "16673",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "37.83628",
+    "longitude": "23.766972"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-E0000002027-1",
+     "evse_id": "GR*PPC*E0000002027*1",
+     "status": "UNKNOWN",
+     "coordinates": {
+      "latitude": "37.83628",
+      "longitude": "23.766972"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112844",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:28:01"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:29:48"
+    },
+    {
+     "uid": "GR-PPC-E000100327-1",
+     "evse_id": "GR*PPC*E000100327*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.83628",
+      "longitude": "23.766972"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "119074",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:28:01"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:29:48"
+    },
+    {
+     "uid": "GR-PPC-E0000002493-1",
+     "evse_id": "GR*PPC*E0000002493*1",
+     "status": "OUTOFORDER",
+     "coordinates": {
+      "latitude": "37.83628",
+      "longitude": "23.766972"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "145585",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:28:01"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:29:48"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-RHA-79-1",
+     "evse_id": "GR*PPC*EDEIBLUE*RHA*79*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.83628",
+      "longitude": "23.766972"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "148879",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 400,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:28:01"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:29:49"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "Δήμος Βάρης Βούλας Βουλιαγμένης"
+   },
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:29:49"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs32624-L",
+   "publish": false,
+   "name": "G304 AB Perissos",
+   "address": "AB  Perissos ",
+   "city": "Nea Ionia",
+   "postal_code": "14232",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "38.035232",
+    "longitude": "23.74912"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-E0000002033-2",
+     "evse_id": "GR*PPC*E0000002033*2",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112851",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-02-19T12:49:03"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-02-19T13:56:52"
+    },
+    {
+     "uid": "GR-PPC-E0000002033-1",
+     "evse_id": "GR*PPC*E0000002033*1",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112852",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-02-19T12:49:03"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-02-19T13:56:52"
+    },
+    {
+     "uid": "GR-PPC-E0000002073-2",
+     "evse_id": "GR*PPC*E0000002073*2",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112853",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-02-19T12:49:03"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-02-19T13:56:53"
+    },
+    {
+     "uid": "GR-PPC-E0000002073-1",
+     "evse_id": "GR*PPC*E0000002073*1",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112854",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-02-19T12:49:03"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-02-19T13:56:53"
+    },
+    {
+     "uid": "GR-PPC-E0000002584-1",
+     "evse_id": "GR*PPC*E0000002584*1",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "119033",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-02-19T12:49:03"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-02-19T13:56:53"
+    },
+    {
+     "uid": "GR-PPC-E0000002584-2",
+     "evse_id": "GR*PPC*E0000002584*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "119034",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-02-19T12:49:03"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-02-19T13:56:53"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "prot-ab-supermarkets---34587057"
+   },
+   "opening_times": {
+    "twentyfourseven": false,
+    "regular_hours": [
+     {
+      "weekday": 6,
+      "period_begin": "08:00",
+      "period_end": "20:00"
+     },
+     {
+      "weekday": 5,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 4,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 3,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 2,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 1,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     }
+    ],
+    "exceptional_openings": [],
+    "exceptional_closings": []
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:22:40"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs32640-L",
+   "publish": true,
+   "name": "G393 AB Florinas",
+   "address": "AB  Florinas ",
+   "city": "Florina",
+   "postal_code": "53100",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "40.793353",
+    "longitude": "21.437092"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-E0000002325-2",
+     "evse_id": "GR*PPC*E0000002325*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112899",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:47"
+    },
+    {
+     "uid": "GR-PPC-E0000002325-1",
+     "evse_id": "GR*PPC*E0000002325*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112900",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:47"
+    },
+    {
+     "uid": "GR-PPC-E0000002313-2",
+     "evse_id": "GR*PPC*E0000002313*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112901",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:47"
+    },
+    {
+     "uid": "GR-PPC-E0000002313-1",
+     "evse_id": "GR*PPC*E0000002313*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112902",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:47"
+    },
+    {
+     "uid": "GR-PPC-E0000002681-1",
+     "evse_id": "GR*PPC*E0000002681*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "116782",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:48"
+    },
+    {
+     "uid": "GR-PPC-E0000002681-2",
+     "evse_id": "GR*PPC*E0000002681*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "116783",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:48"
+    },
+    {
+     "uid": "GR-PPC-E0000003056-1",
+     "evse_id": "GR*PPC*E0000003056*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "116784",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Phoenix_Contact",
+     "last_updated": "2026-12-17T02:35:48"
+    },
+    {
+     "uid": "GR-PPC-E0000003056-2",
+     "evse_id": "GR*PPC*E0000003056*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "116785",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Phoenix_Contact",
+     "last_updated": "2026-12-17T02:35:48"
+    },
+    {
+     "uid": "GR-PPC-EPPCBLUE-ATL120-11-1",
+     "evse_id": "GR*PPC*EPPCBLUE*ATL120*11*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "148388",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 1000,
+       "max_amperage": 400,
+       "max_electric_power": 120000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:35:48"
+    },
+    {
+     "uid": "GR-PPC-EPPCBLUE-ATL120-11-2",
+     "evse_id": "GR*PPC*EPPCBLUE*ATL120*11*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.793353",
+      "longitude": "21.437092"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "148389",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 1000,
+       "max_amperage": 400,
+       "max_electric_power": 120000,
+       "last_updated": "2026-12-17T02:09:17"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:35:48"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "prot-ab-supermarkets---34587057"
+   },
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:35:48"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs32649-L",
+   "publish": true,
+   "name": "Parking HELEXPO",
+   "address": "Parking HELEXPO ",
+   "city": "Thessaloniki",
+   "postal_code": "54621",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "40.629",
+    "longitude": "22.953842"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-ET54HU10321015-1",
+     "evse_id": "GR*PPC*ET54HU10321015*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.629",
+      "longitude": "22.953842"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112945",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 63,
+       "max_electric_power": 43000,
+       "last_updated": "2026-12-17T02:21:46"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "ABB",
+     "last_updated": "2026-12-17T02:21:49"
+    },
+    {
+     "uid": "GR-PPC-ET54HU10321015-2",
+     "evse_id": "GR*PPC*ET54HU10321015*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "40.629",
+      "longitude": "22.953842"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112946",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 500,
+       "max_amperage": 125,
+       "max_electric_power": 50000,
+       "last_updated": "2026-12-17T02:21:46"
+      },
+      {
+       "id": "112947",
+       "standard": "CHADEMO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 500,
+       "max_amperage": 125,
+       "max_electric_power": 50000,
+       "last_updated": "2026-12-17T02:21:46"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "ABB",
+     "last_updated": "2026-12-17T02:21:49"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "HELEXPO"
+   },
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:21:49"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs32660-L",
+   "publish": true,
+   "name": "Dimos Chalki",
+   "address": "Dimos Chalkis ",
+   "city": "Chalki",
+   "postal_code": "85110",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "36.222906",
+    "longitude": "27.607696"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-E0000002095-1",
+     "evse_id": "GR*PPC*E0000002095*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "36.222906",
+      "longitude": "27.607696"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112982",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:22:30"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:25:38"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "Δήμος Χάλκης"
+   },
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:25:38"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs32679-L",
+   "publish": true,
+   "name": "021 Sklavenitis Alimos",
+   "address": "Sklavenitis Alimos ",
+   "city": "Alimos",
+   "postal_code": "17455",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "37.906383",
+    "longitude": "23.735915"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-E0000002935-2",
+     "evse_id": "GR*PPC*E0000002935*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113063",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:59"
+    },
+    {
+     "uid": "GR-PPC-E0000002935-1",
+     "evse_id": "GR*PPC*E0000002935*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113064",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:59"
+    },
+    {
+     "uid": "GR-PPC-E0000002938-1",
+     "evse_id": "GR*PPC*E0000002938*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113065",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:35:59"
+    },
+    {
+     "uid": "GR-PPC-E0000002938-2",
+     "evse_id": "GR*PPC*E0000002938*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113066",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:00"
+    },
+    {
+     "uid": "GR-PPC-E0000002839-1",
+     "evse_id": "GR*PPC*E0000002839*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113067",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:00"
+    },
+    {
+     "uid": "GR-PPC-E0000002839-2",
+     "evse_id": "GR*PPC*E0000002839*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113068",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:00"
+    },
+    {
+     "uid": "GR-PPC-E0000002774-1",
+     "evse_id": "GR*PPC*E0000002774*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113069",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:00"
+    },
+    {
+     "uid": "GR-PPC-E0000002774-2",
+     "evse_id": "GR*PPC*E0000002774*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113070",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:00"
+    },
+    {
+     "uid": "GR-PPC-E0000003050-1",
+     "evse_id": "GR*PPC*E0000003050*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113071",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:00"
+    },
+    {
+     "uid": "GR-PPC-E0000003050-2",
+     "evse_id": "GR*PPC*E0000003050*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "113072",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:01"
+    },
+    {
+     "uid": "GR-PPC-E0002000900-1",
+     "evse_id": "GR*PPC*E0002000900*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "143312",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      },
+      {
+       "id": "143314",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2024-04-01T13:27:31"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:01"
+    },
+    {
+     "uid": "GR-PPC-E0002000900-2",
+     "evse_id": "GR*PPC*E0002000900*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "143313",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      },
+      {
+       "id": "143315",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2024-04-01T13:27:31"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:01"
+    },
+    {
+     "uid": "GR-PPC-E0002000909-1",
+     "evse_id": "GR*PPC*E0002000909*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "143316",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      },
+      {
+       "id": "143318",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 0,
+       "max_amperage": 0,
+       "max_electric_power": 22000,
+       "last_updated": "2024-04-01T13:27:31"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:01"
+    },
+    {
+     "uid": "GR-PPC-E0002000909-2",
+     "evse_id": "GR*PPC*E0002000909*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "143317",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:12:25"
+      },
+      {
+       "id": "143319",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 0,
+       "max_amperage": 0,
+       "max_electric_power": 22000,
+       "last_updated": "2024-04-01T13:27:31"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:36:01"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-AHGRY-76-1",
+     "evse_id": "GR*PPC*EDEIBLUE*AHGRY*76*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "146974",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 950,
+       "max_amperage": 133,
+       "max_electric_power": 47000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:36:02"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-AHGRY-76-2",
+     "evse_id": "GR*PPC*EDEIBLUE*AHGRY*76*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "146975",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 950,
+       "max_amperage": 133,
+       "max_electric_power": 47000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:36:02"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-AHGRY-89-1",
+     "evse_id": "GR*PPC*EDEIBLUE*AHGRY*89*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147529",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 950,
+       "max_amperage": 133,
+       "max_electric_power": 47000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:36:02"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-AHGRY-89-2",
+     "evse_id": "GR*PPC*EDEIBLUE*AHGRY*89*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147530",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 950,
+       "max_amperage": 133,
+       "max_electric_power": 47000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:36:02"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-AHGRY-90-1",
+     "evse_id": "GR*PPC*EDEIBLUE*AHGRY*90*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147531",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 950,
+       "max_amperage": 133,
+       "max_electric_power": 47000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:36:02"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-AHGRY-90-2",
+     "evse_id": "GR*PPC*EDEIBLUE*AHGRY*90*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.906383",
+      "longitude": "23.735915"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147532",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 950,
+       "max_amperage": 133,
+       "max_electric_power": 47000,
+       "last_updated": "2026-12-17T02:12:25"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:36:02"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "Sklavenitis"
+   },
+   "opening_times": {
+    "twentyfourseven": false,
+    "regular_hours": [
+     {
+      "weekday": 6,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 5,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 4,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 3,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 2,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 1,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     }
+    ],
+    "exceptional_openings": [],
+    "exceptional_closings": []
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:36:02"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs32667-L",
+   "publish": true,
+   "name": "Top Parks Piraeus",
+   "address": "Top Parks Piraeus ",
+   "city": "Peiraias",
+   "postal_code": "18547",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "37.953324",
+    "longitude": "23.672219"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-EDEIBLUE-NYCV-01-1",
+     "evse_id": "GR*PPC*EDEIBLUE*NYCV*01*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122216",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 600,
+       "max_amperage": 500,
+       "max_electric_power": 300000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "alpitronic GmbH",
+     "last_updated": "2026-12-17T02:28:20"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-NYCV-01-2",
+     "evse_id": "GR*PPC*EDEIBLUE*NYCV*01*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122217",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "SOCKET",
+       "power_type": "DC",
+       "max_voltage": 600,
+       "max_amperage": 500,
+       "max_electric_power": 300000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "alpitronic GmbH",
+     "last_updated": "2026-12-17T02:28:20"
+    },
+    {
+     "uid": "GR-PPC-EACE0216164-1",
+     "evse_id": "GR*PPC*EACE0216164*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122595",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:21"
+    },
+    {
+     "uid": "GR-PPC-EACE0216164-2",
+     "evse_id": "GR*PPC*EACE0216164*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122596",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:21"
+    },
+    {
+     "uid": "GR-PPC-EACE0216166-1",
+     "evse_id": "GR*PPC*EACE0216166*1",
+     "status": "OUTOFORDER",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122597",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:21"
+    },
+    {
+     "uid": "GR-PPC-EACE0216166-2",
+     "evse_id": "GR*PPC*EACE0216166*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122598",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:21"
+    },
+    {
+     "uid": "GR-PPC-EACE0216218-1",
+     "evse_id": "GR*PPC*EACE0216218*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122599",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:21"
+    },
+    {
+     "uid": "GR-PPC-EACE0216218-2",
+     "evse_id": "GR*PPC*EACE0216218*2",
+     "status": "OUTOFORDER",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122600",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:21"
+    },
+    {
+     "uid": "GR-PPC-EACE0216227-1",
+     "evse_id": "GR*PPC*EACE0216227*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122601",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:22"
+    },
+    {
+     "uid": "GR-PPC-EACE0216227-2",
+     "evse_id": "GR*PPC*EACE0216227*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122602",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:22"
+    },
+    {
+     "uid": "GR-PPC-EACE0216229-1",
+     "evse_id": "GR*PPC*EACE0216229*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122603",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:22"
+    },
+    {
+     "uid": "GR-PPC-EACE0216229-2",
+     "evse_id": "GR*PPC*EACE0216229*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122604",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:22"
+    },
+    {
+     "uid": "GR-PPC-EACE0216256-1",
+     "evse_id": "GR*PPC*EACE0216256*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122605",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:22"
+    },
+    {
+     "uid": "GR-PPC-EACE0216256-2",
+     "evse_id": "GR*PPC*EACE0216256*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.953324",
+      "longitude": "23.672219"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE"
+     ],
+     "connectors": [
+      {
+       "id": "122606",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:23:00"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:28:23"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "prot-trade-estates-peiraios---6300040321"
+   },
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:28:23"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "NRG",
+   "id": "GR-NRG-S5",
+   "publish": true,
+   "name": "Shell 191",
+   "address": "Λ. ΚΗΦΙΣΙΑΣ 156",
+   "city": "ΜΑΡΟΥΣΙ",
+   "postal_code": "15126",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "38.0545509",
+    "longitude": "23.8117699"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "87f122f3-2f23-4835-97c2-cdfb442b6970",
+     "evse_id": "GR*NRG*E17*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.0545509",
+      "longitude": "23.8117699"
+     },
+     "capabilities": [
+      "CHARGING_PROFILE_CAPABLE",
+      "REMOTE_START_STOP_CAPABLE",
+      "TOKEN_GROUP_CAPABLE"
+     ],
+     "parking_restrictions": [
+      "PLUGGED"
+     ],
+     "connectors": [
+      {
+       "id": "87f122f3-2f23-4835-97c2-cdfb442b6970",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 0,
+       "max_electric_power": 22000,
+       "terms_and_conditions": "https://www.incharge.gr/el/oroi-kai-proipotheseis",
+       "last_updated": "2026-04-29T16:44:33.823"
+      }
+     ],
+     "physical_reference": "Σταθμός #17",
+     "directions": [
+      {
+       "language": "el",
+       "text": "Σταθμός #17 - Λ. ΚΗΦΙΣΙΑΣ 156"
+      },
+      {
+       "language": "en",
+       "text": "Σταθμός #17 - Λ. ΚΗΦΙΣΙΑΣ 156"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://operator.nrgincharge.gr/operatorPortal/images/6/36621821.jpg",
+       "thumbnail": "https://operator.nrgincharge.gr/operatorPortal/images/6/36621821.jpg",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "last_updated": "2026-09-28T17:44:46.973"
+    }
+   ],
+   "directions": [
+    {
+     "language": "el",
+     "text": "-"
+    },
+    {
+     "language": "en",
+     "text": "-"
+    }
+   ],
+   "operator": {
+    "name": "ERMIS A.E.M.E.E.",
+    "website": "https://www.incharge.gr",
+    "logo": {
+     "url": "https://mediacdn-incharge.evpulse.eu/app-media/5539e991-3f6f-4f1b-9b28-af241cf65d14/e270e3c3-c80b-4bbd-b1cf-c74e5af1001d.png",
+     "category": "NETWORK",
+     "type": "png",
+     "height": 0
+    }
+   },
+   "suboperator": {
+    "name": "nrg"
+   },
+   "owner": {
+    "name": "CORAL RBA",
+    "logo": {
+     "url": "https://mediacdn-incharge.evpulse.eu/app-media/5539e991-3f6f-4f1b-9b28-af241cf65d14/a59e312f-86c1-4c08-b77d-e76c326a7e39.svg",
+     "category": "OWNER",
+     "type": "svg",
+     "height": 0
+    }
+   },
+   "opening_times": {
+    "twentyfourseven": false,
+    "regular_hours": [
+     {
+      "weekday": 1,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 2,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 3,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 4,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 5,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 6,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 7,
+      "period_begin": "07:00",
+      "period_end": "22:00"
+     }
+    ],
+    "exceptional_openings": [],
+    "exceptional_closings": []
+   },
+   "energy_mix": {
+    "is_green_energy": true
+   },
+   "time_zone": "Europe/Sofia",
+   "last_updated": "2026-09-28T17:44:46.973"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "NRG",
+   "id": "GR-NRG-S27",
+   "publish": true,
+   "name": "Shell 171",
+   "address": "ΑΥΣΤΡΑΛΙΑΣ 58",
+   "city": "ΡΟΔΟΣ",
+   "postal_code": "85100",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "36.4404198",
+    "longitude": "28.2366425"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "d904be80-d019-4ded-8471-68fb4da6bd4c",
+     "evse_id": "GR*NRG*E40082*1",
+     "status": "INOPERATIVE",
+     "coordinates": {
+      "latitude": "0",
+      "longitude": "0"
+     },
+     "capabilities": [
+      "CHARGING_PROFILE_CAPABLE",
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "TOKEN_GROUP_CAPABLE"
+     ],
+     "parking_restrictions": [
+      "PLUGGED"
+     ],
+     "connectors": [
+      {
+       "id": "d904be80-d019-4ded-8471-68fb4da6bd4c",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 1000,
+       "max_amperage": 200,
+       "max_electric_power": 60000,
+       "terms_and_conditions": "https://www.incharge.gr/el/oroi-kai-proipotheseis",
+       "last_updated": "2026-10-12T11:30:27.723"
+      }
+     ],
+     "physical_reference": "Σταθμός #40082",
+     "floor_level": "0",
+     "directions": [
+      {
+       "language": "el",
+       "text": "Επιβεβαιώστε τον αριθμό του φορτιστή που αναγράφεται πλησίον του connector ή σαρώστε τον κωδικό QR"
+      },
+      {
+       "language": "en",
+       "text": "Confirm the charger number as displayed near the connector or scan the QR code"
+      }
+     ],
+     "supports_roaming": true,
+     "last_updated": "2026-12-09T09:51:52.62"
+    },
+    {
+     "uid": "8a3582f6-004e-4160-ad99-333bdd3c8e28",
+     "evse_id": "GR*NRG*E40082*3",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "0",
+      "longitude": "0"
+     },
+     "capabilities": [
+      "CHARGING_PROFILE_CAPABLE",
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "TOKEN_GROUP_CAPABLE"
+     ],
+     "parking_restrictions": [
+      "PLUGGED"
+     ],
+     "connectors": [
+      {
+       "id": "8a3582f6-004e-4160-ad99-333bdd3c8e28",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "terms_and_conditions": "https://www.incharge.gr/el/oroi-kai-proipotheseis",
+       "last_updated": "2026-10-12T11:30:27.723"
+      }
+     ],
+     "physical_reference": "Σταθμός #40082",
+     "floor_level": "0",
+     "directions": [
+      {
+       "language": "el",
+       "text": "Επιβεβαιώστε τον αριθμό του φορτιστή που αναγράφεται πλησίον του connector ή σαρώστε τον κωδικό QR"
+      },
+      {
+       "language": "en",
+       "text": "Confirm the charger number as displayed near the connector or scan the QR code"
+      }
+     ],
+     "supports_roaming": true,
+     "last_updated": "2026-12-09T09:51:52.653"
+    },
+    {
+     "uid": "09b13499-fffa-42f2-9dd7-df8c682b4044",
+     "evse_id": "GR*NRG*E40082*2",
+     "status": "INOPERATIVE",
+     "coordinates": {
+      "latitude": "0",
+      "longitude": "0"
+     },
+     "capabilities": [
+      "CHARGING_PROFILE_CAPABLE",
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "TOKEN_GROUP_CAPABLE"
+     ],
+     "parking_restrictions": [
+      "PLUGGED"
+     ],
+     "connectors": [
+      {
+       "id": "09b13499-fffa-42f2-9dd7-df8c682b4044",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 1000,
+       "max_amperage": 200,
+       "max_electric_power": 60000,
+       "terms_and_conditions": "https://www.incharge.gr/el/oroi-kai-proipotheseis",
+       "last_updated": "2026-10-12T11:30:27.723"
+      }
+     ],
+     "physical_reference": "Σταθμός #40082",
+     "floor_level": "0",
+     "directions": [
+      {
+       "language": "el",
+       "text": "Επιβεβαιώστε τον αριθμό του φορτιστή που αναγράφεται πλησίον του connector ή σαρώστε τον κωδικό QR"
+      },
+      {
+       "language": "en",
+       "text": "Confirm the charger number as displayed near the connector or scan the QR code"
+      }
+     ],
+     "supports_roaming": true,
+     "last_updated": "2026-12-09T09:51:52.69"
+    }
+   ],
+   "directions": [
+    {
+     "language": "el",
+     "text": "-"
+    },
+    {
+     "language": "en",
+     "text": "-"
+    }
+   ],
+   "operator": {
+    "name": "ERMIS A.E.M.E.E.",
+    "website": "https://www.incharge.gr",
+    "logo": {
+     "url": "https://mediacdn-incharge.evpulse.eu/app-media/5539e991-3f6f-4f1b-9b28-af241cf65d14/e270e3c3-c80b-4bbd-b1cf-c74e5af1001d.png",
+     "category": "NETWORK",
+     "type": "png",
+     "height": 0
+    }
+   },
+   "suboperator": {
+    "name": "nrg"
+   },
+   "owner": {
+    "name": "CORAL RBA",
+    "logo": {
+     "url": "https://mediacdn-incharge.evpulse.eu/app-media/5539e991-3f6f-4f1b-9b28-af241cf65d14/a59e312f-86c1-4c08-b77d-e76c326a7e39.svg",
+     "category": "OWNER",
+     "type": "svg",
+     "height": 0
+    }
+   },
+   "opening_times": {
+    "twentyfourseven": false,
+    "regular_hours": [
+     {
+      "weekday": 1,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 2,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 3,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 4,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 5,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 6,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 7,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     }
+    ],
+    "exceptional_openings": [],
+    "exceptional_closings": []
+   },
+   "energy_mix": {
+    "is_green_energy": true
+   },
+   "time_zone": "Europe/Sofia",
+   "last_updated": "2026-12-09T09:51:52.69"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "FRZ",
+   "id": "GR-FRZ-S157889",
+   "publish": true,
+   "name": "Sentido Unique Blue",
+   "address": "Unnamed Road 1",
+   "city": "Heraklion",
+   "postal_code": "71201",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "35.33169",
+    "longitude": "25.20956"
+   },
+   "parking_type": "ALONG_MOTORWAY",
+   "evses": [
+    {
+     "uid": "531137",
+     "evse_id": "GRFRZEP000041*A*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "35.21766",
+      "longitude": "24.53503"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "1",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2024-10-05T06:18:57"
+      }
+     ],
+     "floor_level": "0",
+     "last_updated": "2024-10-05T06:18:57"
+    },
+    {
+     "uid": "1275773",
+     "evse_id": "GRFRZEP000041*B*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "35.33169",
+      "longitude": "25.20956"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "1",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22079,
+       "last_updated": "2024-08-25T11:03:24"
+      }
+     ],
+     "floor_level": "0",
+     "last_updated": "2024-08-25T11:03:24"
+    }
+   ],
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2024-10-05T06:18:57"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "HEC",
+   "id": "GR-HEC-SR140",
+   "publish": true,
+   "name": "BP Kalypso R140 - Karditsa",
+   "address": "Trikalon 196",
+   "city": "Karditsa",
+   "postal_code": "43100",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "39.373685",
+    "longitude": "21.915191"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-HEC-ET124-IT1-0925-004-1",
+     "evse_id": "GR*HEC*ET124*IT1*0925*004*1",
+     "status": "OUTOFORDER",
+     "capabilities": [
+      "CREDIT_CARD_PAYABLE",
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "1",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 920,
+       "max_amperage": 300,
+       "max_electric_power": 120000,
+       "last_updated": "2026-12-15T08:31:22"
+      }
+     ],
+     "supports_roaming": false,
+     "manufacturer": "ABB",
+     "model_name": "MD_TERRA_D",
+     "last_updated": "2026-12-16T22:41:41"
+    },
+    {
+     "uid": "GR-HEC-ET124-IT1-0925-004-2",
+     "evse_id": "GR*HEC*ET124*IT1*0925*004*2",
+     "status": "OUTOFORDER",
+     "capabilities": [
+      "CREDIT_CARD_PAYABLE",
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "2",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 920,
+       "max_amperage": 300,
+       "max_electric_power": 120000,
+       "last_updated": "2026-12-15T08:31:22"
+      }
+     ],
+     "supports_roaming": false,
+     "manufacturer": "ABB",
+     "model_name": "MD_TERRA_D",
+     "last_updated": "2026-12-16T22:41:41"
+    }
+   ],
+   "operator": {
+    "name": "EKO Charge&Go"
+   },
+   "owner": {
+    "name": "EKO Charge&Go"
+   },
+   "opening_times": {
+    "twentyfourseven": false,
+    "regular_hours": [
+     {
+      "weekday": 7,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 6,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 5,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 4,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 3,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 2,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     },
+     {
+      "weekday": 1,
+      "period_begin": "06:00",
+      "period_end": "22:00"
+     }
+    ],
+    "exceptional_openings": [],
+    "exceptional_closings": []
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-16T22:41:41"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "EVZ",
+   "id": "GR-EVZ-Sveefil-62200316",
+   "publish": true,
+   "name": "Andriopoulos Meat Market",
+   "address": "Chelmou 25, Agios Stefanos 145 65",
+   "city": "Agios Stefanos",
+   "postal_code": "145 65    ",
+   "state": "Attica",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "38.1388996",
+    "longitude": "23.8540165"
+   },
+   "parking_type": "PARKING_LOT",
+   "evses": [
+    {
+     "uid": "127193",
+     "evse_id": "GR*EVZ*E0002883",
+     "status": "AVAILABLE",
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "124529",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 135,
+       "max_electric_power": 75000,
+       "last_updated": "2026-08-03T19:00:07"
+      },
+      {
+       "id": "126675",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 125,
+       "last_updated": "2023-06-30T03:56:00"
+      }
+     ],
+     "physical_reference": "2883",
+     "floor_level": "0",
+     "last_updated": "2026-12-08T06:00:22.08"
+    },
+    {
+     "uid": "131783",
+     "evse_id": "GR*EVZ*E0009262",
+     "status": "AVAILABLE",
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "126675",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 135,
+       "max_electric_power": 75000,
+       "last_updated": "2026-08-03T19:00:07"
+      }
+     ],
+     "physical_reference": "9262",
+     "floor_level": "0",
+     "last_updated": "2026-12-08T06:00:22.08"
+    }
+   ],
+   "operator": {
+    "name": "EVZIIIN"
+   },
+   "owner": {
+    "name": "Andriopoulos Meat Market"
+   },
+   "opening_times": {
+    "twentyfourseven": false,
+    "regular_hours": [
+     {
+      "weekday": 1,
+      "period_begin": "07:30",
+      "period_end": "21:30"
+     },
+     {
+      "weekday": 2,
+      "period_begin": "07:30",
+      "period_end": "21:30"
+     },
+     {
+      "weekday": 3,
+      "period_begin": "07:30",
+      "period_end": "21:30"
+     },
+     {
+      "weekday": 4,
+      "period_begin": "07:30",
+      "period_end": "21:30"
+     },
+     {
+      "weekday": 5,
+      "period_begin": "07:30",
+      "period_end": "21:30"
+     },
+     {
+      "weekday": 6,
+      "period_begin": "07:30",
+      "period_end": "20:30"
+     },
+     {
+      "weekday": 7,
+      "period_begin": "00:00",
+      "period_end": "00:00"
+     }
+    ],
+    "exceptional_openings": [],
+    "exceptional_closings": []
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-08T06:00:22.08"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "EVR",
+   "id": "GR-EVR-S6",
+   "publish": true,
+   "name": "Polis Park Rizari",
+   "address": "Ριζάρη 4, Αθήνα 106 75, Ελλάδα",
+   "city": "Αθήνα",
+   "postal_code": "106 75",
+   "state": "undefined",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "37.974897",
+    "longitude": "23.745965"
+   },
+   "parking_type": "UNDERGROUND_GARAGE",
+   "evses": [
+    {
+     "uid": "32",
+     "evse_id": "GR*EVR*E8219",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "40",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:58"
+      }
+     ],
+     "physical_reference": "8219",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-17T01:44:14"
+    },
+    {
+     "uid": "33",
+     "evse_id": "GR*EVR*E2332",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "42",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:58"
+      }
+     ],
+     "physical_reference": "2332",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-16T18:15:10"
+    },
+    {
+     "uid": "34",
+     "evse_id": "GR*EVR*E2531",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "43",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:58"
+      }
+     ],
+     "physical_reference": "2531",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:37"
+    },
+    {
+     "uid": "35",
+     "evse_id": "GR*EVR*E6819",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "44",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:58"
+      }
+     ],
+     "physical_reference": "6819",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:21:57"
+    },
+    {
+     "uid": "36",
+     "evse_id": "GR*EVR*E5054",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "45",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:58"
+      }
+     ],
+     "physical_reference": "5054",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:38"
+    },
+    {
+     "uid": "37",
+     "evse_id": "GR*EVR*E2190",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "46",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:59"
+      }
+     ],
+     "physical_reference": "2190",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:21:57"
+    },
+    {
+     "uid": "38",
+     "evse_id": "GR*EVR*E7634",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "47",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:59"
+      }
+     ],
+     "physical_reference": "7634",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:38"
+    },
+    {
+     "uid": "39",
+     "evse_id": "GR*EVR*E8869",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "48",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:59"
+      }
+     ],
+     "physical_reference": "8869",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:24:10"
+    },
+    {
+     "uid": "40",
+     "evse_id": "GR*EVR*E1455",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "49",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:59"
+      }
+     ],
+     "physical_reference": "1455",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:38"
+    },
+    {
+     "uid": "41",
+     "evse_id": "GR*EVR*E7995",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "50",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:59"
+      }
+     ],
+     "physical_reference": "7995",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:37"
+    },
+    {
+     "uid": "43",
+     "evse_id": "GR*EVR*E4583",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "52",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:59"
+      }
+     ],
+     "physical_reference": "4583",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-16T12:44:21"
+    },
+    {
+     "uid": "49",
+     "evse_id": "GR*EVR*E4080",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "58",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "4080",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T22:33:53"
+    },
+    {
+     "uid": "50",
+     "evse_id": "GR*EVR*E7905",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "59",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 400,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "7905",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T12:42:15"
+    },
+    {
+     "uid": "51",
+     "evse_id": "GR*EVR*E6518",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "60",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "6518",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T21:24:51"
+    },
+    {
+     "uid": "52",
+     "evse_id": "GR*EVR*E3099",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "61",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "3099",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T21:48:25"
+    },
+    {
+     "uid": "53",
+     "evse_id": "GR*EVR*E3449",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "62",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "3449",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T12:21:26"
+    },
+    {
+     "uid": "54",
+     "evse_id": "GR*EVR*E5834",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "63",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "5834",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T15:22:52"
+    },
+    {
+     "uid": "55",
+     "evse_id": "GR*EVR*E5759",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "64",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "5759",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T20:07:57"
+    },
+    {
+     "uid": "56",
+     "evse_id": "GR*EVR*E8233",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "65",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "8233",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T15:00:29"
+    },
+    {
+     "uid": "57",
+     "evse_id": "GR*EVR*E6956",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "66",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "6956",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T20:01:32"
+    },
+    {
+     "uid": "58",
+     "evse_id": "GR*EVR*E6118",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "67",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-01T10:33:49"
+      }
+     ],
+     "physical_reference": "6118",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60027",
+     "last_updated": "2026-12-16T21:37:32"
+    },
+    {
+     "uid": "60",
+     "evse_id": "GR*EVR*E3817",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "69",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 150,
+       "max_electric_power": 50000,
+       "last_updated": "2026-12-01T10:34:07"
+      }
+     ],
+     "physical_reference": "3817",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "alpitronic GmbH",
+     "model_name": "HYC50_2_24_24",
+     "last_updated": "2026-12-16T20:31:45"
+    },
+    {
+     "uid": "184",
+     "evse_id": "GR*EVR*E4077",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "196",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 150,
+       "max_electric_power": 50000,
+       "last_updated": "2026-12-01T10:34:07"
+      }
+     ],
+     "physical_reference": "4077",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "alpitronic GmbH",
+     "model_name": "HYC50_2_24_24",
+     "last_updated": "2026-12-16T10:18:43"
+    },
+    {
+     "uid": "61",
+     "evse_id": "GR*EVR*E1377",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "71",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:33:59"
+      }
+     ],
+     "physical_reference": "1377",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:37"
+    },
+    {
+     "uid": "62",
+     "evse_id": "GR*EVR*E9756",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "72",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:34:00"
+      }
+     ],
+     "physical_reference": "9756",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-16T21:04:20"
+    },
+    {
+     "uid": "63",
+     "evse_id": "GR*EVR*E9987",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "73",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:34:00"
+      }
+     ],
+     "physical_reference": "9987",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-16T15:10:37"
+    },
+    {
+     "uid": "64",
+     "evse_id": "GR*EVR*E4302",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "74",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:34:00"
+      }
+     ],
+     "physical_reference": "4302",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-16T05:43:07"
+    },
+    {
+     "uid": "65",
+     "evse_id": "GR*EVR*E2095",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "75",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:34:00"
+      }
+     ],
+     "physical_reference": "2095",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:36"
+    },
+    {
+     "uid": "66",
+     "evse_id": "GR*EVR*E5003",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "76",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:34:00"
+      }
+     ],
+     "physical_reference": "5003",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:38"
+    },
+    {
+     "uid": "67",
+     "evse_id": "GR*EVR*E4353",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "77",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:34:00"
+      }
+     ],
+     "physical_reference": "4353",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-15T15:22:38"
+    },
+    {
+     "uid": "68",
+     "evse_id": "GR*EVR*E5035",
+     "status": "CHARGING",
+     "coordinates": {
+      "latitude": "37.974897",
+      "longitude": "23.745965"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RESERVABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "78",
+       "standard": "IEC_62196_T2",
+       "format": "CABLE",
+       "power_type": "AC_1_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 7400,
+       "last_updated": "2026-12-01T10:34:00"
+      }
+     ],
+     "physical_reference": "5035",
+     "floor_level": "Base",
+     "directions": [
+      {
+       "language": "en",
+       "text": "https://polispark.gr/"
+      }
+     ],
+     "images": [
+      {
+       "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+       "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+       "category": "CHARGER",
+       "type": "png",
+       "height": 0
+      }
+     ],
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "model_name": "NG910-60557",
+     "last_updated": "2026-12-17T02:31:27"
+    }
+   ],
+   "facilities": [
+    "RESTAURANT",
+    "CAFE",
+    "SUPERMARKET",
+    "MUSEUM",
+    "BUS_STOP",
+    "TAXI_STAND",
+    "METRO_STATION",
+    "PARKING_LOT",
+    "WIFI"
+   ],
+   "operator": {
+    "name": "PlugQ Roaming"
+   },
+   "suboperator": {
+    "name": "PlugQ Roaming"
+   },
+   "owner": {
+    "name": "Avis Budget"
+   },
+   "images": [
+    {
+     "url": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/83/Picture5.png",
+     "thumbnail": "https://s3.eu-central-1.amazonaws.com/cdn.eu.charge/plugit/media/17/c/output-onlinepngtools-%283%29-thumb.png",
+     "category": "LOCATION",
+     "type": "png",
+     "height": 0
+    }
+   ],
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "energy_mix": {
+    "is_green_energy": false
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:31:27"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "EMU",
+   "id": "GR-EMU-S3267215084545057262019699-L",
+   "publish": false,
+   "name": "KOMVOS STATION",
+   "address": "Iwannina Mpizani",
+   "city": "Iwannina",
+   "postal_code": "455 00",
+   "state": "Iwannina",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "39.5908881",
+    "longitude": "20.8610664"
+   },
+   "evses": [
+    {
+     "uid": "e5d95db8-2b33-4eed-a8db-d24894a40d70",
+     "evse_id": "GR*EMU*E00039",
+     "status": "AVAILABLE",
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER",
+      "START_SESSION_CONNECTOR_REQUIRED"
+     ],
+     "connectors": [
+      {
+       "id": "ce3003e3-c599-4874-b1c7-ee5287c5db9d",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-10-26T14:30:45.077"
+      }
+     ],
+     "physical_reference": "A",
+     "last_updated": "2026-10-26T14:33:47.98"
+    },
+    {
+     "uid": "fcaad249-4df8-42b7-92e5-bdcf478d49f4",
+     "evse_id": "GR*EMU*E00010",
+     "status": "AVAILABLE",
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER",
+      "START_SESSION_CONNECTOR_REQUIRED"
+     ],
+     "connectors": [
+      {
+       "id": "a98767ad-23a2-41d1-abaf-944ebe801c5a",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-10-26T14:30:45.077"
+      }
+     ],
+     "physical_reference": "B",
+     "last_updated": "2026-10-26T14:33:47.98"
+    }
+   ],
+   "operator": {
+    "name": "EV Loader",
+    "website": "https://evloader.com"
+   },
+   "images": [
+    {
+     "url": "https://evloader.com/photos/uploaded_stations/station_f5cc460e-a22f-41c4-be73-faa1e1292c76/komvos.jpg",
+     "category": "LOCATION",
+     "type": "jpeg",
+     "height": 0
+    }
+   ],
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-10-30T15:47:38.663"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "ZAP",
+   "id": "GR-ZAP-S1",
+   "publish": true,
+   "name": "OAKA Hub",
+   "address": "2QMP+X4 Marousi, Greece",
+   "city": "Marousi",
+   "postal_code": "15123",
+   "state": "Decentralized Admini",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "38.034993",
+    "longitude": "23.785329"
+   },
+   "evses": [
+    {
+     "uid": "22",
+     "evse_id": "GR*ZAP*EOAKA Spot 2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "33",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-17T21:47:23"
+      }
+     ],
+     "physical_reference": "OAKA Spot 2",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-16T13:21:28"
+    },
+    {
+     "uid": "21",
+     "evse_id": "GR*ZAP*EOAKA Spot 1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "31",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-18T10:50:37"
+      }
+     ],
+     "physical_reference": "OAKA Spot 1",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-16T18:10:10"
+    },
+    {
+     "uid": "23",
+     "evse_id": "GR*ZAP*EOAKA Spot 3",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "34",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-18T18:40:59"
+      }
+     ],
+     "physical_reference": "OAKA Spot 3",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-12T18:20:27"
+    },
+    {
+     "uid": "24",
+     "evse_id": "GR*ZAP*EOAKA Spot 4",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "36",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-18T18:40:59"
+      }
+     ],
+     "physical_reference": "OAKA Spot 4",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-16T09:29:26"
+    },
+    {
+     "uid": "25",
+     "evse_id": "GR*ZAP*EOAKA Spot 5",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "37",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-16T12:31:01"
+      }
+     ],
+     "physical_reference": "OAKA Spot 5",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-09T14:10:03"
+    },
+    {
+     "uid": "26",
+     "evse_id": "GR*ZAP*EOAKA Spot 6",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "39",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-16T12:31:09"
+      }
+     ],
+     "physical_reference": "OAKA Spot 6",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-13T05:08:48"
+    },
+    {
+     "uid": "28",
+     "evse_id": "GR*ZAP*EOAKA Spot 8",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "42",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-16T12:33:55"
+      }
+     ],
+     "physical_reference": "OAKA Spot 8",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-16T16:46:05"
+    },
+    {
+     "uid": "27",
+     "evse_id": "GR*ZAP*EOAKA Spot 7",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.034993",
+      "longitude": "23.785329"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE",
+      "RFID_READER"
+     ],
+     "connectors": [
+      {
+       "id": "40",
+       "standard": "IEC_62196_T2_COMBO",
+       "format": "CABLE",
+       "power_type": "DC",
+       "max_voltage": 400,
+       "max_amperage": 750,
+       "max_electric_power": 300000,
+       "last_updated": "2026-03-17T08:00:52"
+      }
+     ],
+     "physical_reference": "OAKA Spot 7",
+     "floor_level": "OAKA",
+     "supports_roaming": true,
+     "manufacturer": "ads-tec Energy GmbH",
+     "model_name": "Chargepost",
+     "last_updated": "2026-12-16T12:24:36"
+    }
+   ],
+   "operator": {
+    "name": "ZAP Taxi Club"
+   },
+   "suboperator": {
+    "name": "ZAP Taxi Club"
+   },
+   "owner": {
+    "name": "ZAP Taxi Club"
+   },
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "energy_mix": {
+    "is_green_energy": false
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-16T18:10:10"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs42741-L",
+   "publish": true,
+   "name": "AB Perissos",
+   "address": "AB  Perissos ",
+   "city": "Nea Ionia",
+   "postal_code": "14232",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "38.035165",
+    "longitude": "23.748358"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-E0000002033-2",
+     "evse_id": "GR*PPC*E0000002033*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112851",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:21:59"
+    },
+    {
+     "uid": "GR-PPC-E0000002033-1",
+     "evse_id": "GR*PPC*E0000002033*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112852",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:21:59"
+    },
+    {
+     "uid": "GR-PPC-E0000002073-2",
+     "evse_id": "GR*PPC*E0000002073*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112853",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:21:59"
+    },
+    {
+     "uid": "GR-PPC-E0000002073-1",
+     "evse_id": "GR*PPC*E0000002073*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "112854",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:21:59"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-RHA-34-1",
+     "evse_id": "GR*PPC*EDEIBLUE*RHA*34*1",
+     "status": "UNKNOWN",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147296",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Phoenix_Contact",
+     "last_updated": "2026-12-17T02:22:00"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-RHA-34-2",
+     "evse_id": "GR*PPC*EDEIBLUE*RHA*34*2",
+     "status": "UNKNOWN",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147297",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Phoenix_Contact",
+     "last_updated": "2026-12-17T02:22:00"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-RHA-35-1",
+     "evse_id": "GR*PPC*EDEIBLUE*RHA*35*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147298",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:22:00"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-RHA-35-2",
+     "evse_id": "GR*PPC*EDEIBLUE*RHA*35*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147299",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:22:00"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-RHA-33-1",
+     "evse_id": "GR*PPC*EDEIBLUE*RHA*33*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147300",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:22:00"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-RHA-33-2",
+     "evse_id": "GR*PPC*EDEIBLUE*RHA*33*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147301",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "PHOENIX CONTACT",
+     "last_updated": "2026-12-17T02:22:00"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-NYS-163-1",
+     "evse_id": "GR*PPC*EDEIBLUE*NYS*163*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147992",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:22:01"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-NYS-163-2",
+     "evse_id": "GR*PPC*EDEIBLUE*NYS*163*2",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "38.035165",
+      "longitude": "23.748358"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "147993",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 230,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:11:05"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Alfen BV",
+     "last_updated": "2026-12-17T02:22:01"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "prot-ab-supermarkets---34587057"
+   },
+   "opening_times": {
+    "twentyfourseven": false,
+    "regular_hours": [
+     {
+      "weekday": 6,
+      "period_begin": "08:00",
+      "period_end": "20:00"
+     },
+     {
+      "weekday": 5,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 4,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 3,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 2,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     },
+     {
+      "weekday": 1,
+      "period_begin": "08:00",
+      "period_end": "21:00"
+     }
+    ],
+    "exceptional_openings": [],
+    "exceptional_closings": []
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:22:01"
+  },
+  {
+   "country_code": "GR",
+   "party_id": "PPC",
+   "id": "GR-PPC-Scs43238-L",
+   "publish": true,
+   "name": "Mykonos Drops, Mykonos",
+   "address": "Platys Gyalos ",
+   "city": "Mykonos",
+   "postal_code": "84600",
+   "state": "Good state",
+   "country": "GRC",
+   "coordinates": {
+    "latitude": "37.417625",
+    "longitude": "25.339829"
+   },
+   "parking_type": "ON_STREET",
+   "evses": [
+    {
+     "uid": "GR-PPC-EDEIBLUE-NHG-048-1",
+     "evse_id": "GR*PPC*EDEIBLUE*NHG*048*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.417625",
+      "longitude": "25.339829"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "149216",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 400,
+       "max_amperage": 32,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:13:09"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "manufacturer": "Autel",
+     "last_updated": "2026-12-17T02:32:47"
+    },
+    {
+     "uid": "GR-PPC-EDEIBLUE-NHG-047-1",
+     "evse_id": "GR*PPC*EDEIBLUE*NHG*047*1",
+     "status": "AVAILABLE",
+     "coordinates": {
+      "latitude": "37.417625",
+      "longitude": "25.339829"
+     },
+     "capabilities": [
+      "REMOTE_START_STOP_CAPABLE"
+     ],
+     "connectors": [
+      {
+       "id": "149217",
+       "standard": "IEC_62196_T2",
+       "format": "SOCKET",
+       "power_type": "AC_3_PHASE",
+       "max_voltage": 0,
+       "max_amperage": 0,
+       "max_electric_power": 22000,
+       "last_updated": "2026-12-17T02:13:09"
+      }
+     ],
+     "floor_level": "0",
+     "supports_roaming": true,
+     "last_updated": "2026-12-17T02:32:47"
+    }
+   ],
+   "operator": {
+    "name": "DEI Blue"
+   },
+   "owner": {
+    "name": "prot-mykonos-drops-mykonos---6300103500"
+   },
+   "opening_times": {
+    "twentyfourseven": true
+   },
+   "time_zone": "Europe/Athens",
+   "last_updated": "2026-12-17T02:32:47"
+  }
+ ],
+ "status": "ok",
+ "statusDesc": "success"
+}

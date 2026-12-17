@@ -1,0 +1,8 @@
+data/myfah/static.headers:last-modified: Thu, 17 Dec 2026 02:38:03 GMT
+data/myfah/static.headers:etag: "c03d75a3cf8ddd1:0"
+data/myfah/static.headers:date: Thu, 17 Dec 2026 11:24:02 GMT
+data/myfah/static.headers:content-length: 1482689
+data/myfah/dynamic.headers:last-modified: Thu, 17 Dec 2026 11:16:48 GMT
+data/myfah/dynamic.headers:etag: "e81cc01b188edd1:0"
+data/myfah/dynamic.headers:date: Thu, 17 Dec 2026 11:24:03 GMT
+data/myfah/dynamic.headers:content-length: 853545
