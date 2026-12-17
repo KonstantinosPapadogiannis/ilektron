@@ -325,6 +325,64 @@ it("lets other sections choose a point or a model and plan with it", async () =>
   expect(onPlan).toHaveBeenLastCalledWith(expect.objectContaining({ origin: { kind: "point", id: "pir-port" } }), "user");
 });
 
+describe("a plan asked for from another section that cannot go ahead", () => {
+  it("moves the focus to the first battery field to fix", async () => {
+    stubApi(LOADED);
+    const ref = createRef<PlannerHandle>();
+    const onPlan = vi.fn();
+    const user = userEvent.setup();
+    renderWithProviders(<Planner ref={ref} onPlan={onPlan} />);
+    const { from, to } = await loaded();
+    await user.clear(to);
+    await user.type(to, "10");
+    await user.tab();
+
+    act(() => ref.current?.plan({ point: "pir-port" }));
+    expect(onPlan).not.toHaveBeenCalled();
+    expect(from).toHaveFocus();
+    expect(fields().alert).toHaveTextContent(el("planner.errSoc"));
+  });
+
+  it("moves the focus to the retry when the other list did not load", async () => {
+    stubApi({ "/handover/points": POINTS, "/vehicles": 500 });
+    const ref = createRef<PlannerHandle>();
+    const onPlan = vi.fn();
+    renderWithProviders(<Planner ref={ref} onPlan={onPlan} />);
+    const retry = await screen.findByRole("button", { name: el("common.retry") });
+
+    act(() => ref.current?.plan({ point: "pir-port" }));
+    expect(onPlan).not.toHaveBeenCalled();
+    expect(retry).toHaveFocus();
+    expect(fields().point).toHaveValue("pir-port");
+  });
+
+  it("moves the focus to the point when the list is still on its way", async () => {
+    stubApi({ "/handover/points": POINTS, "/vehicles": never });
+    const ref = createRef<PlannerHandle>();
+    renderWithProviders(<Planner ref={ref} />);
+    await screen.findByRole("option", { name: "Λιμάνι Πειραιά" });
+
+    act(() => ref.current?.plan({ point: "pir-port" }));
+    expect(fields().point).toHaveFocus();
+    expect(fields().car).toHaveDisplayValue(el("planner.loadingCars"));
+  });
+
+  it("moves the focus to the point when the location fails", async () => {
+    stubGeolocation((_ok, fail) => fail({ code: 1 } as GeolocationPositionError));
+    stubApi(LOADED);
+    const ref = createRef<PlannerHandle>();
+    const user = userEvent.setup();
+    renderWithProviders(<Planner ref={ref} />);
+    const { point } = await loaded();
+    await user.selectOptions(point, GEO_OPTION);
+    await user.tab();
+
+    await act(async () => ref.current?.plan({ vehicle: "test-kona" }));
+    await waitFor(() => expect(point).toHaveFocus());
+    expect(fields().alert).toHaveTextContent(el("planner.errGeo"));
+  });
+});
+
 it("reports when it starts and stops looking for the location", async () => {
   let answer: PositionCallback | undefined;
   stubGeolocation((ok) => {

@@ -80,11 +80,18 @@ export interface Sparkline {
   dashed: boolean;
 }
 
-/** DC curve as SVG points on a 220×46 box, y scaled to CURVE_MAX_KW. */
-export function sparklinePoints(v: Pick<ChargingProfile, "dc_max_kw" | "dc_curve" | "dc_curve_is_default">): Sparkline {
-  const { width: w, height: h, socStep } = SPARKLINE;
+type CurveSource = Pick<ChargingProfile, "dc_max_kw" | "dc_curve">;
+
+/** The curve the sparkline draws: the model's own, else flat at its max DC power, else flat at 0. */
+function drawnCurve(v: CurveSource): CurvePoint[] {
   const flat = v.dc_max_kw ?? 0;
-  const curve = v.dc_curve?.length ? v.dc_curve : [{ soc: 0, kw: flat }, { soc: 100, kw: flat }];
+  return v.dc_curve?.length ? v.dc_curve : [{ soc: 0, kw: flat }, { soc: 100, kw: flat }];
+}
+
+/** DC curve as SVG points on a 220×46 box, y scaled to CURVE_MAX_KW. */
+export function sparklinePoints(v: CurveSource & Pick<ChargingProfile, "dc_curve_is_default">): Sparkline {
+  const { width: w, height: h, socStep } = SPARKLINE;
+  const curve = drawnCurve(v);
   const pts: string[] = [];
   for (let soc = 0; soc <= 100; soc += socStep) {
     const kw = curveKw(curve, soc, v.dc_max_kw || DEFAULT_DC_KW);
@@ -94,4 +101,11 @@ export function sparklinePoints(v: Pick<ChargingProfile, "dc_max_kw" | "dc_curve
   }
   const line = pts.join(" ");
   return { width: w, height: h, line, area: `0,${h} ${line} ${w},${h}`, dashed: Boolean(v.dc_curve_is_default) };
+}
+
+/** The sparkline in words: the whole kW it draws at each SoC level, unclipped. Null for a model without DC. */
+export function curveSamples(v: CurveSource, socs: readonly number[]): number[] | null {
+  if (!v.dc_curve?.length && v.dc_max_kw == null) return null;
+  const curve = drawnCurve(v);
+  return socs.map((soc) => Math.round(curveKw(curve, soc, v.dc_max_kw || DEFAULT_DC_KW)));
 }

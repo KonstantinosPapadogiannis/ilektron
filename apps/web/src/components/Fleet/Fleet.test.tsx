@@ -99,6 +99,10 @@ it("lists the models quickest first, with their figures, curves and minutes", as
   expect(cells(smart)[2]).toHaveTextContent("120kW");
   expect(smart.querySelector("polyline")).toHaveAttribute("stroke-dasharray", "4 3");
   expect(cells(smart)[3]).toHaveTextContent(el("fleet.curveEst"));
+  // The curve is an image to screen readers, named by the kW it shows across the session.
+  expect(within(smart).getByRole("img", { name: "Ισχύς DC: 120 kW στο 20%, 120 kW στο 50%, 120 kW στο 80%" })).toBe(
+    smart.querySelector("svg"),
+  );
   expect(within(smart).getByText("12 λεπτά, +200 χλμ. αυτονομία")).toHaveClass("sr-only");
   expect(smart.querySelector(".time [aria-hidden]")).toHaveTextContent(/^12λεπτά, \+200 χλμ\.$/);
 
@@ -111,6 +115,9 @@ it("lists the models quickest first, with their figures, curves and minutes", as
   // No logo for the make, no DC figure: an empty slot and a dash, and the 50 kW the model assumes.
   expect(xpeng.querySelector("img")).toBeNull();
   expect(cells(xpeng)[2]).toHaveTextContent(/^–$/);
+  // Its curve lies on the baseline and says nothing the dash has not said.
+  expect(xpeng.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  expect(within(xpeng).queryByRole("img")).not.toBeInTheDocument();
   expect(within(xpeng).getByText("43 λεπτά, +180 χλμ. αυτονομία")).toBeInTheDocument();
 
   // Few models: nothing to unfold, and without the two compared models no comparison.
@@ -247,6 +254,7 @@ it("uses the English texts and number format under /en", async () => {
   const citroen = rows().find((r) => within(r).queryByText("e-C4"))!;
   expect(within(citroen).getByRole("button", { name: "Charging plan for Citroën e-C4" })).toBeInTheDocument();
   expect(cells(citroen)[1]).toHaveTextContent("46.3kWh");
+  expect(within(citroen).getByRole("img", { name: "DC power: 100 kW at 20%, 100 kW at 50%, 100 kW at 80%" })).toBeInTheDocument();
   expect(within(citroen).getByText("17 minutes, +185 km of range")).toHaveClass("sr-only");
   expect(citroen.querySelector(".time [aria-hidden]")).toHaveTextContent(/^17min, \+185 km$/);
   expect(within(rows()[0]!).getByText("estimated curve")).toBeInTheDocument();

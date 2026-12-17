@@ -60,3 +60,10 @@ it("points the skip link at the charging slip on the home page only", () => {
   expect(screen.getByRole("link", { name: i18n.t("skip", { lng: "el" }) })).toHaveAttribute("href", "#main");
   expect(document.getElementById("plan")).toBeNull();
 });
+
+it("names the wordmark link with the word it shows, so a spoken «ilektron» finds it", () => {
+  renderAt("/");
+  const mark = screen.getByRole("link", { name: "ilektron, αρχική" });
+  // The dotless ı is drawn by CSS; the text underneath is the plain word.
+  expect(mark).toHaveTextContent(/^ilektron$/);
+});

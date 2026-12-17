@@ -3,6 +3,7 @@ import {
   REFERENCE_SESSION,
   chargeMinutes,
   curveKw,
+  curveSamples,
   rangeKm,
   sparklinePoints,
   type ChargingProfile,
@@ -143,3 +144,25 @@ describe("sparklinePoints", () => {
     expect(sparklinePoints({ ...curved, dc_curve_is_default: true }).dashed).toBe(true);
   });
 });
+
+describe("curveSamples", () => {
+  it("reads the drawn curve at the given levels, in whole kW", () => {
+    // The same curve as the sparkline above: y 25.8, 26.9 and 43.8 of 46 on a 250 kW scale.
+    expect(curveSamples(curved, [0, 50, 100])).toEqual(sparklineKw(curved, [0, 25, 50]));
+  });
+
+  it("is flat at dc_max_kw when there is no curve, and keeps power above the sparkline's ceiling", () => {
+    expect(curveSamples({ dc_max_kw: 125, dc_curve: null }, [20, 80])).toEqual([125, 125]);
+    expect(curveSamples({ dc_max_kw: 320, dc_curve: null }, [20])).toEqual([320]);
+  });
+
+  it("has nothing to say for a model without DC", () => {
+    expect(curveSamples({ dc_max_kw: null, dc_curve: null }, [20])).toBeNull();
+  });
+});
+
+/** kW read back off the sparkline's points, at the given point indexes. */
+function sparklineKw(v: Parameters<typeof sparklinePoints>[0], indexes: number[]) {
+  const pts = sparklinePoints(v).line.split(" ");
+  return indexes.map((i) => Math.round(((46 - Number(pts[i]!.split(",")[1])) / 46) * CURVE_MAX_KW));
+}

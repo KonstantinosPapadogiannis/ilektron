@@ -5,7 +5,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { useLocale } from "@/i18n/useLocale";
 import { useFleetVehicles } from "@/lib/api/queries";
 import type { Vehicle } from "@/lib/api/types";
-import { chargeMinutes, rangeKm, REFERENCE_SESSION, sparklinePoints } from "@/lib/charging";
+import { chargeMinutes, curveSamples, rangeKm, REFERENCE_SESSION, sparklinePoints } from "@/lib/charging";
 import { COMPARE, vehicleName } from "@/lib/fleet";
 import { formatNumber } from "@/lib/format";
 import { carLogoSrc } from "@/lib/logos";
@@ -43,11 +43,25 @@ const byMinutes = (vehicles: readonly Vehicle[]): ModelRow[] =>
     .map((vehicle) => ({ vehicle, minutes: chargeMinutes(vehicle, from, to, stationKw), km: rangeKm(vehicle, from, to) }))
     .sort((a, b) => a.minutes - b.minutes);
 
-/** The DC curve on the sparkline scale; dashed when it is an estimate. */
+/** Where the curve is read out for screen readers: the reference session's ends and its middle. */
+const CURVE_SOCS = [from, 50, to] as const;
+
+/** The DC curve on the sparkline scale; dashed when it is an estimate. Screen readers get the kW it shows. */
 function Sparkline({ vehicle }: { vehicle: Vehicle }) {
+  const { t } = useTranslation();
+  const locale = useLocale();
   const { width, height, line, area, dashed } = sparklinePoints(vehicle);
+  const kw = curveSamples(vehicle, CURVE_SOCS);
+  const fmt = (n: number) => formatNumber(n, locale);
+  const [soc1, soc2, soc3] = CURVE_SOCS.map(fmt);
+  const label =
+    kw && t("fleet.curveText", { kw1: fmt(kw[0]!), kw2: fmt(kw[1]!), kw3: fmt(kw[2]!), soc1, soc2, soc3 });
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+    >
       <polygon points={area} />
       <polyline points={line} vectorEffect="non-scaling-stroke" strokeDasharray={dashed ? "4 3" : undefined} />
     </svg>

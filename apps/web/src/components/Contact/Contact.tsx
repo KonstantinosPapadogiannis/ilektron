@@ -21,6 +21,49 @@ type ErrorKey = "errName" | "errEmailEmpty" | "errEmail" | "errConsent";
 
 const text = (data: FormData, key: string) => String(data.get(key) ?? "").trim();
 
+/**
+ * What was typed, kept for this tab only, so the reader can open the privacy note (another page) and come back
+ * to the form as they left it. The consent is left out: it is ticked anew, after reading the note.
+ */
+const DRAFT_KEY = "ilektron:enquiry-draft";
+const DRAFT_FIELDS = ["name", "company", "email", "phone", "fleet_size", "message"] as const;
+type Draft = Partial<Record<(typeof DRAFT_FIELDS)[number], string>>;
+
+// Storage can be missing or refuse (private windows, blocked site data); the form works without it.
+function readDraft(): Draft {
+  try {
+    const saved: unknown = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "{}");
+    if (!saved || typeof saved !== "object") return {};
+    return Object.fromEntries(
+      DRAFT_FIELDS.flatMap((f) => {
+        const value = (saved as Record<string, unknown>)[f];
+        return typeof value === "string" ? [[f, value]] : [];
+      }),
+    );
+  } catch {
+    return {};
+  }
+}
+
+function saveDraft(form: HTMLFormElement) {
+  const data = new FormData(form);
+  const draft = Object.fromEntries(DRAFT_FIELDS.map((f) => [f, String(data.get(f) ?? "")]).filter(([, v]) => v));
+  try {
+    if (Object.keys(draft).length) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Not kept; nothing else changes.
+  }
+}
+
+function dropDraft() {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Nothing was kept.
+  }
+}
+
 /** Checks the required fields in the order they appear, so the first error is the first field to fix. */
 function validate(data: FormData): Partial<Record<Field, ErrorKey>> {
   const errors: Partial<Record<Field, ErrorKey>> = {};
@@ -39,6 +82,7 @@ export function Contact() {
   const send = useSendEnquiry();
   const [errors, setErrors] = useState<Partial<Record<Field, ErrorKey>>>({});
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [draft] = useState(readDraft);
   const form = useRef<HTMLFormElement>(null);
   const sent = useRef<HTMLDivElement>(null);
 
@@ -72,6 +116,7 @@ export function Contact() {
     };
     send.mutate(body, {
       onSuccess: () => {
+        dropDraft();
         setSentTo(body.email);
         // The form is gone; focus moves to the note that replaced it.
         requestAnimationFrame(() => sent.current?.focus());
@@ -116,34 +161,41 @@ export function Contact() {
               <p>{t("contact.sentText", { email: sentTo })}</p>
             </div>
           ) : (
-            <form ref={form} className={styles.form} noValidate onSubmit={onSubmit} aria-busy={send.isPending}>
+            <form
+              ref={form}
+              className={styles.form}
+              noValidate
+              onSubmit={onSubmit}
+              onChange={(e) => saveDraft(e.currentTarget)}
+              aria-busy={send.isPending}
+            >
               <div className={styles.grid2}>
                 <div className={forms.field}>
                   <label htmlFor="contact-name">{t("contact.name")}</label>
-                  <input id="contact-name" name="name" autoComplete="name" required minLength={2} maxLength={120} {...invalid("name")} />
+                  <input id="contact-name" name="name" defaultValue={draft.name} autoComplete="name" required minLength={2} maxLength={120} {...invalid("name")} />
                   {messages.name && <p className={forms.error} id="contact-name-err">{messages.name}</p>}
                 </div>
                 <div className={forms.field}>
                   <label htmlFor="contact-company">{t("contact.company")}</label>
-                  <input id="contact-company" name="company" autoComplete="organization" maxLength={160} />
+                  <input id="contact-company" name="company" defaultValue={draft.company} autoComplete="organization" maxLength={160} />
                 </div>
                 <div className={forms.field}>
                   <label htmlFor="contact-email">{t("contact.email")}</label>
-                  <input id="contact-email" name="email" type="email" autoComplete="email" required {...invalid("email")} />
+                  <input id="contact-email" name="email" type="email" defaultValue={draft.email} autoComplete="email" spellCheck={false} required {...invalid("email")} />
                   {messages.email && <p className={forms.error} id="contact-email-err">{messages.email}</p>}
                 </div>
                 <div className={forms.field}>
                   <label htmlFor="contact-phone">
                     {t("contact.phone")} <span className={forms.opt}>{t("contact.optional")}</span>
                   </label>
-                  <input id="contact-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} />
+                  <input id="contact-phone" name="phone" type="tel" defaultValue={draft.phone} autoComplete="tel" maxLength={40} />
                 </div>
               </div>
               <fieldset className={styles.fleetsize}>
                 <legend>{t("contact.fleet")}</legend>
                 {FLEET_SIZES.map((size) => (
                   <label key={size}>
-                    <input type="radio" name="fleet_size" value={size} />
+                    <input type="radio" name="fleet_size" value={size} defaultChecked={draft.fleet_size === size} />
                     <span>{size.replace("-", "–")}</span>
                   </label>
                 ))}
@@ -152,7 +204,7 @@ export function Contact() {
                 <label htmlFor="contact-message">
                   {t("contact.message")} <span className={forms.opt}>{t("contact.optional")}</span>
                 </label>
-                <textarea id="contact-message" name="message" rows={4} maxLength={2000} />
+                <textarea id="contact-message" name="message" rows={4} maxLength={2000} defaultValue={draft.message} />
               </div>
               {/* Honeypot: off screen and out of the tab order; people never fill it, form bots often do. */}
               <div className={styles.trap} aria-hidden="true">

@@ -77,6 +77,9 @@ it("sends the enquiry with the consent version, then replaces the form with a fo
   await waitFor(() => expect(note).toHaveFocus());
   expect(within(section()).queryByRole("button")).toBeNull();
 
+  // What was typed is not kept once it is sent.
+  expect(sessionStorage.getItem("ilektron:enquiry-draft")).toBeNull();
+
   const [, init] = fetchMock.mock.calls[0]!;
   expect(init?.method).toBe("POST");
   expect(JSON.parse(String(init?.body))).toEqual({
@@ -90,6 +93,34 @@ it("sends the enquiry with the consent version, then replaces the form with a fo
     consent_version: PRIVACY_NOTE_VERSION,
     website: "",
   });
+});
+
+it("keeps what was typed, but not the consent, for a reader who leaves to read the privacy note", async () => {
+  stubApi({});
+  const user = userEvent.setup();
+  const first = renderWithProviders(<Contact />);
+  await fill(user);
+  await user.type(field("contact.phone"), "210 000 0000");
+  await user.click(within(section()).getByRole("radio", { name: "51–200" }));
+  await user.type(field("contact.message"), "Δύο σημεία.");
+  // The link goes to another page, which takes the home page and the form off screen.
+  first.unmount();
+
+  renderWithProviders(<Contact />);
+  expect(field("contact.name")).toHaveValue("Μαρία Κ.");
+  expect(field("contact.email")).toHaveValue("maria@example.com");
+  expect(field("contact.phone")).toHaveValue("210 000 0000");
+  expect(field("contact.company")).toHaveValue("");
+  expect(within(section()).getByRole("radio", { name: "51–200" })).toBeChecked();
+  expect(field("contact.message")).toHaveValue("Δύο σημεία.");
+  expect(consent()).not.toBeChecked();
+});
+
+it("starts empty when the kept draft is unreadable", () => {
+  stubApi({});
+  sessionStorage.setItem("ilektron:enquiry-draft", "{not json");
+  renderWithProviders(<Contact />);
+  expect(field("contact.name")).toHaveValue("");
 });
 
 it("disables the button, keeping its focus, and says it is sending while the request runs", async () => {

@@ -142,6 +142,7 @@
     "failTitle": "The model list is still blank.",
     "failText": "It fills in once the models’ figures load: battery, DC power and charging curve.",
     "curveEst": "estimated curve",
+    "curveText": "DC power: {{kw1}} kW at {{soc1}}%, {{kw2}} kW at {{soc2}}%, {{kw3}} kW at {{soc3}}%",
     "planLabel": "Charging plan for {{name}}",
     "time_one": "{{count, number}} minute, +{{km}} km of range",
     "time_other": "{{count, number}} minutes, +{{km}} km of range",

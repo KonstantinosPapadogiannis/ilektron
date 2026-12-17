@@ -11,4 +11,6 @@ vi.mock("@/lib/map/basemap", () => ({
 // would re-render components that are still mounted (Vitest runs afterEach hooks in reverse).
 beforeEach(async () => {
   await i18n.changeLanguage("el");
+  // The contact form keeps a draft per tab; each test starts with an empty one.
+  sessionStorage.clear();
 });

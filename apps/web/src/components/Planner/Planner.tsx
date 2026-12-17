@@ -1,4 +1,5 @@
 import { useEffect, useId, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from "react";
+import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 import { useLocale } from "@/i18n/useLocale";
@@ -78,6 +79,8 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
   const [message, setMessage] = useState<Message | null>(null);
   const [locating, setLocating] = useState(false);
   const autoPlanned = useRef(false);
+  const form = useRef<HTMLFormElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
 
   // "My location" is offered once the points are in, as in the mockup.
   const pointIds = points.data ? [...points.data.map((p) => p.id), GEO_OPTION] : [];
@@ -115,8 +118,23 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
     onLocatingChange?.(on);
   }
 
+  /**
+   * A plan the user asked for that cannot go ahead moves the focus to the reason: the field to fix or the retry.
+   * The board and the fleet list plan through here from far down the page, so this is what they see happen.
+   */
+  function showWhy(target: "soc_from" | "soc_to" | "point" | "lists") {
+    const field = (name: string) => form.current?.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]:not(:disabled)`);
+    if (target !== "lists") return field(target)?.focus();
+    const retry = retryButton.current;
+    // While the retry is running, the list that did load shows the choice and the other one says it is loading.
+    (retry && !retry.disabled ? retry : (field("point") ?? field("vehicle")))?.focus();
+  }
+
   async function plan(change: PlanChange, trigger: PlanTrigger) {
     if (locating) return;
+    const user = trigger === "user";
+    // A plan the user asked for puts its message on the page at once, so the focus can move to it.
+    const say = (next: Message | null) => (user ? flushSync(() => setMessage(next)) : setMessage(next));
     // A change that is not offered (yet) is ignored rather than planned with something else.
     const chosenPoint = change.point && pointIds.includes(change.point) ? change.point : point;
     const chosenVehicle = change.vehicle && vehicles.data?.some((v) => v.id === change.vehicle) ? change.vehicle : vehicle;
@@ -124,8 +142,11 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
     if (chosenVehicle !== vehicle) setVehicleChoice(chosenVehicle);
 
     const invalid = socMessage(soc);
-    setMessage(invalid);
-    if (invalid || !chosenPoint || !chosenVehicle) return;
+    say(invalid);
+    if (invalid || !chosenPoint || !chosenVehicle) {
+      if (user) showWhy(invalid ? (soc.fromInvalid ? "soc_from" : "soc_to") : "lists");
+      return;
+    }
 
     const rest = { vehicleId: chosenVehicle, socFrom: parseSoc(from), socTo: parseSoc(to) };
     if (chosenPoint !== GEO_OPTION) {
@@ -138,13 +159,15 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
     try {
       pos = await getPosition();
     } catch {
-      setMessage("planner.errGeo");
+      say("planner.errGeo");
+      if (user) showWhy("point");
       return;
     } finally {
       locate(false);
     }
     if (!inGreece(pos)) {
-      setMessage("planner.errGeoOut");
+      say("planner.errGeoOut");
+      if (user) showWhy("point");
       return;
     }
     onPlan?.({ origin: { kind: "geo", lat: roundCoord(pos.lat), lon: roundCoord(pos.lon) }, ...rest }, trigger);
@@ -165,7 +188,7 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
   }
 
   return (
-    <form className={styles.planner} noValidate aria-busy={locating || busy} onSubmit={submit}>
+    <form ref={form} className={styles.planner} noValidate aria-busy={locating || busy} onSubmit={submit}>
       <div className={`${forms.field} ${styles.point}`}>
         <label htmlFor={`${id}-point`}>{t("planner.point")}</label>
         <select
@@ -280,6 +303,7 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
         </p>
         {showFail && (
           <button
+            ref={retryButton}
             type="button"
             className={`btn btn--line ${styles.small}`}
             disabled={points.isFetching || vehicles.isFetching}

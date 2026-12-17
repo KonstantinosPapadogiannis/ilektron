@@ -23,7 +23,7 @@
 
 /* Not in the mockup: the consent checkbox, decided 17/12 (unchecked, required, above the button). */
 .consent { display: grid; gap: 6px; }
-.consent label { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.5; max-width: 60ch; cursor: pointer; }
+.consent label { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.5; max-width: 60ch; cursor: pointer; min-height: 24px; }
 .consent input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
 .consent input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .consent input[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
