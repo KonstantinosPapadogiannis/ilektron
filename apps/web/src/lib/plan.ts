@@ -7,6 +7,8 @@ import type { PlanQuery } from "@/lib/planner";
 /** Search radius of a plan, and of the "search wider" button when nothing is found. */
 export const PLAN_RADIUS_KM = 15;
 export const WIDE_RADIUS_KM = 40;
+/** Radius the points board asks its counts for; its text quotes it. */
+export const BOARD_RADIUS_KM = 10;
 /** Rows on the slip. */
 export const PLAN_LIMIT = 6;
 

@@ -118,6 +118,8 @@
     "colFast": "DC 50 kW+",
     "colAction": "Action",
     "loading": "Loading the board…",
+    "failTitle": "The board is still blank.",
+    "failText": "It fills in once the handover points and the chargers around them load.",
     "go": "Plan",
     "goLabel": "Charging plan for {{name}}",
     "cellAll_one": "{{count, number}} charger",

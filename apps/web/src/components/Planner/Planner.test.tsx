@@ -13,10 +13,13 @@ import { Planner, type PlannerHandle } from "./Planner";
 
 const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...options });
 
+/** The planner reads only the names; the counts are the board's. */
+const NO_COUNTS = { stations: 0, dc_stations: 0, dc_50kw_plus: 0 };
+
 // The airport and the default model are not the first options, so the tests show they are chosen.
 const POINTS: HandoverPoint[] = [
-  { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null },
-  { id: "ath-airport", name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»", name_en: "Athens International Airport" },
+  { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null, ...NO_COUNTS },
+  { id: "ath-airport", name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»", name_en: "Athens International Airport", ...NO_COUNTS },
 ];
 
 /** The planner reads only the names; the charging fields matter from the slip on. */

@@ -1,14 +1,28 @@
 // usage: node shot-home.cjs <width> <out-prefix> [--fixture] [--path=/en] [--hold=/a,/b] [--fail=/a,/b]
 // Screenshots the home page behind Caddy (:8740), fold and full page, and prints the horizontal
-// overflow and any console errors. Also crops the charging slip (#plan) to <out-prefix>-slip.png. Without --fixture the page talks to the real API.
-// --fixture answers /api/v1 with the values the approved reference shows (design/reference-*-fold.png),
+// overflow and any console errors. Also crops the charging slip (#plan) to <out-prefix>-slip.png and the
+// handover points board (#points, under its photo) to <out-prefix>-points.png. Without --fixture the page
+// talks to the real API.
+// --fixture answers /api/v1 with the values the approved reference shows (design/reference-*.png),
 // for layout comparison only: they are not live data and the shots must be labelled as fixtures.
 // --hold never answers the given /api/v1 paths (their loading states); --fail answers them with 500.
 // Chromium runs with SwiftShader, so the slip's MapLibre basemap draws without a GPU.
 const { chromium } = require('/home/papadooo/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');
 
 const FIXTURE = {
-  '/handover/points': [{ id: 'ath-airport', name: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»', name_en: 'Athens International Airport' }],
+  // The reference board's points and counts (design/reference-desktop-full.png), read off the image.
+  '/handover/points': [
+    { id: 'ath-airport', name: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»', name_en: 'Athens International Airport', stations: 116, dc_stations: 28, dc_50kw_plus: 17 },
+    { id: 'piraeus-port', name: 'Λιμάνι Πειραιά', name_en: 'Port of Piraeus', stations: 333, dc_stations: 97, dc_50kw_plus: 54 },
+    { id: 'rafina-port', name: 'Λιμάνι Ραφήνας', name_en: 'Port of Rafina', stations: 52, dc_stations: 11, dc_50kw_plus: 5 },
+    { id: 'larissis', name: 'Σταθμός Λαρίσης', name_en: 'Larissa Station', stations: 607, dc_stations: 169, dc_50kw_plus: 98 },
+    { id: 'syntagma', name: 'Σύνταγμα', name_en: 'Syntagma', stations: 590, dc_stations: 164, dc_50kw_plus: 101 },
+    { id: 'glyfada', name: 'Γλυφάδα', name_en: 'Glyfada', stations: 231, dc_stations: 58, dc_50kw_plus: 42 },
+    { id: 'skg-airport', name: 'Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»', name_en: 'Thessaloniki Airport', stations: 124, dc_stations: 41, dc_50kw_plus: 30 },
+    { id: 'her-airport', name: 'Αεροδρόμιο Ηρακλείου', name_en: 'Heraklion Airport', stations: 81, dc_stations: 23, dc_50kw_plus: 17 },
+    { id: 'cha-airport', name: 'Αεροδρόμιο Χανίων', name_en: 'Chania Airport', stations: 20, dc_stations: 5, dc_50kw_plus: 4 },
+    { id: 'rho-airport', name: 'Αεροδρόμιο Ρόδου', name_en: 'Rhodes Airport', stations: 15, dc_stations: 4, dc_50kw_plus: 3 },
+  ],
   '/vehicles': [{ id: 'f971d26b-2207-45d1-869b-6721d0b38a9b', brand: 'Tesla', model: 'Model Y', variant: 'Long Range AWD Launch Series' }],
   '/stations/summary': { total: 4591 },
   // The reference slip; station coordinates are read off the reference map, not surveyed.
@@ -76,18 +90,26 @@ const FIXTURE = {
   // Scroll through so lazy images and observers fire, then back to the top.
   const h = await p.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < h; y += 700) { await p.evaluate((yy) => window.scrollTo(0, yy), y); await p.waitForTimeout(120); }
-  await p.waitForTimeout(1000);
+  // The board's split-flap counters start turning once it is in view; ten rows settle within about 2 s.
+  await p.waitForTimeout(2500);
   await p.evaluate(() => window.scrollTo(0, 0));
   await p.waitForTimeout(400);
   await p.screenshot({ path: `${out}-full.png`, fullPage: true });
   await p.screenshot({ path: `${out}-fold.png` });
-  // The charging slip on its own, for side-by-side comparison with the reference crop.
-  // Clipped from the page at the top, so the sticky header does not land on top of it.
-  const box = await p.evaluate(() => {
-    const r = document.getElementById('plan')?.getBoundingClientRect();
-    return r && { x: r.x, y: r.y + window.scrollY, width: r.width, height: r.height };
-  });
-  if (box) await p.screenshot({ path: `${out}-slip.png`, fullPage: true, clip: box });
+  // The charging slip and the board on their own, for side-by-side comparison with the reference crops.
+  // Clipped from the page at the top, so the sticky header does not land on top of it. A crop can start
+  // under another element: the board's starts under the section photo, which the full page shows.
+  const crop = async (file, selector, under) => {
+    const box = await p.evaluate(([sel, cut]) => {
+      const r = document.querySelector(sel)?.getBoundingClientRect();
+      if (!r) return null;
+      const top = cut ? document.querySelector(cut).getBoundingClientRect().bottom : r.top;
+      return { x: r.x, y: top + window.scrollY, width: r.width, height: r.bottom - top };
+    }, [selector, under]);
+    if (box) await p.screenshot({ path: `${out}-${file}.png`, fullPage: true, clip: box });
+  };
+  await crop('slip', '#plan');
+  await crop('points', '#points', '#points > figure');
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   console.log(JSON.stringify({ width, path, fixture, hold, fail, map, height: h, overflow, logs }, null, 1));
   await b.close();

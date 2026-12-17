@@ -1,14 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { FLEET } from "@/lib/fleet";
+import { BOARD_RADIUS_KM } from "@/lib/plan";
 
 import { apiGet, apiPost } from "./client";
 import type { HandoverPlan, HandoverPoint, PlanRequest, StationsSummary, Vehicle } from "./types";
 
+/** The points with the board's charger counts: one request feeds the planner, the slip and the board. */
 export function useHandoverPoints() {
   return useQuery({
-    queryKey: ["handover", "points"],
-    queryFn: ({ signal }) => apiGet<HandoverPoint[]>("/handover/points", signal),
+    queryKey: ["handover", "points", BOARD_RADIUS_KM],
+    queryFn: ({ signal }) =>
+      apiGet<HandoverPoint[]>(`/handover/points?${new URLSearchParams({ radius_km: String(BOARD_RADIUS_KM) })}`, signal),
   });
 }
 

@@ -4,13 +4,19 @@
  */
 import type { ChargingProfile } from "@/lib/charging";
 
-/** GET /handover/points */
+/** GET /handover/points?radius_km= */
 export interface HandoverPoint {
   /** Slug, e.g. "ath-airport". */
   id: string;
   /** Greek name. */
   name: string;
   name_en?: string | null;
+  /** Charging stations within radius_km of the point. */
+  stations: number;
+  /** Of those, the ones with a DC connector. */
+  dc_stations: number;
+  /** Of those, the ones with a DC connector of 50 kW or more. */
+  dc_50kw_plus: number;
 }
 
 /** GET /vehicles?ids= */

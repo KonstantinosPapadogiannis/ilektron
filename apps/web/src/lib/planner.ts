@@ -14,7 +14,7 @@ export const SOC = {
   step: 5,
 } as const;
 
-export function pointName(p: HandoverPoint, locale: Locale): string {
+export function pointName(p: Pick<HandoverPoint, "name" | "name_en">, locale: Locale): string {
   return (locale === "en" && p.name_en) || p.name;
 }
 

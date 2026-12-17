@@ -12,9 +12,17 @@ import { Home } from "./Home";
 
 const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...options });
 
+// Test data shaped like the reference board; not live values.
 const POINTS: HandoverPoint[] = [
-  { id: "ath-airport", name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»", name_en: "Athens International Airport" },
-  { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null },
+  {
+    id: "ath-airport",
+    name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»",
+    name_en: "Athens International Airport",
+    stations: 116,
+    dc_stations: 28,
+    dc_50kw_plus: 17,
+  },
+  { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null, stations: 333, dc_stations: 97, dc_50kw_plus: 54 },
 ];
 
 const VEHICLES: Vehicle[] = [
@@ -255,6 +263,21 @@ it("brings the slip into view when the user plans", async () => {
   expect(slip()).toHaveFocus();
   await planned();
   expect(planBodies(fetchMock).at(-1)).toMatchObject({ point: "pir-port", radius_km: 15 });
+  expect(stub("slip.point")).toHaveTextContent("Λιμάνι Πειραιά");
+});
+
+it("plans the point picked on the board and brings the slip into view", async () => {
+  const fetchMock = stubApi({ ...LISTS, "/handover/plan": PLAN });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+  await planned();
+
+  await user.click(screen.getByRole("button", { name: el("points.goLabel", { name: "Λιμάνι Πειραιά" }) }));
+  expect(slip()).toHaveFocus();
+  await planned();
+  expect(planBodies(fetchMock).at(-1)).toMatchObject({ point: "pir-port", radius_km: 15 });
+  // The form shows the point the slip is for.
+  expect(screen.getByLabelText(el("planner.point"))).toHaveValue("pir-port");
   expect(stub("slip.point")).toHaveTextContent("Λιμάνι Πειραιά");
 });
 

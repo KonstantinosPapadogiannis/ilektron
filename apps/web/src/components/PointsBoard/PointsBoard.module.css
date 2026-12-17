@@ -1,0 +1,78 @@
+/* The departures board: the points on black, their counts on split-flap tiles. */
+.points { margin-top: clamp(72px, 10vw, 128px); background: var(--ink); color: var(--white); padding-bottom: clamp(72px, 9vw, 120px); }
+.photo img { width: 100%; height: clamp(220px, 34vw, 500px); object-fit: cover; object-position: 50% 55%; }
+.inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 80px); padding-top: clamp(48px, 6vw, 80px); }
+.intro { position: sticky; top: 100px; align-self: start; }
+.intro h2 { font: italic 900 clamp(2.6rem, 4.6vw, 4.2rem)/0.95 var(--display); }
+.intro p { margin-top: 20px; color: var(--night-text); font-size: 16.5px; line-height: 1.65; max-width: 42ch; }
+
+.row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 112px 88px 112px 92px; gap: 12px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--night-line);
+}
+.headRow { padding-top: 0; font-size: 13px; color: var(--night-text); border-bottom-color: #4a4a4a; }
+.headRow > :nth-child(n+2):nth-child(-n+4) { text-align: right; }
+.name { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; line-height: 1.3; }
+.code {
+  flex: none; font: 700 13px/1 var(--display); letter-spacing: 0.04em; padding: 4px 6px;
+  border: 1.5px solid #6b6b6b; border-radius: 3px; color: var(--night-text);
+}
+.num { display: flex; justify-content: flex-end; }
+.tiles { display: flex; gap: 2px; }
+.flap {
+  display: grid; place-items: center; width: 0.78em; height: 1.32em; border-radius: 3px; flex: none;
+  background: #1b1b1b; color: var(--signal); font: 700 25px/1 var(--display); font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 -1px 0 #000, inset 0 1px 0 #2c2c2c; position: relative;
+}
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; }
+.flap.flipping { animation: global(flip) 64ms linear; }
+.go {
+  min-height: 38px; padding: 0 14px; border: 1.5px solid var(--white); border-radius: 6px;
+  background: transparent; color: var(--white); font-size: 14px; font-weight: 560; cursor: pointer;
+}
+.go:hover { background: var(--white); color: var(--ink); }
+.go:focus-visible { outline-color: var(--signal); }
+
+/* Before the points are in, the board stays blank: why, what fills it, one action. */
+.status { padding: 20px 0 18px; border-bottom: 1px solid var(--night-line); }
+.say { display: grid; gap: 6px; }
+.status p { color: var(--night-text); max-width: 52ch; }
+.status .failTitle { font: italic 800 24px/1.1 var(--display); color: var(--white); }
+.status .retry {
+  margin-top: 16px; min-height: 40px; padding: 0 14px; font-size: 14px;
+  border: 1.5px solid var(--white); background: transparent; color: var(--white);
+}
+.status .retry:hover:not(:disabled) { background: var(--white); color: var(--ink); }
+.status .retry:focus-visible { outline-color: var(--signal); }
+
+/* The rows the points will fill, fading down the board: blank tiles, a dotted line for the name. */
+.ghost:nth-child(2) { opacity: 0.7; }
+.ghost:nth-child(3) { opacity: 0.5; }
+.ghost:nth-child(4) { opacity: 0.3; }
+.g { display: block; border-radius: 3px; background: #1b1b1b; }
+.gCode { flex: none; width: 38px; height: 23px; }
+.gGo { width: 68px; height: 38px; border-radius: 6px; }
+.blank { display: block; flex: none; width: 58%; height: 1.3em; border-bottom: 1.5px dotted rgba(255, 255, 255, 0.4); }
+.blankB { width: 70%; }
+.blankC { width: 46%; }
+.blankD { width: 62%; }
+/* They sweep and breathe while the points are coming. */
+.board[aria-busy="true"] .g {
+  background: #1b1b1b linear-gradient(90deg, transparent, #2e2e2e, transparent) 0 0 / 50% 100% no-repeat;
+  animation: global(shimmer) 1.4s linear infinite;
+}
+.board[aria-busy="true"] .blank { animation: breathe 1.6s ease-in-out infinite; }
+/* Nothing is coming, so nothing moves: empty tiles, ruled like the blanks. */
+.board:not([aria-busy="true"]) .g { background: transparent; border: 1.5px dashed #4a4a4a; box-shadow: none; }
+.board:not([aria-busy="true"]) .g::after { display: none; }
+
+@keyframes breathe { 50% { border-bottom-color: rgba(255, 255, 255, 0.16); } }
+
+@media (max-width: 860px) {
+  .intro { position: static; }
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; }
+  .headRow > :nth-child(3), .headRow > :nth-child(4), .row > .num:nth-child(3), .row > .num:nth-child(4) { display: none; }
+  .headRow > :nth-child(2) { text-align: right; }
+  .name { font-size: 15.5px; }
+}
