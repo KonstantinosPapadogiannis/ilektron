@@ -25,7 +25,7 @@ export function planRequest(query: PlanQuery, radiusKm: number): PlanRequest {
 }
 
 /** The station's name, else its network; null when the data has neither (show slip.stationFallback). */
-export function stationName(s: PlanStation, locale: Locale): string | null {
+export function stationName(s: Pick<PlanStation, "name" | "name_en" | "brand">, locale: Locale): string | null {
   return (locale === "en" && s.name_en) || s.name || s.brand || null;
 }
 

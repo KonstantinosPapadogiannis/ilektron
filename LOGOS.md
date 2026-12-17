@@ -25,6 +25,8 @@ When the collector downloads `operator.logo` from ΜΥΦΑΗ (phase Φ1), those 
 
 `blink.svg`, `deiblue.svg`, `electrip.svg` and `evziiin.png` are light-on-dark originals; the UI renders them with `filter: brightness(0)` so they read on white.
 
+Where they appear: in the charging slip (`#plan`), next to the station that network runs, and in the networks table (`#networks`), next to that network's station count, stations with DC and top power from ΜΥΦΑΗ. The logo's alt text is the network's name. A network without a file here is shown by name.
+
 ## Car makes (`public/logos/cars/`)
 
 Source: simple-icons (`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/<slug>.svg`). The SVG data is CC0; the marks belong to the manufacturers.

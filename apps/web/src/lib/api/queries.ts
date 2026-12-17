@@ -4,7 +4,7 @@ import { FLEET } from "@/lib/fleet";
 import { BOARD_RADIUS_KM } from "@/lib/plan";
 
 import { apiGet, apiPost } from "./client";
-import type { HandoverPlan, HandoverPoint, PlanRequest, StationsSummary, Vehicle } from "./types";
+import type { HandoverPlan, HandoverPoint, Meta, Network, PlanRequest, StationsSummary, Vehicle } from "./types";
 
 /** The points with the board's charger counts: one request feeds the planner, the slip and the board. */
 export function useHandoverPoints() {
@@ -27,6 +27,20 @@ export function useStationsSummary() {
   return useQuery({
     queryKey: ["stations", "summary"],
     queryFn: ({ signal }) => apiGet<StationsSummary>("/stations/summary", signal),
+  });
+}
+
+export function useNetworks() {
+  return useQuery({
+    queryKey: ["networks"],
+    queryFn: ({ signal }) => apiGet<Network[]>("/networks", signal),
+  });
+}
+
+export function useMeta() {
+  return useQuery({
+    queryKey: ["meta"],
+    queryFn: ({ signal }) => apiGet<Meta>("/meta", signal),
   });
 }
 

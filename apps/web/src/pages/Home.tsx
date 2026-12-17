@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from "react";
 
+import { Drivers } from "@/components/Drivers/Drivers";
 import { Fleet } from "@/components/Fleet/Fleet";
 import { Hero } from "@/components/Hero/Hero";
+import { Networks } from "@/components/Networks/Networks";
 import { Planner, type PlannerHandle, type PlanTrigger } from "@/components/Planner/Planner";
 import { PointsBoard } from "@/components/PointsBoard/PointsBoard";
 import { Slip, type SlipPhase } from "@/components/Slip/Slip";
@@ -9,7 +11,7 @@ import { useFleetVehicles, useHandoverPlan, useHandoverPoints } from "@/lib/api/
 import { PLAN_RADIUS_KM, planRequest, WIDE_RADIUS_KM } from "@/lib/plan";
 import type { PlanQuery } from "@/lib/planner";
 
-// The rest of the approved mockup (networks, drivers, contact) follows in T7–T8.
+// The contact form of the approved mockup follows in T8.
 export function Home() {
   const planner = useRef<PlannerHandle>(null);
   const slip = useRef<HTMLElement>(null);
@@ -73,6 +75,8 @@ export function Home() {
           so the form shows what the slip plans. */}
       <PointsBoard onPlan={(point) => planner.current?.plan({ point })} />
       <Fleet onPlan={(vehicle) => planner.current?.plan({ vehicle })} />
+      <Networks />
+      <Drivers />
     </>
   );
 }

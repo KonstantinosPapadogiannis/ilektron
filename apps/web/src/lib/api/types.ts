@@ -28,9 +28,51 @@ export interface Vehicle extends ChargingProfile {
   variant?: string | null;
 }
 
-/** GET /stations/summary */
+/** One of the most powerful stations in GET /stations/summary. */
+export interface PowerfulStation {
+  id: string;
+  name: string | null;
+  name_en?: string | null;
+  brand: string | null;
+  max_dc_kw: number;
+  address: { city: string | null } | null;
+}
+
+/** GET /stations/summary. A count left out or null is one the data cannot give. */
 export interface StationsSummary {
   total: number;
+  /** Stations with a DC charger of at least 150 kW and 50 kW. */
+  dc_150kw_plus?: number | null;
+  dc_50kw_plus?: number | null;
+  /** Connectors per socket standard across the country. */
+  sockets?: { socket: SocketCode; count: number }[];
+  /** Strongest first. */
+  most_powerful?: PowerfulStation[];
+}
+
+/**
+ * GET /networks: every network with its station counts. Unlike the mockup's `?limit=40`, the list is
+ * whole, so the line under the table can name and count every smaller network.
+ */
+export interface Network {
+  /** Brand slug, the logo's key when we have one. */
+  slug: string;
+  name: string;
+  stations: number;
+  dc_stations: number;
+  /** Null when the network has AC chargers only. */
+  max_dc_kw: number | null;
+  website?: string | null;
+}
+
+/** GET /meta: where the station data comes from and how fresh it is. */
+export interface Meta {
+  myfah: {
+    /** ISO 8601 time of the last ΜΥΦΑΗ import. */
+    updated_at: string;
+    /** Published locations in that import. */
+    stations: number;
+  };
 }
 
 /**

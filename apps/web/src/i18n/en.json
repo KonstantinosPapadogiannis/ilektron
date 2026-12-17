@@ -159,9 +159,13 @@
     "colDc": "With DC",
     "colMax": "Max power",
     "loading": "Loading networks…",
+    "failTitle": "The network table is still blank.",
+    "failText": "It fills in once the networks load: stations, stations with DC and top power.",
     "otherNets_one": "{{count, number}} more network with fewer stations: {{list}}.",
     "otherNets_other": "{{count, number}} more networks with fewer stations: {{list}}.",
-    "strongTitle": "The most powerful chargers in Greece"
+    "strongTitle": "The most powerful chargers in Greece",
+    "strongLoading": "Loading stations…",
+    "strongFail": "The list fills in once the stations and their power load."
   },
   "drivers": {
     "title": "The driver knows where to charge before setting off",

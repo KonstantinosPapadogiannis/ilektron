@@ -1,0 +1,132 @@
+/* Every network on one table, the strongest chargers beside it, on asphalt. */
+.networks { background: var(--asphalt); padding-block: clamp(80px, 10vw, 136px); }
+.inner {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr;
+  gap: 40px clamp(32px, 5vw, 80px);
+}
+.head { grid-column: 1; grid-row: 1; }
+.head h2 { font: italic 900 clamp(2.6rem, 4.6vw, 4.2rem)/0.95 var(--display); }
+.head p { margin-top: 18px; font-size: 16.5px; line-height: 1.65; max-width: 44ch; }
+.head .stamp { font-size: 14px; color: var(--kerb); }
+
+/* Before /meta answers, the stamp is two ruled lines, as on a printed form. */
+.stampBlank { margin-top: 18px; max-width: 44ch; font-size: 14px; }
+.blank { display: block; height: 1.65em; border-bottom: 1.5px dotted rgba(0, 0, 0, 0.5); }
+.blankEnd { width: 62%; }
+.busy .blank { animation: breathe 1.6s ease-in-out infinite; }
+
+.nets {
+  grid-column: 2; grid-row: 1 / span 2; width: 100%; border-collapse: collapse;
+  background: var(--white); border-radius: 12px; overflow: hidden; align-self: start;
+}
+.nets th { text-align: left; font-size: 13px; font-weight: 500; color: var(--kerb); padding: 16px 20px 12px; border-bottom: 2px solid var(--ink); }
+.nets td { padding: 12px 20px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.nets tr:last-child td { border-bottom: 0; }
+.nets .num { text-align: right; }
+.nets td.num { font: 700 23px/1 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nets td.num small { font: 500 13px/1 var(--text); color: var(--kerb); margin-left: 3px; }
+.nets td.num .none { font: 400 14px/1 var(--text); color: var(--kerb); }
+.net { display: flex; align-items: center; gap: 14px; min-height: 40px; }
+a.net { text-decoration: none; }
+a.net:hover .netName { text-decoration: underline; text-underline-offset: 3px; }
+.netLogo { flex: none; width: 112px; height: 32px; display: flex; align-items: center; }
+.netLogo img { max-width: 112px; max-height: 30px; width: auto; height: auto; object-fit: contain; }
+/* White logos, drawn for dark backgrounds, in black. */
+.netLogo img.light { filter: brightness(0); }
+.netName { font-size: 14.5px; font-weight: 500; }
+.nets .colCount { width: 40%; }
+/* Every column but the name has its width, so the columns do not move when the rows come in:
+   an auto table would share the room by content, ghosts and the line under the table included. */
+.nets .colDc { width: 13.4%; }
+.nets .colMax { width: 19.4%; }
+.count { display: flex; align-items: center; gap: 16px; }
+.countN { flex: none; min-width: 2.6em; }
+.track { flex: 1; height: 8px; background: var(--asphalt); border-radius: 2px; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--ink); }
+.more td { font-size: 14px; color: var(--kerb); line-height: 1.6; }
+
+/* Before the networks are in, the table stays blank: why, what fills it, one action. */
+.nets .status td { padding-block: 20px 18px; }
+.say { display: grid; gap: 6px; }
+.status p { color: var(--kerb); max-width: 52ch; }
+.status .failTitle { font: italic 800 24px/1.1 var(--display); color: var(--ink); }
+.status .retry { margin-top: 16px; min-height: 40px; padding: 0 14px; font-size: 14px; border-width: 1.5px; }
+
+/* The rows the networks will fill, fading down the table, in the real columns. */
+.ghost:nth-child(3) { opacity: 0.7; }
+.ghost:nth-child(4) { opacity: 0.5; }
+.ghost:nth-child(5) { opacity: 0.3; }
+.g { display: block; border-radius: 3px; background: #eceded; }
+.gLogo { width: 92px; height: 22px; }
+.gLogoB { width: 70px; }
+.gLogoC { width: 104px; }
+.gLogoD { width: 58px; }
+.gTrack { flex: 1; height: 8px; border-radius: 2px; }
+.gNum { flex: none; width: 44px; height: 20px; margin-left: auto; }
+.gNumS { width: 32px; }
+/* They sweep while the networks are coming. */
+.nets[aria-busy="true"] .g {
+  background: #eceded linear-gradient(90deg, transparent, #f7f7f8, transparent) 0 0 / 50% 100% no-repeat;
+  animation: global(shimmer) 1.4s linear infinite;
+}
+/* Nothing is coming, so nothing moves: empty rows, ruled like the blanks. */
+.nets:not([aria-busy="true"]) .g { background: transparent; border: 1.5px dashed #d0d2d5; }
+
+.strongest { grid-column: 1; grid-row: 2; align-self: start; border-top: 2px solid var(--ink); padding-top: 20px; }
+.strongest h3 { font: 700 22px/1.15 var(--display); }
+.strongest ol { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
+.strongest li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.strongest b { font: italic 900 30px/1 var(--display); }
+.strongest b small { font: 600 13px/1 var(--text); font-style: normal; margin-left: 2px; }
+.strongest li > span { font-size: 14px; line-height: 1.4; }
+.strongest em { font-style: normal; color: var(--kerb); display: block; font-size: 13px; }
+
+/* Before the summary is in, the list's places are ghosts on the asphalt, under one sentence. */
+.strongest .status { margin-top: 12px; }
+.strongest .status p { font-size: 14px; }
+.ghostList li { align-items: start; }
+.ghostList li:nth-child(2) { opacity: 0.8; }
+.ghostList li:nth-child(3) { opacity: 0.6; }
+.ghostList li:nth-child(4) { opacity: 0.45; }
+.ghostList li:nth-child(5) { opacity: 0.3; }
+.gKw { width: 62px; height: 26px; }
+.gPlace { display: grid; gap: 6px; padding-top: 2px; }
+.gName { height: 13px; }
+.gNameA { width: 78%; }
+.gNameB { width: 56%; }
+.gNameC { width: 88%; }
+.gCity { width: 30%; height: 11px; }
+.strongest .g { background: #dcdee0; }
+.strongest[aria-busy="true"] .g {
+  background: #dcdee0 linear-gradient(90deg, transparent, #e8e9ea, transparent) 0 0 / 50% 100% no-repeat;
+  animation: global(shimmer) 1.4s linear infinite;
+}
+.strongest:not([aria-busy="true"]) .g { background: transparent; border: 1.5px dashed #c3c6ca; }
+
+@keyframes breathe { 50% { border-bottom-color: rgba(0, 0, 0, 0.22); } }
+
+@media (max-width: 860px) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .head, .nets, .strongest { grid-column: 1; grid-row: auto; }
+  .nets th, .nets td { padding-inline: 12px; }
+  .netLogo { width: 84px; }
+  .netLogo img { max-width: 84px; }
+  /* No room for the DC column, as in the mockup. */
+  .nets .colDc { display: none; }
+  .nets .colCount { width: 39%; }
+  .nets .colMax { width: 29%; }
+  .count { gap: 10px; }
+  .track, .gTrack { min-width: 40px; }
+  .gLogo { max-width: 84px; }
+}
+
+@media (max-width: 560px) {
+  .track, .gTrack { display: none; }
+  .countN { min-width: 0; }
+  /* Without the bar the count starts the cell, and so does its ghost. */
+  .count .gNum { margin-left: 0; }
+  .nets th { white-space: normal; }
+  .nets .colCount { width: 27%; }
+  .nets .colMax { width: 33%; }
+  .nets th, .nets td { padding-inline: 10px; }
+}

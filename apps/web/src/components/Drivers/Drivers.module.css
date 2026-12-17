@@ -1,0 +1,26 @@
+/* What the driver gets with the keys, three figures under it, the photo bleeding off the right edge. */
+.drivers { padding-block: clamp(80px, 10vw, 136px); overflow: hidden; }
+.inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.text h2 { font: italic 900 clamp(2.6rem, 4.6vw, 4.2rem)/0.95 var(--display); }
+.text p { margin-top: 18px; font-size: 17px; line-height: 1.65; max-width: 46ch; }
+.facts {
+  margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+}
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.facts dd { margin: 0; font: 700 clamp(2rem, 3vw, 2.6rem)/1 var(--display); font-variant-numeric: tabular-nums; }
+.facts dt { font-size: 14px; line-height: 1.4; color: var(--kerb); max-width: 18ch; }
+
+/* Before the summary is in, each figure is a ruled blank the width of a four-digit number. */
+.blank { display: block; width: 2.4em; height: 1em; border-bottom: 1.5px dotted rgba(0, 0, 0, 0.5); }
+.busy .blank { animation: breathe 1.6s ease-in-out infinite; }
+
+.photo { margin-right: calc(-1 * var(--gutter)); }
+.photo img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: 40% 50%; }
+
+@keyframes breathe { 50% { border-bottom-color: rgba(0, 0, 0, 0.22); } }
+
+@media (max-width: 860px) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .photo { margin-right: 0; order: -1; margin-inline: calc(-1 * var(--gutter)); }
+}

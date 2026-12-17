@@ -1,8 +1,9 @@
 // usage: node shot-home.cjs <width> <out-prefix> [--fixture] [--path=/en] [--hold=/a,/b] [--fail=/a,/b]
 // Screenshots the home page behind Caddy (:8740), fold and full page, and prints the horizontal
 // overflow and any console errors. Also crops the charging slip (#plan) to <out-prefix>-slip.png, the
-// handover points board (#points, under its photo) to <out-prefix>-points.png and the fleet section
-// (#fleet) to <out-prefix>-fleet.png. Without --fixture the page talks to the real API.
+// handover points board (#points, under its photo) to <out-prefix>-points.png, the fleet section
+// (#fleet) to <out-prefix>-fleet.png, and the networks (#networks) and drivers (#drivers) sections to
+// <out-prefix>-networks.png and <out-prefix>-drivers.png. Without --fixture the page talks to the real API.
 // --fixture answers /api/v1 with the values the approved reference shows (design/reference-*.png),
 // for layout comparison only: they are not live data and the shots must be labelled as fixtures.
 // --hold never answers the given /api/v1 paths (their loading states); --fail answers them with 500.
@@ -14,6 +15,10 @@ const vehicle = (id, brand, model, variant, usable, consumption, maxKw, curve, e
   id, brand, model, variant, usable_kwh: usable, consumption_kwh_100km: consumption, dc_max_kw: maxKw,
   dc_curve: curve.map(([soc, kw]) => ({ soc, kw })), dc_curve_is_default: estimate,
 });
+
+/** A fixture network and a fixture charger in the API's shape. */
+const network = (slug, name, stations, dc_stations, max_dc_kw) => ({ slug, name, stations, dc_stations, max_dc_kw, website: null });
+const powerful = (id, name, brand, max_dc_kw, city) => ({ id, name, brand, max_dc_kw, address: { city } });
 
 const FIXTURE = {
   // The reference board's points and counts (design/reference-desktop-full.png), read off the image.
@@ -47,7 +52,35 @@ const FIXTURE = {
     vehicle('fx-renault-megane-e-tech', 'Renault', 'Megane E-Tech', 'EV60 130hp', 60, 15.79, 129, [[0, 129], [50, 129], [100, 20]], false),
     vehicle('005874fa-8049-4ee7-925c-d46134d024d4', 'Dacia', 'Spring Electric 45', null, 25, 14.56, 34, [[0, 34], [30, 34], [50, 31], [80, 25], [100, 12]], false),
   ],
-  '/stations/summary': { total: 4591 },
+  // The reference's summary: the total, the drivers' three figures and the strongest chargers.
+  '/stations/summary': {
+    total: 4591, dc_150kw_plus: 195, dc_50kw_plus: 883,
+    sockets: [{ socket: 'T2_COMBO', count: 2260 }],
+    most_powerful: [
+      powerful('fx-s1', 'nrg - Detox mobile Engaia Πλατύκαμπος', 'nrg incharge', 500, 'Λάρισα'),
+      powerful('fx-s2', 'nrg - AVIN Άγιος Κωνσταντίνος', 'nrg incharge', 500, 'Άγιος Κωνσταντίνος'),
+      powerful('fx-s3', 'Chargespot - Alesco EKO Λιτόχωρο DC', 'Chargespot', 480, 'Λιτόχωρο'),
+      powerful('fx-s4', 'nrg - Optima bank Marousi', 'nrg incharge', 480, 'Μαρούσι'),
+      powerful('fx-s5', 'Chargespot - Alesco EKO Κομοτηνή DC', 'Chargespot', 480, 'Κομοτηνή'),
+    ],
+  },
+  // The reference table's twelve networks and the 21 on its last line. The reference prints no
+  // update time, so the stamp's time is made up for the fixture.
+  '/networks': [
+    network('nrg', 'nrg incharge', 1082, 239, 500), network('deiblue', 'ΔΕΗ blue', 1073, 338, 360),
+    network('chargespot', 'Chargespot', 511, 54, 480), network('joltie', 'Joltie', 436, 90, 160),
+    network('eko', 'EKO Charge&Go', 329, 249, 360), network('blink', 'Blink', 312, 4, 50),
+    network('evloader', 'EV Loader', 236, 9, 240), network('lidl', 'Lidl', 93, 93, 50),
+    network('electrip', 'electrip', 90, 68, 400), network('evziiin', 'EVziiin', 66, 3, 75),
+    network('fortizo', 'Fortizo', 63, 7, 180), network('chargeplus', 'ChargePlus', 35, 0, null),
+    ...[
+      ['PlugQ', 26], ['AthensCharge', 20], ['eVplus', 19], ['Open Mobility', 13], ['EcoCharge Greece', 11],
+      ['TotalEnergies', 10], ['AcroVolt', 9], ['Tesla Supercharger', 8], ['HPΩN Pulse', 4], ['Zap Taxi Club', 4],
+      ['Procredit Bank', 3], ['CEV', 2], ['EVPoint', 2], ['Fysiko Aerio', 1], ['ChargePoint', 1], ['ΔΕΗ blue', 1],
+      ['Incharge', 1], ['ΟΑΣΘ', 1], ['Spark EV', 1], ['WATT AND VOLT', 1], ['SOLAR EV CHARGING STATION', 1],
+    ].map(([name, stations], i) => network(`fx-other-${i + 1}`, name, stations, 0, null)),
+  ],
+  '/meta': { myfah: { updated_at: '2026-12-16T12:32:00Z', stations: 4591 } },
   // The reference slip; station coordinates are read off the reference map, not surveyed.
   '/handover/plan': {
     origin: { id: 'ath-airport', lat: 37.9364, lon: 23.9445 },
@@ -119,7 +152,7 @@ const FIXTURE = {
   await p.waitForTimeout(400);
   await p.screenshot({ path: `${out}-full.png`, fullPage: true });
   await p.screenshot({ path: `${out}-fold.png` });
-  // The charging slip, the board and the fleet list on their own, for side-by-side comparison with the reference crops.
+  // The charging slip, the board, the fleet list, the networks and the drivers on their own, for side-by-side comparison with the reference crops.
   // Clipped from the page at the top, so the sticky header does not land on top of it. A crop can start
   // under another element: the board's starts under the section photo, which the full page shows.
   const crop = async (file, selector, under) => {
@@ -134,6 +167,8 @@ const FIXTURE = {
   await crop('slip', '#plan');
   await crop('points', '#points', '#points > figure');
   await crop('fleet', '#fleet');
+  await crop('networks', '#networks');
+  await crop('drivers', '#drivers');
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   console.log(JSON.stringify({ width, path, fixture, hold, fail, map, height: h, overflow, logs }, null, 1));
   await b.close();
