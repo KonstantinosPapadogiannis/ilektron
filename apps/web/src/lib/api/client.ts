@@ -26,7 +26,7 @@ export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> 
   return (await res.json()) as T;
 }
 
-/** POSTs `body` as JSON. For computations such as /handover/plan, which change nothing on the server. */
+/** POSTs `body` as JSON: computations such as /handover/plan, and writes such as /enquiries (which may answer 204). */
 export async function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   const timeout = AbortSignal.timeout(TIMEOUT_MS);
   const res = await fetch(`${API_BASE}${path}`, {
@@ -36,6 +36,7 @@ export async function apiPost<T>(path: string, body: unknown, signal?: AbortSign
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   });
   if (!res.ok) throw new ApiError(res.status, await problemCode(res));
+  if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
 }
 

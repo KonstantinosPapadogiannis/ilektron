@@ -196,7 +196,11 @@
     "errEmail": "That email doesn’t look right. Check it.",
     "sentTitle": "Got it",
     "sentText": "We’ll reply to {{email}}.",
-    "sendErr": "Not sent. The server didn’t answer, try again shortly."
+    "sendErr": "Not sent. The server didn’t answer, try again shortly.",
+    "consent": "I agree to you keeping these details to reply to me, as the <note>privacy note</note> explains.",
+    "errConsent": "We need your consent to send the message.",
+    "errRate": "Too many messages in a short time. Try again in a few minutes.",
+    "honeypot": "Leave this field empty"
   },
   "footer": {
     "navLabel": "Footer",

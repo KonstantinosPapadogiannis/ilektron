@@ -126,3 +126,20 @@ export interface HandoverPlan {
   /** Ranked, best first. */
   options: PlanOption[];
 }
+
+export type FleetSize = "1-10" | "11-50" | "51-200" | "200+";
+
+/** The contact form's POST /enquiries body. */
+export interface EnquiryRequest {
+  name: string;
+  company: string | null;
+  email: string;
+  phone: string | null;
+  fleet_size: FleetSize | null;
+  message: string | null;
+  locale: "el" | "en";
+  /** The version of the privacy note the sender agreed to; the API stores it in `consents`. */
+  consent_version: string;
+  /** Honeypot: people leave it empty; the API drops the enquiry silently when it is not. */
+  website: string;
+}

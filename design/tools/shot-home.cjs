@@ -3,7 +3,7 @@
 // overflow and any console errors. Also crops the charging slip (#plan) to <out-prefix>-slip.png, the
 // handover points board (#points, under its photo) to <out-prefix>-points.png, the fleet section
 // (#fleet) to <out-prefix>-fleet.png, and the networks (#networks) and drivers (#drivers) sections to
-// <out-prefix>-networks.png and <out-prefix>-drivers.png. Without --fixture the page talks to the real API.
+// <out-prefix>-networks.png and <out-prefix>-drivers.png, and the contact form (#contact) to <out-prefix>-contact.png. Without --fixture the page talks to the real API.
 // --fixture answers /api/v1 with the values the approved reference shows (design/reference-*.png),
 // for layout comparison only: they are not live data and the shots must be labelled as fixtures.
 // --hold never answers the given /api/v1 paths (their loading states); --fail answers them with 500.
@@ -169,6 +169,7 @@ const FIXTURE = {
   await crop('fleet', '#fleet');
   await crop('networks', '#networks');
   await crop('drivers', '#drivers');
+  await crop('contact', '#contact');
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   console.log(JSON.stringify({ width, path, fixture, hold, fail, map, height: h, overflow, logs }, null, 1));
   await b.close();

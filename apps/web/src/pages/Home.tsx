@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 
+import { Contact } from "@/components/Contact/Contact";
 import { Drivers } from "@/components/Drivers/Drivers";
 import { Fleet } from "@/components/Fleet/Fleet";
 import { Hero } from "@/components/Hero/Hero";
@@ -11,7 +12,6 @@ import { useFleetVehicles, useHandoverPlan, useHandoverPoints } from "@/lib/api/
 import { PLAN_RADIUS_KM, planRequest, WIDE_RADIUS_KM } from "@/lib/plan";
 import type { PlanQuery } from "@/lib/planner";
 
-// The contact form of the approved mockup follows in T8.
 export function Home() {
   const planner = useRef<PlannerHandle>(null);
   const slip = useRef<HTMLElement>(null);
@@ -77,6 +77,7 @@ export function Home() {
       <Fleet onPlan={(vehicle) => planner.current?.plan({ vehicle })} />
       <Networks />
       <Drivers />
+      <Contact />
     </>
   );
 }

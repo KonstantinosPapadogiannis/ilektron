@@ -1,0 +1,53 @@
+/* The enquiry form beside the taxi photo, ported from the mockup's .contact rules. */
+.contact { border-top: 1px solid var(--line); padding-block: clamp(80px, 10vw, 136px); }
+.inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.photo { position: sticky; top: 100px; }
+.photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 60%; }
+.body h2 { font: italic 900 clamp(2.6rem, 4.6vw, 4.2rem)/0.95 var(--display); }
+.body > p { margin-top: 18px; font-size: 17px; line-height: 1.65; max-width: 50ch; }
+
+.form { margin-top: 36px; display: grid; gap: 22px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.fleetsize { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.fleetsize legend { margin-bottom: 8px; padding: 0; font-size: 13.5px; font-weight: 500; color: var(--kerb); }
+.fleetsize label { position: relative; cursor: pointer; }
+.fleetsize input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.fleetsize span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--field); border-radius: 6px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.fleetsize label:hover span { border-color: var(--ink); }
+.fleetsize input:checked + span { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.fleetsize input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Not in the mockup: the honeypot, kept in the layout for bots but off screen for people. */
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Not in the mockup: the consent checkbox, decided 17/12 (unchecked, required, above the button). */
+.consent { display: grid; gap: 6px; }
+.consent label { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.5; max-width: 60ch; cursor: pointer; }
+.consent input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
+.consent input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.consent input[aria-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
+.consent a { text-decoration: underline; text-underline-offset: 3px; }
+
+.send { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.send :global(.btn) { min-width: 160px; min-height: 52px; }
+.send :global(.btn)[aria-disabled="true"] { opacity: 0.55; cursor: progress; }
+.status { font-size: 15px; font-weight: 500; }
+.status:empty { display: none; }
+.statusError { color: var(--error); }
+
+.sent { margin-top: 36px; padding: 28px; background: var(--signal); border-radius: 12px; }
+.sent:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sent h3 { font: italic 900 34px/1 var(--display); }
+.sent p { margin-top: 10px; font-size: 17px; }
+
+@media (max-width: 860px) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .photo { position: static; }
+  .photo img { aspect-ratio: 16 / 10; }
+  .grid2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .fleetsize { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .fleetsize span { display: flex; justify-content: center; padding: 0 6px; }
+}

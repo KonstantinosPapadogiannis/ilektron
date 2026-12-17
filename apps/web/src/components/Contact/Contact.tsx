@@ -1,0 +1,194 @@
+import { useRef, useState, type FormEvent } from "react";
+import { Trans, useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+
+import { useLocale } from "@/i18n/useLocale";
+import { ApiError } from "@/lib/api/client";
+import { useSendEnquiry } from "@/lib/api/queries";
+import type { EnquiryRequest, FleetSize } from "@/lib/api/types";
+import { PRIVACY_NOTE_VERSION, privacyPath } from "@/lib/privacy";
+import forms from "@/styles/forms.module.css";
+
+import styles from "./Contact.module.css";
+
+const FLEET_SIZES: FleetSize[] = ["1-10", "11-50", "51-200", "200+"];
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+type Field = "name" | "email" | "consent";
+type Errors = Partial<Record<Field, string>>;
+/** Error keys under `contact.`, by field. */
+type ErrorKey = "errName" | "errEmailEmpty" | "errEmail" | "errConsent";
+
+const text = (data: FormData, key: string) => String(data.get(key) ?? "").trim();
+
+/** Checks the required fields in the order they appear, so the first error is the first field to fix. */
+function validate(data: FormData): Partial<Record<Field, ErrorKey>> {
+  const errors: Partial<Record<Field, ErrorKey>> = {};
+  if (text(data, "name").length < 2) errors.name = "errName";
+  const email = text(data, "email");
+  if (!email) errors.email = "errEmailEmpty";
+  else if (!EMAIL.test(email)) errors.email = "errEmail";
+  if (!data.get("consent")) errors.consent = "errConsent";
+  return errors;
+}
+
+/** The mockup's enquiry form, with a consent checkbox and a honeypot; writes to POST /enquiries. */
+export function Contact() {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const send = useSendEnquiry();
+  const [errors, setErrors] = useState<Partial<Record<Field, ErrorKey>>>({});
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const sent = useRef<HTMLDivElement>(null);
+
+  const messages: Errors = Object.fromEntries(Object.entries(errors).map(([f, k]) => [f, t(`contact.${k}`)]));
+
+  /** The props that tie a field to its error message. */
+  const invalid = (field: Field) =>
+    errors[field] ? { "aria-invalid": true as const, "aria-describedby": `contact-${field}-err` } : {};
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (send.isPending) return;
+    const data = new FormData(event.currentTarget);
+    const found = validate(data);
+    setErrors(found);
+    const first = (["name", "email", "consent"] as const).find((f) => found[f]);
+    if (first) {
+      form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    const body: EnquiryRequest = {
+      name: text(data, "name"),
+      company: text(data, "company") || null,
+      email: text(data, "email"),
+      phone: text(data, "phone") || null,
+      fleet_size: (data.get("fleet_size") as FleetSize | null) ?? null,
+      message: text(data, "message") || null,
+      locale,
+      consent_version: PRIVACY_NOTE_VERSION,
+      website: String(data.get("website") ?? ""),
+    };
+    send.mutate(body, {
+      onSuccess: () => {
+        setSentTo(body.email);
+        // The form is gone; focus moves to the note that replaced it.
+        requestAnimationFrame(() => sent.current?.focus());
+      },
+      onError: (error) => {
+        // The API rejected the address the browser accepted: say so on the field, as the mockup does.
+        if (error instanceof ApiError && error.status === 422 && error.code === "invalid_email") {
+          setErrors({ email: "errEmail" });
+          form.current?.querySelector<HTMLElement>('[name="email"]')?.focus();
+        }
+      },
+    });
+  }
+
+  const fieldError =
+    send.error instanceof ApiError && send.error.status === 422 && send.error.code === "invalid_email";
+  const status = send.isPending
+    ? t("contact.sending")
+    : send.isError && !fieldError
+      ? t(send.error instanceof ApiError && send.error.status === 429 ? "contact.errRate" : "contact.sendErr")
+      : "";
+
+  return (
+    <section className={styles.contact} id="contact" aria-labelledby="contact-title">
+      <div className={`wrap ${styles.inner}`}>
+        <figure className={styles.photo}>
+          <img
+            src="/img/athens-taxi.jpg"
+            width={1200}
+            height={1799}
+            loading="lazy"
+            decoding="async"
+            alt={t("contact.photoAlt")}
+          />
+        </figure>
+        <div className={styles.body}>
+          <h2 id="contact-title">{t("contact.title")}</h2>
+          <p>{t("contact.text")}</p>
+          {sentTo ? (
+            <div ref={sent} className={styles.sent} role="status" tabIndex={-1}>
+              <h3>{t("contact.sentTitle")}</h3>
+              <p>{t("contact.sentText", { email: sentTo })}</p>
+            </div>
+          ) : (
+            <form ref={form} className={styles.form} noValidate onSubmit={onSubmit} aria-busy={send.isPending}>
+              <div className={styles.grid2}>
+                <div className={forms.field}>
+                  <label htmlFor="contact-name">{t("contact.name")}</label>
+                  <input id="contact-name" name="name" autoComplete="name" required minLength={2} maxLength={120} {...invalid("name")} />
+                  {messages.name && <p className={forms.error} id="contact-name-err">{messages.name}</p>}
+                </div>
+                <div className={forms.field}>
+                  <label htmlFor="contact-company">{t("contact.company")}</label>
+                  <input id="contact-company" name="company" autoComplete="organization" maxLength={160} />
+                </div>
+                <div className={forms.field}>
+                  <label htmlFor="contact-email">{t("contact.email")}</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required {...invalid("email")} />
+                  {messages.email && <p className={forms.error} id="contact-email-err">{messages.email}</p>}
+                </div>
+                <div className={forms.field}>
+                  <label htmlFor="contact-phone">
+                    {t("contact.phone")} <span className={forms.opt}>{t("contact.optional")}</span>
+                  </label>
+                  <input id="contact-phone" name="phone" type="tel" autoComplete="tel" maxLength={40} />
+                </div>
+              </div>
+              <fieldset className={styles.fleetsize}>
+                <legend>{t("contact.fleet")}</legend>
+                {FLEET_SIZES.map((size) => (
+                  <label key={size}>
+                    <input type="radio" name="fleet_size" value={size} />
+                    <span>{size.replace("-", "–")}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <div className={forms.field}>
+                <label htmlFor="contact-message">
+                  {t("contact.message")} <span className={forms.opt}>{t("contact.optional")}</span>
+                </label>
+                <textarea id="contact-message" name="message" rows={4} maxLength={2000} />
+              </div>
+              {/* Honeypot: off screen and out of the tab order; people never fill it, form bots often do. */}
+              <div className={styles.trap} aria-hidden="true">
+                <label htmlFor="contact-website">{t("contact.honeypot")}</label>
+                <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+              <div className={styles.consent}>
+                <label>
+                  <input type="checkbox" name="consent" required {...invalid("consent")} />
+                  <span>
+                    <Trans
+                      i18nKey="contact.consent"
+                      components={{ note: <Link to={privacyPath(locale)} /> }}
+                    />
+                  </span>
+                </label>
+                {messages.consent && <p className={forms.error} id="contact-consent-err">{messages.consent}</p>}
+              </div>
+              <div className={styles.send}>
+                {/* aria-disabled, not disabled: a disabled button drops the focus to <body> mid-send. */}
+                <button className="btn btn--ink" type="submit" aria-disabled={send.isPending}>
+                  {send.isPending ? t("contact.sending") : t("contact.send")}
+                </button>
+                {/* While sending, the button says so on screen; the status says it only to screen readers. */}
+                <p
+                  className={send.isPending ? "sr-only" : `${styles.status} ${send.isError ? styles.statusError : ""}`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {status}
+                </p>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
