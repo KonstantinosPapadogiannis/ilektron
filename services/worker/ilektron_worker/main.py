@@ -1,7 +1,11 @@
 """Worker entry point.
 
 Runs the scheduler and exposes ``/metrics`` on the metrics port (8713, loopback
-only). Jobs are registered by ``register_jobs``; Φ1 adds the MYFAH collector there.
+only). Jobs are registered by ``register_jobs``: the heartbeat, and the MYFAH sync jobs
+of Φ1-T3 — dynamic every 5 minutes (N2), static on startup and then hourly (ADR 0006).
+Each job has ``max_instances=1``, so a slow run is skipped rather than overlapped (the
+swap's own advisory lock would also serialize them, but skipping avoids a backlog of
+waiting GETs); ``coalesce=True`` collapses any missed firings into one.
 """
 
 from __future__ import annotations
@@ -11,11 +15,17 @@ import logging
 import signal
 import time
 
+import httpx
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from prometheus_client import Gauge, start_http_server
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import get_settings
+from ilektron_db.session import make_engine
+from ilektron_worker.collector.sync import sync_feed
+from ilektron_worker.exclusions import load_test_location_ids
+from ilektron_worker.ocpi.parse import FeedKind
 
 log = logging.getLogger("ilektron_worker")
 
@@ -26,8 +36,51 @@ def _heartbeat() -> None:
     HEARTBEAT.set(time.time())
 
 
-def register_jobs(scheduler: AsyncIOScheduler) -> None:
+async def _run_sync(
+    engine: AsyncEngine,
+    client: httpx.AsyncClient,
+    feed: FeedKind,
+    test_location_ids: frozenset[str],
+) -> None:
+    result = await sync_feed(engine, client, feed, test_location_ids=test_location_ids)
+    log.info(
+        "sync run",
+        extra={"feed": feed, "outcome": result.outcome, "run_id": result.run_id},
+    )
+
+
+def register_jobs(
+    scheduler: AsyncIOScheduler,
+    *,
+    engine: AsyncEngine | None = None,
+    client: httpx.AsyncClient | None = None,
+    test_location_ids: frozenset[str] = frozenset(),
+) -> None:
     scheduler.add_job(_heartbeat, "interval", seconds=30, id="heartbeat")
+    if engine is None or client is None:
+        # Collector jobs need a live engine/client; tests that only check the
+        # heartbeat (test_scheduler.py) call register_jobs() without them.
+        return
+    # Both intervals fire for the first time one period out; main() does the startup
+    # fetch of each feed itself, once, before the scheduler starts (see there).
+    scheduler.add_job(
+        _run_sync,
+        "interval",
+        seconds=300,
+        id="sync-dynamic",
+        args=(engine, client, "dynamic", test_location_ids),
+        max_instances=1,
+        coalesce=True,
+    )
+    scheduler.add_job(
+        _run_sync,
+        "interval",
+        hours=1,
+        id="sync-static",
+        args=(engine, client, "static", test_location_ids),
+        max_instances=1,
+        coalesce=True,
+    )
 
 
 async def main() -> None:
@@ -35,9 +88,18 @@ async def main() -> None:
     configure_logging(settings.log_level, settings.secret_values())
     start_http_server(settings.worker_metrics_port, addr=settings.worker_metrics_host)
 
+    engine = make_engine(settings)
+    client = httpx.AsyncClient()
+    test_location_ids = load_test_location_ids(settings.config_dir / "exclusions.yaml")
+
     scheduler = AsyncIOScheduler(timezone="UTC")
-    register_jobs(scheduler)
+    register_jobs(scheduler, engine=engine, client=client, test_location_ids=test_location_ids)
     _heartbeat()
+    # Both feeds once before the scheduler starts (ADR 0006: static on startup; dynamic
+    # gets the same courtesy so there is live data immediately rather than after 5 min).
+    # The interval jobs then fire for the first time one full period after this.
+    await _run_sync(engine, client, "static", test_location_ids)
+    await _run_sync(engine, client, "dynamic", test_location_ids)
     scheduler.start()
     log.info("worker started", extra={"jobs": [j.id for j in scheduler.get_jobs()]})
 
@@ -47,6 +109,8 @@ async def main() -> None:
         loop.add_signal_handler(sig, stop.set)
     await stop.wait()
     scheduler.shutdown(wait=True)
+    await client.aclose()
+    await engine.dispose()
     log.info("worker stopped")
 
 

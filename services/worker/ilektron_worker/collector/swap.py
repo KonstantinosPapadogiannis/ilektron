@@ -34,7 +34,7 @@ from ilektron_db.session import driver_connection
 from ilektron_worker.ocpi.models import DynamicLocation, StaticLocation, Tariff
 from ilektron_worker.ocpi.parse import FeedKind, ParsedFeed
 
-Outcome = Literal["ok", "rejected", "failed"]
+Outcome = Literal["ok", "not_modified", "rejected", "failed"]
 
 # Reject a file whose valid locations drop by more than this share of the active ones.
 MAX_LOCATION_DROP = Decimal("0.10")
@@ -131,6 +131,27 @@ async def record_failed_run(
             fetch=fetch or FetchInfo(),
             counts={},
             error=_error_text(error),
+        )
+
+
+async def record_not_modified_run(
+    engine: AsyncEngine,
+    kind: FeedKind,
+    *,
+    started_at: datetime,
+    fetch: FetchInfo,
+    started: float | None = None,
+) -> int:
+    """A ``304``: the file has not changed, so nothing but this row is written."""
+    async with driver_connection(engine) as conn, conn.transaction():
+        return await _record_run(
+            conn,
+            kind,
+            "not_modified",
+            started_at=started_at,
+            started=started if started is not None else time.perf_counter(),
+            fetch=fetch,
+            counts={},
         )
 
 

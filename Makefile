@@ -6,7 +6,7 @@ COMPOSE := docker compose -f infra/compose.yaml
 UV := uv
 WEB := pnpm --dir apps/web
 
-.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing tiles
+.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing tiles sync-once
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -35,6 +35,9 @@ ps: ## Stack status
 
 migrate: ## Apply Alembic migrations
 	$(COMPOSE) exec -T api alembic -c /app/packages/py-db/alembic.ini upgrade head
+
+sync-once: ## One conditional-GET pass of both MYFAH feeds against the running stack
+	$(UV) run python -m ilektron_worker.collector.sync_once
 
 dev: up migrate ## Stack + migrations + Vite on :5273
 	$(WEB) dev

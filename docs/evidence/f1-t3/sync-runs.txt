@@ -1,0 +1,9 @@
+ id |  feed   |   outcome    | http_status |        etag         | duration_ms | error
+----+---------+--------------+-------------+---------------------+-------------+-------
+  7 | static  | ok           |         200 | "c03d75a3cf8ddd1:0" |         532 |
+  8 | dynamic | ok           |         200 | "f37512df288edd1:0" |         404 |
+  9 | static  | not_modified |         304 | "c03d75a3cf8ddd1:0" |         279 |
+ 10 | dynamic | not_modified |         304 | "f37512df288edd1:0" |          56 |
+ 11 | static  | not_modified |         304 | "c03d75a3cf8ddd1:0" |         461 |
+ 12 | dynamic | not_modified |         304 | "f37512df288edd1:0" |         182 |
+(6 rows)
