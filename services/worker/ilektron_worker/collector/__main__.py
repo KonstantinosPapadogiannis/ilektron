@@ -16,6 +16,7 @@ from pathlib import Path
 
 from ilektron_common.settings import get_settings
 from ilektron_db.session import make_engine
+from ilektron_worker.brands import load_brand_rules
 from ilektron_worker.collector.swap import (
     FetchInfo,
     SwapResult,
@@ -31,6 +32,7 @@ async def main(paths: list[str]) -> int:
     settings = get_settings()
     engine = make_engine(settings)
     test_ids = load_test_location_ids(settings.config_dir / "exclusions.yaml")
+    brand_rules = load_brand_rules(settings.config_dir / "brands.yaml")
     failed = False
     try:
         for name in paths:
@@ -49,6 +51,7 @@ async def main(paths: list[str]) -> int:
                         engine,
                         parse_static(data),
                         test_location_ids=test_ids,
+                        brand_rules=brand_rules,
                         started_at=started_at,
                         fetch=fetch,
                     )

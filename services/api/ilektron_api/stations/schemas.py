@@ -45,3 +45,25 @@ class StationOut(BaseModel):
 class StationPage(BaseModel):
     items: list[StationOut]
     next_cursor: str | None
+
+
+class GeoProperties(BaseModel):
+    id: str
+    name: str | None
+    brand: str | None
+
+
+class GeoPoint(BaseModel):
+    type: str = "Point"
+    coordinates: tuple[Decimal, Decimal]
+
+
+class GeoFeature(BaseModel):
+    type: str = "Feature"
+    geometry: GeoPoint
+    properties: GeoProperties
+
+
+class GeoFeatureCollection(BaseModel):
+    type: str = "FeatureCollection"
+    features: list[GeoFeature]

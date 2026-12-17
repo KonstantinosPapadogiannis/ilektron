@@ -19,6 +19,7 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_db.session import driver_connection
+from ilektron_worker.brands import BrandRule, load_brand_rules
 from ilektron_worker.collector.swap import (
     SwapResult,
     record_failed_run,
@@ -32,6 +33,7 @@ pytestmark = pytest.mark.integration
 
 FIXTURES = Path(__file__).parent / "fixtures" / "myfah"
 FULL = Path(__file__).resolve().parents[3] / "data" / "myfah"
+REPO_BRANDS = Path(__file__).resolve().parents[3] / "config" / "brands.yaml"
 RAW_STATIC: dict[str, Any] = json.loads((FIXTURES / "static.json").read_text("utf-8-sig"))
 RAW_DYNAMIC: dict[str, Any] = json.loads((FIXTURES / "dynamic.json").read_text("utf-8-sig"))
 
@@ -214,6 +216,89 @@ async def test_test_locations_are_flagged_and_follow_the_list(engine: AsyncEngin
     # Taken off the list: the flag follows on the next run.
     _assert_ok(await _static(engine, doc, test_location_ids=()))
     assert await _val(engine, "SELECT count(*) FROM locations WHERE is_test") == 0
+
+
+# --- brand resolution (Φ1-T6, ADR 0012, decision N6) ---------------------------------
+
+
+async def test_brand_resolution_is_a_noop_without_rules(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    assert await _val(engine, "SELECT count(*) FROM brands") == 0
+    assert await _val(engine, "SELECT count(*) FROM locations WHERE brand_id IS NOT NULL") == 0
+
+
+async def test_brand_resolution_against_the_repo_rules(engine: AsyncEngine) -> None:
+    rules = load_brand_rules(REPO_BRANDS)
+    counts = _assert_ok(await _static(engine, _doc(RAW_STATIC), brand_rules=rules))
+    assert counts["brands_new"] > 0
+
+    brands = await _fetch(
+        engine,
+        "SELECT l.id, b.slug, b.display_name FROM locations l"
+        " LEFT JOIN brands b ON b.id = l.brand_id ORDER BY l.id",
+    )
+    by_id = {r["id"]: (r["slug"], r["display_name"]) for r in brands}
+
+    # DEI Blue (party_id PPC): every PPC location resolves to the same brand.
+    assert by_id["GR-PPC-Scs32622-L"] == ("dei-blue", "DEI Blue")
+    assert by_id["GR-PPC-Scs43238-L"] == ("dei-blue", "DEI Blue")
+
+    # ERMIS A.E.M.E.E. with suboperator "nrg" resolves to the nrg brand, not "ermis".
+    assert by_id["GR-NRG-S5"] == ("nrg", "nrg")
+    assert by_id["GR-NRG-S27"] == ("nrg", "nrg")
+
+    # Other single-operator brands from the fixture.
+    assert by_id["GR-HEC-SR140"] == ("eko-charge-and-go", "EKO Charge&Go")
+    assert by_id["GR-EVZ-Sveefil-62200316"] == ("evziiin", "EVZIIIN")
+    assert by_id["GR-EVR-S6"] == ("plugq-roaming", "PlugQ Roaming")
+    assert by_id["GR-EMU-S3267215084545057262019699-L"] == ("ev-loader", "EV Loader")
+    assert by_id["GR-ZAP-S1"] == ("zap-taxi-club", "ZAP Taxi Club")
+
+    # FRZ has no operator name in the feed (unnamed rule): documented, never a real
+    # brands row, so brand_id stays NULL rather than inventing a name (ADR 0012).
+    assert by_id["GR-FRZ-S157889"] == (None, None)
+    assert await _val(engine, "SELECT slug FROM brands WHERE slug LIKE 'unnamed%'") is None
+
+
+async def test_brand_resolution_follows_up_when_the_file_changes(engine: AsyncEngine) -> None:
+    empty_rules: tuple[BrandRule, ...] = ()
+    _assert_ok(await _static(engine, _doc(RAW_STATIC), brand_rules=empty_rules))
+    assert (
+        await _val(engine, "SELECT brand_id FROM locations WHERE id = 'GR-PPC-Scs32622-L'") is None
+    )
+
+    rules = load_brand_rules(REPO_BRANDS)
+    _assert_ok(await _static(engine, _doc(RAW_STATIC), brand_rules=rules))
+    slug = await _val(
+        engine,
+        "SELECT b.slug FROM locations l JOIN brands b ON b.id = l.brand_id"
+        " WHERE l.id = 'GR-PPC-Scs32622-L'",
+    )
+    assert slug == "dei-blue"
+
+
+async def test_an_individual_operator_name_is_still_a_real_brand_row(
+    engine: AsyncEngine,
+) -> None:
+    """Decision N6 hides the person's name behind a fixed display string, but that is
+    still a genuine brands row (unlike the "unnamed" rules) -- the API shows the
+    display_name it finds via brand_id, same as any other brand."""
+    doc = _doc(RAW_STATIC)
+    fake = copy.deepcopy(_location(doc, PLAIN))
+    fake.update(id="GR-WOR-Sindividual", party_id="WOR")
+    fake["operator"] = {"name": "Νίκος Καλλίγερος"}
+    doc["Locations"].append(fake)
+
+    rules = load_brand_rules(REPO_BRANDS)
+    _assert_ok(await _static(engine, doc, brand_rules=rules))
+    row = await _fetch(
+        engine,
+        "SELECT b.slug, b.display_name FROM locations l JOIN brands b ON b.id = l.brand_id"
+        " WHERE l.id = 'GR-WOR-Sindividual'",
+    )
+    assert row == [
+        {"slug": "individual-kalligeros", "display_name": "Ανεξάρτητος φορέας λειτουργίας"}
+    ]
 
 
 async def test_swap_is_idempotent(engine: AsyncEngine) -> None:

@@ -1,0 +1,372 @@
+# Operator/suboperator -> brand the driver sees (plan §1.1, ADR 0012, decision N6).
+#
+# Matched by (party_id, name_raw, suboperator_name): name_raw must equal the feed's
+# operator.name exactly (it is the raw OCPI value, spelling and all); suboperator_name
+# is matched only when the rule gives one, otherwise any suboperator under that
+# party_id/name_raw matches. The first matching rule wins. A location with no match
+# keeps brand_id = NULL (ADR 0012: never invent a name from operator/owner_name).
+#
+# individual: true means the operator name looks like a natural person's name (OCPI
+# "owner" is separate and never shown either way); the driver sees "Ανεξάρτητος φορέας
+# λειτουργίας" instead of the name (decision N6). Checked by hand against the party_id
+# list from the live feed (plan §1.1); add a line with the evidence when a new one shows
+# up, never delete one because it dropped out of the current feed.
+brands:
+  - slug: dei-blue
+    display_name: DEI Blue
+    match:
+      - party_id: PPC
+        name_raw: DEI Blue
+    source: Operator name as published in the MYFAH static feed (seen 16/12/2026, 1064 locations).
+
+  - slug: nrg
+    display_name: nrg
+    match:
+      - party_id: NRG
+        name_raw: ERMIS A.E.M.E.E.
+        suboperator_name: nrg
+    source: >
+      ERMIS A.E.M.E.E. is the OCPI party; nrg is its suboperator on 895 of 1039
+      locations (plan §1.1). Verified against nrg.gr branding, 17/12/2026.
+
+  - slug: incharge
+    display_name: InCharge
+    match:
+      - party_id: NRG
+        name_raw: ERMIS A.E.M.E.E.
+        suboperator_name: incharge
+    source: ERMIS A.E.M.E.E. suboperator "incharge" on 48 locations (plan §1.1).
+
+  - slug: ermis
+    display_name: ERMIS
+    match:
+      - party_id: NRG
+        name_raw: ERMIS A.E.M.E.E.
+    source: >
+      ERMIS A.E.M.E.E. locations with no suboperator (96 of 1039, plan §1.1) show the
+      operator's own name; no further brand is declared in the feed.
+
+  - slug: protergia
+    display_name: Protergia
+    match:
+      - party_id: WAV
+        name_raw: Protergia
+      - party_id: WAV
+        name_raw: Protergia Roaming
+      - party_id: WAV
+        name_raw: Chargespot
+    source: >
+      Protergia, "Protergia Roaming" and "Chargespot" all carry party_id WAV in the
+      live feed (17/12/2026); Chargespot is Protergia's former public brand name
+      (protergia.gr). Merged per plan §1.1.
+
+  - slug: watt-and-volt
+    display_name: Watt+Volt
+    match:
+      - party_id: WAV
+        name_raw: Watt&Volt Roaming
+    source: Separate name_raw under the same party_id WAV, seen on 5 locations (17/12/2026).
+
+  - slug: joltie
+    display_name: Joltie
+    match:
+      - party_id: JLT
+        name_raw: Joltie
+      - party_id: JLT
+        name_raw: Joltie Greece
+    source: >
+      "Joltie" and "Joltie Greece" both carry party_id JLT (426 + 2 locations,
+      17/12/2026) and are the same network under joltie.gr. Merged per plan §1.1.
+
+  - slug: dalast
+    display_name: DALAST
+    match:
+      - party_id: B41
+        name_raw: DALAST
+      - party_id: B41
+        name_raw: DALAST Α.Ε.
+    source: >
+      "DALAST" and "DALAST Α.Ε." both carry party_id B41 (4 + 2 locations,
+      17/12/2026); the second is the full company name with its legal form. Merged
+      per plan §1.1.
+
+  - slug: blink
+    display_name: BLINK
+    match:
+      - party_id: BLK
+        name_raw: BLINK
+    source: Operator name as published (307 locations, 17/12/2026).
+
+  - slug: ev-loader
+    display_name: EV Loader
+    match:
+      - party_id: EMU
+        name_raw: EV Loader
+    source: Operator name as published (241 locations, 17/12/2026).
+
+  - slug: eko-charge-and-go
+    display_name: EKO Charge&Go
+    match:
+      - party_id: HEC
+        name_raw: EKO Charge&Go
+    source: Operator name as published (227 locations, 17/12/2026).
+
+  - slug: elpefuture
+    display_name: ElpeFuture
+    match:
+      - party_id: HEC
+        name_raw: ElpeFuture
+    source: >
+      Same party_id HEC as EKO Charge&Go but a distinct name_raw (85 locations,
+      17/12/2026); kept separate, not merged, since the feed itself declares two
+      different operator names for this party.
+
+  - slug: electrip
+    display_name: Electrip
+    match:
+      - party_id: ELE
+        name_raw: Electrip Hellas
+    source: Operator name as published (88 locations, 17/12/2026).
+
+  - slug: evziiin
+    display_name: EVZIIIN
+    match:
+      - party_id: EVZ
+        name_raw: EVZIIIN
+    source: Operator name as published (69 locations, 17/12/2026).
+
+  - slug: fortisis
+    display_name: Fortisis
+    match:
+      - party_id: FRZ
+        name_raw: Fortisis
+    source: Operator name as published (60 locations, 17/12/2026).
+
+  - slug: chargeplus
+    display_name: ChargePlus
+    match:
+      - party_id: 7X3
+        name_raw: ChargePlus
+    source: Operator name as published (33 locations, 17/12/2026).
+
+  - slug: plugq-roaming
+    display_name: PlugQ Roaming
+    match:
+      - party_id: EVR
+        name_raw: PlugQ Roaming
+    source: Operator name as published (28 locations, 17/12/2026).
+
+  - slug: open-mobility
+    display_name: Open Mobility
+    match:
+      - party_id: OPM
+        name_raw: Open Mobility
+    source: Operator name as published (26 locations, 17/12/2026).
+
+  - slug: daem
+    display_name: DAEM
+    match:
+      - party_id: 2E4
+        name_raw: DAEM SA
+    source: Operator name as published (19 locations, 17/12/2026); legal form "SA" dropped for display.
+
+  - slug: total-energies
+    display_name: TotalEnergies
+    match:
+      - party_id: TOT
+        name_raw: TOTAL ENERGIES GREECE
+    source: Operator name as published (10 locations, 17/12/2026); display form matches totalenergies.gr branding.
+
+  - slug: ecocharge
+    display_name: EcoCharge
+    match:
+      - party_id: FI9
+        name_raw: EcoCharge
+    source: Operator name as published (7 locations, 17/12/2026).
+
+  - slug: acrovolt
+    display_name: AcroVolt
+    match:
+      - party_id: BLL
+        name_raw: AcroVolt
+    source: Operator name as published (7 locations, 17/12/2026).
+
+  - slug: joule
+    display_name: Joule
+    match:
+      - party_id: JLE
+        name_raw: Joule S.A.
+    source: Operator name as published (4 locations, 17/12/2026).
+
+  - slug: oto-parking
+    display_name: OTO Parking
+    match:
+      - party_id: BCN
+        name_raw: OTO Parking S.A.
+    source: Operator name as published (4 locations, 17/12/2026).
+
+  - slug: zap-taxi-club
+    display_name: ZAP Taxi Club
+    match:
+      - party_id: ZAP
+        name_raw: ZAP Taxi Club
+    source: >
+      Operator name as published (4 locations, 17/12/2026). Flagged separately in
+      data_quality_issues for its 24% VAT rate on ENERGY components (plan §1.1); the
+      brand mapping itself is unaffected.
+
+  - slug: heron
+    display_name: HERON
+    match:
+      - party_id: HRN
+        name_raw: HERON
+    source: Operator name as published (2 locations, 17/12/2026).
+
+  - slug: smile-energy
+    display_name: Smile Energy
+    match:
+      - party_id: TC0
+        name_raw: Smile Energy
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: fysiko-aerio-ellados
+    display_name: Φυσικό Αέριο Ελλάδος
+    match:
+      - party_id: FYS
+        name_raw: FYSIKO AERIO ELLADOS
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: hyperinso
+    display_name: Hyperinso
+    match:
+      - party_id: DS6
+        name_raw: Hyperinso
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: platon-diagnosis
+    display_name: Platon Diagnosis
+    match:
+      - party_id: DNN
+        name_raw: PLATON DIAGNOSIS
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: engaia
+    display_name: ENGAIA
+    match:
+      - party_id: ZJ0
+        name_raw: ENGAIA S.A.
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: ev-plus
+    display_name: EV PLUS
+    match:
+      - party_id: 95T
+        name_raw: EV PLUS
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: spark-es
+    display_name: Spark-ES
+    match:
+      - party_id: KA1
+        name_raw: Spark-ES
+    source: Operator name as published (1 location, 17/12/2026).
+
+  # Hospitality venues publishing their own single charge point under the party's own
+  # name (owner_name in the feed matches name_raw): kept as their own brand, since each
+  # is a real, named business, not a network.
+  - slug: chrousso-village-hotel
+    display_name: Chrousso Village Hotel
+    match:
+      - party_id: 5W3
+        name_raw: Chrousso Village Hotel
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: aegean-melathron-hotel
+    display_name: Aegean Melathron Hotel
+    match:
+      - party_id: LUP
+        name_raw: Aegean Melathron Hotel
+    source: Operator name as published (2 locations, 17/12/2026).
+
+  - slug: olia-seaside-residence
+    display_name: Olia Seaside Residence
+    match:
+      - party_id: OZN
+        name_raw: Olia Seaside Residence
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: aigli-skala-maries-deluxe
+    display_name: Aigli Skala Maries Deluxe
+    match:
+      - party_id: Z0L
+        name_raw: AIGLI SKALA MARIES Deluxe
+    source: Operator name as published (1 location, 17/12/2026).
+
+  - slug: cev
+    display_name: CEV
+    match:
+      - party_id: Z0L
+        name_raw: CEV IKE
+    source: >
+      Same party_id Z0L as "AIGLI SKALA MARIES Deluxe" but a distinct name_raw
+      (1 location, 17/12/2026); kept separate, since the feed declares two different
+      operator names for this party and nothing ties them to the same business.
+
+  - slug: groupama
+    display_name: GROUPAMA Ασφαλιστική
+    match:
+      - party_id: FRZ
+        name_raw: GROUPAMA Asfalistiki
+    source: Operator name as published (1 location, 17/12/2026).
+
+  # Legal entities whose name_raw happens to read as a personal name in Latin
+  # transliteration but is in fact a registered company form (ΟΕ = ομόρρυθμη εταιρεία) --
+  # not covered by decision N6, which is about actual natural persons.
+  - slug: papadopoulos-konnos
+    display_name: Παπαδόπουλος Κώννος και Σια ΟΕ
+    match:
+      - party_id: TM0
+        name_raw: ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ
+    source: Operator name as published, a registered ΟΕ (1 location, 17/12/2026).
+
+  # Decision N6: operator name_raw is an individual's own name, no company suffix.
+  # The driver never sees the name; the API/frontend shows "Ανεξάρτητος φορέας
+  # λειτουργίας" for these instead of display_name.
+  - slug: individual-kalligeros
+    display_name: Ανεξάρτητος φορέας λειτουργίας
+    individual: true
+    match:
+      - party_id: WOR
+        name_raw: Νίκος Καλλίγερος
+    source: >
+      "Νίκος Καλλίγερος" is a personal first+last name with no company form attached
+      (1 location, 17/12/2026) -- decision N6 applies.
+
+  - slug: individual-thomas
+    display_name: Ανεξάρτητος φορέας λειτουργίας
+    individual: true
+    match:
+      - party_id: BW2
+        name_raw: Thomas
+    source: >
+      "Thomas" is a bare first name with no company form attached (1 location,
+      17/12/2026) -- decision N6 applies.
+
+  # Operators the feed names with an empty operator object: brand_id stays NULL
+  # (ADR 0012), nothing to merge. Listed here only so the "every party_id is accounted
+  # for" check has a documented reason for each, not a silent gap.
+  - slug: unnamed-ldl
+    display_name: null
+    unnamed: true
+    match:
+      - party_id: LDL
+        name_raw: null
+    source: operator.name is absent in the feed for party_id LDL (91 locations, 17/12/2026).
+
+  - slug: unnamed-frz
+    display_name: null
+    unnamed: true
+    match:
+      - party_id: FRZ
+        name_raw: null
+    source: operator.name is absent in the feed for party_id FRZ (4 locations, 17/12/2026).

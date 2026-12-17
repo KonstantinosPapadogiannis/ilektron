@@ -25,6 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import get_settings
 from ilektron_db.session import make_engine
+from ilektron_worker.brands import BrandRule, load_brand_rules
 from ilektron_worker.collector.retention import ensure_partitions
 from ilektron_worker.collector.sync import sync_feed
 from ilektron_worker.exclusions import load_test_location_ids
@@ -44,8 +45,11 @@ async def _run_sync(
     client: httpx.AsyncClient,
     feed: FeedKind,
     test_location_ids: frozenset[str],
+    brand_rules: tuple[BrandRule, ...] = (),
 ) -> None:
-    result = await sync_feed(engine, client, feed, test_location_ids=test_location_ids)
+    result = await sync_feed(
+        engine, client, feed, test_location_ids=test_location_ids, brand_rules=brand_rules
+    )
     log.info(
         "sync run",
         extra={"feed": feed, "outcome": result.outcome, "run_id": result.run_id},
@@ -63,6 +67,7 @@ def register_jobs(
     engine: AsyncEngine | None = None,
     client: httpx.AsyncClient | None = None,
     test_location_ids: frozenset[str] = frozenset(),
+    brand_rules: tuple[BrandRule, ...] = (),
 ) -> None:
     scheduler.add_job(_heartbeat, "interval", seconds=30, id="heartbeat")
     if engine is None or client is None:
@@ -76,7 +81,7 @@ def register_jobs(
         "interval",
         seconds=300,
         id="sync-dynamic",
-        args=(engine, client, "dynamic", test_location_ids),
+        args=(engine, client, "dynamic", test_location_ids, brand_rules),
         max_instances=1,
         coalesce=True,
     )
@@ -85,7 +90,7 @@ def register_jobs(
         "interval",
         hours=1,
         id="sync-static",
-        args=(engine, client, "static", test_location_ids),
+        args=(engine, client, "static", test_location_ids, brand_rules),
         max_instances=1,
         coalesce=True,
     )
@@ -108,15 +113,22 @@ async def main() -> None:
     engine = make_engine(settings)
     client = httpx.AsyncClient()
     test_location_ids = load_test_location_ids(settings.config_dir / "exclusions.yaml")
+    brand_rules = load_brand_rules(settings.config_dir / "brands.yaml")
 
     scheduler = AsyncIOScheduler(timezone="UTC")
-    register_jobs(scheduler, engine=engine, client=client, test_location_ids=test_location_ids)
+    register_jobs(
+        scheduler,
+        engine=engine,
+        client=client,
+        test_location_ids=test_location_ids,
+        brand_rules=brand_rules,
+    )
     _heartbeat()
     # Both feeds once before the scheduler starts (ADR 0006: static on startup; dynamic
     # gets the same courtesy so there is live data immediately rather than after 5 min).
     # The interval jobs then fire for the first time one full period after this.
-    await _run_sync(engine, client, "static", test_location_ids)
-    await _run_sync(engine, client, "dynamic", test_location_ids)
+    await _run_sync(engine, client, "static", test_location_ids, brand_rules)
+    await _run_sync(engine, client, "dynamic", test_location_ids, brand_rules)
     scheduler.start()
     log.info("worker started", extra={"jobs": [j.id for j in scheduler.get_jobs()]})
 

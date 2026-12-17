@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/papadooo/Documents/Ilektron/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/papadooo/Documents/Ilektron
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 31 items
+
+services/api/tests/test_cursor.py::test_roundtrip PASSED                 [  3%]
+services/api/tests/test_cursor.py::test_garbage_is_rejected PASSED       [  6%]
+services/api/tests/test_cursor.py::test_wrong_field_count_is_rejected PASSED [  9%]
+services/api/tests/test_effective_status.py::test_fresh_operator_keeps_real_status PASSED [ 12%]
+services/api/tests/test_effective_status.py::test_stale_operator_masks_available_as_unknown PASSED [ 16%]
+services/api/tests/test_effective_status.py::test_operator_never_seen_is_stale_during_the_day_window PASSED [ 19%]
+services/api/tests/test_effective_status.py::test_quiet_operator_outside_the_night_window_is_not_masked PASSED [ 22%]
+services/api/tests/test_health.py::test_healthz PASSED                   [ 25%]
+services/api/tests/test_health.py::test_unknown_route_is_problem_json PASSED [ 29%]
+services/api/tests/test_health.py::test_readyz_degraded_when_dependencies_down PASSED [ 32%]
+services/api/tests/test_health.py::test_readyz_ok_against_compose PASSED [ 35%]
+services/api/tests/test_schemas.py::test_station_out_never_serializes_owner_name PASSED [ 38%]
+services/api/tests/test_stations_geo.py::test_parse_bbox_reads_the_four_numbers PASSED [ 41%]
+services/api/tests/test_stations_geo.py::test_parse_bbox_rejects_malformed_input[23.5,37.7,24.1] PASSED [ 45%]
+services/api/tests/test_stations_geo.py::test_parse_bbox_rejects_malformed_input[23.5,37.7,24.1,38.1,1] PASSED [ 48%]
+services/api/tests/test_stations_geo.py::test_parse_bbox_rejects_malformed_input[a,37.7,24.1,38.1] PASSED [ 51%]
+services/api/tests/test_stations_geo.py::test_parse_bbox_rejects_malformed_input[24.1,37.7,23.5,38.1] PASSED [ 54%]
+services/api/tests/test_stations_geo.py::test_parse_bbox_rejects_malformed_input[23.5,38.1,24.1,37.7] PASSED [ 58%]
+services/api/tests/test_stations_geo.py::test_geo_feature_collection_serializes_as_geojson PASSED [ 61%]
+services/api/tests/test_stations_integration.py::test_fresh_station_shows_real_status PASSED [ 64%]
+services/api/tests/test_stations_integration.py::test_stale_operator_masks_status_as_unknown PASSED [ 67%]
+services/api/tests/test_stations_integration.py::test_unknown_station_is_404_problem_json PASSED [ 70%]
+services/api/tests/test_stations_integration.py::test_available_filter_excludes_stale_operators PASSED [ 74%]
+services/api/tests/test_stations_integration.py::test_station_with_a_brand_shows_its_display_name PASSED [ 77%]
+services/api/tests/test_stations_integration.py::test_station_without_a_brand_shows_null_not_the_operator_name PASSED [ 80%]
+services/api/tests/test_stations_integration.py::test_geo_returns_a_compact_feature_per_station PASSED [ 83%]
+services/api/tests/test_stations_integration.py::test_geo_bbox_filters_out_stations_outside_it PASSED [ 87%]
+services/api/tests/test_stations_integration.py::test_geo_rejects_a_malformed_bbox PASSED [ 90%]
+services/api/tests/test_stations_integration.py::test_geo_etag_matches_on_an_unchanged_body PASSED [ 93%]
+services/api/tests/test_stations_integration.py::test_geo_etag_changes_when_a_station_is_added PASSED [ 96%]
+services/api/tests/test_stations_integration.py::test_list_paginates_with_cursor PASSED [100%]
+
+============================== 31 passed in 2.26s ==============================

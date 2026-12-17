@@ -52,6 +52,7 @@ async def _seed_station(
     location_id: str,
     operator_last_change_at: datetime | None,
     evse_status: str = "AVAILABLE",
+    brand: tuple[str, str] | None = None,
 ) -> None:
     async with driver_connection(engine) as conn:
         # One operator per seeded station: each test controls staleness per station.
@@ -71,19 +72,31 @@ async def _seed_station(
             operator_last_change_at,
             NOW,
         )
+        brand_id = None
+        if brand is not None:
+            slug, display_name = brand
+            brand_id = await conn.fetchval(
+                """
+                INSERT INTO brands (slug, display_name, source) VALUES ($1, $2, 'test')
+                RETURNING id
+                """,
+                slug,
+                display_name,
+            )
         await conn.execute(
             """
             INSERT INTO locations (
-                id, country_code, party_id, operator_id, name, address, city,
+                id, country_code, party_id, operator_id, brand_id, name, address, city,
                 postal_code, country, geom, publish, is_test, last_updated
             ) VALUES (
-                $1, 'GR', 'PPC', $2, 'Σταθμός δοκιμής', 'Οδός 1', 'Αθήνα', '12345', 'GRC',
+                $1, 'GR', 'PPC', $2, $4, 'Σταθμός δοκιμής', 'Οδός 1', 'Αθήνα', '12345', 'GRC',
                 ST_SetSRID(ST_MakePoint(23.73, 37.98), 4326)::geography, true, false, $3
             )
             """,
             location_id,
             operator_id,
             FRESH,
+            brand_id,
         )
         evse_id = await conn.fetchval(
             """
@@ -153,6 +166,106 @@ async def test_available_filter_excludes_stale_operators(
     assert r.status_code == 200
     ids = [item["id"] for item in r.json()["items"]]
     assert ids == ["GR-FRESH"]
+
+
+async def test_station_with_a_brand_shows_its_display_name(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(
+        engine,
+        location_id="GR-BRANDED",
+        operator_last_change_at=FRESH,
+        brand=("dei-blue", "DEI Blue"),
+    )
+    r = await client.get("/v1/stations/GR-BRANDED")
+    assert r.status_code == 200
+    assert r.json()["brand"] == "DEI Blue"
+
+
+async def test_station_without_a_brand_shows_null_not_the_operator_name(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # ADR 0012: an operator brands.yaml doesn't mention must never fall back to the
+    # raw operator name -- brand stays null, same as if brand resolution never ran.
+    await _seed_station(engine, location_id="GR-UNBRANDED", operator_last_change_at=FRESH)
+    r = await client.get("/v1/stations/GR-UNBRANDED")
+    assert r.status_code == 200
+    assert r.json()["brand"] is None
+
+
+async def test_geo_returns_a_compact_feature_per_station(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(
+        engine,
+        location_id="GR-GEO-1",
+        operator_last_change_at=FRESH,
+        brand=("dei-blue", "DEI Blue"),
+    )
+    r = await client.get("/v1/stations/geo")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["type"] == "FeatureCollection"
+    feature = next(f for f in body["features"] if f["properties"]["id"] == "GR-GEO-1")
+    assert feature["type"] == "Feature"
+    assert feature["geometry"]["type"] == "Point"
+    assert [float(c) for c in feature["geometry"]["coordinates"]] == [
+        pytest.approx(23.73),
+        pytest.approx(37.98),
+    ]
+    assert feature["properties"]["brand"] == "DEI Blue"
+    # No evse/connector payload at all -- the whole point of this endpoint.
+    assert "evses" not in feature["properties"]
+
+
+async def test_geo_bbox_filters_out_stations_outside_it(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-GEO-IN", operator_last_change_at=FRESH)
+    await _seed_station(engine, location_id="GR-GEO-OUT", operator_last_change_at=FRESH)
+    async with driver_connection(engine) as conn:
+        # Same seed helper puts every station at (23.73, 37.98); move one far away so a
+        # tight bbox around the seed point excludes it.
+        await conn.execute(
+            "UPDATE locations SET geom = ST_SetSRID(ST_MakePoint(21.0, 39.0), 4326)::geography"
+            " WHERE id = 'GR-GEO-OUT'"
+        )
+
+    r = await client.get("/v1/stations/geo", params={"bbox": "23.5,37.8,24.0,38.1"})
+    assert r.status_code == 200
+    ids = {f["properties"]["id"] for f in r.json()["features"]}
+    assert ids == {"GR-GEO-IN"}
+
+
+async def test_geo_rejects_a_malformed_bbox(client: AsyncClient) -> None:
+    r = await client.get("/v1/stations/geo", params={"bbox": "not,a,bbox"})
+    assert r.status_code == 400
+    assert r.json()["code"] == "invalid_bbox"
+
+
+async def test_geo_etag_matches_on_an_unchanged_body(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-GEO-ETAG", operator_last_change_at=FRESH)
+    first = await client.get("/v1/stations/geo")
+    etag = first.headers["etag"]
+    assert etag
+
+    second = await client.get("/v1/stations/geo", headers={"if-none-match": etag})
+    assert second.status_code == 304
+    assert second.headers["etag"] == etag
+
+
+async def test_geo_etag_changes_when_a_station_is_added(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-GEO-BEFORE", operator_last_change_at=FRESH)
+    before_etag = (await client.get("/v1/stations/geo")).headers["etag"]
+
+    await _seed_station(engine, location_id="GR-GEO-AFTER", operator_last_change_at=FRESH)
+    after = await client.get("/v1/stations/geo", headers={"if-none-match": before_etag})
+    assert after.status_code == 200
+    assert after.headers["etag"] != before_etag
 
 
 async def test_list_paginates_with_cursor(engine: AsyncEngine, client: AsyncClient) -> None:

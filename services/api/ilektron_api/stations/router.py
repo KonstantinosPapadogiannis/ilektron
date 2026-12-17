@@ -4,20 +4,35 @@ Every EVSE's ``effective_status`` is computed here, in one place, from its opera
 ``operator_heartbeats`` row -- the N1 rule's only consumer on the read path. Nothing
 downstream (the "available now" filter, the frontend, later MCP tools) is allowed to
 read the raw ``status`` instead.
+
+``GET /stations/geo`` (plan 2.4, pulled forward from its listed Φ3 slot into Φ1-T6) is
+the map's one request: a compact GeoJSON FeatureCollection over the same ``locations``,
+deliberately without the per-EVSE/connector payload ``/stations`` carries -- the map
+draws pins, it does not need tariffs or live status to do that.
 """
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import AsyncIterator, Sequence
 from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import Row, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ilektron_api.stations.cursor import InvalidCursor, decode_cursor, encode_cursor
-from ilektron_api.stations.schemas import ConnectorOut, EvseOut, StationOut, StationPage
+from ilektron_api.stations.schemas import (
+    ConnectorOut,
+    EvseOut,
+    GeoFeature,
+    GeoFeatureCollection,
+    GeoPoint,
+    GeoProperties,
+    StationOut,
+    StationPage,
+)
 from ilektron_api.stations.staleness import effective_status
 from ilektron_common.problem import ProblemError
 from ilektron_db.session import session_scope
@@ -164,6 +179,71 @@ async def list_stations(
     order = {sid: i for i, sid in enumerate(page_ids)}
     stations.sort(key=lambda s: order[s.id])
     return StationPage(items=stations, next_cursor=next_cursor)
+
+
+def _parse_bbox(bbox: str) -> tuple[float, float, float, float]:
+    parts = bbox.split(",")
+    if len(parts) != 4:
+        raise ProblemError(400, "invalid_bbox", "Invalid bbox", detail=f"got {bbox!r}")
+    try:
+        min_lon, min_lat, max_lon, max_lat = (float(p) for p in parts)
+    except ValueError as exc:
+        raise ProblemError(400, "invalid_bbox", "Invalid bbox", detail=f"got {bbox!r}") from exc
+    if min_lon >= max_lon or min_lat >= max_lat:
+        raise ProblemError(400, "invalid_bbox", "Invalid bbox", detail=f"got {bbox!r}")
+    return min_lon, min_lat, max_lon, max_lat
+
+
+@router.get("/geo", response_model=GeoFeatureCollection)
+async def list_stations_geo(
+    session: Annotated[AsyncSession, Depends(get_session)],
+    request: Request,
+    response: Response,
+    bbox: str | None = None,
+) -> GeoFeatureCollection:
+    where_extra = ""
+    params: dict[str, Any] = {}
+    if bbox is not None:
+        min_lon, min_lat, max_lon, max_lat = _parse_bbox(bbox)
+        where_extra = " AND l.geom && ST_MakeEnvelope(:min_lon, :min_lat, :max_lon, :max_lat, 4326)"
+        params.update(min_lon=min_lon, min_lat=min_lat, max_lon=max_lon, max_lat=max_lat)
+
+    rows = (
+        await session.execute(
+            text(
+                f"""
+                SELECT DISTINCT l.id, l.name, b.display_name AS brand,
+                       ST_Y(l.geom::geometry) AS lat, ST_X(l.geom::geometry) AS lon,
+                       l.last_updated
+                {_STATION_JOINS}
+                {where_extra}
+                ORDER BY l.id
+                """
+            ),
+            params,
+        )
+    ).all()
+
+    # The ETag is a fingerprint of exactly what the body contains (ids + last_updated),
+    # not a separate "whole table changed" flag -- it still matches across requests
+    # that return the same bbox slice, and still changes the moment any row in it does.
+    fingerprint = "|".join(f"{r.id}:{r.last_updated.isoformat()}" for r in rows)
+    etag = f'"{hashlib.sha256(fingerprint.encode()).hexdigest()}"'
+    if request.headers.get("if-none-match") == etag:
+        response.status_code = 304
+        response.headers["ETag"] = etag
+        return GeoFeatureCollection(features=[])
+    response.headers["ETag"] = etag
+
+    return GeoFeatureCollection(
+        features=[
+            GeoFeature(
+                geometry=GeoPoint(coordinates=(r.lon, r.lat)),
+                properties=GeoProperties(id=r.id, name=r.name, brand=r.brand),
+            )
+            for r in rows
+        ]
+    )
 
 
 @router.get("/{station_id}", response_model=StationOut)

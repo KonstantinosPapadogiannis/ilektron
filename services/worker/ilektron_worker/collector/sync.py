@@ -17,6 +17,7 @@ import httpx
 from prometheus_client import Counter, Gauge, Histogram
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from ilektron_worker.brands import BrandRule
 from ilektron_worker.collector.fetch import FetchError, fetch_feed, last_validators
 from ilektron_worker.collector.swap import (
     SwapResult,
@@ -56,6 +57,7 @@ async def sync_feed(
     *,
     url: str | None = None,
     test_location_ids: frozenset[str] = frozenset(),
+    brand_rules: tuple[BrandRule, ...] = (),
 ) -> SwapResult:
     """Fetch ``feed`` with a conditional GET; parse and swap it only if it changed.
 
@@ -93,6 +95,7 @@ async def sync_feed(
                 engine,
                 parse_static(fetched.body),
                 test_location_ids=test_location_ids,
+                brand_rules=brand_rules,
                 started_at=started_at,
                 fetch=fetched.info,
             )

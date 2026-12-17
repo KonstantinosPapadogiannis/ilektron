@@ -1,0 +1,2 @@
+Loaded 44 brand rules from config/brands.yaml
+42 named brands, 2 unnamed/documentation-only, 2 individual-operator (N6) rules

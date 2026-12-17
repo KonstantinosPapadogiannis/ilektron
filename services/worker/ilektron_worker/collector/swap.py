@@ -32,6 +32,7 @@ from typing import Any, Literal
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_db.session import driver_connection
+from ilektron_worker.brands import BrandRule, resolve_brand
 from ilektron_worker.ocpi.models import DynamicLocation, StaticLocation, Tariff
 from ilektron_worker.ocpi.parse import FeedKind, ParsedFeed
 
@@ -248,7 +249,7 @@ STAGE_STATIC = """
 CREATE TEMP TABLE stg_locations (
     id text PRIMARY KEY, country_code text, party_id text, operator_name text,
     operator_website text, operator_logo_url text, suboperator_name text, owner_name text,
-    name text, address text, city text, postal_code text, country text,
+    brand_slug text, name text, address text, city text, postal_code text, country text,
     lat numeric, lon numeric, parking_type text, facilities text[], directions text,
     time_zone text, twentyfourseven boolean, opening_times text, publish boolean,
     last_updated timestamptz
@@ -268,9 +269,10 @@ CREATE TEMP TABLE stg_connectors (
 
 LOCATION_COLUMNS = (
     "id", "country_code", "party_id", "operator_name", "operator_website",
-    "operator_logo_url", "suboperator_name", "owner_name", "name", "address", "city",
-    "postal_code", "country", "lat", "lon", "parking_type", "facilities", "directions",
-    "time_zone", "twentyfourseven", "opening_times", "publish", "last_updated",
+    "operator_logo_url", "suboperator_name", "owner_name", "brand_slug", "name",
+    "address", "city", "postal_code", "country", "lat", "lon", "parking_type",
+    "facilities", "directions", "time_zone", "twentyfourseven", "opening_times",
+    "publish", "last_updated",
 )  # fmt: skip
 EVSE_COLUMNS = (
     "location_id", "uid", "evse_id", "status", "capabilities", "parking_restrictions",
@@ -284,19 +286,31 @@ CONNECTOR_COLUMNS = (
 
 def _static_rows(
     locations: Sequence[StaticLocation],
+    brand_rules: tuple[BrandRule, ...],
 ) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]], list[tuple[Any, ...]]]:
     locs: list[tuple[Any, ...]] = []
     evses: list[tuple[Any, ...]] = []
     connectors: list[tuple[Any, ...]] = []
     for loc in locations:
         op = loc.operator
+        sub = loc.suboperator
         hours = loc.opening_times
+        brand = resolve_brand(
+            brand_rules,
+            party_id=loc.party_id,
+            name_raw=op.name if op else None,
+            suboperator_name=sub.name if sub else None,
+        )
+        # An "unnamed" rule only documents a nameless operator (plan §1.1); it is never
+        # a real brands row, so a location matching it stays brand_id = NULL.
+        brand_slug = brand.slug if brand and not brand.unnamed else None
         locs.append((
             loc.id, loc.country_code, loc.party_id,
             op.name if op else None, op.website if op else None,
             op.logo.url if op and op.logo else None,
-            loc.suboperator.name if loc.suboperator else None,
+            sub.name if sub else None,
             loc.owner.name if loc.owner else None,
+            brand_slug,
             loc.name, loc.address, loc.city, loc.postal_code, loc.country,
             loc.coordinates.latitude, loc.coordinates.longitude, loc.parking_type,
             list(loc.facilities), _json([d.model_dump(mode="json") for d in loc.directions]),
@@ -325,8 +339,9 @@ async def _apply_static(
     counts: dict[str, int],
     now: datetime,
     test_ids: Iterable[str],
+    brand_rules: tuple[BrandRule, ...],
 ) -> None:
-    locs, evses, connectors = _static_rows(feed.locations)
+    locs, evses, connectors = _static_rows(feed.locations, brand_rules)
     await conn.execute(STAGE_STATIC)
     await conn.copy_records_to_table("stg_locations", records=locs, columns=LOCATION_COLUMNS)
     await conn.copy_records_to_table("stg_evses", records=evses, columns=EVSE_COLUMNS)
@@ -336,6 +351,24 @@ async def _apply_static(
     # Locations that failed validation keep their current rows and children untouched.
     held = sorted({e.location_id for e in feed.errors if e.location_id})
     tests = sorted(set(test_ids))
+
+    named_brands = [r for r in brand_rules if not r.unnamed]
+    counts["brands_new"] = await conn.fetchval(
+        """
+        WITH up AS (
+            INSERT INTO brands AS b (slug, display_name, source)
+            SELECT slug, display_name, source
+            FROM unnest($1::text[], $2::text[], $3::text[]) AS r(slug, display_name, source)
+            ON CONFLICT (slug) DO UPDATE SET display_name = excluded.display_name,
+                                            source = excluded.source
+            RETURNING xmax = 0 AS inserted
+        )
+        SELECT count(*) FILTER (WHERE inserted) FROM up
+        """,
+        [r.slug for r in named_brands],
+        [r.display_name for r in named_brands],
+        [r.source for r in named_brands],
+    )
 
     counts["operators_new"] = await conn.fetchval(
         """
@@ -364,12 +397,12 @@ async def _apply_static(
         """
         WITH up AS (
             INSERT INTO locations AS l (
-                id, country_code, party_id, operator_id, suboperator_name, owner_name, name,
-                address, city, postal_code, country, geom, parking_type, facilities,
-                directions, time_zone, twentyfourseven, opening_times, publish, is_test,
-                last_updated, first_seen_at, last_seen_at, removed_at)
+                id, country_code, party_id, operator_id, suboperator_name, owner_name,
+                brand_id, name, address, city, postal_code, country, geom, parking_type,
+                facilities, directions, time_zone, twentyfourseven, opening_times, publish,
+                is_test, last_updated, first_seen_at, last_seen_at, removed_at)
             SELECT s.id, s.country_code, s.party_id, o.id, s.suboperator_name, s.owner_name,
-                   s.name, s.address, s.city, s.postal_code, s.country,
+                   b.id, s.name, s.address, s.city, s.postal_code, s.country,
                    ST_SetSRID(ST_MakePoint(s.lon, s.lat), 4326)::geography, s.parking_type,
                    s.facilities, s.directions::jsonb, s.time_zone, s.twentyfourseven,
                    s.opening_times::jsonb, s.publish, s.id = ANY($2::text[]),
@@ -377,11 +410,13 @@ async def _apply_static(
             FROM stg_locations s
             JOIN operators o ON o.country_code = s.country_code AND o.party_id = s.party_id
                             AND o.name_raw IS NOT DISTINCT FROM s.operator_name
+            LEFT JOIN brands b ON b.slug = s.brand_slug
             ON CONFLICT (id) DO UPDATE SET
                 country_code = excluded.country_code, party_id = excluded.party_id,
                 operator_id = excluded.operator_id,
                 suboperator_name = excluded.suboperator_name,
-                owner_name = excluded.owner_name, name = excluded.name,
+                owner_name = excluded.owner_name, brand_id = excluded.brand_id,
+                name = excluded.name,
                 address = excluded.address, city = excluded.city,
                 postal_code = excluded.postal_code, country = excluded.country,
                 geom = excluded.geom, parking_type = excluded.parking_type,
@@ -515,13 +550,14 @@ async def swap_static(
     feed: ParsedFeed[StaticLocation],
     *,
     test_location_ids: Iterable[str] = (),
+    brand_rules: tuple[BrandRule, ...] = (),
     started_at: datetime | None = None,
     fetch: FetchInfo | None = None,
 ) -> SwapResult:
     tests = frozenset(test_location_ids)
 
     async def apply(conn: Any, f: Any, counts: dict[str, int], now: datetime, run_id: int) -> None:
-        await _apply_static(conn, f, counts, now, tests)
+        await _apply_static(conn, f, counts, now, tests, brand_rules)
 
     return await _swap(engine, "static", feed, apply, started_at=started_at, fetch=fetch)
 

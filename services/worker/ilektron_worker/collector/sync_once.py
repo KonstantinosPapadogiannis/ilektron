@@ -16,6 +16,7 @@ import httpx
 
 from ilektron_common.settings import get_settings
 from ilektron_db.session import make_engine
+from ilektron_worker.brands import load_brand_rules
 from ilektron_worker.collector.sync import sync_feed
 from ilektron_worker.exclusions import load_test_location_ids
 
@@ -24,11 +25,18 @@ async def main() -> int:
     settings = get_settings()
     engine = make_engine(settings)
     test_location_ids = load_test_location_ids(settings.config_dir / "exclusions.yaml")
+    brand_rules = load_brand_rules(settings.config_dir / "brands.yaml")
     failed = False
     try:
         async with httpx.AsyncClient() as client:
             for feed in ("static", "dynamic"):
-                result = await sync_feed(engine, client, feed, test_location_ids=test_location_ids)
+                result = await sync_feed(
+                    engine,
+                    client,
+                    feed,
+                    test_location_ids=test_location_ids,
+                    brand_rules=brand_rules,
+                )
                 failed |= result.outcome not in ("ok", "not_modified")
                 print(
                     json.dumps(
