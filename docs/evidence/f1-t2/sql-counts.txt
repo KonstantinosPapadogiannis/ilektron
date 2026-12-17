@@ -1,0 +1,43 @@
+                        what                        |   n
+----------------------------------------------------+-------
+ operators                                          |    46
+ tariff_price_components                            |   194
+ tariffs                                            |   115
+ status_events                                      |     0
+ locations visible (publish, not test, not removed) |  4359
+ connector_tariffs                                  |  9195
+ connectors without kw                              |    55
+ connectors                                         | 10558
+ locations is_test                                  |     0
+ locations publish                                  |  4359
+ locations with owner_name                          |  3954
+ locations removed                                  |     0
+ locations                                          |  4398
+ evses                                              | 10279
+
+   status    | evses
+-------------+-------
+ AVAILABLE   |  8256
+ CHARGING    |   767
+ INOPERATIVE |   600
+ UNKNOWN     |   419
+ OUTOFORDER  |   219
+ BLOCKED     |    16
+ RESERVED    |     2
+
+ id |  feed   | outcome |  bytes  | duration_ms | loc_new | status_changes | links_added
+----+---------+---------+---------+-------------+---------+----------------+-------------
+  1 | static  | ok      | 1482689 |         802 | 4398    |                |
+  2 | dynamic | ok      |  853545 |         731 |         | 1169           | 9195
+  3 | static  | ok      | 1482689 |         700 | 0       |                |
+  4 | dynamic | ok      |  853545 |         615 |         | 0              | 0
+
+       partition       |                                  bound
+-----------------------+--------------------------------------------------------------------------
+ status_events_2026_12 | FOR VALUES FROM ('2026-12-01 00:00:00+00') TO ('2027-01-01 00:00:00+00')
+ status_events_2027_01 | FOR VALUES FROM ('2027-01-01 00:00:00+00') TO ('2027-02-01 00:00:00+00')
+
+ data_type
+-----------
+ numeric
+ numeric

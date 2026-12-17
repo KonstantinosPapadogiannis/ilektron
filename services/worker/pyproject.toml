@@ -5,10 +5,10 @@ description = "Ilektron background jobs: MYFAH collector, corpus, retention"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "ilektron-common",
+  "ilektron-db",
   "apscheduler>=3.11,<4",
   "httpx>=0.28",
-  "sqlalchemy[asyncio]>=2.0.36",
-  "asyncpg>=0.30",
+  "pyyaml>=6.0",
   "prometheus-client>=0.21",
 ]
 

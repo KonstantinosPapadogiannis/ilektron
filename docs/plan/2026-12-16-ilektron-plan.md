@@ -502,7 +502,7 @@ ilektron/
     - ΦΠΑ 4% ή 17% εκτός της λίστας νησιών από τα `policy_rules`·
     - operator χωρίς πρόσφατη ενημέρωση.
   - **Μετρικές:** `ilektron_sync_last_success_timestamp`, `ilektron_sync_duration_seconds`, `ilektron_sync_errors_total`, `ilektron_status_transitions_total`.
-- **Αρχεία:** `services/worker/ilektron_worker/ocpi/{models,parse}.py`, `collector/{fetch,swap,status}.py`, `brands.py`, `logos.py`, `quality.py`, `config/brands.yaml`, τα models και τα migrations στο `services/api/ilektron_api/db/`.
+- **Αρχεία:** `services/worker/ilektron_worker/ocpi/{models,parse}.py`, `collector/{fetch,swap,status}.py`, `brands.py`, `logos.py`, `quality.py`, `config/brands.yaml`, τα models και τα migrations στο `packages/py-db/` (ADR 0011· αρχικά `services/api/ilektron_api/db/`).
 - **Κίνδυνοι:**
   - Ο ΜΥΦΑΗ μπορεί να πέσει. Κρατάμε τα τελευταία καλά δεδομένα και το UI δείχνει «συλλογή από …».
   - Η σημασία του `last_updated` (§6).

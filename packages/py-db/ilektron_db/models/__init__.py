@@ -1,0 +1,31 @@
+"""Every mapped table, imported here so ``Base.metadata`` is complete for Alembic."""
+
+from ilektron_db.base import Base
+from ilektron_db.models.network import (
+    Brand,
+    Connector,
+    ConnectorTariff,
+    Evse,
+    Location,
+    Operator,
+    Tariff,
+    TariffPriceComponent,
+)
+from ilektron_db.models.quality import DataQualityIssue
+from ilektron_db.models.sync import OperatorHeartbeat, StatusEvent, SyncRun
+
+__all__ = [
+    "Base",
+    "Brand",
+    "Connector",
+    "ConnectorTariff",
+    "DataQualityIssue",
+    "Evse",
+    "Location",
+    "Operator",
+    "OperatorHeartbeat",
+    "StatusEvent",
+    "SyncRun",
+    "Tariff",
+    "TariffPriceComponent",
+]

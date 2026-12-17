@@ -1,0 +1,37 @@
+# uv run pytest -m integration -v, 2026-12-17T12:38:42Z
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- ~/Documents/Ilektron/.venv/bin/python
+rootdir: ~/Documents/Ilektron
+configfile: pyproject.toml
+testpaths: packages/py-common/tests, packages/py-db/tests, services/api/tests, services/worker/tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 78 items / 62 deselected / 16 selected
+
+packages/py-db/tests/test_migrations.py::test_upgrade_check_downgrade_upgrade PASSED [  6%]
+packages/py-db/tests/test_migrations.py::test_status_events_has_this_and_next_month PASSED [ 12%]
+services/api/tests/test_health.py::test_readyz_ok_against_compose PASSED [ 18%]
+services/worker/tests/test_swap_integration.py::test_static_counts_match_the_parser_summary PASSED [ 25%]
+services/worker/tests/test_swap_integration.py::test_static_keeps_the_source_values PASSED [ 31%]
+services/worker/tests/test_swap_integration.py::test_test_locations_are_flagged_and_follow_the_list PASSED [ 37%]
+services/worker/tests/test_swap_integration.py::test_swap_is_idempotent PASSED [ 43%]
+services/worker/tests/test_swap_integration.py::test_removed_at_is_set_and_cleared PASSED [ 50%]
+services/worker/tests/test_swap_integration.py::test_an_invalid_location_is_held_not_removed PASSED [ 56%]
+services/worker/tests/test_swap_integration.py::test_a_failed_swap_rolls_back PASSED [ 62%]
+services/worker/tests/test_swap_integration.py::test_a_broken_file_is_recorded_and_writes_nothing PASSED [ 68%]
+services/worker/tests/test_swap_integration.py::test_a_large_drop_is_rejected PASSED [ 75%]
+services/worker/tests/test_swap_integration.py::test_dynamic_updates_known_pairs_only PASSED [ 81%]
+services/worker/tests/test_swap_integration.py::test_a_status_transition_moves_status_since PASSED [ 87%]
+services/worker/tests/test_swap_integration.py::test_a_price_change_adds_a_tariff_and_moves_the_link PASSED [ 93%]
+services/worker/tests/test_swap_integration.py::test_full_files_match_the_parser_summary PASSED [100%]
+
+====================== 16 passed, 62 deselected in 9.93s =======================
+
+# uv run pytest -m "not integration" -q
+..............................................................           [100%]
+62 passed, 16 deselected in 0.21s
+
+# uv run ruff check . && uv run ruff format --check . && uv run mypy
+All checks passed!
+71 files already formatted
+Success: no issues found in 20 source files

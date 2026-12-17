@@ -42,6 +42,9 @@ class Settings(BaseSettings):
 
     redis_url: str = "redis://127.0.0.1:6389/0"
 
+    # brands.yaml, exclusions.yaml, ...: the repo's config/ (mounted at /app/config in compose).
+    config_dir: Path = Path("config")
+
     # Inside containers the host is 0.0.0.0; compose publishes it on 127.0.0.1 only.
     worker_metrics_host: str = "127.0.0.1"
     worker_metrics_port: int = 8713

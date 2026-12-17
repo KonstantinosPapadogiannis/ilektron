@@ -8,10 +8,11 @@ requires-python = ">=3.12,<3.13"
 package = false
 
 [tool.uv.workspace]
-members = ["packages/py-common", "services/api", "services/worker"]
+members = ["packages/py-common", "packages/py-db", "services/api", "services/worker"]
 
 [tool.uv.sources]
 ilektron-common = { workspace = true }
+ilektron-db = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -19,6 +20,7 @@ dev = [
   "pytest-asyncio>=0.25",
   "ruff>=0.9",
   "mypy>=1.14",
+  "types-pyyaml>=6.0.12.20261217",
 ]
 
 [tool.ruff]
@@ -31,7 +33,7 @@ select = ["E", "F", "W", "I", "UP", "B", "S", "ASYNC", "RUF", "DTZ", "SIM"]
 ignore = ["S101"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["ilektron_common", "ilektron_api", "ilektron_worker"]
+known-first-party = ["ilektron_common", "ilektron_db", "ilektron_api", "ilektron_worker"]
 
 [tool.ruff.lint.per-file-ignores]
 "**/migrations/versions/*.py" = ["E501"]
@@ -40,11 +42,22 @@ known-first-party = ["ilektron_common", "ilektron_api", "ilektron_worker"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
 asyncio_default_test_loop_scope = "session"
-testpaths = ["packages/py-common/tests", "services/api/tests", "services/worker/tests"]
+testpaths = [
+  "packages/py-common/tests",
+  "packages/py-db/tests",
+  "services/api/tests",
+  "services/worker/tests",
+]
 markers = ["integration: needs the running Postgres and Redis from `make up`"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
 ignore_missing_imports = true
-files = ["packages/py-common/ilektron_common", "services/worker/ilektron_worker/ocpi"]
+files = [
+  "packages/py-common/ilektron_common",
+  "packages/py-db/ilektron_db",
+  "services/worker/ilektron_worker/ocpi",
+  "services/worker/ilektron_worker/collector",
+  "services/worker/ilektron_worker/exclusions.py",
+]

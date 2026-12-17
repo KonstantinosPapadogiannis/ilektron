@@ -16,3 +16,4 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 | [0008](0008-ocpi-step-size.md) | OCPI `step_size` rounding | Proposed |
 | [0009](0009-quota-ceil.md) | Fleet quota rounds up (`ceil`) | Proposed |
 | [0010](0010-mcp-personal-tokens.md) | MCP auth with personal access tokens | Proposed |
+| [0011](0011-shared-db-package.md) | Models and migrations in a shared `packages/py-db` | Accepted |

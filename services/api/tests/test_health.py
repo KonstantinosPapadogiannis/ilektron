@@ -25,8 +25,8 @@ async def test_readyz_degraded_when_dependencies_down(client: AsyncClient) -> No
     # Point both dependencies at closed ports: readiness must say so, not hang or 500.
     from redis.asyncio import Redis
 
-    from ilektron_api.db.session import make_engine
     from ilektron_common.settings import Settings
+    from ilektron_db.session import make_engine
 
     app = client._transport.app  # type: ignore[attr-defined]
     await app.state.engine.dispose()

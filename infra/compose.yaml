@@ -13,9 +13,11 @@ x-python: &python
     ILEKTRON_POSTGRES_HOST: db
     ILEKTRON_POSTGRES_PORT: "5432"
     ILEKTRON_REDIS_URL: redis://redis:6379/0
+    ILEKTRON_CONFIG_DIR: /app/config
   volumes:
     - ../packages:/app/packages:ro
     - ../services:/app/services:ro
+    - ../config:/app/config:ro
   depends_on:
     db: { condition: service_healthy }
     redis: { condition: service_healthy }

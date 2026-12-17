@@ -34,7 +34,7 @@ ps: ## Stack status
 	$(COMPOSE) ps
 
 migrate: ## Apply Alembic migrations
-	$(COMPOSE) exec -T api alembic upgrade head
+	$(COMPOSE) exec -T api alembic -c /app/packages/py-db/alembic.ini upgrade head
 
 dev: up migrate ## Stack + migrations + Vite on :5273
 	$(WEB) dev

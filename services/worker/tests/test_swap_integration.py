@@ -1,0 +1,483 @@
+"""The staged swap against the real schema (``make up``, Postgres on :5442).
+
+Each test starts from empty tables in ``ilektron_test`` and loads the cut MYFAH
+fixtures, changed where the case needs it. The last test loads the full downloads in
+``data/myfah/`` when they are there.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from collections import Counter
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import pytest
+from sqlalchemy.ext.asyncio import AsyncEngine
+
+from ilektron_db.session import driver_connection
+from ilektron_worker.collector.swap import (
+    SwapResult,
+    record_failed_run,
+    swap_dynamic,
+    swap_static,
+)
+from ilektron_worker.ocpi.__main__ import summarize_dynamic, summarize_static
+from ilektron_worker.ocpi.parse import FeedError, parse_dynamic, parse_static
+
+pytestmark = pytest.mark.integration
+
+FIXTURES = Path(__file__).parent / "fixtures" / "myfah"
+FULL = Path(__file__).resolve().parents[3] / "data" / "myfah"
+RAW_STATIC: dict[str, Any] = json.loads((FIXTURES / "static.json").read_text("utf-8-sig"))
+RAW_DYNAMIC: dict[str, Any] = json.loads((FIXTURES / "dynamic.json").read_text("utf-8-sig"))
+
+STATIC_ONLY = "GR-PPC-Scs43238-L"
+DYNAMIC_ONLY = "GR-PPC-Scs43245-L"
+PLAIN = "GR-PPC-Scs32622-L"  # four EVSEs, one tariff per connector
+TEST_LOCATION = "GR-JLT-S485"
+
+# Columns that move on every run by design; everything else must stay put.
+VOLATILE = "ARRAY['last_seen_at', 'status_seen_at']"
+SNAPSHOT_TABLES = (
+    "operators", "locations", "evses", "connectors", "tariffs", "tariff_price_components",
+    "connector_tariffs",
+)  # fmt: skip
+
+
+def _doc(raw: dict[str, Any]) -> dict[str, Any]:
+    return copy.deepcopy(raw)
+
+
+def _bytes(doc: dict[str, Any]) -> bytes:
+    return json.dumps(doc, ensure_ascii=False).encode()
+
+
+def _location(doc: dict[str, Any], location_id: str) -> dict[str, Any]:
+    loc: dict[str, Any] = next(x for x in doc["Locations"] if x["id"] == location_id)
+    return loc
+
+
+def _without(doc: dict[str, Any], *ids: str) -> dict[str, Any]:
+    doc["Locations"] = [x for x in doc["Locations"] if x["id"] not in ids]
+    return doc
+
+
+async def _static(engine: AsyncEngine, doc: dict[str, Any], **kw: Any) -> SwapResult:
+    return await swap_static(engine, parse_static(_bytes(doc)), **kw)
+
+
+async def _dynamic(engine: AsyncEngine, doc: dict[str, Any]) -> SwapResult:
+    return await swap_dynamic(engine, parse_dynamic(_bytes(doc)))
+
+
+async def _fetch(engine: AsyncEngine, sql: str, *args: Any) -> list[dict[str, Any]]:
+    async with driver_connection(engine) as conn:
+        return [dict(r) for r in await conn.fetch(sql, *args)]
+
+
+async def _val(engine: AsyncEngine, sql: str, *args: Any) -> Any:
+    async with driver_connection(engine) as conn:
+        return await conn.fetchval(sql, *args)
+
+
+async def _snapshot(engine: AsyncEngine) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    async with driver_connection(engine) as conn:
+        for table in SNAPSHOT_TABLES:
+            # Fixed table names from SNAPSHOT_TABLES, no input.
+            sql = f"SELECT (to_jsonb(t) - {VOLATILE})::text AS j FROM {table} t ORDER BY 1"  # noqa: S608
+            rows = await conn.fetch(sql)
+            out[table] = [r["j"] for r in rows]
+    return out
+
+
+def _assert_ok(result: SwapResult) -> dict[str, int]:
+    assert result.outcome == "ok", result.error
+    return result.counts
+
+
+# --- static -----------------------------------------------------------------------------
+
+
+async def test_static_counts_match_the_parser_summary(engine: AsyncEngine) -> None:
+    feed = parse_static(_bytes(_doc(RAW_STATIC)))
+    summary = summarize_static(feed)
+    counts = _assert_ok(await swap_static(engine, feed))
+
+    assert counts["locations_new"] == summary["locations"] == 17
+    assert counts["evses_new"] == summary["evses"]
+    assert counts["connectors_new"] == summary["connectors"]
+    rows = await _fetch(
+        engine,
+        """
+        SELECT (SELECT count(*) FROM locations) AS locations,
+               (SELECT count(*) FROM locations WHERE publish) AS published,
+               (SELECT count(*) FROM evses) AS evses,
+               (SELECT count(*) FROM connectors) AS connectors,
+               (SELECT count(DISTINCT party_id) FROM locations) AS party_ids
+        """,
+    )
+    assert rows[0] == {k: summary[k] for k in rows[0]}
+    statuses = await _fetch(engine, "SELECT status, count(*) AS n FROM evses GROUP BY 1")
+    assert {r["status"]: r["n"] for r in statuses} == summary["statuses"]
+
+    run = await _fetch(engine, "SELECT feed, outcome, counts, error FROM sync_runs")
+    assert len(run) == 1
+    assert run[0].pop("counts") == counts
+    assert run == [{"feed": "static", "outcome": "ok", "error": None}]
+
+
+async def test_static_keeps_the_source_values(engine: AsyncEngine) -> None:
+    feed = parse_static(_bytes(_doc(RAW_STATIC)))
+    _assert_ok(await swap_static(engine, feed))
+
+    # The owner is stored (never exposed: that is the API's job, Φ1-T5).
+    owners = {loc.id: loc.owner.name for loc in feed.locations if loc.owner}
+    stored = await _fetch(
+        engine, "SELECT id, owner_name FROM locations WHERE owner_name IS NOT NULL"
+    )
+    assert {r["id"]: r["owner_name"] for r in stored} == owners
+
+    loc = next(x for x in feed.locations if x.id == PLAIN)
+    geo = await _fetch(
+        engine,
+        "SELECT ST_Y(geom::geometry) AS lat, ST_X(geom::geometry) AS lon, ST_SRID(geom) AS srid"
+        " FROM locations WHERE id = $1",
+        PLAIN,
+    )
+    assert geo == [
+        {
+            "lat": float(loc.coordinates.latitude),
+            "lon": float(loc.coordinates.longitude),
+            "srid": 4326,
+        }
+    ]
+
+    # No operator in the source: one operator row with a NULL name, not a crash.
+    no_op = await _fetch(
+        engine,
+        "SELECT o.name_raw FROM locations l JOIN operators o ON o.id = l.operator_id"
+        " WHERE l.id = 'GR-FRZ-S157889'",
+    )
+    assert no_op == [{"name_raw": None}]
+
+    # kW from max_electric_power in W, NULL when the source leaves it out.
+    kw = await _fetch(
+        engine,
+        "SELECT c.max_electric_power AS w, c.kw FROM connectors c JOIN evses e ON e.id = c.evse_id"
+        " WHERE e.location_id IN ($1, 'GR-EVZ-Sveefil-62200316')",
+        PLAIN,
+    )
+    assert {(r["w"], r["kw"]) for r in kw} >= {(22000, Decimal("22.0")), (None, None)}
+
+    # The same EVSE uid at two locations is two EVSEs.
+    shared = await _val(
+        engine,
+        "SELECT count(DISTINCT location_id) FROM evses WHERE ocpi_uid IN"
+        " (SELECT ocpi_uid FROM evses WHERE location_id = 'GR-PPC-Scs32624-L')"
+        " AND location_id IN ('GR-PPC-Scs32624-L', 'GR-PPC-Scs42741-L')",
+    )
+    assert shared == 2
+
+
+async def test_test_locations_are_flagged_and_follow_the_list(engine: AsyncEngine) -> None:
+    doc = _doc(RAW_STATIC)
+    fake = copy.deepcopy(_location(doc, PLAIN))
+    fake.update(id=TEST_LOCATION, party_id="JLT", name="TEST locc")
+    doc["Locations"].append(fake)
+
+    _assert_ok(await _static(engine, doc, test_location_ids={TEST_LOCATION}))
+    flagged = await _fetch(engine, "SELECT id FROM locations WHERE is_test")
+    assert flagged == [{"id": TEST_LOCATION}]
+
+    # Taken off the list: the flag follows on the next run.
+    _assert_ok(await _static(engine, doc, test_location_ids=()))
+    assert await _val(engine, "SELECT count(*) FROM locations WHERE is_test") == 0
+
+
+async def test_swap_is_idempotent(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    _assert_ok(await _dynamic(engine, _doc(RAW_DYNAMIC)))
+    before = await _snapshot(engine)
+
+    again_static = _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    again_dynamic = _assert_ok(await _dynamic(engine, _doc(RAW_DYNAMIC)))
+
+    assert await _snapshot(engine) == before
+    for key in (
+        "operators_new", "locations_new", "locations_restored", "locations_removed",
+        "evses_new", "evses_restored", "evses_removed", "connectors_new",
+        "connectors_restored", "connectors_removed",
+    ):  # fmt: skip
+        assert again_static[key] == 0, key
+    for key in ("status_changes", "tariffs_new", "tariff_links_added", "tariff_links_removed"):
+        assert again_dynamic[key] == 0, key
+    assert await _val(engine, "SELECT count(*) FROM sync_runs WHERE outcome = 'ok'") == 4
+
+
+async def test_removed_at_is_set_and_cleared(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+
+    # A whole location and one EVSE of another location leave the file.
+    doc = _without(_doc(RAW_STATIC), STATIC_ONLY)
+    plain = _location(doc, PLAIN)
+    gone_uid = plain["evses"].pop()["uid"]
+    counts = _assert_ok(await _static(engine, doc))
+    assert counts["locations_removed"] == 1
+    assert counts["evses_removed"] == 1 + await _val(
+        engine, "SELECT count(*) FROM evses WHERE location_id = $1", STATIC_ONLY
+    )
+    removed = await _fetch(
+        engine,
+        "SELECT id FROM locations WHERE removed_at IS NOT NULL"
+        " UNION ALL SELECT ocpi_uid FROM evses WHERE removed_at IS NOT NULL"
+        " AND location_id = $1",
+        PLAIN,
+    )
+    assert {r["id"] for r in removed} == {STATIC_ONLY, gone_uid}
+    # Rows are kept, never deleted.
+    assert await _val(engine, "SELECT count(*) FROM locations") == 17
+    ids_before = await _fetch(engine, "SELECT id, ocpi_uid FROM evses ORDER BY id")
+
+    # Both come back: removed_at returns to NULL on the same rows.
+    counts = _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    assert counts["locations_restored"] == 1
+    assert counts["locations_new"] == 0
+    assert counts["evses_new"] == 0
+    assert await _val(engine, "SELECT count(*) FROM locations WHERE removed_at IS NOT NULL") == 0
+    assert await _val(engine, "SELECT count(*) FROM evses WHERE removed_at IS NOT NULL") == 0
+    assert await _val(engine, "SELECT count(*) FROM connectors WHERE removed_at IS NOT NULL") == 0
+    assert await _fetch(engine, "SELECT id, ocpi_uid FROM evses ORDER BY id") == ids_before
+
+
+async def test_an_invalid_location_is_held_not_removed(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    before = await _snapshot(engine)
+
+    doc = _doc(RAW_STATIC)
+    del _location(doc, PLAIN)["address"]
+    counts = _assert_ok(await _static(engine, doc))
+
+    assert counts["record_errors"] == 1
+    assert counts["locations_held"] == 1
+    assert counts["locations_removed"] == counts["evses_removed"] == 0
+    assert await _snapshot(engine) == before
+
+
+async def test_a_failed_swap_rolls_back(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    _assert_ok(await _dynamic(engine, _doc(RAW_DYNAMIC)))
+    before = await _snapshot(engine)
+
+    # Valid OCPI, but the voltage overflows the integer column at the connectors step,
+    # after locations and EVSEs have already been written inside the transaction.
+    doc = _without(_doc(RAW_STATIC), STATIC_ONLY)
+    _location(doc, PLAIN)["evses"][0]["connectors"][0]["max_voltage"] = 2**40
+    _location(doc, PLAIN)["name"] = "renamed in a file that fails"
+    result = await _static(engine, doc)
+
+    assert result.outcome == "failed"
+    assert result.error is not None and "out of range" in result.error
+    assert await _snapshot(engine) == before
+    runs = await _fetch(engine, "SELECT feed, outcome, error FROM sync_runs ORDER BY id")
+    assert [r["outcome"] for r in runs] == ["ok", "ok", "failed"]
+    assert runs[-1]["error"] == result.error
+
+    # The next good file goes in as usual.
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+
+
+async def test_a_broken_file_is_recorded_and_writes_nothing(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    before = await _snapshot(engine)
+
+    with pytest.raises(FeedError) as caught:
+        parse_static(b'{"Locations": [')
+    run_id = await record_failed_run(engine, "static", caught.value, started_at=datetime.now(UTC))
+    run = await _fetch(engine, "SELECT outcome, error FROM sync_runs WHERE id = $1", run_id)
+    assert run == [{"outcome": "failed", "error": f"FeedError: {caught.value}"}]
+    assert await _snapshot(engine) == before
+
+
+async def test_a_large_drop_is_rejected(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    before = await _snapshot(engine)
+
+    ids = [x["id"] for x in RAW_STATIC["Locations"]][:5]
+    result = await _static(engine, _without(_doc(RAW_STATIC), *ids))
+
+    assert result.outcome == "rejected"
+    assert result.counts["valid"] == 12
+    assert result.counts["active_locations_before"] == 17
+    assert await _snapshot(engine) == before
+    assert (
+        await _val(engine, "SELECT outcome FROM sync_runs ORDER BY id DESC LIMIT 1") == "rejected"
+    )
+
+
+# --- dynamic ----------------------------------------------------------------------------
+
+
+async def test_dynamic_updates_known_pairs_only(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    feed = parse_dynamic(_bytes(_doc(RAW_DYNAMIC)))
+    summary = summarize_dynamic(feed)
+    counts = _assert_ok(await swap_dynamic(engine, feed))
+
+    unknown = next(x for x in feed.locations if x.id == DYNAMIC_ONLY)
+    assert counts["locations_unknown"] == 1
+    assert counts["evses_unknown"] == len(unknown.evses)
+    assert counts["evses"] == summary["evses"]
+    assert await _val(engine, "SELECT count(*) FROM locations WHERE id = $1", DYNAMIC_ONLY) == 0
+    assert await _val(engine, "SELECT count(*) FROM locations") == 17
+
+    # Every EVSE of the file that the static data has now carries the dynamic status.
+    expected = {
+        (loc.id, e.uid): e.status.value
+        for loc in feed.locations
+        if loc.id != DYNAMIC_ONLY
+        for e in loc.evses
+    }
+    rows = await _fetch(engine, "SELECT location_id, ocpi_uid, status FROM evses")
+    stored = {(r["location_id"], r["ocpi_uid"]): r["status"] for r in rows}
+    assert {k: stored[k] for k in expected} == expected
+
+    # One link per (known connector, tariff position); NUMERIC prices.
+    links = sum(
+        len(c.tariffs)
+        for loc in feed.locations
+        if loc.id != DYNAMIC_ONLY
+        for e in loc.evses
+        for c in e.connectors
+    )
+    assert counts["tariff_links"] == links
+    assert await _val(engine, "SELECT count(*) FROM connector_tariffs") == links
+    assert await _val(engine, "SELECT count(*) FROM tariffs") == summary["distinct_tariffs"]
+    dei = await _val(
+        engine,
+        "SELECT max(n) FROM (SELECT count(*) AS n FROM connector_tariffs GROUP BY connector_id) x",
+    )
+    assert dei >= 2
+    price_type = await _val(
+        engine,
+        "SELECT data_type FROM information_schema.columns"
+        " WHERE table_name = 'tariff_price_components' AND column_name = 'price'",
+    )
+    assert price_type == "numeric"
+
+
+async def test_a_status_transition_moves_status_since(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    _assert_ok(await _dynamic(engine, _doc(RAW_DYNAMIC)))
+    evse = _location(_doc(RAW_DYNAMIC), PLAIN)["evses"][1]
+    assert evse["status"] == "AVAILABLE"
+    sql = (
+        "SELECT status, status_since, last_updated FROM evses"
+        " WHERE location_id = $1 AND ocpi_uid = $2"
+    )
+    first = (await _fetch(engine, sql, PLAIN, evse["uid"]))[0]
+
+    # Same status, newer timestamp: status_since stays.
+    doc = _doc(RAW_DYNAMIC)
+    _location(doc, PLAIN)["evses"][1]["last_updated"] = "2026-12-17T12:00:00"
+    counts = _assert_ok(await _dynamic(engine, doc))
+    assert counts["status_changes"] == 0
+    row = (await _fetch(engine, sql, PLAIN, evse["uid"]))[0]
+    assert row["status_since"] == first["status_since"]
+    assert row["last_updated"] > first["last_updated"]
+
+    # A transition: status_since becomes the source's time of the change.
+    _location(doc, PLAIN)["evses"][1].update(status="CHARGING", last_updated="2026-12-17T12:05:00")
+    counts = _assert_ok(await _dynamic(engine, doc))
+    assert counts["status_changes"] == 1
+    row = (await _fetch(engine, sql, PLAIN, evse["uid"]))[0]
+    assert row["status"] == "CHARGING"
+    assert row["status_since"] == row["last_updated"]
+    assert row["status_since"].isoformat() == "2026-12-17T12:05:00+00:00"
+
+
+async def test_a_price_change_adds_a_tariff_and_moves_the_link(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    _assert_ok(await _dynamic(engine, _doc(RAW_DYNAMIC)))
+    tariffs_before = await _val(engine, "SELECT count(*) FROM tariffs")
+
+    doc = _doc(RAW_DYNAMIC)
+    connector = _location(doc, PLAIN)["evses"][0]["connectors"][0]
+    component = connector["_openapiTariffs"][0]["elements"][0]["price_components"][0]
+    component["price"] = "0.987"
+    counts = _assert_ok(await _dynamic(engine, doc))
+
+    assert counts["tariffs_new"] == 1
+    assert counts["tariff_links_removed"] == counts["tariff_links_added"] == 1
+    assert await _val(engine, "SELECT count(*) FROM tariffs") == tariffs_before + 1
+    price = await _val(
+        engine,
+        """
+        SELECT p.price FROM connector_tariffs ct
+        JOIN connectors c ON c.id = ct.connector_id JOIN evses e ON e.id = c.evse_id
+        JOIN tariff_price_components p ON p.tariff_id = ct.tariff_id
+        WHERE e.location_id = $1 AND c.ocpi_id = $2
+          AND p.element_index = 0 AND p.component_index = 0
+        """,
+        PLAIN,
+        connector["id"],
+    )
+    assert price == Decimal("0.987")
+
+    # A connector listed without tariffs loses its links.
+    connector["_openapiTariffs"] = []
+    counts = _assert_ok(await _dynamic(engine, doc))
+    assert counts["tariff_links_removed"] == 1
+    assert counts["tariffs_new"] == 0
+
+
+# --- the full downloads ---------------------------------------------------------------------
+
+
+@pytest.mark.skipif(not (FULL / "static.zip").exists(), reason="no data/myfah/*.zip downloads")
+async def test_full_files_match_the_parser_summary(engine: AsyncEngine) -> None:
+    static = parse_static((FULL / "static.zip").read_bytes())
+    dynamic = parse_dynamic((FULL / "dynamic.zip").read_bytes())
+    s_sum, d_sum = summarize_static(static), summarize_dynamic(dynamic)
+    s_counts = _assert_ok(await swap_static(engine, static))
+    d_counts = _assert_ok(await swap_dynamic(engine, dynamic))
+
+    db = (
+        await _fetch(
+            engine,
+            """
+            SELECT (SELECT count(*) FROM locations) AS locations,
+                   (SELECT count(*) FROM locations WHERE publish) AS published,
+                   (SELECT count(*) FROM evses) AS evses,
+                   (SELECT count(*) FROM connectors) AS connectors,
+                   (SELECT count(DISTINCT party_id) FROM locations) AS party_ids,
+                   (SELECT count(*) FROM tariffs) AS distinct_tariffs
+            """,
+        )
+    )[0]
+    expected = {k: s_sum[k] for k in ("locations", "published", "evses", "connectors", "party_ids")}
+    assert db == expected | {"distinct_tariffs": d_sum["distinct_tariffs"]}
+    assert s_counts["record_errors"] == s_sum["record_errors"]
+
+    # Unknown pairs, worked out here from the parsed files alone.
+    s_locs = {x.id for x in static.locations}
+    s_evses = {(x.id, e.uid) for x in static.locations for e in x.evses}
+    s_conns = {(x.id, e.uid, c.id) for x in static.locations for e in x.evses for c in e.connectors}
+    d_evses = Counter((x.id, e.uid) in s_evses for x in dynamic.locations for e in x.evses)
+    d_links = sum(
+        len(c.tariffs)
+        for x in dynamic.locations
+        for e in x.evses
+        for c in e.connectors
+        if (x.id, e.uid, c.id) in s_conns
+    )
+    assert d_counts["locations_unknown"] == len({x.id for x in dynamic.locations} - s_locs)
+    assert d_counts["evses_known"] == d_evses[True]
+    assert d_counts["evses_unknown"] == d_evses[False]
+    assert d_counts["tariff_links"] == d_links
+    assert await _val(engine, "SELECT count(*) FROM connector_tariffs") == d_links
+    assert await _val(engine, "SELECT count(*) FROM sync_runs WHERE outcome = 'ok'") == 2

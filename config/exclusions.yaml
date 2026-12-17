@@ -1,0 +1,9 @@
+# Locations in the MYFAH feeds that are not real charging points.
+# They are still stored (so counts match the source) with is_test = true and are never
+# shown or counted in the UI or the API. Kept by hand: add a line with the evidence,
+# never remove one because the location left the feed (it may come back).
+test_locations:
+  - id: GR-JLT-S485
+    name_in_feed: "TEST locc"
+    seen: 2026-12-16
+    reason: Named as a test in the dynamic file of 2026-12-16 (plan §1.1); not in the files of 2026-12-17.
