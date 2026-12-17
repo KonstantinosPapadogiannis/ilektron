@@ -46,6 +46,7 @@
 .status .retry:focus-visible { outline-color: var(--signal); }
 
 /* The rows the points will fill, fading down the board: blank tiles, a dotted line for the name. */
+.ghosts { display: block; }
 .ghost:nth-child(2) { opacity: 0.7; }
 .ghost:nth-child(3) { opacity: 0.5; }
 .ghost:nth-child(4) { opacity: 0.3; }

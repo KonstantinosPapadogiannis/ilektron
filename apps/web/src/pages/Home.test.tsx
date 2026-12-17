@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 
 import i18n from "@/i18n";
 import type { HandoverPlan, HandoverPoint, PlanOption, PlanStation, Vehicle } from "@/lib/api/types";
-import { DEFAULT_VEHICLE } from "@/lib/fleet";
+import { COMPARE, DEFAULT_VEHICLE } from "@/lib/fleet";
 import { GEO_OPTION } from "@/lib/planner";
 import { never, problem, stubApi } from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
@@ -25,15 +25,26 @@ const POINTS: HandoverPoint[] = [
   { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null, stations: 333, dc_stations: 97, dc_50kw_plus: 54 },
 ];
 
+// Test data, not live values: the planner's default and the model the fleet section compares it with.
 const VEHICLES: Vehicle[] = [
   {
     id: DEFAULT_VEHICLE,
     brand: "Tesla",
     model: "Model Y",
     variant: "Long Range AWD",
-    usable_kwh: 0,
-    consumption_kwh_100km: 0,
-    dc_max_kw: null,
+    usable_kwh: 75,
+    consumption_kwh_100km: 16.7,
+    dc_max_kw: 250,
+    dc_curve: null,
+  },
+  {
+    id: COMPARE[1],
+    brand: "Dacia",
+    model: "Spring Electric 45",
+    variant: null,
+    usable_kwh: 25,
+    consumption_kwh_100km: 14.6,
+    dc_max_kw: 30,
     dc_curve: null,
   },
 ];
@@ -279,6 +290,21 @@ it("plans the point picked on the board and brings the slip into view", async ()
   // The form shows the point the slip is for.
   expect(screen.getByLabelText(el("planner.point"))).toHaveValue("pir-port");
   expect(stub("slip.point")).toHaveTextContent("Λιμάνι Πειραιά");
+});
+
+it("plans the model picked in the fleet list and brings the slip into view", async () => {
+  const fetchMock = stubApi({ ...LISTS, "/handover/plan": PLAN });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+  await planned();
+
+  await user.click(screen.getByRole("button", { name: el("fleet.planLabel", { name: "Dacia Spring Electric 45" }) }));
+  expect(slip()).toHaveFocus();
+  await planned();
+  expect(planBodies(fetchMock).at(-1)).toMatchObject({ vehicle_id: COMPARE[1], point: "ath-airport" });
+  // The form shows the model the slip is for.
+  expect(screen.getByLabelText(el("planner.car"))).toHaveValue(COMPARE[1]);
+  expect(stub("slip.car")).toHaveTextContent("Dacia Spring Electric 45");
 });
 
 it("says it is finding the device, then plans from there", async () => {

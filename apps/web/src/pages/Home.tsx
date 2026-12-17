@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 
+import { Fleet } from "@/components/Fleet/Fleet";
 import { Hero } from "@/components/Hero/Hero";
 import { Planner, type PlannerHandle, type PlanTrigger } from "@/components/Planner/Planner";
 import { PointsBoard } from "@/components/PointsBoard/PointsBoard";
@@ -8,7 +9,7 @@ import { useFleetVehicles, useHandoverPlan, useHandoverPoints } from "@/lib/api/
 import { PLAN_RADIUS_KM, planRequest, WIDE_RADIUS_KM } from "@/lib/plan";
 import type { PlanQuery } from "@/lib/planner";
 
-// The rest of the approved mockup (fleet, networks, drivers, contact) follows in T6–T8.
+// The rest of the approved mockup (networks, drivers, contact) follows in T7–T8.
 export function Home() {
   const planner = useRef<PlannerHandle>(null);
   const slip = useRef<HTMLElement>(null);
@@ -68,8 +69,10 @@ export function Home() {
         }}
         onWiden={() => setRadiusKm(WIDE_RADIUS_KM)}
       />
-      {/* A point picked on the board goes through the planner, so the form shows what the slip plans. */}
+      {/* A point picked on the board or a model picked in the fleet list goes through the planner,
+          so the form shows what the slip plans. */}
       <PointsBoard onPlan={(point) => planner.current?.plan({ point })} />
+      <Fleet onPlan={(vehicle) => planner.current?.plan({ vehicle })} />
     </>
   );
 }

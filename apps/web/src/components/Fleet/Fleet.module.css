@@ -1,0 +1,95 @@
+/* The fleet's models: why each one needs its own curve, then all of them side by side. */
+.fleet { padding-block: clamp(80px, 10vw, 136px); }
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.text h2 { font: italic 900 clamp(2.6rem, 4.8vw, 4.4rem)/0.95 var(--display); }
+.text p { margin-top: 18px; font-size: 17px; line-height: 1.65; max-width: 46ch; color: #2a2c2f; }
+.text .compare { font-size: 19px; color: var(--ink); }
+.compare b { font-weight: 650; }
+
+/* Before the models are in, the comparison is four ruled lines, as on a printed form. */
+.compareBlank { margin-top: 18px; max-width: 46ch; font-size: 19px; }
+.blank { display: block; height: 1.65em; border-bottom: 1.5px dotted rgba(0, 0, 0, 0.5); }
+.blankEnd { width: 58%; }
+.busy .blank { animation: breathe 1.6s ease-in-out infinite; }
+
+.models { margin-top: clamp(56px, 7vw, 88px); }
+.row {
+  display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.head { padding: 0 0 12px; font-size: 13px; color: var(--kerb); border-bottom: 2px solid var(--ink); }
+.head > :nth-child(2), .head > :nth-child(3), .head > :nth-child(5) { text-align: right; }
+.model { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: center; }
+.logo { width: 32px; height: 32px; object-fit: contain; }
+.brand { font-size: 13px; color: var(--kerb); }
+.name {
+  display: block; appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  font: 560 17px/1.25 var(--text); text-align: left; text-decoration: underline; text-decoration-color: transparent;
+  text-underline-offset: 4px; text-decoration-thickness: 2px; transition: text-decoration-color 140ms;
+}
+.name:hover, .name:focus-visible { text-decoration-color: currentColor; }
+.num { text-align: right; font: 700 24px/1 var(--display); font-variant-numeric: tabular-nums; }
+.num small { font: 500 13px/1 var(--text); color: var(--kerb); margin-left: 3px; }
+.curve svg { display: block; width: 100%; max-width: 220px; height: 46px; overflow: visible; }
+.curve polygon { fill: var(--asphalt); }
+.curve polyline { fill: none; stroke: var(--ink); stroke-width: 2; }
+.est { display: block; margin-top: 2px; font-size: 12px; color: var(--kerb); }
+.time { text-align: right; }
+.time b { display: block; font: italic 900 34px/0.9 var(--display); font-variant-numeric: tabular-nums; }
+.timeSub { font-size: 13px; color: var(--kerb); }
+.more { margin-top: 24px; }
+
+/* Before the models are in, the list stays blank: why, what fills it, one action. */
+.status { padding: 20px 0 18px; border-bottom: 1px solid var(--line); }
+.say { display: grid; gap: 6px; }
+.status p { color: var(--kerb); max-width: 52ch; }
+.status .failTitle { font: italic 800 24px/1.1 var(--display); color: var(--ink); }
+.status .retry { margin-top: 16px; min-height: 40px; padding: 0 14px; font-size: 14px; border-width: 1.5px; }
+
+/* The rows the models will fill, fading down the list, in the real columns. */
+.ghosts { display: block; }
+.ghost:nth-child(2) { opacity: 0.7; }
+.ghost:nth-child(3) { opacity: 0.5; }
+.ghost:nth-child(4) { opacity: 0.3; }
+.g { display: block; border-radius: 3px; background: #eceded; }
+.gLogo { width: 32px; height: 32px; border-radius: 50%; }
+.gNames { display: grid; gap: 7px; }
+.gBrand { width: 22%; height: 11px; }
+.gBrandB { width: 34%; }
+.gName { width: 48%; height: 15px; }
+.gNameB { width: 62%; }
+.gNameC { width: 38%; }
+.gNameD { width: 70%; }
+.gNum { width: 58px; height: 22px; margin-left: auto; }
+/* The area under a curve sits low in its box, as the real ones do on the 250 kW scale. */
+.gCurve { width: 100%; max-width: 220px; height: 26px; margin-top: 20px; }
+.gTime { width: 34px; height: 30px; margin-left: auto; }
+.gTimeSub { width: 104px; max-width: 100%; height: 11px; margin: 6px 0 0 auto; }
+/* They sweep while the models are coming. */
+.table[aria-busy="true"] .g {
+  background: #eceded linear-gradient(90deg, transparent, #f7f7f8, transparent) 0 0 / 50% 100% no-repeat;
+  animation: global(shimmer) 1.4s linear infinite;
+}
+/* Nothing is coming, so nothing moves: empty rows, ruled like the blanks. */
+.table:not([aria-busy="true"]) .g { background: transparent; border: 1.5px dashed #d0d2d5; }
+
+@keyframes breathe { 50% { border-bottom-color: rgba(0, 0, 0, 0.22); } }
+
+@media (max-width: 1100px) {
+  .row { grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; }
+}
+
+@media (max-width: 860px) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  /* No room for the battery and DC columns, as in the mockup; the header stays for screen readers only. */
+  .head {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .head > :nth-child(2), .head > :nth-child(3), .row > .num { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  .model { grid-column: 1 / -1; }
+  .curve { grid-column: 1; }
+  .time { grid-column: 2; }
+}

@@ -139,6 +139,8 @@
     "colTime": "{{from}}→{{to}}% at {{stationKw}} kW",
     "listLabel": "Electric models for fleets",
     "loading": "Loading models…",
+    "failTitle": "The model list is still blank.",
+    "failText": "It fills in once the models’ figures load: battery, DC power and charging curve.",
     "curveEst": "estimated curve",
     "planLabel": "Charging plan for {{name}}",
     "time_one": "{{count, number}} minute, +{{km}} km of range",

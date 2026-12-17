@@ -1,13 +1,19 @@
 // usage: node shot-home.cjs <width> <out-prefix> [--fixture] [--path=/en] [--hold=/a,/b] [--fail=/a,/b]
 // Screenshots the home page behind Caddy (:8740), fold and full page, and prints the horizontal
-// overflow and any console errors. Also crops the charging slip (#plan) to <out-prefix>-slip.png and the
-// handover points board (#points, under its photo) to <out-prefix>-points.png. Without --fixture the page
-// talks to the real API.
+// overflow and any console errors. Also crops the charging slip (#plan) to <out-prefix>-slip.png, the
+// handover points board (#points, under its photo) to <out-prefix>-points.png and the fleet section
+// (#fleet) to <out-prefix>-fleet.png. Without --fixture the page talks to the real API.
 // --fixture answers /api/v1 with the values the approved reference shows (design/reference-*.png),
 // for layout comparison only: they are not live data and the shots must be labelled as fixtures.
 // --hold never answers the given /api/v1 paths (their loading states); --fail answers them with 500.
 // Chromium runs with SwiftShader, so the slip's MapLibre basemap draws without a GPU.
 const { chromium } = require('/home/papadooo/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');
+
+/** A fixture model in the API's shape; the curve as [soc, kW] pairs. */
+const vehicle = (id, brand, model, variant, usable, consumption, maxKw, curve, estimate) => ({
+  id, brand, model, variant, usable_kwh: usable, consumption_kwh_100km: consumption, dc_max_kw: maxKw,
+  dc_curve: curve.map(([soc, kw]) => ({ soc, kw })), dc_curve_is_default: estimate,
+});
 
 const FIXTURE = {
   // The reference board's points and counts (design/reference-desktop-full.png), read off the image.
@@ -23,7 +29,24 @@ const FIXTURE = {
     { id: 'cha-airport', name: 'Αεροδρόμιο Χανίων', name_en: 'Chania Airport', stations: 20, dc_stations: 5, dc_50kw_plus: 4 },
     { id: 'rho-airport', name: 'Αεροδρόμιο Ρόδου', name_en: 'Rhodes Airport', stations: 15, dc_stations: 4, dc_50kw_plus: 3 },
   ],
-  '/vehicles': [{ id: 'f971d26b-2207-45d1-869b-6721d0b38a9b', brand: 'Tesla', model: 'Model Y', variant: 'Long Range AWD Launch Series' }],
+  // The reference fleet list's twelve rows and the Dacia its comparison names. Battery, DC power and
+  // range are read off the image; the curves follow its sparklines and are set so that the app's
+  // charging maths gives its minutes and order. The reference lists 23 models, so its button reads (23).
+  '/vehicles': [
+    vehicle('fx-smart-1', 'smart', '#1', 'Pure', 47, 18.8, 130, [[0, 124], [75, 130], [100, 10]], true),
+    vehicle('fx-volkswagen-id-3', 'Volkswagen', 'ID.3', 'Pure', 52, 16.34, 145, [[0, 145], [50, 145], [100, 38]], false),
+    vehicle('fx-mg-mg4-ev', 'MG', 'MG4 EV', 'Long Range', 61.7, 16.9, 135, [[0, 128], [75, 135], [100, 10]], true),
+    vehicle('fx-volvo-ex30', 'Volvo', 'EX30', 'Single Motor ER', 64, 17.53, 153, [[0, 124], [75, 130], [100, 10]], true),
+    vehicle('fx-kia-ev6', 'Kia', 'EV6', 'Long Range 2WD', 77.4, 18.5, 250, [[0, 238], [75, 250], [100, 10]], true),
+    vehicle('f971d26b-2207-45d1-869b-6721d0b38a9b', 'Tesla', 'Model Y', 'Long Range AWD Launch Series', 75, 16.73, 250, [[0, 250], [50, 250], [80, 98], [100, 22]], false),
+    vehicle('fx-tesla-model-3', 'Tesla', 'Model 3', 'Long Range RWD', 75, 13.8, 250, [[0, 250], [50, 250], [80, 98], [100, 22]], false),
+    vehicle('fx-hyundai-ioniq-5', 'Hyundai', 'IONIQ 5', 'Long Range 2WD', 74, 18.5, 233, [[0, 206], [47, 228], [48, 174], [60, 174], [70, 165], [72, 109], [84, 109], [100, 5]], false),
+    vehicle('fx-citroen-e-c4', 'Citroën', 'e-C4', null, 46.3, 15.97, 100, [[0, 100], [50, 100], [100, 27]], false),
+    vehicle('fx-bmw-i4', 'BMW', 'i4', 'eDrive40', 80.7, 17.17, 207, [[0, 197], [75, 207], [100, 10]], true),
+    vehicle('fx-peugeot-e-208', 'Peugeot', 'e-208', '51 kWh', 48.1, 15.52, 100, [[0, 100], [50, 100], [100, 30]], false),
+    vehicle('fx-renault-megane-e-tech', 'Renault', 'Megane E-Tech', 'EV60 130hp', 60, 15.79, 129, [[0, 129], [50, 129], [100, 20]], false),
+    vehicle('005874fa-8049-4ee7-925c-d46134d024d4', 'Dacia', 'Spring Electric 45', null, 25, 14.56, 34, [[0, 34], [30, 34], [50, 31], [80, 25], [100, 12]], false),
+  ],
   '/stations/summary': { total: 4591 },
   // The reference slip; station coordinates are read off the reference map, not surveyed.
   '/handover/plan': {
@@ -96,7 +119,7 @@ const FIXTURE = {
   await p.waitForTimeout(400);
   await p.screenshot({ path: `${out}-full.png`, fullPage: true });
   await p.screenshot({ path: `${out}-fold.png` });
-  // The charging slip and the board on their own, for side-by-side comparison with the reference crops.
+  // The charging slip, the board and the fleet list on their own, for side-by-side comparison with the reference crops.
   // Clipped from the page at the top, so the sticky header does not land on top of it. A crop can start
   // under another element: the board's starts under the section photo, which the full page shows.
   const crop = async (file, selector, under) => {
@@ -110,6 +133,7 @@ const FIXTURE = {
   };
   await crop('slip', '#plan');
   await crop('points', '#points', '#points > figure');
+  await crop('fleet', '#fleet');
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   console.log(JSON.stringify({ width, path, fixture, hold, fail, map, height: h, overflow, logs }, null, 1));
   await b.close();

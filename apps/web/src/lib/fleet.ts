@@ -21,6 +21,9 @@ export const FLEET = [
 /** The model the planner starts on, as in the mockup. */
 export const DEFAULT_VEHICLE = "f971d26b-2207-45d1-869b-6721d0b38a9b";
 
+/** The fleet section's comparison, as in the mockup: Tesla Model Y against Dacia Spring Electric 45. */
+export const COMPARE = [DEFAULT_VEHICLE, "005874fa-8049-4ee7-925c-d46134d024d4"] as const;
+
 export function vehicleName(v: Pick<Vehicle, "brand" | "model" | "variant">): string {
   return [v.brand, v.model, v.variant].filter(Boolean).join(" ");
 }
