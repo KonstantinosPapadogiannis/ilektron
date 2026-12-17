@@ -14,8 +14,19 @@ from ilektron_api.domain.tariffs.model import SessionInput
 ATHENS = ZoneInfo("Europe/Athens")
 
 
-def _tariff(elements: list[dict], currency: str = "EUR", type_: str = "AD_HOC_PAYMENT") -> dict:
-    return {"currency": currency, "type": type_, "elements": elements}
+def _tariff(
+    elements: list[dict],
+    currency: str = "EUR",
+    type_: str = "AD_HOC_PAYMENT",
+    min_price: dict | None = None,
+    max_price: dict | None = None,
+) -> dict:
+    tariff = {"currency": currency, "type": type_, "elements": elements}
+    if min_price is not None:
+        tariff["min_price"] = min_price
+    if max_price is not None:
+        tariff["max_price"] = max_price
+    return tariff
 
 
 def _energy_element(price: str, vat: str | None, step_size: int | None = None, **restrictions):
@@ -169,6 +180,79 @@ def test_total_never_negative() -> None:
         ),
     )
     assert result.total >= Decimal("0")
+
+
+def test_min_price_excl_vat_raises_a_small_session_to_the_floor() -> None:
+    tariff = _tariff([_energy_element("0.45", "6")], min_price={"excl_vat": "5.00"})
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(
+            kwh=Decimal("2"), minutes=30, start_at=datetime(2026, 12, 17, 18, 0, tzinfo=ATHENS)
+        ),
+    )
+    assert result.net == Decimal("5.00")
+    assert result.total == Decimal("5.30")
+    assert sum((c.amount for c in result.breakdown), Decimal("0")) == result.net
+
+
+def test_min_price_excl_vat_with_a_zero_raw_net_adds_a_cap_line() -> None:
+    tariff = _tariff([_energy_element("0.45", "6")], min_price={"excl_vat": "5.00"})
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(
+            kwh=Decimal("0"), minutes=0, start_at=datetime(2026, 12, 17, 18, 0, tzinfo=ATHENS)
+        ),
+    )
+    assert result.net == Decimal("5.00")
+    assert result.total == Decimal("5.00")
+    cap_lines = [c for c in result.breakdown if c.type == "CAP"]
+    assert len(cap_lines) == 1
+    assert cap_lines[0].vat_rate is None
+    assert sum((c.amount for c in result.breakdown), Decimal("0")) == result.net
+
+
+def test_min_price_leaves_a_session_already_above_the_floor_untouched() -> None:
+    tariff = _tariff([_energy_element("0.45", "6")], min_price={"excl_vat": "5.00"})
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(
+            kwh=Decimal("30"), minutes=30, start_at=datetime(2026, 12, 17, 18, 0, tzinfo=ATHENS)
+        ),
+    )
+    assert result.net == Decimal("13.50")
+    assert result.total == Decimal("14.31")
+
+
+def test_max_price_excl_vat_caps_a_large_session_and_scales_the_breakdown() -> None:
+    tariff = _tariff(
+        [
+            {"price_components": [{"type": "FLAT", "price": "1.00", "vat": "6"}]},
+            _energy_element("0.45", "6"),
+        ],
+        max_price={"excl_vat": "10.00"},
+    )
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(
+            kwh=Decimal("30"), minutes=30, start_at=datetime(2026, 12, 17, 18, 0, tzinfo=ATHENS)
+        ),
+    )
+    assert result.net == Decimal("10.00")
+    assert result.total == Decimal("10.60")
+    assert sum((c.amount for c in result.breakdown), Decimal("0")) == result.net
+
+
+def test_min_price_incl_vat_binds_independently_of_the_excl_vat_floor() -> None:
+    tariff = _tariff([_energy_element("0.45", "6")], min_price={"incl_vat": "6.00"})
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(
+            kwh=Decimal("2"), minutes=30, start_at=datetime(2026, 12, 17, 18, 0, tzinfo=ATHENS)
+        ),
+    )
+    # 2 kWh at 0.45 nets 0.90 EUR; no excl_vat floor applies, but the incl_vat
+    # floor still raises the VAT-inclusive total to 6.00.
+    assert result.total == Decimal("6.00")
 
 
 def test_total_equals_sum_of_component_breakdowns() -> None:

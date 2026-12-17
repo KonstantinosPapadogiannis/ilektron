@@ -30,3 +30,4 @@ class SessionEstimate(BaseModel):
     vat_declared: bool
     high_vat_energy_flag: bool
     breakdown: list[ComponentAmount]
+    price_capped: bool = False

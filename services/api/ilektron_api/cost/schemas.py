@@ -23,7 +23,21 @@ class ComponentAmountOut(BaseModel):
     vat_declared: bool
 
 
+class CostEstimateAlternative(BaseModel):
+    tariff_id: int
+    net: Decimal
+    vat: Decimal
+    total: Decimal
+    breakdown: list[ComponentAmountOut]
+
+
 class CostEstimateOut(BaseModel):
+    """A single-tariff estimate. ``alternatives`` (N3) carries the other tariffs
+    found on this connector when it has more than one current one (the DEI Blue
+    dual-tariff case) -- this estimate's own fields keep using the first tariff by
+    ``connector_tariffs.position`` for backward compatibility, and ``range_net``/
+    ``range_total`` give the "from-to" span across this tariff plus ``alternatives``."""
+
     connector_id: int
     tariff_id: int
     net: Decimal
@@ -32,3 +46,7 @@ class CostEstimateOut(BaseModel):
     vat_declared: bool
     high_vat_energy_flag: bool
     breakdown: list[ComponentAmountOut]
+    multiple_tariffs: bool = False
+    range_net: tuple[Decimal, Decimal] | None = None
+    range_total: tuple[Decimal, Decimal] | None = None
+    alternatives: list[CostEstimateAlternative] = Field(default_factory=list)

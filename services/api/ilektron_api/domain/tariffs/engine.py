@@ -154,6 +154,56 @@ def _price_energy(
     )
 
 
+def _price_limit(tariff: dict[str, Any], key: str, basis: str) -> Decimal | None:
+    """Read ``tariff[key][basis]`` (``min_price``/``max_price``, ``excl_vat``/``incl_vat``,
+    OCPI 2.2.1 `Tariff` object fields, ADR 0014) as a ``Decimal``, or ``None`` if absent."""
+    limit = tariff.get(key)
+    if not limit or limit.get(basis) is None:
+        return None
+    return Decimal(str(limit[basis]))
+
+
+def _apply_excl_vat_cap(
+    breakdown: list[ComponentAmount], net: Decimal, tariff: dict[str, Any]
+) -> tuple[list[ComponentAmount], Decimal, bool]:
+    """Clamp ``net`` to ``min_price``/``max_price`` excl_vat (ADR 0014), scaling every
+    component proportionally so the breakdown still sums to the capped net."""
+    min_net = _price_limit(tariff, "min_price", "excl_vat")
+    max_net = _price_limit(tariff, "max_price", "excl_vat")
+    capped_net = net
+    if min_net is not None:
+        capped_net = max(capped_net, min_net)
+    if max_net is not None:
+        capped_net = min(capped_net, max_net)
+    if capped_net == net:
+        return breakdown, net, False
+    if net == 0:
+        cap_line = ComponentAmount(type="CAP", amount=capped_net, vat_rate=None, vat_declared=False)
+        return [*breakdown, cap_line], capped_net, True
+    ratio = capped_net / net
+    scaled = [
+        ComponentAmount(
+            type=c.type, amount=c.amount * ratio, vat_rate=c.vat_rate, vat_declared=c.vat_declared
+        )
+        for c in breakdown
+    ]
+    return scaled, capped_net, True
+
+
+def _apply_incl_vat_cap(total: Decimal, tariff: dict[str, Any]) -> tuple[Decimal, bool]:
+    """Clamp the VAT-inclusive ``total`` to ``min_price``/``max_price`` incl_vat (ADR
+    0014), independently of the excl_vat clamp -- the two bases can bind at different
+    points, so this never rewrites ``net``/``vat``/the breakdown."""
+    min_total = _price_limit(tariff, "min_price", "incl_vat")
+    max_total = _price_limit(tariff, "max_price", "incl_vat")
+    capped_total = total
+    if min_total is not None:
+        capped_total = max(capped_total, min_total)
+    if max_total is not None:
+        capped_total = min(capped_total, max_total)
+    return capped_total, capped_total != total
+
+
 def estimate_session_cost(tariff: dict[str, Any], session: SessionInput) -> SessionEstimate:
     elements = [TariffElementRule.from_raw(e) for e in tariff["elements"]]
 
@@ -192,12 +242,14 @@ def estimate_session_cost(tariff: dict[str, Any], session: SessionInput) -> Sess
         )
 
     net = sum((c.amount for c in breakdown), Decimal("0"))
+    breakdown, net, net_capped = _apply_excl_vat_cap(breakdown, net, tariff)
     vat_total = sum(
         (c.amount * c.vat_rate / Decimal(100) for c in breakdown if c.vat_rate is not None),
         Decimal("0"),
     )
     vat_declared = any(c.vat_declared for c in breakdown) if breakdown else False
     total = (net + vat_total).quantize(_CENTS, rounding=ROUND_HALF_UP)
+    total, total_capped = _apply_incl_vat_cap(total, tariff)
 
     return SessionEstimate(
         net=net,
@@ -206,4 +258,5 @@ def estimate_session_cost(tariff: dict[str, Any], session: SessionInput) -> Sess
         vat_declared=vat_declared,
         high_vat_energy_flag=high_vat_energy_flag,
         breakdown=breakdown,
+        price_capped=net_capped or total_capped,
     )

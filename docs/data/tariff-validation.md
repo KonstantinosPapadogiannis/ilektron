@@ -30,6 +30,21 @@ component, `ROUND_HALF_UP` στο τελικό ποσό) πάνω σε πραγ�
 `elements`: `ENERGY` 0,47–0,60 €/kWh ανάλογα με τον σταθμό, ΦΠΑ 6%, `step_size` 1 Wh.
 Ίδιος μηχανισμός, μόνο αλλαγή της τιμής μονάδας.
 
+## DEI Blue dual-tariff range (decision N3, connector id 72)
+
+Δύο τρέχοντα τιμολόγια στον ίδιο connector: `ENERGY` 0,6038 €/kWh (tariff 2) και
+0,5377 €/kWh (tariff 3), και τα δύο ΦΠΑ 6%, χωρίς καμία ένδειξη στα δεδομένα ποιο
+ισχύει. `POST /v1/cost/estimate` με `connector_id=72`, 30 kWh, 30′ επιστρέφει πλέον
+`multiple_tariffs=true`, `range_total=["17.10", "19.20"]` και το δεύτερο τιμολόγιο στο
+`alternatives` — υπολογίζει και τα δύο αντί να διαλέξει αυθαίρετα το πρώτο
+(`connector_tariffs.position`), όπως ζητά η N3. Ελέγχθηκε 17/12/2026 πάνω στη
+`ilektron` (όχι test) βάση, μέσω test client.
+
+`min_price`/`max_price` (OCPI `Tariff` object, ADR 0014): `SELECT count(*) FROM
+tariffs WHERE raw ? 'min_price' OR raw ? 'max_price'` → **0** στις 115 γραμμές της
+βάσης 17/12/2026. Ο μηχανισμός των caps δεν έχει ακόμα πραγματική γραμμή να
+επαληθευτεί πάνω της· η απόδειξη είναι μόνο τα golden tests με συνθετικά δεδομένα.
+
 ## Τι μένει
 
 Πριν εμφανιστούν τιμές δημόσια, χρειάζεται πραγματική επίσκεψη στις επίσημες σελίδες
