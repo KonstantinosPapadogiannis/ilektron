@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from ilektron_worker.collector.staleness import STALE_AFTER, is_stale
+from ilektron_common.staleness import STALE_AFTER, is_stale
 
 ATHENS = ZoneInfo("Europe/Athens")
 

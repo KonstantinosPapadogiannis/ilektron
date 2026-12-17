@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/papadooo/Documents/Ilektron/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/papadooo/Documents/Ilektron
+configfile: pyproject.toml
+testpaths: packages/py-common/tests, packages/py-db/tests, services/api/tests, services/worker/tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 133 items / 97 deselected / 36 selected
+
+packages/py-db/tests/test_migrations.py::test_upgrade_check_downgrade_upgrade PASSED [  2%]
+packages/py-db/tests/test_migrations.py::test_status_events_has_this_and_next_month PASSED [  5%]
+services/api/tests/test_health.py::test_readyz_ok_against_compose PASSED [  8%]
+services/api/tests/test_stations_integration.py::test_fresh_station_shows_real_status PASSED [ 11%]
+services/api/tests/test_stations_integration.py::test_stale_operator_masks_status_as_unknown PASSED [ 13%]
+services/api/tests/test_stations_integration.py::test_unknown_station_is_404_problem_json PASSED [ 16%]
+services/api/tests/test_stations_integration.py::test_available_filter_excludes_stale_operators PASSED [ 19%]
+services/api/tests/test_stations_integration.py::test_list_paginates_with_cursor PASSED [ 22%]
+services/worker/tests/test_retention.py::test_running_it_again_right_away_adds_nothing PASSED [ 25%]
+services/worker/tests/test_retention.py::test_it_creates_the_month_after_next_when_run_near_the_end_of_this_one PASSED [ 27%]
+services/worker/tests/test_retention.py::test_it_drops_a_partition_past_the_retention_window PASSED [ 30%]
+services/worker/tests/test_retention.py::test_it_keeps_a_partition_inside_the_retention_window PASSED [ 33%]
+services/worker/tests/test_swap_integration.py::test_static_counts_match_the_parser_summary PASSED [ 36%]
+services/worker/tests/test_swap_integration.py::test_static_keeps_the_source_values PASSED [ 38%]
+services/worker/tests/test_swap_integration.py::test_test_locations_are_flagged_and_follow_the_list PASSED [ 41%]
+services/worker/tests/test_swap_integration.py::test_swap_is_idempotent PASSED [ 44%]
+services/worker/tests/test_swap_integration.py::test_removed_at_is_set_and_cleared PASSED [ 47%]
+services/worker/tests/test_swap_integration.py::test_an_invalid_location_is_held_not_removed PASSED [ 50%]
+services/worker/tests/test_swap_integration.py::test_a_failed_swap_rolls_back PASSED [ 52%]
+services/worker/tests/test_swap_integration.py::test_a_broken_file_is_recorded_and_writes_nothing PASSED [ 55%]
+services/worker/tests/test_swap_integration.py::test_a_large_drop_is_rejected PASSED [ 58%]
+services/worker/tests/test_swap_integration.py::test_dynamic_updates_known_pairs_only PASSED [ 61%]
+services/worker/tests/test_swap_integration.py::test_a_status_transition_moves_status_since PASSED [ 63%]
+services/worker/tests/test_swap_integration.py::test_a_status_transition_writes_a_status_event PASSED [ 66%]
+services/worker/tests/test_swap_integration.py::test_an_evses_first_appearance_writes_no_status_event PASSED [ 69%]
+services/worker/tests/test_swap_integration.py::test_operator_heartbeat_moves_only_on_a_real_change PASSED [ 72%]
+services/worker/tests/test_swap_integration.py::test_every_known_operator_gets_a_heartbeat_row PASSED [ 75%]
+services/worker/tests/test_swap_integration.py::test_a_price_change_adds_a_tariff_and_moves_the_link PASSED [ 77%]
+services/worker/tests/test_swap_integration.py::test_full_files_match_the_parser_summary PASSED [ 80%]
+services/worker/tests/test_sync_integration.py::test_first_pass_200_swaps_and_records_ok PASSED [ 83%]
+services/worker/tests/test_sync_integration.py::test_second_pass_sends_etag_and_304_writes_nothing_but_the_run PASSED [ 86%]
+services/worker/tests/test_sync_integration.py::test_304_after_rejected_still_conditions_on_the_last_ok_etag PASSED [ 88%]
+services/worker/tests/test_sync_integration.py::test_truncated_zip_is_recorded_as_failed_and_keeps_the_last_good_data PASSED [ 91%]
+services/worker/tests/test_sync_integration.py::test_5xx_is_recorded_as_failed_without_touching_the_database PASSED [ 94%]
+services/worker/tests/test_sync_integration.py::test_timeout_is_recorded_as_failed PASSED [ 97%]
+services/worker/tests/test_sync_integration.py::test_last_validators_reads_back_the_prior_ok_run PASSED [100%]
+
+====================== 36 passed, 97 deselected in 14.09s ======================

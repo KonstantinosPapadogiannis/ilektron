@@ -9,6 +9,7 @@ from redis.asyncio import Redis
 
 from ilektron_api.errors import install_error_handlers
 from ilektron_api.health import router as health_router
+from ilektron_api.stations.router import router as stations_router
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import Settings, get_settings
 from ilektron_db.session import make_engine, make_sessionmaker
@@ -41,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     install_error_handlers(app)
     app.include_router(health_router)
+    app.include_router(stations_router)
     app.mount("/metrics", make_asgi_app())
     return app
 
