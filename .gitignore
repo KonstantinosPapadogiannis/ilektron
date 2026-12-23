@@ -48,3 +48,6 @@ eval/reports/*.html
 
 # design mockups: vendored map libraries (design/mockup-states/fetch-vendor.sh)
 design/vendor/
+
+# private business brief: kept locally, out of git (removed from history 2026-12-23)
+brief/business.md
