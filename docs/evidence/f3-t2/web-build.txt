@@ -1,0 +1,82 @@
+pnpm --dir apps/web build
+$ tsc --noEmit && vite build
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 145 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                   0.83 kB │ gzip:   0.52 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-600-normal-Bh8xM3we.woff         6.85 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-700-normal-DI51g8kW.woff         6.89 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-600-normal-zsgi6LeM.woff          7.18 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-700-normal-DF0Jt73R.woff          7.23 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-800-italic-CRl_WV5O.woff          7.48 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-900-italic-DrMxJ6ve.woff         7.59 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-800-italic-pidO31FB.woff         7.66 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-900-italic-E5embhMm.woff          7.82 kB
+dist/assets/geologica-vietnamese-wght-normal-DcI17N1q.woff2                       8.32 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-600-normal-CGyGAhy0.woff2         8.40 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-700-normal-CQEJ2-Lk.woff2         8.47 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-800-italic-9JAavHIR.woff2         8.48 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-600-normal-ClfBunhT.woff2        8.89 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-600-normal-EMsnhRZL.woff           8.91 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-700-normal-CwR3zX4v.woff           8.99 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-700-normal-DtKxAEY3.woff2        9.01 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-900-italic-BR-HPoUP.woff           9.44 kB
+dist/assets/fira-sans-extra-condensed-greek-ext-900-italic-P8GhgAFI.woff2         9.57 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-800-italic-q6QCAL4N.woff           9.62 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-900-italic-3wHKJQGM.woff2       10.22 kB
+dist/assets/fira-sans-extra-condensed-vietnamese-800-italic-D0wvEG-Y.woff2       10.38 kB
+dist/assets/geologica-greek-wght-normal-DPM5d9ub.woff2                           10.92 kB
+dist/assets/fira-sans-extra-condensed-greek-600-normal-pEc81niQ.woff             11.00 kB
+dist/assets/fira-sans-extra-condensed-greek-700-normal-DGasZ-dG.woff             11.02 kB
+dist/assets/fira-sans-extra-condensed-greek-900-italic-ChzKrnEM.woff             11.12 kB
+dist/assets/fira-sans-extra-condensed-greek-800-italic-B1QqPBfQ.woff             11.40 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-600-normal-BWBafYGs.woff2         11.42 kB
+dist/assets/geologica-cyrillic-ext-wght-normal-C8B9Chlh.woff2                    11.48 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-700-normal-DEYfHqFY.woff2         12.04 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-800-italic-DiDQaRGd.woff2         12.83 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-900-italic-Ct9wT2CJ.woff2         13.05 kB
+dist/assets/fira-sans-extra-condensed-greek-700-normal-sXHY9qDz.woff2            13.69 kB
+dist/assets/fira-sans-extra-condensed-greek-600-normal-DlPqi6mI.woff2            13.72 kB
+dist/assets/fira-sans-extra-condensed-greek-900-italic-CaeJmypk.woff2            13.88 kB
+dist/assets/fira-sans-extra-condensed-greek-800-italic-DBQkbjmO.woff2            14.08 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-600-normal-fOtsCqSb.woff      15.41 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-700-normal-BRy3o7de.woff      15.52 kB
+dist/assets/geologica-cyrillic-wght-normal-DbeVG3Ps.woff2                        16.42 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-900-italic-CZW0Bup8.woff      16.63 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-800-italic-_tL4AYcY.woff      16.93 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-600-normal-DkAfGrGK.woff2     19.28 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-700-normal-CkyOr0Fb.woff2     20.18 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-800-italic-fn56aUtn.woff2     22.06 kB
+dist/assets/fira-sans-extra-condensed-latin-600-normal-nYmh4kF1.woff             22.13 kB
+dist/assets/fira-sans-extra-condensed-latin-700-normal-3yfikzJJ.woff             22.18 kB
+dist/assets/geologica-latin-ext-wght-normal-DZyYlgcm.woff2                       22.40 kB
+dist/assets/fira-sans-extra-condensed-cyrillic-ext-900-italic-dHiE54K2.woff2     22.68 kB
+dist/assets/fira-sans-extra-condensed-latin-900-italic-LF1jkxAO.woff             22.77 kB
+dist/assets/fira-sans-extra-condensed-latin-800-italic-CF7mxTm_.woff             23.31 kB
+dist/assets/geologica-latin-wght-normal-BBL8hQxZ.woff2                           24.94 kB
+dist/assets/fira-sans-extra-condensed-latin-600-normal-BzesOp-p.woff2            25.10 kB
+dist/assets/fira-sans-extra-condensed-latin-700-normal-CVDsunBk.woff2            25.40 kB
+dist/assets/fira-sans-extra-condensed-latin-900-italic-BjgO_JiQ.woff2            25.87 kB
+dist/assets/fira-sans-extra-condensed-latin-800-italic-CC1gEdFo.woff2            26.12 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-600-normal-DukZNPtU.woff         42.02 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-700-normal-C-bKODwI.woff         42.05 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-900-italic-DiHQMb7e.woff         43.20 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-800-italic-Ok0oPq-X.woff         44.13 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-600-normal-WL9XF4X9.woff2        50.33 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-700-normal-shll07V8.woff2        50.46 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-900-italic-BJZU6KRB.woff2        51.05 kB
+dist/assets/fira-sans-extra-condensed-latin-ext-800-italic-Cf11EUT7.woff2        51.78 kB
+dist/assets/maplibre-gl-worker-Cz3vIE41.mjs                                     524.62 kB
+dist/assets/index-CrKLK8ML.css                                                   50.92 kB │ gzip:  10.19 kB
+dist/assets/basemap-Do8bDHir.css                                                 71.24 kB │ gzip:  10.25 kB
+dist/assets/index-Dbjy4sQY.js                                                   445.61 kB │ gzip: 141.86 kB
+dist/assets/basemap-Xndfl-DV.js                                               1,157.46 kB │ gzip: 317.78 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 623ms

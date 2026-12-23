@@ -1,8 +1,24 @@
 /**
- * Response shapes the home page reads, written by hand from the approved mockup's API
- * until Φ3 generates `schema.d.ts` from the OpenAPI document. Only the fields we use.
+ * The shapes the home page reads. Endpoints the API serves take their types from
+ * `schema.d.ts`, which `make api-types` generates from the API's OpenAPI document, so a
+ * change on the server breaks the typecheck here instead of the page in the browser.
+ * The rest (handover and vehicles, Φ4; enquiries) are still written by hand from the
+ * approved mockup and move to the generated schema when their endpoints land.
  */
 import type { ChargingProfile } from "@/lib/charging";
+
+import type { components } from "./schema";
+
+type Schemas = components["schemas"];
+
+/** GET /stations/summary. */
+export type StationsSummary = Schemas["SummaryOut"];
+/** One of the strongest stations in the summary, strongest first, capped at 5. */
+export type PowerfulStation = Schemas["PowerfulStationOut"];
+/** GET /networks: every brand with its station count. */
+export type Network = Schemas["NetworkOut"];
+/** GET /meta: the latest sync run per feed and the data sources with their licences. */
+export type Meta = Schemas["MetaOut"];
 
 /** GET /handover/points?radius_km= */
 export interface HandoverPoint {
@@ -28,68 +44,9 @@ export interface Vehicle extends ChargingProfile {
   variant?: string | null;
 }
 
-/** One of the most powerful stations in GET /stations/summary. */
-export interface PowerfulStation {
-  id: string;
-  name: string | null;
-  brand: string | null;
-  /** A decimal string, e.g. "300.0" (NUMERIC(7,1) on the wire). */
-  max_dc_kw: string;
-  address: { city: string | null };
-}
-
-/** One OCPI connector standard's count in GET /stations/summary, standard already shortened to SocketCode. */
-export interface SocketCount {
-  socket: SocketCode;
-  count: number;
-}
-
-/** GET /stations/summary (`SummaryOut`, services/api/ilektron_api/stations/schemas.py). */
-export interface StationsSummary {
-  total_stations: number;
-  total_evses: number;
-  evses_by_effective_status: Record<string, number>;
-  stations_by_brand: Record<string, number>;
-  /** Strongest first, capped at 5. */
-  most_powerful: PowerfulStation[];
-  /** Stations (not connectors) with at least one DC connector at or above the threshold. */
-  dc_50kw_plus: number | null;
-  dc_150kw_plus: number | null;
-  /** Connector count per socket standard; only the standards actually seen are present. */
-  sockets: SocketCount[] | null;
-}
-
-/**
- * GET /networks: every brand in `brands` with its station count (`NetworkOut`,
- * services/api/ilektron_api/networks/schemas.py). No logo/website/DC breakdown yet --
- * `brands` carries only slug, display_name and a logo path the API never exposes.
- */
-export interface Network {
-  /** Brand slug, the logo's key when we have one. */
-  slug: string;
-  display_name: string;
-  station_count: number;
-}
-
-/** One feed's latest sync run in GET /meta's `sync_status.latest` (`SyncRunOut`). */
-export interface SyncRun {
-  feed: "static" | "dynamic" | (string & {});
-  started_at: string;
-  finished_at: string | null;
-  outcome: string;
-}
-
-/** GET /meta (`MetaOut`, services/api/ilektron_api/meta/schemas.py): no `myfah` block --
- * the station count comes from /stations/summary, freshness from sync_status.latest. */
-export interface Meta {
-  api_version: string;
-  sync_status: { latest: SyncRun[] };
-  sources: { items: { name: string; license: string; url: string; attribution: string }[] };
-}
-
 /**
  * POST /handover/plan. The mockup sent these as GET query parameters; the body keeps
- * their names. To be checked against the OpenAPI document when Φ3 lands.
+ * their names. To be checked against the OpenAPI document when Φ4 lands.
  */
 export type PlanRequest = {
   vehicle_id: string;

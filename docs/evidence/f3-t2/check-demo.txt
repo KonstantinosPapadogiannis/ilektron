@@ -1,0 +1,13 @@
+$ make api-types-check  # schema.d.ts edited by hand (total_stations: number | null)
+@@ -609,7 +609,7 @@
+         /** SummaryOut */
+         SummaryOut: {
+             /** Total Stations */
+-            total_stations: number | null;
++            total_stations: number;
+             /** Total Evses */
+             total_evses: number;
+             /** Evses By Effective Status */
+schema.d.ts is out of date: run make api-types
+make: *** [Makefile:70: api-types-check] Error 1
+exit=2

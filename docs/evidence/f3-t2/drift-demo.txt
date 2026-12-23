@@ -1,0 +1,12 @@
+$ uv run pytest services/api/tests/test_openapi_snapshot.py  # backend renamed total_stations -> total, files not regenerated
+            "apps/web/src/lib/api/openapi.json is out of date: run `make api-types`"
+E       AssertionError: apps/web/src/lib/api/openapi.json is out of date: run `make api-types`
+services/api/tests/test_openapi_snapshot.py:14: AssertionError
+1 failed in 0.11s
+
+$ make api-types && pnpm typecheck  # regenerated: the frontend still reads total_stations
+src/components/Drivers/Drivers.test.tsx(14,3): error TS2353: Object literal may only specify known properties, and 'total_stations' does not exist in type '{ total: number; total_evses: number; evses_by_effective_status: { [key: string]: number; }; stations_by_brand: { [key: string]: number; }; most_powerful: { id: string; name: string | null; brand: string | null; max_dc_kw: string; address: { ...; }; }[]; dc_150kw_plus: number; dc_50kw_plus: number; sockets: { ...; }...'.
+src/components/Networks/Networks.test.tsx(32,3): error TS2353: Object literal may only specify known properties, and 'total_stations' does not exist in type '{ total: number; total_evses: number; evses_by_effective_status: { [key: string]: number; }; stations_by_brand: { [key: string]: number; }; most_powerful: { id: string; name: string | null; brand: string | null; max_dc_kw: string; address: { ...; }; }[]; dc_150kw_plus: number; dc_50kw_plus: number; sockets: { ...; }...'.
+src/components/Networks/Networks.tsx(54,34): error TS2339: Property 'total_stations' does not exist on type '{ total: number; total_evses: number; evses_by_effective_status: { [key: string]: number; }; stations_by_brand: { [key: string]: number; }; most_powerful: { id: string; name: string | null; brand: string | null; max_dc_kw: string; address: { ...; }; }[]; dc_150kw_plus: number; dc_50kw_plus: number; sockets: { ...; }...'.
+src/components/Sticker/Sticker.tsx(21,67): error TS2339: Property 'total_stations' does not exist on type '{ total: number; total_evses: number; evses_by_effective_status: { [key: string]: number; }; stations_by_brand: { [key: string]: number; }; most_powerful: { id: string; name: string | null; brand: string | null; max_dc_kw: string; address: { ...; }; }[]; dc_150kw_plus: number; dc_50kw_plus: number; sockets: { ...; }...'.
+exit=2

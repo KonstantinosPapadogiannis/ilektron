@@ -6,7 +6,7 @@ COMPOSE := docker compose -f infra/compose.yaml
 UV := uv
 WEB := pnpm --dir apps/web
 
-.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing tiles sync-once
+.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing tiles sync-once api-types api-types-check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -55,11 +55,21 @@ test: ## Unit tests (Python + web)
 test-int: ## Integration tests against the running stack
 	$(UV) run pytest -m integration -q
 
-lint: ## ruff + mypy + web typecheck
+lint: api-types-check ## ruff + mypy + web typecheck + API types up to date
 	$(UV) run ruff check .
 	$(UV) run ruff format --check .
 	$(UV) run mypy
 	$(WEB) typecheck
+
+api-types: ## Regenerate the web client's API types from the API's OpenAPI document
+	$(UV) run python -m ilektron_api.openapi_export apps/web/src/lib/api/openapi.json
+	$(WEB) api-types
+
+# The OpenAPI file itself is checked by test_openapi_snapshot; this checks the types made from it.
+api-types-check: ## Fail if schema.d.ts was not regenerated from the committed openapi.json
+	@tmp=$$(mktemp --suffix=.d.ts); trap 'rm -f "$$tmp"' EXIT; \
+	$(WEB) exec openapi-typescript src/lib/api/openapi.json -o "$$tmp" >/dev/null; \
+	diff -u apps/web/src/lib/api/schema.d.ts "$$tmp" || { echo "schema.d.ts is out of date: run make api-types" >&2; exit 1; }
 
 fmt: ## Format Python
 	$(UV) run ruff format .

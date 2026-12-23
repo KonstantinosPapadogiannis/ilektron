@@ -1,0 +1,1667 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ilektron API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Healthz",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Readyz",
+        "operationId": "readyz_readyz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations": {
+      "get": {
+        "tags": [
+          "stations"
+        ],
+        "summary": "List Stations",
+        "operationId": "list_stations_v1_stations_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "available",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/summary": {
+      "get": {
+        "tags": [
+          "stations"
+        ],
+        "summary": "Stations Summary",
+        "operationId": "stations_summary_v1_stations_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/geo": {
+      "get": {
+        "tags": [
+          "stations"
+        ],
+        "summary": "List Stations Geo",
+        "operationId": "list_stations_geo_v1_stations_geo_get",
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Bbox"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeoFeatureCollection"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/{station_id}": {
+      "get": {
+        "tags": [
+          "stations"
+        ],
+        "summary": "Get Station",
+        "operationId": "get_station_v1_stations__station_id__get",
+        "parameters": [
+          {
+            "name": "station_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Station Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/{station_id}/tariffs": {
+      "get": {
+        "tags": [
+          "stations"
+        ],
+        "summary": "Get Station Tariffs",
+        "description": "The connectors' current tariffs (plan §2.4), reusing the M1 tariff model without\npricing a session -- ``connector_tariffs`` carries every current tariff per\nconnector (no \"active\" flag, decision N3), so a connector with more than one\n(the DEI Blue dual-tariff case) lists all of them in ``position`` order.",
+        "operationId": "get_station_tariffs_v1_stations__station_id__tariffs_get",
+        "parameters": [
+          {
+            "name": "station_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Station Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationTariffsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/{station_id}/history": {
+      "get": {
+        "tags": [
+          "stations"
+        ],
+        "summary": "Get Station History",
+        "description": "``status_events`` for every EVSE of this station, newest first (plan §2.4). Keyset\npagination on ``(observed_at, evse_id)`` mirrors ADR 0012's cursor for ``/stations``,\nthe same tie-break reason: many events share one ``observed_at`` (a sync run writes\nthem all at once), so ``evse_id`` makes the cursor exact.",
+        "operationId": "get_station_history_v1_stations__station_id__history_get",
+        "parameters": [
+          {
+            "name": "station_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Station Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StationHistoryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cost/estimate": {
+      "post": {
+        "tags": [
+          "cost"
+        ],
+        "summary": "Estimate",
+        "operationId": "estimate_v1_cost_estimate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CostEstimateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CostEstimateOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/networks": {
+      "get": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "List Networks",
+        "operationId": "list_networks_v1_networks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Search",
+        "operationId": "search_v1_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResults"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sync/status": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Sync Status",
+        "operationId": "sync_status_v1_sync_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncStatusOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sources": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Sources",
+        "operationId": "sources_v1_sources_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcesOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/meta": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Meta",
+        "operationId": "meta_v1_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ComponentAmountOut": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "vat_rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vat Rate"
+          },
+          "vat_declared": {
+            "type": "boolean",
+            "title": "Vat Declared"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "amount",
+          "vat_rate",
+          "vat_declared"
+        ],
+        "title": "ComponentAmountOut"
+      },
+      "ConnectorOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "standard": {
+            "type": "string",
+            "title": "Standard"
+          },
+          "power_type": {
+            "type": "string",
+            "title": "Power Type"
+          },
+          "kw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kw"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "standard",
+          "power_type",
+          "kw"
+        ],
+        "title": "ConnectorOut"
+      },
+      "ConnectorTariffOut": {
+        "properties": {
+          "connector_id": {
+            "type": "integer",
+            "title": "Connector Id"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "tariff_id": {
+            "type": "integer",
+            "title": "Tariff Id"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "elements": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Elements"
+          }
+        },
+        "type": "object",
+        "required": [
+          "connector_id",
+          "position",
+          "tariff_id",
+          "currency",
+          "type",
+          "elements"
+        ],
+        "title": "ConnectorTariffOut",
+        "description": "``elements`` is the OCPI tariff structure as stored (``tariffs.elements``,\na list of ``{price_components, restrictions}``) -- the same shape the M1 engine\nreads via ``TariffElementRule.from_raw``, passed through rather than reshaped, so\nthis endpoint and the pricing engine can never drift apart on what a tariff means."
+      },
+      "CostEstimateAlternative": {
+        "properties": {
+          "tariff_id": {
+            "type": "integer",
+            "title": "Tariff Id"
+          },
+          "net": {
+            "type": "string",
+            "title": "Net"
+          },
+          "vat": {
+            "type": "string",
+            "title": "Vat"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentAmountOut"
+            },
+            "type": "array",
+            "title": "Breakdown"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tariff_id",
+          "net",
+          "vat",
+          "total",
+          "breakdown"
+        ],
+        "title": "CostEstimateAlternative"
+      },
+      "CostEstimateOut": {
+        "properties": {
+          "connector_id": {
+            "type": "integer",
+            "title": "Connector Id"
+          },
+          "tariff_id": {
+            "type": "integer",
+            "title": "Tariff Id"
+          },
+          "net": {
+            "type": "string",
+            "title": "Net"
+          },
+          "vat": {
+            "type": "string",
+            "title": "Vat"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "vat_declared": {
+            "type": "boolean",
+            "title": "Vat Declared"
+          },
+          "high_vat_energy_flag": {
+            "type": "boolean",
+            "title": "High Vat Energy Flag"
+          },
+          "breakdown": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentAmountOut"
+            },
+            "type": "array",
+            "title": "Breakdown"
+          },
+          "multiple_tariffs": {
+            "type": "boolean",
+            "title": "Multiple Tariffs",
+            "default": false
+          },
+          "range_net": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range Net"
+          },
+          "range_total": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range Total"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/CostEstimateAlternative"
+            },
+            "type": "array",
+            "title": "Alternatives"
+          }
+        },
+        "type": "object",
+        "required": [
+          "connector_id",
+          "tariff_id",
+          "net",
+          "vat",
+          "total",
+          "vat_declared",
+          "high_vat_energy_flag",
+          "breakdown"
+        ],
+        "title": "CostEstimateOut",
+        "description": "A single-tariff estimate. ``alternatives`` (N3) carries the other tariffs\nfound on this connector when it has more than one current one (the DEI Blue\ndual-tariff case) -- this estimate's own fields keep using the first tariff by\n``connector_tariffs.position`` for backward compatibility, and ``range_net``/\n``range_total`` give the \"from-to\" span across this tariff plus ``alternatives``."
+      },
+      "CostEstimateRequest": {
+        "properties": {
+          "connector_id": {
+            "type": "integer",
+            "title": "Connector Id"
+          },
+          "kwh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Kwh"
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Minutes"
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start At"
+          },
+          "parking_minutes": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Parking Minutes",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "connector_id",
+          "kwh",
+          "minutes",
+          "start_at"
+        ],
+        "title": "CostEstimateRequest"
+      },
+      "EvseOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "effective_status": {
+            "type": "string",
+            "title": "Effective Status"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "last_updated": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Updated"
+          },
+          "connectors": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorOut"
+            },
+            "type": "array",
+            "title": "Connectors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "effective_status",
+          "stale",
+          "last_updated",
+          "connectors"
+        ],
+        "title": "EvseOut"
+      },
+      "GeoFeature": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "Feature"
+          },
+          "geometry": {
+            "$ref": "#/components/schemas/GeoPoint"
+          },
+          "properties": {
+            "$ref": "#/components/schemas/GeoProperties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geometry",
+          "properties"
+        ],
+        "title": "GeoFeature"
+      },
+      "GeoFeatureCollection": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "FeatureCollection"
+          },
+          "features": {
+            "items": {
+              "$ref": "#/components/schemas/GeoFeature"
+            },
+            "type": "array",
+            "title": "Features"
+          }
+        },
+        "type": "object",
+        "required": [
+          "features"
+        ],
+        "title": "GeoFeatureCollection"
+      },
+      "GeoPoint": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "default": "Point"
+          },
+          "coordinates": {
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Coordinates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "coordinates"
+        ],
+        "title": "GeoPoint"
+      },
+      "GeoProperties": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand"
+        ],
+        "title": "GeoProperties"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Health": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "Health"
+      },
+      "MetaOut": {
+        "properties": {
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "sync_status": {
+            "$ref": "#/components/schemas/SyncStatusOut"
+          },
+          "sources": {
+            "$ref": "#/components/schemas/SourcesOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "api_version",
+          "sync_status",
+          "sources"
+        ],
+        "title": "MetaOut"
+      },
+      "NetworkList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NetworkOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "NetworkList"
+      },
+      "NetworkOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "station_count": {
+            "type": "integer",
+            "title": "Station Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "display_name",
+          "station_count"
+        ],
+        "title": "NetworkOut"
+      },
+      "PowerfulStationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "max_dc_kw": {
+            "type": "string",
+            "title": "Max Dc Kw"
+          },
+          "address": {
+            "$ref": "#/components/schemas/SummaryAddressOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "max_dc_kw",
+          "address"
+        ],
+        "title": "PowerfulStationOut"
+      },
+      "Readiness": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "fail"
+              ]
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "checks"
+        ],
+        "title": "Readiness"
+      },
+      "SearchResultOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "lat": {
+            "type": "string",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "string",
+            "title": "Lon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "address",
+          "city",
+          "brand",
+          "lat",
+          "lon"
+        ],
+        "title": "SearchResultOut"
+      },
+      "SearchResults": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SearchResultOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SearchResults"
+      },
+      "SocketCountOut": {
+        "properties": {
+          "socket": {
+            "type": "string",
+            "title": "Socket"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "socket",
+          "count"
+        ],
+        "title": "SocketCountOut"
+      },
+      "SourceOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "license",
+          "url",
+          "attribution"
+        ],
+        "title": "SourceOut"
+      },
+      "SourcesOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "SourcesOut"
+      },
+      "StationHistoryOut": {
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "title": "Station Id"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/StatusEventOut"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "station_id",
+          "events",
+          "next_cursor"
+        ],
+        "title": "StationHistoryOut"
+      },
+      "StationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "lat": {
+            "type": "string",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "string",
+            "title": "Lon"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "operator_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Name"
+          },
+          "evses": {
+            "items": {
+              "$ref": "#/components/schemas/EvseOut"
+            },
+            "type": "array",
+            "title": "Evses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "address",
+          "city",
+          "country",
+          "lat",
+          "lon",
+          "brand",
+          "operator_name",
+          "evses"
+        ],
+        "title": "StationOut"
+      },
+      "StationPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StationOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "title": "StationPage"
+      },
+      "StationTariffsOut": {
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "title": "Station Id"
+          },
+          "tariffs": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorTariffOut"
+            },
+            "type": "array",
+            "title": "Tariffs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "station_id",
+          "tariffs"
+        ],
+        "title": "StationTariffsOut"
+      },
+      "StatusEventOut": {
+        "properties": {
+          "evse_id": {
+            "type": "integer",
+            "title": "Evse Id"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "previous_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evse_id",
+          "observed_at",
+          "status",
+          "previous_status"
+        ],
+        "title": "StatusEventOut"
+      },
+      "SummaryAddressOut": {
+        "properties": {
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          }
+        },
+        "type": "object",
+        "required": [
+          "city"
+        ],
+        "title": "SummaryAddressOut"
+      },
+      "SummaryOut": {
+        "properties": {
+          "total_stations": {
+            "type": "integer",
+            "title": "Total Stations"
+          },
+          "total_evses": {
+            "type": "integer",
+            "title": "Total Evses"
+          },
+          "evses_by_effective_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Evses By Effective Status"
+          },
+          "stations_by_brand": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Stations By Brand"
+          },
+          "most_powerful": {
+            "items": {
+              "$ref": "#/components/schemas/PowerfulStationOut"
+            },
+            "type": "array",
+            "title": "Most Powerful"
+          },
+          "dc_150kw_plus": {
+            "type": "integer",
+            "title": "Dc 150Kw Plus"
+          },
+          "dc_50kw_plus": {
+            "type": "integer",
+            "title": "Dc 50Kw Plus"
+          },
+          "sockets": {
+            "items": {
+              "$ref": "#/components/schemas/SocketCountOut"
+            },
+            "type": "array",
+            "title": "Sockets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_stations",
+          "total_evses",
+          "evses_by_effective_status",
+          "stations_by_brand",
+          "most_powerful",
+          "dc_150kw_plus",
+          "dc_50kw_plus",
+          "sockets"
+        ],
+        "title": "SummaryOut"
+      },
+      "SyncRunOut": {
+        "properties": {
+          "feed": {
+            "type": "string",
+            "title": "Feed"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "Outcome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feed",
+          "started_at",
+          "finished_at",
+          "outcome"
+        ],
+        "title": "SyncRunOut"
+      },
+      "SyncStatusOut": {
+        "properties": {
+          "latest": {
+            "items": {
+              "$ref": "#/components/schemas/SyncRunOut"
+            },
+            "type": "array",
+            "title": "Latest"
+          }
+        },
+        "type": "object",
+        "required": [
+          "latest"
+        ],
+        "title": "SyncStatusOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
