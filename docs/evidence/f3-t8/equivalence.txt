@@ -1,0 +1,18 @@
+snapshot at 2026-12-23 13:08:24 UTC
+  4343 visible locations, 68 hidden, 4321 status events; old router from HEAD
+
+## equivalence (old router vs new, same snapshot)
+summary: equal (4343 stations, 10179 EVSEs, 40 brands, 4 socket labels, most powerful ['GR-B41-S1257', 'GR-B41-S60230', 'GR-B41-S60453', 'GR-B41-S62887', 'GR-B41-S63782'])
+list limit=100 status=None: 44 pages equal, 4343 stations walked
+list limit=100 status=available: 44 pages equal, 3377 stations walked
+list limit=7 status=None: 621 pages equal, 4343 stations walked
+list limit=7 status=available: 621 pages equal, 3377 stations walked
+tariffs: 4414 ids equal (3317 with tariffs, 1027 without, 70 404)
+history: 274 ids, 879 pages equal (limit 25 and 1, up to 3 pages)
+
+## statements and time per call (median of 15 runs, same snapshot)
+summary (uncached)                    old: 4 stmt   88.06 ms  new: 1 stmt   28.86 ms
+list limit=25                         old: 2 stmt   15.96 ms  new: 1 stmt   16.70 ms
+list limit=100                        old: 2 stmt   17.71 ms  new: 1 stmt   20.59 ms
+tariffs GR-HEC-SE001                  old: 2 stmt    0.90 ms  new: 1 stmt    0.59 ms
+history GR-HEC-SE001                  old: 2 stmt    0.83 ms  new: 1 stmt    0.49 ms

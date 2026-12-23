@@ -1,0 +1,8 @@
+## the four merged endpoints
+200 0.072159s  /stations/summary                                          4343 stations 10179 EVSEs ['T2:7797', 'T2_COMBO:2397', 'CHADEMO:257', 'DOMESTIC_F:1']
+200 0.004523s  /stations/summary                                          4343 stations 10179 EVSEs ['T2:7797', 'T2_COMBO:2397', 'CHADEMO:257', 'DOMESTIC_F:1']
+200 0.030016s  /stations?limit=3                                          ['GR-PPC-Scs36090-L', 'GR-PPC-Scs36089-L', 'GR-PPC-Scs32692-L'] next
+200 0.005672s  /stations/GR-HEC-SE001/tariffs                             29 tariffs
+200 0.007820s  /stations/GR-HEC-SE001/history?limit=5                     5 events next
+404 0.004996s  /stations/GR-NO-SUCH/tariffs                               404 not_found /v1/stations/GR-NO-SUCH/tariffs
+404 0.005205s  /stations/GR-NO-SUCH/history                               404 not_found /v1/stations/GR-NO-SUCH/history

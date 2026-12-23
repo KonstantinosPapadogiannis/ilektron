@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_each_operation_runs_its_declared_statements _______________
+services/api/tests/test_query_count_integration.py:327: in test_each_operation_runs_its_declared_statements
+    assert measured == {
+E   AssertionError: assert {'GET /health...200, 0)], ...} == {'GET /health...200, 0)], ...}
+E
+E     Omitting 14 identical items, use -vv to show
+E     Differing items:
+E     {'GET /v1/stations': [(200, 2), (200, 2), (200, 2), (400, 0)]} != {'GET /v1/stations': [(200, 1), (200, 1), (200, 1), (400, 0)]}
+E     {'GET /v1/stations/summary': [(200, 4), (200, 0)]} != {'GET /v1/stations/summary': [(200, 1), (200, 0)]}
+E     {'GET /v1/stations/{station_id}/history': [(200, 2), (200, 2), (200, 2), (404, 1)]} != {'GET /v1/stations/{station_id}/history': [(200, 1), (200, 1), (200, 1), (404, 1)]}
+E     {'GET /v1/stations/{station_id}/tariffs': [(200, 2), (200, 2), (404, 1)]} != {'GET /v1/stations/{station_id}/tarif...
+E
+E     ...Full output truncated, use '-vv' to show
+----------------------------- Captured stdout call -----------------------------
+=========================== short test summary info ============================
+FAILED services/api/tests/test_query_count_integration.py::test_each_operation_runs_its_declared_statements
+1 failed in 1.17s

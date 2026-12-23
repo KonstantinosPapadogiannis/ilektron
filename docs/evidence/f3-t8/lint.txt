@@ -1,0 +1,24 @@
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+165 files already formatted
+uv run mypy
+Success: no issues found in 26 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+exit 0
+
+$ uv run mypy --strict services/api/ilektron_api/stations/router.py services/api/tests/test_query_count_integration.py docs/evidence/f3-t8/equivalence.py
+docs/evidence/f3-t8/equivalence.py:55: error: Unused "type: ignore" comment  [unused-ignore]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | None]"; expected "datetime"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | None]"; expected "Literal['available'] | None"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | None]"; expected "int"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | None]"; expected "str | None"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | Any | None]"; expected "datetime"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | Any | None]"; expected "Literal['available'] | None"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | Any | None]"; expected "int"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:121: error: Argument 2 to "list_stations" has incompatible type "**dict[str, datetime | str | int | Any | None]"; expected "str | None"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:156: error: Argument 3 to "get_station_history" has incompatible type "**dict[str, datetime | str | int | Any | None]"; expected "int"  [arg-type]
+docs/evidence/f3-t8/equivalence.py:156: error: Argument 3 to "get_station_history" has incompatible type "**dict[str, datetime | str | int | Any | None]"; expected "str | None"  [arg-type]
+Found 11 errors in 1 file (checked 3 source files)
+exit 1

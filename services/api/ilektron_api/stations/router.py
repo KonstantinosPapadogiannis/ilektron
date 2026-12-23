@@ -167,53 +167,40 @@ async def list_stations(
         params["cursor_last_updated"] = cursor_last_updated
         params["cursor_id"] = cursor_id
 
-    # Fetch one extra page of location ids to know whether a next page exists, then
-    # pull every EVSE/connector row only for the ids on this page.
-    id_rows = (
-        await session.execute(
-            text(
-                f"""
-                SELECT DISTINCT l.id, l.last_updated
-                {_STATION_JOINS}
-                {where_extra}
-                ORDER BY l.last_updated DESC, l.id DESC
-                LIMIT :fetch_limit
-                """
-            ),
-            {**params, "fetch_limit": limit + 1},
-        )
-    ).all()
-
-    page_ids = [r.id for r in id_rows[:limit]]
-    next_cursor = (
-        encode_cursor(id_rows[limit - 1].last_updated, id_rows[limit - 1].id)
-        if len(id_rows) > limit
-        else None
-    )
-
-    if not page_ids:
-        return StationPage(items=[], next_cursor=None)
-
+    # One statement: `ids` takes one location more than the page holds, to know whether
+    # a next page exists, and the select returns every EVSE/connector row of the page.
     rows = (
         await session.execute(
             text(
                 f"""
-                SELECT {_STATION_COLUMNS}
+                WITH ids AS (
+                    SELECT DISTINCT l.id, l.last_updated
+                    {_STATION_JOINS}
+                    {where_extra}
+                    ORDER BY l.last_updated DESC, l.id DESC
+                    LIMIT :fetch_limit
+                ),
+                page AS (
+                    SELECT id FROM ids ORDER BY last_updated DESC, id DESC LIMIT :limit
+                )
+                SELECT {_STATION_COLUMNS},
+                       (SELECT count(*) FROM ids) > :limit AS has_more
                 {_STATION_JOINS}
-                AND l.id = ANY(:ids)
+                AND l.id IN (SELECT id FROM page)
                 ORDER BY l.last_updated DESC, l.id DESC, e.id, c.id
-                """
+                """  # noqa: S608 (where_extra is the fixed cursor clause above, never a value)
             ),
-            {"ids": page_ids},
+            {**params, "limit": limit, "fetch_limit": limit + 1},
         )
     ).all()
-    stations = _rows_to_stations(rows, now)
+    if not rows:
+        return StationPage(items=[], next_cursor=None)
 
+    # The last row belongs to the page's last station.
+    next_cursor = encode_cursor(rows[-1].last_updated, rows[-1].id) if rows[0].has_more else None
+    stations = _rows_to_stations(rows, now)
     if status == "available":
         stations = [s for s in stations if any(e.effective_status == "AVAILABLE" for e in s.evses)]
-
-    order = {sid: i for i, sid in enumerate(page_ids)}
-    stations.sort(key=lambda s: order[s.id])
     return StationPage(items=stations, next_cursor=next_cursor)
 
 
@@ -235,110 +222,138 @@ async def stations_summary(
     return summary
 
 
+# One statement (ADR 0019). EVSEs come back grouped by (raw status, operator's last
+# change), the two values the N1 rule reads, so effective_status is applied per group
+# instead of per EVSE; a location counts as a station when it has a live EVSE.
+_SUMMARY_SQL = text(
+    """
+    WITH loc AS (
+        SELECT l.id, l.name, l.city, l.operator_id, b.display_name AS brand
+        FROM locations l
+        LEFT JOIN brands b ON b.id = l.brand_id
+        WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
+    ),
+    evse AS (
+        SELECT e.location_id, e.status, oh.last_change_at, e.id
+        FROM evses e
+        JOIN loc ON loc.id = e.location_id
+        LEFT JOIN operator_heartbeats oh ON oh.operator_id = loc.operator_id
+        WHERE e.removed_at IS NULL
+    ),
+    conn AS (
+        SELECT c.standard, c.power_type, c.kw, evse.location_id
+        FROM connectors c
+        JOIN evse ON evse.id = c.evse_id
+        WHERE c.removed_at IS NULL
+    ),
+    dc AS (
+        SELECT location_id, max(kw) AS max_dc_kw
+        FROM conn
+        WHERE power_type = 'DC' AND kw IS NOT NULL
+        GROUP BY location_id
+    ),
+    top AS (
+        SELECT loc.id, loc.name, loc.brand, loc.city, dc.max_dc_kw
+        FROM dc
+        JOIN loc ON loc.id = dc.location_id
+        ORDER BY dc.max_dc_kw DESC, loc.id
+        LIMIT :most_powerful
+    )
+    SELECT eg.statuses, eg.changes, eg.evse_counts,
+           bg.brands, bg.station_counts,
+           sg.standards, sg.socket_counts,
+           tg.top_ids, tg.top_names, tg.top_brands, tg.top_cities, tg.top_kws,
+           dg.dc_50kw_plus, dg.dc_150kw_plus
+    FROM (
+        SELECT array_agg(status) AS statuses, array_agg(last_change_at) AS changes,
+               array_agg(n) AS evse_counts
+        FROM (SELECT status, last_change_at, count(*) AS n FROM evse GROUP BY 1, 2) g
+    ) eg
+    CROSS JOIN (
+        SELECT array_agg(brand) AS brands, array_agg(n) AS station_counts
+        FROM (
+            SELECT loc.brand, count(*) AS n
+            FROM loc
+            WHERE EXISTS (SELECT 1 FROM evse WHERE evse.location_id = loc.id)
+            GROUP BY loc.brand
+        ) g
+    ) bg
+    CROSS JOIN (
+        SELECT array_agg(standard) AS standards, array_agg(n) AS socket_counts
+        FROM (SELECT standard, count(*) AS n FROM conn GROUP BY standard) g
+    ) sg
+    CROSS JOIN (
+        SELECT array_agg(id ORDER BY max_dc_kw DESC, id) AS top_ids,
+               array_agg(name ORDER BY max_dc_kw DESC, id) AS top_names,
+               array_agg(brand ORDER BY max_dc_kw DESC, id) AS top_brands,
+               array_agg(city ORDER BY max_dc_kw DESC, id) AS top_cities,
+               array_agg(max_dc_kw ORDER BY max_dc_kw DESC, id) AS top_kws
+        FROM top
+    ) tg
+    CROSS JOIN (
+        SELECT count(*) FILTER (WHERE max_dc_kw >= :dc_50) AS dc_50kw_plus,
+               count(*) FILTER (WHERE max_dc_kw >= :dc_150) AS dc_150kw_plus
+        FROM dc
+    ) dg
+    """
+)
+
+
 async def _compute_summary(session: AsyncSession, now: datetime) -> SummaryOut:
-    rows = (
+    row = (
         await session.execute(
-            text(
-                f"""
-                SELECT l.id AS location_id, b.display_name AS brand,
-                       e.id AS evse_id, e.status AS evse_status,
-                       oh.last_change_at AS operator_last_change_at
-                {_STATION_JOINS}
-                """
-            )
-        )
-    ).all()
-
-    stations_by_brand: dict[str, int] = {}
-    evses_by_effective_status: dict[str, int] = {}
-    seen_locations: set[str] = set()
-    seen_evses: set[int] = set()
-    for row in rows:
-        if row.location_id not in seen_locations:
-            seen_locations.add(row.location_id)
-            brand = row.brand or "χωρίς δίκτυο"
-            stations_by_brand[brand] = stations_by_brand.get(brand, 0) + 1
-        if row.evse_id not in seen_evses:
-            seen_evses.add(row.evse_id)
-            es = effective_status(row.evse_status, row.operator_last_change_at, now)
-            evses_by_effective_status[es.status] = evses_by_effective_status.get(es.status, 0) + 1
-
-    powerful_rows = (
-        await session.execute(
-            text(
-                """
-                SELECT l.id, l.name, b.display_name AS brand, l.city,
-                       MAX(c.kw) AS max_dc_kw
-                FROM locations l
-                LEFT JOIN brands b ON b.id = l.brand_id
-                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
-                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
-                WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
-                      AND c.power_type = 'DC' AND c.kw IS NOT NULL
-                GROUP BY l.id, l.name, b.display_name, l.city
-                ORDER BY max_dc_kw DESC, l.id
-                LIMIT :limit
-                """
-            ),
-            {"limit": MOST_POWERFUL_LIMIT},
-        )
-    ).all()
-
-    dc_threshold_rows = (
-        await session.execute(
-            text(
-                """
-                SELECT
-                    count(DISTINCT l.id) FILTER (WHERE c.kw >= :dc_50) AS dc_50kw_plus,
-                    count(DISTINCT l.id) FILTER (WHERE c.kw >= :dc_150) AS dc_150kw_plus
-                FROM locations l
-                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
-                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
-                WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
-                      AND c.power_type = 'DC' AND c.kw IS NOT NULL
-                """
-            ),
-            {"dc_50": DC_50KW, "dc_150": DC_150KW},
+            _SUMMARY_SQL,
+            {"most_powerful": MOST_POWERFUL_LIMIT, "dc_50": DC_50KW, "dc_150": DC_150KW},
         )
     ).one()
 
-    socket_rows = (
-        await session.execute(
-            text(
-                """
-                SELECT c.standard, count(*) AS n
-                FROM locations l
-                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
-                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
-                WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
-                GROUP BY c.standard
-                """
-            )
-        )
-    ).all()
-    sockets_by_label: dict[str, int] = {}
-    for r in socket_rows:
-        label = SOCKET_LABELS.get(r.standard, r.standard)
-        sockets_by_label[label] = sockets_by_label.get(label, 0) + r.n
+    # array_agg over no rows is NULL, not an empty array.
+    evses_by_effective_status: dict[str, int] = {}
+    for status, changed, n in zip(
+        row.statuses or [], row.changes or [], row.evse_counts or [], strict=True
+    ):
+        es = effective_status(status, changed, now)
+        evses_by_effective_status[es.status] = evses_by_effective_status.get(es.status, 0) + n
 
+    stations_by_brand: dict[str, int] = {}
+    for brand, n in zip(row.brands or [], row.station_counts or [], strict=True):
+        label = brand or "χωρίς δίκτυο"
+        stations_by_brand[label] = stations_by_brand.get(label, 0) + n
+
+    sockets_by_label: dict[str, int] = {}
+    for standard, n in zip(row.standards or [], row.socket_counts or [], strict=True):
+        label = SOCKET_LABELS.get(standard, standard)
+        sockets_by_label[label] = sockets_by_label.get(label, 0) + n
+
+    most_powerful = zip(
+        row.top_ids or [],
+        row.top_names or [],
+        row.top_brands or [],
+        row.top_cities or [],
+        row.top_kws or [],
+        strict=True,
+    )
     return SummaryOut(
-        total_stations=len(seen_locations),
-        total_evses=len(seen_evses),
+        total_stations=sum(stations_by_brand.values()),
+        total_evses=sum(evses_by_effective_status.values()),
         evses_by_effective_status=evses_by_effective_status,
-        stations_by_brand=stations_by_brand,
+        stations_by_brand=dict(sorted(stations_by_brand.items(), key=lambda kv: (-kv[1], kv[0]))),
         most_powerful=[
             PowerfulStationOut(
-                id=r.id,
-                name=r.name,
-                brand=r.brand,
-                max_dc_kw=r.max_dc_kw,
-                address=SummaryAddressOut(city=r.city),
+                id=station_id,
+                name=name,
+                brand=brand,
+                max_dc_kw=kw,
+                address=SummaryAddressOut(city=city),
             )
-            for r in powerful_rows
+            for station_id, name, brand, city, kw in most_powerful
         ],
-        dc_50kw_plus=dc_threshold_rows.dc_50kw_plus,
-        dc_150kw_plus=dc_threshold_rows.dc_150kw_plus,
-        sockets=[SocketCountOut(socket=label, count=n) for label, n in sockets_by_label.items()],
+        dc_50kw_plus=row.dc_50kw_plus,
+        dc_150kw_plus=row.dc_150kw_plus,
+        sockets=[
+            SocketCountOut(socket=label, count=n)
+            for label, n in sorted(sockets_by_label.items(), key=lambda kv: (-kv[1], kv[0]))
+        ],
     )
 
 
@@ -428,17 +443,11 @@ async def get_station(
     return _rows_to_stations(rows, now)[0]
 
 
-async def _station_exists(session: AsyncSession, station_id: str) -> bool:
-    row = (
-        await session.execute(
-            text(
-                "SELECT 1 FROM locations WHERE id = :station_id"
-                " AND publish AND NOT is_test AND removed_at IS NULL"
-            ),
-            {"station_id": station_id},
-        )
-    ).first()
-    return row is not None
+# /tariffs and /history answer 404 for a station nobody may see, and 200 with an empty
+# list for one without tariffs or events. Each is one statement: the station's row
+# drives a LEFT JOIN, so a visible station always returns at least one row, all of its
+# columns NULL when it has nothing to list, and an empty result means 404.
+_VISIBLE_STATION = "l.id = :station_id AND l.publish AND NOT l.is_test AND l.removed_at IS NULL"
 
 
 @router.get("/{station_id}/tariffs", response_model=StationTariffsOut)
@@ -449,28 +458,30 @@ async def get_station_tariffs(
     pricing a session -- ``connector_tariffs`` carries every current tariff per
     connector (no "active" flag, decision N3), so a connector with more than one
     (the DEI Blue dual-tariff case) lists all of them in ``position`` order."""
-    if not await _station_exists(session, station_id):
-        raise ProblemError(
-            404, "not_found", "Station not found", instance=f"/v1/stations/{station_id}/tariffs"
-        )
     rows = (
         await session.execute(
             text(
-                """
+                f"""
                 SELECT c.id AS connector_id, ct.position, t.id AS tariff_id,
                        t.currency, t.type, t.elements
                 FROM locations l
-                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
-                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
-                JOIN connector_tariffs ct ON ct.connector_id = c.id
-                JOIN tariffs t ON t.id = ct.tariff_id
-                WHERE l.id = :station_id
+                LEFT JOIN (
+                    evses e
+                    JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
+                    JOIN connector_tariffs ct ON ct.connector_id = c.id
+                    JOIN tariffs t ON t.id = ct.tariff_id
+                ) ON e.location_id = l.id AND e.removed_at IS NULL
+                WHERE {_VISIBLE_STATION}
                 ORDER BY c.id, ct.position
-                """
+                """  # noqa: S608
             ),
             {"station_id": station_id},
         )
     ).all()
+    if not rows:
+        raise ProblemError(
+            404, "not_found", "Station not found", instance=f"/v1/stations/{station_id}/tariffs"
+        )
     return StationTariffsOut(
         station_id=station_id,
         tariffs=[
@@ -483,6 +494,7 @@ async def get_station_tariffs(
                 elements=r.elements,
             )
             for r in rows
+            if r.connector_id is not None
         ],
     )
 
@@ -498,11 +510,6 @@ async def get_station_history(
     pagination on ``(observed_at, evse_id)`` mirrors ADR 0012's cursor for ``/stations``,
     the same tie-break reason: many events share one ``observed_at`` (a sync run writes
     them all at once), so ``evse_id`` makes the cursor exact."""
-    if not await _station_exists(session, station_id):
-        raise ProblemError(
-            404, "not_found", "Station not found", instance=f"/v1/stations/{station_id}/history"
-        )
-
     params: dict[str, Any] = {"station_id": station_id}
     where_extra = ""
     if cursor is not None:
@@ -521,24 +528,34 @@ async def get_station_history(
             text(
                 f"""
                 SELECT se.evse_id, se.observed_at, se.status, se.previous_status
-                FROM status_events se
-                JOIN evses e ON e.id = se.evse_id
-                WHERE e.location_id = :station_id
-                {where_extra}
+                FROM locations l
+                LEFT JOIN LATERAL (
+                    SELECT se.evse_id, se.observed_at, se.status, se.previous_status
+                    FROM status_events se
+                    JOIN evses e ON e.id = se.evse_id
+                    WHERE e.location_id = l.id
+                    {where_extra}
+                    ORDER BY se.observed_at DESC, se.evse_id DESC
+                    LIMIT :fetch_limit
+                ) se ON true
+                WHERE {_VISIBLE_STATION}
                 ORDER BY se.observed_at DESC, se.evse_id DESC
-                LIMIT :fetch_limit
                 """  # noqa: S608
             ),
             {**params, "fetch_limit": limit + 1},
         )
     ).all()
+    if not rows:
+        raise ProblemError(
+            404, "not_found", "Station not found", instance=f"/v1/stations/{station_id}/history"
+        )
 
+    events = [r for r in rows if r.evse_id is not None]
     next_cursor = (
-        encode_history_cursor(rows[limit - 1].observed_at, rows[limit - 1].evse_id)
-        if len(rows) > limit
+        encode_history_cursor(events[limit - 1].observed_at, events[limit - 1].evse_id)
+        if len(events) > limit
         else None
     )
-    page = rows[:limit]
     return StationHistoryOut(
         station_id=station_id,
         events=[
@@ -548,7 +565,7 @@ async def get_station_history(
                 status=r.status,
                 previous_status=r.previous_status,
             )
-            for r in page
+            for r in events[:limit]
         ],
         next_cursor=next_cursor,
     )
