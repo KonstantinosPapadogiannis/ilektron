@@ -40,7 +40,8 @@ Approved on 24/12/2026:
 | CUPRA | 5 | Done: 8 rows corrected, 4 copies hidden |
 | SEAT | 1 | Done: 1 row corrected, 2 copies hidden |
 | Porsche | 18 | Done: 36 rows corrected, 15 copies hidden |
-| Tesla 40, Opel / Vauxhall 19, Hyundai 19, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 35 brands | 273 | Not started |
+| Tesla | 40 | Partly: 38 rows corrected, 17 copies hidden, 19 rows without a confirmed power |
+| Opel / Vauxhall 19, Hyundai 19, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 35 brands | 233 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -263,3 +264,30 @@ their own.
 
 Not confirmed: the usable 71 and 83.7 kWh of the first Taycan are the source's; Porsche's sheets
 give the gross 79.2 and 93.4.
+
+## Tesla
+
+- **Refused:** six pages of tesla.com (the V3 Supercharger announcement, the 2019 Model S/X one, and
+  Model 3 and Model Y pages for Greece, Hong Kong and Macau) answered "Access Denied" to the visible
+  browser. They are not read through an archive either, because they still exist.
+- Read instead: Tesla's annual reports of 2012 to 2021, its quarterly updates of 2019 and 2020, and
+  its applications for certification to the EPA.
+- **Model S and X until 2016: 120 kW.** The annual reports of 2014 and 2015 give "up to 120 kW" for
+  the Superchargers of the time. That is the charger's power, not each car's, and every entry says
+  so. The curves are estimates.
+- From 2017 on the reports give no power, except "our 250 kilowatt V3 Supercharger technology" in the
+  report of the first quarter of 2019, without the cars that reach it. The EPA applications give
+  amperes only (525 A for Model 3 and Y, 800 A for the Model Y of 2026).
+- 15 rows got their name back ("3 long range dual motor" is the Model 3 Long Range AWD).
+
+**Not confirmed, 19 rows with the battery's kWh as their power.** They are marked as estimates:
+
+| Model | Rows |
+|---|---|
+| Model 3 | `e91fb713`, `3921eadc`, `8fcdaebc`, `288b13a3`, `cc612db3`, `f76a386f`, `2614cb47`, `fbffc80f`, `c890e0d4` |
+| Model Y | `14433632`, `5933d23f`, `e3421e57` |
+| Model S | `318c1a44`, `88fcf97d` |
+| Model X | `dccc3e63`, `ded4839c`, `d3530b47`, `9e7ca4a1`, `8ae10a6e` |
+
+The Model X P100D of 2017 (`03660dee`, 100 kW in the source) belongs with them. What would settle
+all of them: Tesla's own pages, opened and saved by a person.

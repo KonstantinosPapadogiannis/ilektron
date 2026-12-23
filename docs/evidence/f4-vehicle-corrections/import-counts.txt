@@ -6,6 +6,7 @@ before (Φ4-T1)        1270     12              426         545        395      
 Audi, 24/12/2026      1239     12                0         510       1073        154        12
 Mercedes, smart       1208     12                0         442       1041        135        32
 VW group, Porsche     1153     12                0         358        998        123        32
+Tesla                 1136     12                0         319        981        123        32
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
 Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
@@ -15,3 +16,4 @@ Skoda: 23 rows corrected, 17 copies deleted (46 -> 29 rows).
 CUPRA: 8 rows corrected, 4 copies deleted (16 -> 12 rows).
 SEAT: 1 row corrected, 2 copies deleted (3 -> 1 row).
 Porsche: 36 rows corrected, 15 copies deleted (51 -> 36 rows).
+Tesla: 38 rows corrected, 17 copies deleted (105 -> 88 rows), 19 rows still without a confirmed power.

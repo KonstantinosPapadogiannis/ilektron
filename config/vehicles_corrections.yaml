@@ -2918,3 +2918,424 @@ corrections:
   # "turbo electric" 2024, 95 kWh, 95 kW
   443e359b-d942-40fd-b202-1cf363acfed9:
     duplicate_of: 03d6b7fb-ede0-4c4f-b60a-65277e93758d
+  # --- Tesla ---
+  # "Model S / 85" 2013, 80.8 kWh, 80.8 kW
+  378eda92-28ff-488e-b5ec-bf9eb60b0743:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459015001031/tsla-10k_20141231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / P85D" 2014, 80.8 kWh, 80.8 kW
+  56a38c21-1d91-4ace-acc6-49adba7345c9:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459015001031/tsla-10k_20141231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 70" 2015, 66.5 kWh, 66.5 kW
+  ce3f35a5-61e1-4179-b42a-65d26289f68e:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 70D" 2015, 66.5 kWh, 66.5 kW
+  30bd829a-f36c-4ce3-8348-2dba1e76fcae:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 85D" 2015, 80.8 kWh, 80.8 kW
+  4156c410-245a-48fd-a66a-5f4633f6d4ed:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / P90DL" 2015, 85.5 kWh, 85.5 kW
+  7fce2dd8-2f10-4a7e-8958-eb44cbca1a27:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 90D" 2015, 85.5 kWh, 85.5 kW
+  e1306b62-fd6e-4f70-8174-a21d013babf7:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / P90D" 2015, 85.5 kWh, 85.5 kW
+  01de7c99-366b-4084-909d-5723aad78668:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 60" 2016, 62 kWh, 62 kW
+  70176696-7cce-4fb4-85c4-e0c02b2911e3:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 60D" 2016, 62 kWh, 62 kW
+  ab3d43ac-cf11-4c6d-8bfc-bf346eccb284:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 70D" 2016, 69 kWh, 69 kW
+  637c6a6c-efee-47e2-b44a-74f0fb4d9ae5:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 70" 2016, 69 kWh, 69 kW
+  7db69738-5372-4436-8bdd-6af8fe09d6d9:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 75" 2016, 72.5 kWh, 72.5 kW
+  0f651c64-3214-460f-bc23-168055e8a549:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 75D" 2016, 72.5 kWh, 72.5 kW
+  f5b87431-f75b-4b05-a4ab-01e75c581d6e:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / P90DL" 2016, 85.5 kWh, 85.5 kW
+  38c69a9c-a291-4186-9ea8-56c2809ba5c5:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / 90D" 2016, 85.5 kWh, 85.5 kW
+  b373b864-f112-48af-a612-59ea12fc3bed:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / P90D" 2016, 85.5 kWh, 85.5 kW
+  074252b2-7733-4150-a06b-de7bd9e661c9:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model S / P100D" 2016, 95 kWh, 100 kW
+  6a3876d6-2607-43d1-84d5-0956c40974e4:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model X / 60D" 2016, 62 kWh, 62 kW
+  32ddeb4f-26e8-4100-b536-011b94a4b01a:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model X / 75D" 2016, 72.5 kWh, 72.5 kW
+  0dbd2773-e317-4c3c-9989-b33b1f2f1bc2:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model X / P90DL" 2016, 85.5 kWh, 85.5 kW
+  d8107074-99d3-477a-861e-25f06117ea61:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model X / P90D" 2016, 85.5 kWh, 85.5 kW
+  908e578f-f890-4716-93e8-7c0f75e46bb5:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "Model X / 90D" 2016, 85.5 kWh, 85.5 kW
+  d03d6e42-d6f8-4e3f-b527-a3c1d1e40f9d:
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459016013195/tsla-10k_20151231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Tesla's annual report gives the power of its Superchargers of the time, up to 120
+      kW, for all its cars together. The car's own maximum was not found in a document
+      of Tesla's that could be read.
+  # "3 long range dual motor" 2019, 73.5 kWh, 73.5 kW
+  8fcdaebc-49b0-4794-b355-2bd448ec02b7:
+    model: Model 3
+    variant: Long Range AWD
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51301&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "3 long range dual motor" 2020, 72 kWh, 72 kW
+  288b13a3-8abc-4073-abef-fd2b494e3f6a:
+    model: Model 3
+    variant: Long Range AWD
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51301&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "3 long range dual motor" 2021, 75 kWh, 75 kW
+  f76a386f-467d-41b5-85fd-0afa5e5dcd5c:
+    model: Model 3
+    variant: Long Range AWD
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51301&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "Model 3 Long Range / RWD" 2019, 73.5 kWh, 73.5 kW
+  3921eadc-dbe7-4cba-aada-5b2637a536b5:
+    model: Model 3
+    variant: Long Range RWD
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=40001&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "3 long range rwd" 2023, 75 kWh, 75 kW
+  c890e0d4-6d23-4601-b4d6-e3ebc45ccb2c:
+    model: Model 3
+    variant: Long Range RWD
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=40001&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "3 / performance" 2020, 76 kWh, 76 kW
+  cc612db3-643d-435d-946a-d8a0a397fb51:
+    model: Model 3
+    variant: Performance
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51301&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "3 / performance" 2022, 75 kWh, 75 kW
+  2614cb47-98f3-4e9f-82ef-508a56660a8b:
+    model: Model 3
+    variant: Performance
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51301&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "3 standard range plus" 2019, 49 kWh, 49 kW
+  e91fb713-4055-428a-a1e4-e9d03ad34c71:
+    model: Model 3
+    variant: Standard Range Plus
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51461&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "y long range dual motor" 2021, 72 kWh, 72 kW
+  14433632-4b0c-4e31-bc06-a17fa490ac49:
+    model: Model Y
+    variant: Long Range AWD
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51237&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "y / performance" 2022, 75 kWh, 75 kW
+  e3421e57-5bb4-4779-8882-bbc54bc4f0b9:
+    model: Model Y
+    variant: Performance
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=56771&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "s / performance" 2020, 98 kWh, 98 kW
+  88fcf97d-f973-4dc5-a8e2-847e8a3b80aa:
+    model: Model S
+    variant: Performance
+    source_url: https://dis.epa.gov/otaqpub/display_file.jsp?docid=51336&flag=1
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is.
+  # "x standard range" 2019, 72.5 kWh, 72.5 kW
+  ded4839c-d09c-48ae-8081-5ad7bdd12cc0:
+    model: Model X
+    variant: Standard Range
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459020004475/tsla-10k_20191231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is. Tesla's annual
+      report names the Model X, the version is as in the source.
+  # "x long range" 2019, 95 kWh, 95 kW
+  d3530b47-48cc-4622-a7b3-ff0309cae2bb:
+    model: Model X
+    variant: Long Range
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459020004475/tsla-10k_20191231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is. Tesla's annual
+      report names the Model X, the version is as in the source.
+  # "x / performance" 2019, 95 kWh, 95 kW
+  9e7ca4a1-c601-43e4-bdac-e7d3ac84c9a2:
+    model: Model X
+    variant: Performance
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459020004475/tsla-10k_20191231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is. Tesla's annual
+      report names the Model X, the version is as in the source.
+  # "x / performance" 2020, 98 kWh, 98 kW
+  8ae10a6e-fad6-447e-a824-0e3259cf3ba2:
+    model: Model X
+    variant: Performance
+    source_url: https://ir.tesla.com/_flysystem/s3/sec/000156459020004475/tsla-10k_20191231-gen_0.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Name only. Tesla's site refuses automated visits and its other documents give no
+      charging power for this car, so the source's power stays as it is. Tesla's annual
+      report names the Model X, the version is as in the source.
+  # "3 standard range plus" 2021, 51 kWh, 51 kW
+  4a6128d4-eceb-4d5d-b040-b65bf5d160c4:
+    duplicate_of: a853b5a1-5cb7-4a5c-8975-a18d57284170
+  # "3 standard range plus lfp" 2020, 52.5 kWh, 52.5 kW
+  940289f8-78cd-4b44-a465-158b7235c26b:
+    duplicate_of: 592abdda-fd06-4c3a-8299-1ebaf6e2b511
+  # "3" 2021, 57.5 kWh, 57.5 kW
+  bdfe005e-bca2-4203-82b1-1de8c2363289:
+    duplicate_of: db91f06e-4072-f912-b6d6-8dd6dd2ad3c6
+  # "y" 2022, 57.5 kWh, 57.5 kW
+  87c36ffb-c4e4-488e-9c91-e483c60ef543:
+    duplicate_of: 5933d23f-007d-78bc-c0f9-55bc8868e3ec
+  # "s standard range" 2019, 72.5 kWh, 72.5 kW
+  cdcdeed7-c39e-4a1c-b62e-1ae17c33f265:
+    duplicate_of: 10317508-4fed-4aa2-a4da-d95fb20470eb
+  # "3 long range / performance" 2019, 73.5 kWh, 73.5 kW
+  02f746ce-7cb0-4ea6-9848-a61aa2c33120:
+    duplicate_of: e60e37d2-d7f7-43ab-8c8f-5eb82c0b448a
+  # "y long range dual motor" 2022, 75 kWh, 75 kW
+  f2576f27-d640-47db-9b5f-69727b694128:
+    duplicate_of: 3012e28f-2dc0-4b2b-9bab-2fe03279b082
+  # "3 long range dual motor" 2023, 75 kWh, 75 kW
+  52e1390c-970f-4b47-ab39-190206e2964c:
+    duplicate_of: df6a7df8-1b86-8eea-b6b9-19a51055e648
+  # "s long range" 2019, 95 kWh, 95 kW
+  5323b8e6-9dd2-4c32-a110-562e2c4ddbf8:
+    duplicate_of: 1e752c58-220d-4d3a-bc9f-264cf095138a
+  # "s / performance" 2019, 95 kWh, 95 kW
+  03455c0c-7e7c-4b23-8a3d-92dd8b4f84ba:
+    duplicate_of: 4e172d17-11b4-4360-93ee-4e4b6ddb6fb6
+  # "x ludicrous / performance" 2019, 95 kWh, 95 kW
+  d80fd320-0899-4bd8-a2ed-8ac3b0334733:
+    duplicate_of: 5202d927-86b2-4454-bd95-3d2fa24b7635
+  # "s plaid" 2022, 95 kWh, 95 kW
+  0341abc1-2b08-44c0-ab1e-6841a7c70de0:
+    duplicate_of: 18a7ca77-00d5-4c1c-abf4-1e64b59ced5b
+  # "x plaid" 2022, 95 kWh, 95 kW
+  99b1516f-7b7f-43a0-a965-3812ac253a23:
+    duplicate_of: 9cac6eaa-e72c-41c9-95f8-bd0164da5514
+  # "s dual motor" 2023, 95 kWh, 95 kW
+  312c7e3b-e2cc-4b74-8d2f-785e8e12cc49:
+    duplicate_of: b5c47e4b-762a-4b66-b1c6-9bf076d66252
+  # "x dual motor" 2023, 95 kWh, 95 kW
+  5e7111bd-b20e-4bad-b9fd-2ac592de6fb0:
+    duplicate_of: bcbb1484-c8b1-4393-8d13-47be44a0eb32
+  # "s long range plus" 2020, 98 kWh, 98 kW
+  007a34f0-ebda-4516-b60a-e4aabdc7f0f3:
+    duplicate_of: cbada916-9beb-4f28-9f95-1611971dc902
+  # "x long range plus" 2020, 98 kWh, 98 kW
+  7763e553-2fb8-4f1c-9d0e-b7bb9cdc9171:
+    duplicate_of: 95b3a97a-659a-4ba8-8639-1616c2d6374e
