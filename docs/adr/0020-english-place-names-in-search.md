@@ -1,6 +1,6 @@
 # 0020. English place names in search
 
-Status: Proposed. Implemented in Φ3-T9.
+Status: Accepted. Implemented in Φ3-T9.
 
 ## Context
 ADR 0018 folds every Greek and Greeklish spelling to one key, but an English name is not

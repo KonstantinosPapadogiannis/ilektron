@@ -1,0 +1,12 @@
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+171 files already formatted
+uv run mypy
+Success: no issues found in 26 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+make lint exit=0
+$ make api-types && git status --short apps/web/src/lib/api
+make api-types exit=0
+(no output above: the committed openapi.json and schema.d.ts are what the API generates)

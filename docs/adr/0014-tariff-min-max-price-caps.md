@@ -1,6 +1,6 @@
 # 0014. `min_price`/`max_price` as tariff-level session caps
 
-Status: Implemented in Φ2.
+Status: Accepted. Implemented in Φ2.
 
 ## Context
 `features.md` §M1 says "the FLAT is charged once; `min_price`/`max_price` apply",

@@ -1,6 +1,6 @@
 # 0013. Tariff engine: period splitting and dimension billing
 
-Status: Proposed. Implemented in Φ2.
+Status: Accepted. Implemented in Φ2.
 
 ## Context
 OCPI 2.2.1 says the first tariff element whose restrictions hold applies, but is

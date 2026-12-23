@@ -1,0 +1,98 @@
+## 1. endpoints: the OpenAPI document served through Caddy, against the committed one
+  served: 18 paths, 18 operations, servers=[{"url": "/api"}]
+  identical to the committed file apart from servers: True
+    GET   /api/healthz
+    GET   /api/readyz
+    GET   /api/v1/stations
+    GET   /api/v1/stations/summary
+    GET   /api/v1/stations/geo
+    GET   /api/v1/stations/{station_id}
+    GET   /api/v1/stations/{station_id}/tariffs
+    GET   /api/v1/stations/{station_id}/history
+    GET   /api/v1/status
+    POST  /api/v1/cost/estimate
+    GET   /api/v1/networks
+    GET   /api/v1/networks/{slug}
+    GET   /api/v1/search
+    GET   /api/v1/sync/status
+    GET   /api/v1/sources
+    GET   /api/v1/meta
+    GET   /api/v1/enquiries/token
+    POST  /api/v1/enquiries
+  GET /api/meta (no version)         404  code=not_found  instance=/api/meta  content-type: application/problem+json
+
+## 2. problem+json with a stable code
+  GET /v1/stations/GR-NOPE-0         404  code=not_found  instance=/v1/stations/GR-NOPE-0  content-type: application/problem+json
+  GET /v1/networks/no-such-network   404  code=not_found  instance=/v1/networks/no-such-network  content-type: application/problem+json
+  GET /v1/stations?cursor=garbage    400  code=invalid_cursor  instance=/api/v1/stations  content-type: application/problem+json
+  GET /v1/stations/geo?bbox=1,2,3    400  code=invalid_bbox  instance=/api/v1/stations/geo  content-type: application/problem+json
+  GET /v1/status (no ids)            422  code=validation_failed  instance=/api/v1/status  content-type: application/problem+json
+  GET /v1/search?q= (empty)          422  code=validation_failed  instance=/api/v1/search  content-type: application/problem+json
+  POST /v1/cost/estimate {}          422  code=validation_failed  instance=/api/v1/cost/estimate  content-type: application/problem+json
+  GET /v1/no-such-route              404  code=not_found  instance=/api/v1/no-such-route  content-type: application/problem+json
+
+## 3. ETag, If-None-Match and 304 (Caddy adds -zstd/-gzip to a compressed ETag)
+  GET /v1/stations/geo [identity]    200  content-type: application/json | etag: "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e"
+    again, If-None-Match "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e" 304  etag: "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e"
+    body of the 200: 776658 bytes (identity)
+  GET /v1/stations/geo [gzip]        200  content-type: application/json | etag: "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e-gzip"
+    again, If-None-Match "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e-gzip" 304  etag: "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e"
+    body of the 200: 129123 bytes (gzip)
+  GET /v1/stations/geo [zstd]        200  content-type: application/json | etag: "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e-zstd"
+    again, If-None-Match "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e-zstd" 304  etag: "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e"
+    body of the 200: 131464 bytes (zstd)
+    then If-None-Match "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e" [zstd] 304  etag: "df2d597c38724d8710c0e76f3e8c7865005dac373bbf842ac0df4a38a077f09e"
+  GET /v1/status?ids=GR-PPC-Scs36090-L&ids=GR-PPC-Scs36089-L&ids=GR-PPC-Scs32692-L 200  cache-control: no-cache | content-type: application/json | etag: "1838b037d77ca3029da947ae180ec421302aaf25cce215c0079559ebf46b6552-zstd"
+    again, If-None-Match "1838b037d77ca3029da947ae180ec421302aaf25cce215c0079559ebf46b6552-zstd" 304  cache-control: no-cache | etag: "1838b037d77ca3029da947ae180ec421302aaf25cce215c0079559ebf46b6552"
+  Cache-Control on the other reads:
+  GET /v1/stations/summary           200  content-type: application/json
+  GET /v1/stations?limit=1           200  content-type: application/json
+  GET /v1/networks                   200  content-type: application/json
+  GET /v1/meta                       200  content-type: application/json
+  GET /v1/sync/status                200  content-type: application/json
+  GET /v1/sources                    200  content-type: application/json
+
+## 4. cursor pagination: three pages of five, disjoint (a cursor that does not decode is in §2)
+  page 1: GR-PPC-Scs36090-L, GR-PPC-Scs36089-L, GR-PPC-Scs32692-L, GR-PPC-Scs43088-L, GR-PPC-Scs42671-L
+    next_cursor decodes to: 2026-12-23T02:36:33+00:00 | GR-PPC-Scs42671-L
+  page 2: GR-PPC-Scs41581-L, GR-PPC-Scs41579-L, GR-PPC-Scs41529-L, GR-PPC-Scs40827-L, GR-PPC-Scs32691-L
+    next_cursor decodes to: 2026-12-23T02:36:30+00:00 | GR-PPC-Scs32691-L
+  page 3: GR-PPC-Scs41730-L, GR-PPC-Scs41528-L, GR-PPC-Scs41501-L, GR-PPC-Scs36049-L, GR-PPC-Scs35562-L
+    next_cursor decodes to: 2026-12-23T02:36:26+00:00 | GR-PPC-Scs35562-L
+  15 ids, 15 distinct
+
+## 5. rate limits: 121 POSTs to /v1/cost/estimate (compute, 120 a minute) in one window
+      120 422
+        1 429
+  the 122nd                          429  code=rate_limited  instance=/api/v1/cost/estimate  content-type: application/problem+json | retry-after: 59
+    {"type": "about:blank", "title": "Too Many Requests", "status": 429, "code": "rate_limited", "detail": "Over 120 requests in 60 s.", "instance": "/api/v1/cost/estimate"}
+  a GET meanwhile (read, 300 a minute) 200  content-type: application/json
+
+## 6. search: accents, case and Greeklish give the same stations
+  q=Μυτιλήνη 17 items, first: GR-HEC-SR232
+  q=μυτιληνη 17 items, first: GR-HEC-SR232
+  q=ΜΥΤΙΛΗΝΗ 17 items, first: GR-HEC-SR232
+  q=Mytilini   17 items, first: GR-HEC-SR232
+  q=MYTILINI   17 items, first: GR-HEC-SR232
+  q=Mytilene   17 items, first: GR-HEC-SR232
+  the same list, in the same order, for all six: True
+
+## 7. enquiries: token, consent, too fast, honeypot, replay
+  GET /v1/enquiries/token            200  cache-control: no-store | content-type: application/json
+  POST, consent unticked             422  code=consent_required  instance=/api/v1/enquiries  content-type: application/problem+json
+  POST at once, token < 3 s old      422  code=form_too_fast  instance=/api/v1/enquiries  content-type: application/problem+json | retry-after: 3
+  POST after 4 s, honeypot filled    204
+  POST the same token again          422  code=form_token_invalid  instance=/api/v1/enquiries  content-type: application/problem+json
+    The token was already used; load the form again.
+  contact_messages rows: 0 before, 0 after
+
+## 8. CORS: no middleware, so no Access-Control-* header for any origin
+  GET /v1/meta, Origin example.org   200  content-type: application/json
+  OPTIONS preflight, Origin example.org 405  code=method_not_allowed  instance=/api/v1/cost/estimate  content-type: application/problem+json
+  GET /v1/meta, our own origin       200  content-type: application/json
+
+## 9. carried to Φ4: the station list takes no bbox or near yet, and ignores both
+  GET /v1/stations?limit=3                     GR-PPC-Scs36090-L GR-PPC-Scs36089-L GR-PPC-Scs32692-L
+  GET /v1/stations?limit=3&bbox=23.69,37.94,23.78,38.02 GR-PPC-Scs36090-L GR-PPC-Scs36089-L GR-PPC-Scs32692-L
+  GET /v1/stations?limit=3&near=37.98,23.73    GR-PPC-Scs36090-L GR-PPC-Scs36089-L GR-PPC-Scs32692-L
+  the map feed does take one: GET /v1/stations/geo?bbox=23.69,37.94,23.78,38.02 has 248 of 4343 features

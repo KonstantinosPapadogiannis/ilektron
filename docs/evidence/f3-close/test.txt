@@ -1,0 +1,17 @@
+uv run pytest -m "not integration" -q
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+.......................................                                  [100%]
+183 passed, 170 deselected in 1.09s
+pnpm --dir apps/web test --run
+$ vitest --run
+
+ RUN  v5.1.2 /home/papadooo/Documents/Ilektron/apps/web
+
+
+ Test Files  17 passed (17)
+      Tests  199 passed (199)
+   Start at  16:43:25
+   Duration  4.30s (environment 51%, tests 26%, import 11%, setup 9%, transform 3%, worker 1%)
+
+make test exit=0

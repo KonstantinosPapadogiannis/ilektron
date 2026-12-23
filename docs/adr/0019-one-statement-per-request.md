@@ -1,6 +1,6 @@
 # 0019. One SQL statement per request, held by a test
 
-Status: Proposed. Implemented in Φ3-T8.
+Status: Accepted. Implemented in Φ3-T8.
 
 ## Context
 ADR 0017 made `GET /api/v1/status` and the network detail answer in one statement and

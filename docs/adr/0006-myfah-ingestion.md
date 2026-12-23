@@ -1,6 +1,6 @@
 # 0006. ΜΥΦΑΗ ingestion
 
-Status: Proposed. Implemented in Φ1.
+Status: Accepted. Implemented in Φ1.
 
 ## Context
 The national registry publishes a static and a dynamic OCPI 2.2 JSON file

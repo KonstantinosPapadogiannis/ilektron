@@ -1,7 +1,8 @@
 # 0016. Enquiries: consent, honeypot, time token and rate limit
 
-Status: Proposed. Implemented in Φ3-T5. The consent wording and the 365-day retention were
-approved on 23/12/2026 (consent version `2026-12-23`); the rest is still proposed.
+Status: Accepted. Implemented in Φ3-T5. The consent wording and the 365-day retention were
+approved on 23/12/2026 (consent version `2026-12-23`), and the limit of 5 an hour with the
+rate limits of ADR 0015 on the same day.
 
 ## Context
 The plan asks for `POST /api/v1/enquiries` "with consent, rate limit, honeypot and a

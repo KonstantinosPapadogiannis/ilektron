@@ -12,7 +12,7 @@ A fleet picks a handover point, such as an airport or a port, and a car model. i
 ![Every charging network registered in ΜΥΦΑΗ, with station counts and the most powerful chargers in Greece](docs/screenshots/networks.png)
 <sub>The networks section running locally against the real API on 23 December 2026. Station counts come live from ΜΥΦΑΗ (4,343 stations at the 13:34 update), CC BY 4.0.</sub>
 
-> **Status: in active development.** The data pipeline, the OCPI tariff engine and most of the public API run end to end. The home page is wired to the real API. The planner's own endpoints (vehicles, handover points, ranking) arrive in Φ4. Until then the planner shows its designed error state. See [Roadmap](#roadmap).
+> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). The home page is wired to the real API. The planner's own endpoints (vehicles, handover points, ranking) come next, in Φ4. Until then the planner shows its designed error state. See [Roadmap](#roadmap).
 
 ---
 
@@ -64,9 +64,11 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 - Answers through `POST /v1/cost/estimate` with a line-by-line breakdown.
 
 **Public API v1 (FastAPI)**
-- Stations near a point or in a bounding box, with keyset pagination. Also: a compact GeoJSON feed for the map with an `ETag`, station detail, tariffs, status history, network totals, search, data freshness and sources.
+- Stations, most recently updated first, with keyset pagination and an available-now filter. Also: a compact GeoJSON feed for the map with an optional bounding box and an `ETag`, station detail, tariffs, status history, live status for many stations in one call, national and per-network totals, data freshness and sources. Stations near a point or in a box come in Φ4.
+- Search by station name, address or city, with or without accents, in Greeklish and by the English names of Greek places: Μυτιλήνη, μυτιληνη, Mytilini and Mytilene find the same stations.
+- At most one SQL statement per request, held by a test that counts them for every operation.
 - Errors are RFC 9457 `problem+json` with a stable `code` field. The committed OpenAPI document generates the web client's TypeScript types. A snapshot test fails if the document drifts from the app.
-- Per-client rate limits in Redis. Client IDs are HMAC'd, so no IP address is stored. Fixed windows: 300 reads/min, 120 computations/min, 5 enquiries/hour. The limiter fails open if Redis is down.
+- Per-client rate limits in Redis, approved at the close of Φ3: 300 reads/min, 120 computations/min, 5 enquiries/hour, in fixed windows. A client is one IPv4 address or one IPv6 /64, and its ID is HMAC'd, so no IP address is stored. The limiter fails open if Redis does not answer within 0.25 s.
 - Enquiries go through a required consent checkbox, a honeypot field and a signed, single-use time token. Each one is stored with its consent version and a retention date.
 
 **Web (React 19)**
@@ -120,21 +122,23 @@ The services and ports, all bound to `127.0.0.1`:
 
 ## Public API
 
-All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.json` and the interactive docs at `/api/v1/docs`.
+All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.json` and the interactive docs at `/api/v1/docs`. The web app and the API share one origin behind Caddy, so the API sends no CORS headers and a page of another origin cannot read its responses ([ADR 0021](docs/adr/0021-same-origin-no-cors.md)).
 
 <img src="docs/screenshots/api-docs.png" alt="Interactive OpenAPI documentation served by the API" width="640">
 
 | Method | Path | What it returns |
 |---|---|---|
-| GET | `/v1/stations` | Stations near a point or in a bounding box, with filters and keyset pagination |
-| GET | `/v1/stations/geo` | Compact GeoJSON for the map, with `ETag` |
+| GET | `/v1/stations` | Stations, most recently updated first, with an available-now filter and keyset pagination (near a point or in a box: Φ4) |
+| GET | `/v1/stations/geo` | Compact GeoJSON for the map, with an optional `bbox` and an `ETag` |
 | GET | `/v1/stations/summary` | National totals (cached for 60 s) |
 | GET | `/v1/stations/{id}` | One station, its EVSEs and connectors, with staleness masking |
 | GET | `/v1/stations/{id}/tariffs` | The OCPI tariffs that apply to it |
 | GET | `/v1/stations/{id}/history` | Its status changes over time |
+| GET | `/v1/status?ids=` | Live status of up to 100 stations, `ids` repeated once per station, with `ETag` |
 | POST | `/v1/cost/estimate` | Session cost from the OCPI tariff, line by line |
-| GET | `/v1/networks` | Every network with its station count, DC count and top power |
-| GET | `/v1/search` | Search over our own station and network data |
+| GET | `/v1/networks` | Every network with its station count |
+| GET | `/v1/networks/{slug}` | One network: EVSEs by live status, DC stations and top DC power, sockets, tariff coverage |
+| GET | `/v1/search` | Stations by name, address or city, with or without accents, in Greeklish or English place names |
 | GET | `/v1/meta`, `/v1/sync/status`, `/v1/sources` | API version, data freshness per feed, sources and licences |
 | GET / POST | `/v1/enquiries/token`, `/v1/enquiries` | Time token, then the consented enquiry |
 | GET | `/healthz`, `/readyz` | Liveness and readiness |
@@ -184,7 +188,7 @@ make test       # Python unit tests and web tests
 make test-int   # integration tests against the running stack (real Postgres and Redis)
 ```
 
-At Φ3-T5 that is 172 Python unit tests, 106 integration tests and 199 web tests, all passing ([evidence](docs/evidence/f3-t5/)).
+At the close of Φ3 that is 183 Python unit tests, 170 integration tests and 199 web tests, all passing ([evidence](docs/evidence/f3-close/)).
 
 - Integration tests run against a separate database (`ilektron_test`) and Redis database 15. A test pins time through an injected clock dependency and never reads the wall clock.
 - A snapshot test of the OpenAPI document catches unintended API changes. `make lint` fails if the generated TypeScript types are stale.
@@ -217,6 +221,11 @@ Every major choice is written down as an [architecture decision record](docs/adr
 - [0013](docs/adr/0013-tariff-engine-period-splitting.md): how the tariff engine splits periods and bills each dimension.
 - [0015](docs/adr/0015-rate-limits-and-summary-cache.md): rate limits and the summary cache in Redis.
 - [0016](docs/adr/0016-enquiries-consent-and-form-token.md): consent, honeypot and time token for enquiries, with no third parties.
+- [0017](docs/adr/0017-live-status-and-network-detail.md): live status for many stations in one call, and the network detail.
+- [0018](docs/adr/0018-search-fold-and-trigram-ranking.md): one folded search key for accents, case and Greeklish, ranked by trigrams.
+- [0019](docs/adr/0019-one-statement-per-request.md): one SQL statement per request, held by a test.
+- [0020](docs/adr/0020-english-place-names-in-search.md): English names of Greek places in search.
+- [0021](docs/adr/0021-same-origin-no-cors.md): one origin behind Caddy, so no CORS middleware.
 
 ## Data sources and licences
 
@@ -236,8 +245,8 @@ Network and car-maker logos belong to their owners. Each one appears only next t
 | Φ0 | Compose stack, API and worker skeleton, web shell, OSRM | Done |
 | Φ1 | ΜΥΦΑΗ ingestion, status collector, staleness rule, stations API | Done |
 | Φ2 | OCPI 2.2.1 tariff engine and cost estimate | Done |
-| Φ3 | Public API v1: summary, networks, search, meta, rate limits, enquiries | In progress (T1–T5 done). Next: `/status?ids=` and `/networks/{slug}`, accent- and Greeklish-tolerant search, a one-query-per-endpoint test |
-| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit | Planned |
+| Φ3 | Public API v1: summary, networks, search, meta, rate limits, enquiries | Done: 16 operations under `/api/v1` plus the health checks, `problem+json` codes, `ETag` and 304, keyset pagination, generated TypeScript types, search with or without accents and in Greeklish or English, consented enquiries, at most one SQL statement per request ([evidence](docs/evidence/f3-close/)). Stations near a point or in a box moved to Φ4 |
+| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | Next |
 | Φ5 | Public front end: home page (done), map, station page, network pages | Partly done |
 | Φ6 | Accounts with passkeys and Google sign-in | Planned |
 | Φ7 | Cookie consent and legal pages | Planned |

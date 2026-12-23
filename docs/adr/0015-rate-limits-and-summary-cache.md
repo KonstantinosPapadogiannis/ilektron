@@ -1,6 +1,6 @@
 # 0015. Rate limits and the summary cache in Redis
 
-Status: Proposed. Implemented in Φ3-T4.
+Status: Accepted. Implemented in Φ3-T4; the values approved on 23/12/2026.
 
 ## Context
 The plan asks for rate limits in Redis on the public API (Φ3): per IP and per user,
@@ -25,12 +25,16 @@ it through the published port `127.0.0.1:8710`.
 | `read` | 300 a minute | every public GET under `/v1`: stations (list, summary, geo, one, tariffs, history), networks, search, sync status, sources, meta |
 | `compute` | 120 a minute | `POST /v1/cost/estimate` |
 
-The numbers are starting values, not measurements. They are to be tuned from the
-429s in the access log. `compute` is lower because each of its requests runs the
-tariff engine rather than reading rows. It still allows two requests a second,
-because the planner estimates again every time its inputs change. `/healthz` and
-`/readyz` have no limit, so the compose healthcheck is never refused. Auth, the
-assistant and `POST /enquiries` will get their own, stricter policies when they land.
+The numbers in this table, the 60 s summary cache and the 0.25 s Redis timeout below
+were approved on 23/12/2026, at the close of Φ3, together with the enquiry limit of ADR
+0016 (5 an hour). They are a judgement, not a measurement: a change comes from the 429s
+in the access log, and is written here. The GETs that came after this task,
+`/v1/status`, `/v1/networks/{slug}` and `/v1/enquiries/token`, count under `read` too.
+`compute` is lower because each of its requests runs the tariff engine rather than
+reading rows. It still allows two requests a second, because the planner estimates
+again every time its inputs change. `/healthz` and `/readyz` have no limit, so the
+compose healthcheck is never refused. Auth and the assistant will get their own,
+stricter policies when they land; `POST /v1/enquiries` got its own in ADR 0016.
 
 **Counting.** This is a fixed window. One `MULTI` runs
 `INCR rl:{policy}:{client}:{window}` and `EXPIRE <key> 60 NX`, where `window` is the

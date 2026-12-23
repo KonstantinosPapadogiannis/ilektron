@@ -1,6 +1,6 @@
 # 0018. Station search: one folded key and trigram ranking
 
-Status: Proposed. Implemented in Φ3-T7.
+Status: Accepted. Implemented in Φ3-T7.
 
 ## Context
 `GET /api/v1/search` has to find a station by name, address or city with or without

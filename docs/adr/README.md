@@ -11,18 +11,19 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 | [0003](0003-pmtiles-basemap.md) | Self-hosted PMTiles basemap with MapLibre | Accepted (extract), style in Φ5 |
 | [0004](0004-osrm-routing-and-geocoding.md) | Self-hosted OSRM (MLD); geocoding on our own data | Accepted |
 | [0005](0005-css-modules.md) | CSS Modules with global tokens, no Tailwind | Accepted |
-| [0006](0006-myfah-ingestion.md) | ΜΥΦΑΗ ingestion: conditional GET, staged swap, transitions only | Proposed |
+| [0006](0006-myfah-ingestion.md) | ΜΥΦΑΗ ingestion: conditional GET, staged swap, transitions only | Accepted |
 | [0007](0007-anthropic-models-and-cost-caps.md) | Anthropic models and cost caps | Proposed |
-| [0008](0008-ocpi-step-size.md) | OCPI `step_size` rounding | Proposed |
+| [0008](0008-ocpi-step-size.md) | OCPI `step_size` rounding | Accepted |
 | [0009](0009-quota-ceil.md) | Fleet quota rounds up (`ceil`) | Proposed |
 | [0010](0010-mcp-personal-tokens.md) | MCP auth with personal access tokens | Proposed |
 | [0011](0011-shared-db-package.md) | Models and migrations in a shared `packages/py-db` | Accepted |
 | [0012](0012-public-api-schema.md) | Public API schema: pagination, staleness masking, errors | Accepted |
-| [0013](0013-tariff-engine-period-splitting.md) | Tariff engine: period splitting and dimension billing | Proposed |
-| [0014](0014-tariff-min-max-price-caps.md) | `min_price`/`max_price` as tariff-level session caps | Implemented in Φ2 |
-| [0015](0015-rate-limits-and-summary-cache.md) | Rate limits and the summary cache in Redis | Proposed |
-| [0016](0016-enquiries-consent-and-form-token.md) | Enquiries: consent, honeypot, time token and rate limit | Proposed; consent wording and retention approved 23/12/2026 |
-| [0017](0017-live-status-and-network-detail.md) | Live status for many stations, and the network detail | Proposed |
-| [0018](0018-search-fold-and-trigram-ranking.md) | Station search: one folded key and trigram ranking | Proposed |
-| [0019](0019-one-statement-per-request.md) | One SQL statement per request, held by a test | Proposed |
-| [0020](0020-english-place-names-in-search.md) | Station search: English names of Greek places | Proposed |
+| [0013](0013-tariff-engine-period-splitting.md) | Tariff engine: period splitting and dimension billing | Accepted |
+| [0014](0014-tariff-min-max-price-caps.md) | `min_price`/`max_price` as tariff-level session caps | Accepted |
+| [0015](0015-rate-limits-and-summary-cache.md) | Rate limits and the summary cache in Redis | Accepted; values approved 23/12/2026 |
+| [0016](0016-enquiries-consent-and-form-token.md) | Enquiries: consent, honeypot, time token and rate limit | Accepted; wording, retention and limit approved 23/12/2026 |
+| [0017](0017-live-status-and-network-detail.md) | Live status for many stations, and the network detail | Accepted |
+| [0018](0018-search-fold-and-trigram-ranking.md) | Station search: one folded key and trigram ranking | Accepted |
+| [0019](0019-one-statement-per-request.md) | One SQL statement per request, held by a test | Accepted |
+| [0020](0020-english-place-names-in-search.md) | Station search: English names of Greek places | Accepted |
+| [0021](0021-same-origin-no-cors.md) | One origin, no CORS middleware | Accepted |

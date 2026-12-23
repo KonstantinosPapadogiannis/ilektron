@@ -1,6 +1,6 @@
 # 0017. Live status for many stations, and the network detail
 
-Status: Proposed. Implemented in Φ3-T6.
+Status: Accepted. Implemented in Φ3-T6.
 
 ## Context
 The plan lists `GET /api/v1/status?ids=` and `GET /api/v1/networks/{slug}` (§2.4). The
