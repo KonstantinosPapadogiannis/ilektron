@@ -1762,3 +1762,1159 @@ corrections:
     notes: >
       smart puts it on one line with the BRABUS (same WLTP consumption), whose figures
       these are.
+  # --- Volkswagen ---
+  # "e-up / CCS" 2013, 16.5 kWh, 44 kW
+  a0347619-a7fe-4dd2-be4e-3ef615783481:
+    model: e-up!
+    variant: CCS
+    obc_kw: 3.6
+    dc_max_kw: 40
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.vw.com/releases/33
+    retrieved: 2026-12-24
+    notes: >
+      CCS up to 40 kW, 80 per cent after 30 minutes, 3.6 kW on AC; 18.7 kWh gross. The
+      source's 16.5 kWh usable stays.
+  # "e-Up!" 2014, 16 kWh, 37 kW
+  e2c9ad51-5b34-4436-83ef-84bc0e8720b7:
+    model: e-up!
+    variant: null
+    obc_kw: 3.6
+    dc_max_kw: 40
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.vw.com/releases/33
+    retrieved: 2026-12-24
+    notes: >
+      CCS up to 40 kW, 80 per cent after 30 minutes, 3.6 kW on AC; 18.7 kWh gross. The
+      source's 16 kWh usable stays. CCS was an option.
+  # "e-Up!" 2016, 16 kWh, 37 kW
+  9aef06e3-e08f-4d5d-8079-d6474f20d22e:
+    model: e-up!
+    variant: null
+    obc_kw: 3.6
+    dc_max_kw: 40
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.vw.com/releases/33
+    retrieved: 2026-12-24
+    notes: >
+      CCS up to 40 kW, 80 per cent after 30 minutes, 3.6 kW on AC; 18.7 kWh gross. The
+      source's 16 kWh usable stays. CCS was an option.
+  # "e-Golf / CCS" 2014, 21.2 kWh, 44 kW
+  f1b46b0a-b101-4072-a246-0b52f0cc51f5:
+    model: e-Golf
+    variant: CCS
+    dc_max_kw: 40
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.vw.com/releases/179
+    retrieved: 2026-12-24
+    notes: >
+      Up to 40 kW, 80 per cent in around 30 minutes; 24.2 kWh gross. The onboard charger
+      is 3.6 or 7.2 kW by market; the source's 3.6 stays.
+  # "e-Golf" 2014, 20.5 kWh, 20.5 kW
+  4185879e-14ae-453a-b774-63a52b8360a5:
+    duplicate_of: f1b46b0a-b101-4072-a246-0b52f0cc51f5
+  # "e-Golf" 2017, 32 kWh, 32 kW
+  f1f34d44-ef7e-47f3-92ec-ddf250d3c74b:
+    duplicate_of: f0132135-9415-4403-818b-cee07f81ceb2
+  # "e-up / CCS" 2020, 32.3 kWh, 34 kW
+  fc5b3c94-c0eb-4515-af3d-4a4106ffe29f:
+    model: e-up!
+    variant: CCS
+    obc_kw: 7.2
+    dc_max_kw: 40
+    dc_curve_basis: scaled
+    charge_time: {from: 0, to: 80, minutes: 60}
+    source_url: https://www.volkswagen-newsroom.com/en/the-e-up-taken-to-a-new-level-5583/the-battery-the-drive-system-and-the-charging-options-5587
+    retrieved: 2026-12-24
+    notes: >
+      32.3 kWh net, up to 40 kW, 80 per cent in 60 minutes.
+  # "e-up" 2020, 32.3 kWh, 150 kW
+  57184038-ae77-4540-9367-ccb98beb8cc3:
+    duplicate_of: fc5b3c94-c0eb-4515-af3d-4a4106ffe29f
+  # "ID.3 / Pure Performance" 2021, 45 kWh, 101 kW
+  22b86216-2ae4-431f-930c-bfbf83e7a1c6:
+    model: ID.3
+    variant: Pure Performance
+    obc_kw: 7.2
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://web.archive.org/web/20260412094846/https://www.volkswagen-newsroom.com/en/press-releases/long-range-and-rapid-charging-the-battery-system-is-at-the-heart-of-the-volkswagen-id3-id4-and-id4-gtx-7130
+    retrieved: 2026-12-24
+    notes: >
+      50 kW as standard and 100 kW as an option for the 45 and 52 kWh batteries. Read in
+      the archived copy. Volkswagen Spain gives 7 kW on AC for the 45 kWh cars.
+  # "ID.3 Pure / Performance" 2021, 45 kWh, 45 kW
+  1482733a-45ab-4c86-838a-d6f74c1ecbb8:
+    duplicate_of: 22b86216-2ae4-431f-930c-bfbf83e7a1c6
+  # "pure / performance" 2021, 45 kWh, 45 kW
+  afe4bd8f-fb94-4d2f-8f9d-8a4c13853e05:
+    duplicate_of: 22b86216-2ae4-431f-930c-bfbf83e7a1c6
+  # "ID.4 / Pure" 2021, 52 kWh, 118 kW
+  6f2d19dd-f577-63ae-bc61-05fb5bef13f1:
+    obc_kw: 7.2
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://web.archive.org/web/20260412094846/https://www.volkswagen-newsroom.com/en/press-releases/long-range-and-rapid-charging-the-battery-system-is-at-the-heart-of-the-volkswagen-id3-id4-and-id4-gtx-7130
+    retrieved: 2026-12-24
+    notes: >
+      50 kW as standard and 100 kW as an option for the 45 and 52 kWh batteries. Read in
+      the archived copy.
+  # "pure" 2021, 52 kWh, 52 kW
+  855f100d-31f8-490e-9b06-163b0ce11ef2:
+    duplicate_of: 6f2d19dd-f577-63ae-bc61-05fb5bef13f1
+  # "ID.4 / Pure Performance" 2021, 52 kWh, 118 kW
+  4ba6a079-d485-2ca3-8484-ad7e246ea541:
+    obc_kw: 7.2
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://web.archive.org/web/20260412094846/https://www.volkswagen-newsroom.com/en/press-releases/long-range-and-rapid-charging-the-battery-system-is-at-the-heart-of-the-volkswagen-id3-id4-and-id4-gtx-7130
+    retrieved: 2026-12-24
+    notes: >
+      50 kW as standard and 100 kW as an option for the 45 and 52 kWh batteries. Read in
+      the archived copy.
+  # "pure" 2023, 52 kWh, 52 kW
+  ac4c5596-b2b2-4790-977e-fd6dfe98b8fe:
+    model: ID.4
+    variant: Pure
+    dc_max_kw: 115
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 36}
+    source_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756/download
+    retrieved: 2026-12-24
+    notes: >
+      110 kW before the change, 115 after it. 5 to 80 per cent in 36 minutes is in
+      Volkswagen Ireland's ID.4 guide of January 2024.
+  # "ID.3 / Pure" 2024, 52 kWh, 145 kW
+  438d036a-66dd-4dd0-8d0c-eeaa4e1e82cb:
+    dc_max_kw: 145
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 25}
+    source_url: https://www.volkswagen.co.uk/en/life/news/your-ev-questions-answered.html
+    retrieved: 2026-12-24
+    notes: >
+      A 52 kWh battery reaches 80 per cent in as little as 25 minutes at up to 145 kW,
+      said for the ID.4 Pure of 2025. Volkswagen's release on the ID.3 Pure of 2024
+      gives the same 145 kW.
+  # "ID.5 / Pure" 2024, 52 kWh, 145 kW
+  8f469638-e1a7-4c7a-a329-106f288c7d34:
+    dc_max_kw: 145
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 25}
+    source_url: https://www.volkswagen.co.uk/en/life/news/your-ev-questions-answered.html
+    retrieved: 2026-12-24
+    notes: >
+      A 52 kWh battery reaches 80 per cent in as little as 25 minutes at up to 145 kW,
+      said for the ID.4 Pure of 2025. The ID.5 Pure has the same battery and kW.
+  # "ID.3 / 1st" 2020, 58 kWh, 124 kW
+  eb33afca-159e-44f4-91cb-fd58369a68e1:
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.co.uk/idhub/content/dam/onehub_pkw/importers/gb/downloads/brochures/used-cars/id-3/id-3-brochure-pricelist-dec-20.pdf
+    retrieved: 2026-12-24
+  # "1st" 2020, 58 kWh, 58 kW
+  0c7c7597-02b5-4a43-99de-e6f11dd3c240:
+    duplicate_of: eb33afca-159e-44f4-91cb-fd58369a68e1
+  # "pro" 2020, 58 kWh, 58 kW
+  26684383-82ed-4455-9cf4-46b9ec4403c7:
+    model: ID.3
+    variant: Pro
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.co.uk/idhub/content/dam/onehub_pkw/importers/gb/downloads/brochures/used-cars/id-3/id-3-brochure-pricelist-dec-20.pdf
+    retrieved: 2026-12-24
+  # "pro / performance" 2020, 58 kWh, 58 kW
+  d71dc8ad-68a8-4df8-a5b0-1259b7022dfe:
+    model: ID.3
+    variant: Pro Performance
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.co.uk/idhub/content/dam/onehub_pkw/importers/gb/downloads/brochures/used-cars/id-3/id-3-brochure-pricelist-dec-20.pdf
+    retrieved: 2026-12-24
+  # "pro" 2021, 58 kWh, 58 kW
+  b4d38248-3928-4dec-9a4c-8f5be405857a:
+    model: ID.3
+    variant: Pro
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.co.uk/idhub/content/dam/onehub_pkw/importers/gb/downloads/brochures/used-cars/id-3/id-3-brochure-pricelist-dec-20.pdf
+    retrieved: 2026-12-24
+  # "ID.3 / Pro Performance" 2021, 58 kWh, 124 kW
+  df88e24b-e7f8-4195-b03e-694efc7d5a65:
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.co.uk/idhub/content/dam/onehub_pkw/importers/gb/downloads/brochures/used-cars/id-3/id-3-brochure-pricelist-dec-20.pdf
+    retrieved: 2026-12-24
+  # "pro / performance" 2021, 58 kWh, 58 kW
+  5cf817a1-33ae-4894-9d54-950264db5ba9:
+    duplicate_of: df88e24b-e7f8-4195-b03e-694efc7d5a65
+  # "ID.3 / Pro" 2023, 58 kWh, 120 kW
+  a3568004-5350-923a-9e4e-f85678d0746c:
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/my23/ID3_MY23.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The source's own curve would take 28 minutes, so it is not used.
+  # "pro" 2023, 58 kWh, 58 kW
+  f541e031-1de8-43d1-9a6f-47b833c20685:
+    duplicate_of: a3568004-5350-923a-9e4e-f85678d0746c
+  # "pro s" 2020, 77 kWh, 77 kW
+  662f20c6-555e-4254-a2c8-e0a6f72270e6:
+    model: ID.3
+    variant: Pro S
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/2020/2020-10-01/200930_RB_ID.3%20MY21.pdf
+    retrieved: 2026-12-24
+  # "pro s-4 seats" 2021, 77 kWh, 77 kW
+  4f154661-67ed-48b1-a08f-3aad531b9646:
+    model: ID.3
+    variant: Pro S - 4 Seats
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/2020/2020-10-01/200930_RB_ID.3%20MY21.pdf
+    retrieved: 2026-12-24
+  # "ID.3 / Pro S - 5 Seats" 2021, 77 kWh, 175 kW
+  0b495527-0413-4cd4-b26d-c5052e9a9db2:
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/2020/2020-10-01/200930_RB_ID.3%20MY21.pdf
+    retrieved: 2026-12-24
+  # "pro s-5 seats" 2021, 77 kWh, 77 kW
+  3eb07e21-b015-4b93-a8cf-f6aa2b563e08:
+    duplicate_of: 0b495527-0413-4cd4-b26d-c5052e9a9db2
+  # "ID.3 / Pro S - 4 Seats" 2023, 77 kWh, 170 kW
+  6498c0c3-256a-40ac-b317-a685beb14a69:
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/my23/ID3_MY23.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The guide gives 30 minutes from 5 to 80 per cent and no kW for the 77 kWh battery.
+      The source's 170 kW stays: CUPRA gives 170 kW and 30 minutes for the same battery.
+  # "pro s-4 seats" 2023, 77 kWh, 77 kW
+  48f9e50a-fde9-4d3d-bd58-90640f3d9a3e:
+    duplicate_of: 6498c0c3-256a-40ac-b317-a685beb14a69
+  # "ID.3 / Pro S" 2023, 77 kWh, 170 kW
+  0461072e-7b1e-87b2-59e6-50030d56f7a4:
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/my23/ID3_MY23.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The guide gives 30 minutes from 5 to 80 per cent and no kW for the 77 kWh battery.
+      The source's 170 kW stays: CUPRA gives 170 kW and 30 minutes for the same battery.
+  # "ID.3 / GTX" 2024, 79 kWh, 185 kW
+  36e53134-e428-47c8-8b80-ded5494855e4:
+    dc_max_kw: 185
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/press-releases/the-sportiest-electric-volkswagen-to-date-start-of-pre-sales-for-the-id3-gtx-performance-18547
+    retrieved: 2026-12-24
+  # "ID.3 / GTX Performance" 2024, 79 kWh, 185 kW
+  bd04c9a3-4dcb-4808-af99-cb26500f7284:
+    dc_max_kw: 185
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/press-releases/the-sportiest-electric-volkswagen-to-date-start-of-pre-sales-for-the-id3-gtx-performance-18547
+    retrieved: 2026-12-24
+  # "ID.4 / 1st" 2020, 77 kWh, 143 kW
+  98e0dab7-f4ed-4739-8051-6599a9e23437:
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/2021/march/210407_RB_ID4MY21.pdf
+    retrieved: 2026-12-24
+  # "ID.4 / Pro Performance" 2021, 77 kWh, 143 kW
+  2d7c8848-6488-43a3-b900-e28548c243ce:
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.volkswagen.ie/idhub/content/dam/onehub_pkw/importers/ie/models/product-guides/2021/march/210407_RB_ID4MY21.pdf
+    retrieved: 2026-12-24
+  # "gtx" 2021, 77 kWh, 77 kW
+  f148e14d-c3b6-40c1-b2a9-2c28302b274f:
+    duplicate_of: 50baff44-fcbe-48ac-a7ae-7a5181d9bb8c
+  # "gtx" 2022, 77 kWh, 77 kW
+  5f3c6936-7737-4db1-b941-1da7a223bf73:
+    duplicate_of: 621a3c97-4fae-8582-1a59-671c290b277b
+  # "ID.5 / Pro" 2022, 77 kWh, 135 kW
+  3abda7a5-f1b0-ca54-27d2-e7c9728fc25c:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 29}
+    source_url: https://web.archive.org/web/20260612170816/https://www.volkswagen-newsroom.com/en/international-vehicle-presentation-volkswagen-id5-and-id5-gtx-7925/technical-data-of-the-id5-7952
+    retrieved: 2026-12-24
+    notes: >
+      Read in the archived copy. The source's own curve would take 34 minutes, so it is
+      not used.
+  # "pro" 2022, 77 kWh, 77 kW
+  1f66dbd4-f8a4-4d44-b4d6-3a95b7616f05:
+    duplicate_of: 3abda7a5-f1b0-ca54-27d2-e7c9728fc25c
+  # "ID.5 / Pro Performance" 2022, 77 kWh, 135 kW
+  4de875bb-09c4-8499-6963-7803854844a4:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 29}
+    source_url: https://web.archive.org/web/20260612170816/https://www.volkswagen-newsroom.com/en/international-vehicle-presentation-volkswagen-id5-and-id5-gtx-7925/technical-data-of-the-id5-7952
+    retrieved: 2026-12-24
+    notes: >
+      Read in the archived copy. The source's own curve would take 34 minutes, so it is
+      not used.
+  # "pro / performance" 2022, 77 kWh, 77 kW
+  48c7273f-228c-4caa-b6bb-c2f534dd33b3:
+    duplicate_of: 4de875bb-09c4-8499-6963-7803854844a4
+  # "pro 4motion" 2022, 77 kWh, 77 kW
+  c77886d6-37b6-4ca6-9f34-8a2fff248b5e:
+    model: ID.4
+    variant: Pro 4MOTION
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 36}
+    source_url: https://web.archive.org/web/20260731185318/https://www.volkswagen-newsroom.com/en/press-releases/volkswagen-offers-additional-all-wheel-drive-version-for-the-id4-8001
+    retrieved: 2026-12-24
+    notes: >
+      Read in the archived copy. The source's name leaves the series out; its
+      consumption lies between the ID.4 Pro and the ID.4 GTX, and Volkswagen launched
+      this version on the ID.4.
+  # "ID.4 / Pro 4MOTION" 2024, 77 kWh, 135 kW
+  cfe2ae21-4c85-5f4f-0603-52980ce580f2:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756/download
+    retrieved: 2026-12-24
+    notes: >
+      175 kW for the all-wheel drive cars, 135 before. 28 minutes from 10 to 80 per cent
+      is Volkswagen's figure for the same battery and kW in the ID.7.
+  # "pro 4motion" 2023, 77 kWh, 77 kW
+  5f873b11-041b-44ca-8890-a68c0ddd6efd:
+    model: ID.5
+    variant: Pro 4MOTION
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756/download
+    retrieved: 2026-12-24
+    notes: >
+      28 minutes from 10 to 80 per cent is Volkswagen's figure for the same battery and
+      kW in the ID.7. The source's name leaves the series out; ID.5 is inferred from its
+      consumption, lower than the ID.4's.
+  # "gtx" 2023, 77 kWh, 77 kW
+  f1e247ab-dc53-4ed3-a925-63dac6eda829:
+    model: ID.5
+    variant: GTX
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756/download
+    retrieved: 2026-12-24
+    notes: >
+      28 minutes from 10 to 80 per cent is Volkswagen's figure for the same battery and
+      kW in the ID.7. The source's name leaves the series out; ID.5 is inferred from its
+      consumption, lower than the ID.4's.
+  # "ID.Buzz / Pro" 2023, 77 kWh, 170 kW
+  08a54ce3-82b9-d3a1-ce3b-3c6f52fe851c:
+    model: ID. Buzz
+    variant: Pro
+    source_url: https://www.volkswagen-newsroom.com/en/the-new-id-buzz-and-id-buzz-cargo-international-media-drive-15144/electric-drive-system-agile-powerful-and-efficient-15146
+    retrieved: 2026-12-24
+    notes: >
+      170 kW, 5 to 80 per cent in about 30 minutes: the source's kW and curve stay.
+  # "buzz pro" 2022, 77 kWh, 77 kW
+  5e90cf3f-d580-435d-a1a5-a9d693f238cc:
+    duplicate_of: 08a54ce3-82b9-d3a1-ce3b-3c6f52fe851c
+  # "ID. Buzz / NWB Pro" 2024, 79 kWh, 185 kW
+  df72c188-8899-42e3-a536-a8dc20325e51:
+    dc_max_kw: 185
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/press-releases/world-premiere-of-the-new-id-buzz-gtx-with-4motion-all-wheel-drive-18306
+    retrieved: 2026-12-24
+  # "ID. Buzz / NWB GTX" 2024, 79 kWh, 185 kW
+  81e933ab-ca4e-4b08-8726-e79efa7549f3:
+    dc_max_kw: 185
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/press-releases/world-premiere-of-the-new-id-buzz-gtx-with-4motion-all-wheel-drive-18306
+    retrieved: 2026-12-24
+  # "ID. Buzz / LWB Pro" 2024, 86 kWh, 200 kW
+  7c904ba6-da95-4d3e-a154-c1aabd7c6cc6:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/press-releases/world-premiere-of-the-new-id-buzz-gtx-with-4motion-all-wheel-drive-18306
+    retrieved: 2026-12-24
+  # "ID. Buzz / LWB GTX" 2024, 86 kWh, 200 kW
+  9608ad72-bb94-4f18-8a86-deab3162e553:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/press-releases/world-premiere-of-the-new-id-buzz-gtx-with-4motion-all-wheel-drive-18306
+    retrieved: 2026-12-24
+  # "ID.7 / Pro" 2023, 77 kWh, 175 kW
+  10610d1a-c08a-b88c-7be4-7e90f4fb0e46:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volkswagen-newsroom.com/en/at-a-glance-id7-tourer-19982
+    retrieved: 2026-12-24
+  # "ID.7 / Tourer Pro" 2024, 77 kWh, 190 kW
+  20876e6e-2178-4da6-a789-7b6e64a864b4:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volkswagen-newsroom.com/en/at-a-glance-id7-tourer-19982
+    retrieved: 2026-12-24
+  # "ID.7 / Pro S" 2024, 86 kWh, 200 kW
+  8646cf8c-e848-b8d8-d6ca-b4a154539969:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/at-a-glance-id7-tourer-19982
+    retrieved: 2026-12-24
+  # "pro s" 2024, 86 kWh, 86 kW
+  d0befdff-90b0-41a4-bbbb-fcad3851d74d:
+    duplicate_of: 8646cf8c-e848-b8d8-d6ca-b4a154539969
+  # "ID.7 / Tourer Pro S" 2024, 86 kWh, 200 kW
+  81937ae8-9376-4c2b-b415-87fc27b29d25:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/at-a-glance-id7-tourer-19982
+    retrieved: 2026-12-24
+  # "ID.7 / Tourer GTX" 2024, 86 kWh, 200 kW
+  8b0ba925-acab-4592-b958-98c32908cc3f:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/at-a-glance-id7-tourer-19982
+    retrieved: 2026-12-24
+  # "ID.7 / GTX" 2024, 86 kWh, 200 kW
+  2854a132-20b9-4bb1-b18a-fc0fec23a346:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volkswagen-newsroom.com/en/at-a-glance-id7-tourer-19982
+    retrieved: 2026-12-24
+  # --- Skoda ---
+  # "CITIGOe iV / CCS" 2020, 32.3 kWh, 34 kW
+  ffcd3116-4e17-49ff-a926-941c062643ea:
+    obc_kw: 7.2
+    dc_max_kw: 40
+    dc_curve_basis: scaled
+    charge_time: {from: 0, to: 80, minutes: 60}
+    source_url: https://cdn.skoda-storyboard.com/2019/11/CITIGOe_iV_Powertrain_technology.pdf
+    retrieved: 2026-12-24
+    notes: >
+      40 kW DC, 7.2 kW AC, 32.3 kWh net. The hour to 80 per cent is in SEAT's table for
+      the Mii electric, the same car.
+  # "CITIGOe iV" 2020, 32.3 kWh, 37 kW
+  28231795-37f7-4cec-b0cd-aed44b474369:
+    duplicate_of: ffcd3116-4e17-49ff-a926-941c062643ea
+  # "iv" 2020, 32.3 kWh, 32.3 kW
+  49e1116d-bfa0-4821-aee7-479b59cb70da:
+    duplicate_of: ffcd3116-4e17-49ff-a926-941c062643ea
+  # "Enyaq iV 50" 2021, 52 kWh, 50 kW
+  d2fd2689-1c85-4702-a964-697715939586:
+    dc_max_kw: 110
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "iv 50" 2021, 52 kWh, 52 kW
+  b70be6bf-1656-4e85-9b55-edc29ad90c22:
+    duplicate_of: d2fd2689-1c85-4702-a964-697715939586
+  # "Enyaq iV 60" 2021, 58 kWh, 124 kW
+  347f39e5-1a15-41f5-84aa-6ec3ba8dc2b7:
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "iv 60" 2021, 58 kWh, 58 kW
+  cf0249f0-5d1a-4e44-8de1-30cb7bc62957:
+    duplicate_of: 347f39e5-1a15-41f5-84aa-6ec3ba8dc2b7
+  # "Enyaq iV 80" 2021, 77 kWh, 143 kW
+  42a6226d-3e59-4c09-bdc9-e60fdcfe3a5a:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "iv 80" 2021, 77 kWh, 77 kW
+  5cab1484-6a23-4819-a6db-f77bc37e74d4:
+    duplicate_of: 42a6226d-3e59-4c09-bdc9-e60fdcfe3a5a
+  # "Enyaq iV 80x" 2021, 77 kWh, 175 kW
+  a3f439e7-557a-4895-a3d2-81124f291417:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "iv 80x" 2021, 77 kWh, 77 kW
+  09929dff-cebe-49a4-be8b-b6615f17c0b4:
+    duplicate_of: a3f439e7-557a-4895-a3d2-81124f291417
+  # "Enyaq Coupe iV 60" 2022, 58 kWh, 124 kW
+  86011e18-e79d-42d4-b9aa-f35e37d408c4:
+    model: Enyaq Coupé iV 60
+    variant: null
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "coupe iv 60" 2022, 58 kWh, 58 kW
+  514c2c60-15d5-47c2-a346-64c5c9083969:
+    duplicate_of: 86011e18-e79d-42d4-b9aa-f35e37d408c4
+  # "Enyaq Coupe iV 80" 2022, 77 kWh, 143 kW
+  47eaa8b3-822e-444c-8ce0-2fbe27918013:
+    model: Enyaq Coupé iV 80
+    variant: null
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "coupe iv 80" 2022, 77 kWh, 77 kW
+  cb336e48-dd22-4022-9e1f-3a33258648a1:
+    duplicate_of: 47eaa8b3-822e-444c-8ce0-2fbe27918013
+  # "Enyaq Coupe iV RS" 2022, 77 kWh, 175 kW
+  e2d073f2-fc0d-43e6-a4e8-6658e0269779:
+    model: Enyaq Coupé RS iV
+    variant: null
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "coupe iv rs" 2022, 77 kWh, 77 kW
+  07f6978a-997d-4b9a-b7af-323ddd9a9461:
+    duplicate_of: e2d073f2-fc0d-43e6-a4e8-6658e0269779
+  # "Enyaq Coupe iV 80x" 2023, 77 kWh, 175 kW
+  210a3c32-be96-4442-9a6a-72b0fdc5c922:
+    model: Enyaq Coupé iV 80x
+    variant: null
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "coupe iv 80x" 2023, 77 kWh, 77 kW
+  4e12736a-963d-4eff-8419-3df67b14d7ea:
+    duplicate_of: 210a3c32-be96-4442-9a6a-72b0fdc5c922
+  # "Enyaq iV RS" 2023, 77 kWh, 175 kW
+  d446603f-b1b9-41a7-b337-4ad2d24e36d7:
+    model: Enyaq RS iV
+    variant: null
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36}
+    source_url: https://cdn.skoda-storyboard.com/2024/02/TD-Enyaq-iV-en_9ed3112d_7065b055.pdf
+    retrieved: 2026-12-24
+  # "iv rs" 2023, 77 kWh, 77 kW
+  a9e3268e-2b4e-46a9-b326-580e5f738ee0:
+    duplicate_of: d446603f-b1b9-41a7-b337-4ad2d24e36d7
+  # "Enyaq / 85" 2023, 77 kWh, 135 kW
+  8c8b6921-b0d7-41bd-8f45-fff68ed8b34a:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "Enyaq 85" 2023, 77 kWh, 77 kW
+  aa2744a9-e72b-4420-8b4a-d0d22ab6d35d:
+    duplicate_of: 8c8b6921-b0d7-41bd-8f45-fff68ed8b34a
+  # "Enyaq / 85x" 2023, 77 kWh, 175 kW
+  93728022-b25a-4385-863b-efa610ca0f35:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "85x" 2023, 77 kWh, 77 kW
+  2d867f57-3c8d-443c-874f-1836d100bd28:
+    duplicate_of: 93728022-b25a-4385-863b-efa610ca0f35
+  # "Enyaq / RS" 2023, 77 kWh, 175 kW
+  1f174522-5c12-4658-8fa9-70ec4a673327:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "Enyaq RS" 2023, 77 kWh, 77 kW
+  e4d7b9b8-a722-488a-9204-ff76974107d3:
+    duplicate_of: 1f174522-5c12-4658-8fa9-70ec4a673327
+  # "Enyaq Coupe / 85" 2023, 77 kWh, 135 kW
+  6f6a1ab7-410c-4b5c-b887-e6bfb61f6811:
+    model: Enyaq Coupé
+    variant: "85"
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "coupe 85" 2023, 77 kWh, 77 kW
+  422b7e3d-7cee-4083-bce0-9e499cf1e210:
+    duplicate_of: 6f6a1ab7-410c-4b5c-b887-e6bfb61f6811
+  # "Enyaq Coupe / 85x" 2023, 77 kWh, 175 kW
+  a0da502a-5e68-4dc7-949d-754f397a7809:
+    model: Enyaq Coupé
+    variant: "85x"
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "coupe 85x" 2023, 77 kWh, 77 kW
+  08eb0427-0305-4fba-a528-0af536c1babc:
+    duplicate_of: a0da502a-5e68-4dc7-949d-754f397a7809
+  # "Enyaq Coupe / RS" 2023, 77 kWh, 175 kW
+  f3e34027-0e72-485a-9899-9186b4422371:
+    model: Enyaq Coupé
+    variant: RS
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "coupe rs" 2023, 77 kWh, 77 kW
+  2e0ceb00-7345-40a2-9608-b26cdddd7103:
+    duplicate_of: f3e34027-0e72-485a-9899-9186b4422371
+  # "Enyaq 60" 2023, 58 kWh, 58 kW
+  d14682ea-0eeb-49ea-b299-b7a4e16d4807:
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "coupe 60" 2023, 58 kWh, 58 kW
+  339435bb-2b25-45d4-91cf-8271aaf25516:
+    model: Enyaq Coupé 60
+    variant: null
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://www.skoda.co.uk/news/details/enhanced-enyaq-delivers-faster-charging-more-equipment-and-more-range
+    retrieved: 2026-12-24
+  # "Elroq / 50" 2024, 52 kWh, 145 kW
+  b81a13b0-beca-447b-a6aa-11d0689c1773:
+    dc_max_kw: 145
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 25}
+    source_url: https://cdn.skoda-storyboard.com/2024/09/TD_Skoda_Elroq_50_85_EN_f14717d3.pdf
+    retrieved: 2026-12-24
+  # "Elroq / 60" 2024, 59 kWh, 165 kW
+  9930db05-3314-4b9d-b169-e9acca4324fc:
+    dc_max_kw: 165
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://cdn.skoda-storyboard.com/2024/09/TD_Skoda_Elroq_50_85_EN_f14717d3.pdf
+    retrieved: 2026-12-24
+  # "Elroq / 85" 2024, 77 kWh, 175 kW
+  3568f6a2-06e9-437b-be27-e93f21e529b0:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://cdn.skoda-storyboard.com/2025/04/Skoda_Elroq_Technical_data_28ca6795.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Skoda's first sheet, of October 2024, said 175 kW; its sheets since December 2024
+      say 135.
+  # "Enyaq 60" 2025, 59 kWh, 165 kW
+  facd3365-c221-4ea6-8ad4-3bd22eeb1a2e:
+    dc_max_kw: 165
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://cdn.skoda-storyboard.com/2025/05/Press_Kit_New_Skoda_Enyaq_492b58d1.pdf
+    retrieved: 2026-12-24
+  # "Enyaq Coupe 60" 2025, 59 kWh, 165 kW
+  917d4d68-6eab-432e-89cb-433489080f63:
+    model: Enyaq Coupé 60
+    variant: null
+    dc_max_kw: 165
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://cdn.skoda-storyboard.com/2025/05/Press_Kit_New_Skoda_Enyaq_492b58d1.pdf
+    retrieved: 2026-12-24
+  # --- CUPRA ---
+  # "Born 150 kW - 58 kWh" 2021, 58 kWh, 124 kW
+  364cc674-b827-473f-b197-21809b8c4c07:
+    model: Born
+    variant: "150 kW - 58 kWh"
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.cupraofficial.co.uk/content/dam/countries/gb/cupra-website/download-documents/2022/v1_cars_models_cupra_born-pricelist-K11-04-2022.pdf
+    retrieved: 2026-12-24
+  # "150kw- / 58kwh" 2021, 58 kWh, 58 kW
+  d9b4f513-1d12-46f4-9dd0-bced19805297:
+    duplicate_of: 364cc674-b827-473f-b197-21809b8c4c07
+  # "Born 170 kW - 58 kWh" 2022, 58 kWh, 124 kW
+  32df59fd-da33-4e1c-97d7-dc60c3f1753e:
+    model: Born
+    variant: "170 kW - 58 kWh"
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 35}
+    source_url: https://www.cupraofficial.co.uk/content/dam/countries/gb/cupra-website/download-documents/2022/v1_cars_models_cupra_born-pricelist-K11-04-2022.pdf
+    retrieved: 2026-12-24
+  # "170kw- / 58kwh" 2022, 58 kWh, 58 kW
+  70888582-3d23-43cd-95ac-23073ae27302:
+    duplicate_of: 32df59fd-da33-4e1c-97d7-dc60c3f1753e
+  # "170kw- / 77kwh" 2022, 77 kWh, 77 kW
+  66b048ee-7143-4a3f-ba88-1b1be1dc488d:
+    model: Born
+    variant: "170 kW - 77 kWh"
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 36}
+    source_url: https://www.cupraofficial.co.uk/content/dam/countries/gb/cupra-website/download-documents/2022/v1_cars_models_cupra_born-pricelist-K11-04-2022.pdf
+    retrieved: 2026-12-24
+  # "Born 170 kW - 77 kWh" 2024, 77 kWh, 175 kW
+  75137ed1-ea5b-4a6a-9ae0-268fc416df71:
+    model: Born
+    variant: "170 kW - 77 kWh"
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://www.cupraofficial.co.uk/content/dam/countries/gb/cupra-website/download-documents/2024/v1-cars-models-cupra-born-pricelist-K11-01-2024.pdf
+    retrieved: 2026-12-24
+  # "Born 170 kW - 59 kWh" 2024, 59 kWh, 165 kW
+  036027d0-ba5f-4eca-b439-be8a5a570b89:
+    model: Born
+    variant: "170 kW - 59 kWh"
+    dc_max_kw: 165
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://www.cupra.com/content/dam/countries/fr/cupra-website/fiches-tarifaires/cupra-born/2024/fiche-tarifaire-cupra-born.pdf
+    retrieved: 2026-12-24
+  # "Born VZ" 2024, 79 kWh, 185 kW
+  e4de431d-4b24-482a-9a4e-f0401016a40d:
+    model: Born
+    variant: VZ
+    dc_max_kw: 185
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.cupra.com/content/dam/countries/fr/cupra-website/fiches-tarifaires/cupra-born/2024/fiche-tarifaire-cupra-born.pdf
+    retrieved: 2026-12-24
+  # "Tavascan / Endurance" 2024, 77 kWh, 135 kW
+  9753959b-5843-001e-086f-a5ed640240f2:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.cupraofficial.co.uk/content/dam/countries/gb/cupra-website/download-documents/2025/v1-cupra-tavascan-price-list-10-2025.pdf
+    retrieved: 2026-12-24
+  # "endurance" 2024, 77 kWh, 77 kW
+  b06fed90-c43e-4a4d-b30e-329190a1c01b:
+    duplicate_of: 9753959b-5843-001e-086f-a5ed640240f2
+  # "Tavascan / VZ" 2024, 77 kWh, 175 kW
+  4c02abfc-7c75-f5ee-ec01-ccc3da0b60c9:
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.cupraofficial.co.uk/content/dam/countries/gb/cupra-website/download-documents/2025/v1-cupra-tavascan-price-list-10-2025.pdf
+    retrieved: 2026-12-24
+  # "Tavascan VZ" 2024, 77 kWh, 77 kW
+  b3dc025c-86e3-4dc2-b92f-134d9b79b26a:
+    duplicate_of: 4c02abfc-7c75-f5ee-ec01-ccc3da0b60c9
+  # --- SEAT ---
+  # "Mii Electric / CCS" 2020, 32.3 kWh, 34 kW
+  2eea1ef2-0fd1-481d-adee-68044666614e:
+    model: Mii electric
+    variant: CCS
+    obc_kw: 7.2
+    dc_max_kw: 40
+    dc_curve_basis: scaled
+    charge_time: {from: 0, to: 80, minutes: 60}
+    source_url: https://mundoseat.seat.com/mediacenter_netstor/seat-media-center/global_site/img/PressKits/Mii-Electric/Technical_Specifications_Mii_Electric.pdf
+    retrieved: 2026-12-24
+    notes: >
+      32.3 kWh net, 40 kW DC, 80 per cent in one hour.
+  # "Mii Electric" 2020, 32.3 kWh, 37 kW
+  a3a49de6-975e-47d4-afeb-90f21e6a6f50:
+    duplicate_of: 2eea1ef2-0fd1-481d-adee-68044666614e
+  # "electric" 2020, 32.3 kWh, 32.3 kW
+  ee5a4d7d-df8c-4ea3-9203-c2c22d6710d7:
+    duplicate_of: 2eea1ef2-0fd1-481d-adee-68044666614e
+  # --- Porsche ---
+  # "Taycan / 4S" 2020, 71 kWh, 225 kW
+  34b5ef32-efea-48fc-8386-3800d0b737f0:
+    model: Taycan
+    variant: "4S"
+    dc_max_kw: 225
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/en_US/products/porsche-adds-the-taycan-4s-to-the-electric-family-19155.html
+    retrieved: 2026-12-24
+  # "4s" 2020, 71 kWh, 71 kW
+  bc1224fa-11dd-4366-be13-08ae64857380:
+    duplicate_of: 34b5ef32-efea-48fc-8386-3800d0b737f0
+  # "Taycan / 4S Plus" 2020, 83.7 kWh, 270 kW
+  6990914a-6a0d-49d4-87f5-ee86ee33344c:
+    model: Taycan
+    variant: "4S Plus"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:08184bb9-d8af-44e5-9dba-019dfafce609/PAG_TD_Taycan4S_withPerformancebatteryPlus_EN.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Porsche's name is Taycan 4S with Performance Battery Plus.
+  # "4s plus" 2020, 83.7 kWh, 83.7 kW
+  744c2323-0e4c-4ea3-832e-b01c182c2b45:
+    duplicate_of: 6990914a-6a0d-49d4-87f5-ee86ee33344c
+  # "Taycan / Turbo" 2020, 83.7 kWh, 270 kW
+  a12f033f-f2c2-44bd-b62c-7019898a72d0:
+    model: Taycan
+    variant: Turbo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:9ca8d085-14c8-4016-a865-ad0d8d29edc1/PAG_TaycanTurboS_EN.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The data sheet is the Turbo S's, which has the same battery.
+  # "turbo" 2020, 83.7 kWh, 83.7 kW
+  bd02520f-aa01-4462-9eda-a856fc4fda4e:
+    duplicate_of: a12f033f-f2c2-44bd-b62c-7019898a72d0
+  # "Taycan / Turbo S" 2020, 83.7 kWh, 270 kW
+  4c04db3b-c493-4b90-9859-21b7304a4ffc:
+    model: Taycan
+    variant: Turbo S
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:9ca8d085-14c8-4016-a865-ad0d8d29edc1/PAG_TaycanTurboS_EN.pdf
+    retrieved: 2026-12-24
+  # "Taycan Turbo / S" 2020, 83.7 kWh, 83.7 kW
+  c28ec06b-2ab3-46d7-9f6e-a9abc63ad958:
+    duplicate_of: 4c04db3b-c493-4b90-9859-21b7304a4ffc
+  # "4 cross turismo" 2021, 83.7 kWh, 83.7 kW
+  2f612fb5-4a4c-4c06-86f2-484b0e22fae4:
+    model: Taycan
+    variant: "4 Cross Turismo"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:45d11b14-60b6-47ef-bf12-adef0623bad4/PM_Taycan_CT_EN.pdf
+    retrieved: 2026-12-24
+  # "4s cross turismo" 2021, 83.7 kWh, 83.7 kW
+  794590f2-9baf-41b6-991e-1a2f28e64e4c:
+    model: Taycan
+    variant: "4S Cross Turismo"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:45d11b14-60b6-47ef-bf12-adef0623bad4/PM_Taycan_CT_EN.pdf
+    retrieved: 2026-12-24
+  # "turbo cross turismo" 2021, 83.7 kWh, 83.7 kW
+  9ae5062d-07c5-4bff-bbd0-48fac1b6d59a:
+    model: Taycan
+    variant: Turbo Cross Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:45d11b14-60b6-47ef-bf12-adef0623bad4/PM_Taycan_CT_EN.pdf
+    retrieved: 2026-12-24
+  # "turbo s cross turismo" 2021, 83.7 kWh, 83.7 kW
+  a032c468-bf0c-4b3c-8408-63234257c865:
+    model: Taycan
+    variant: Turbo S Cross Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:45d11b14-60b6-47ef-bf12-adef0623bad4/PM_Taycan_CT_EN.pdf
+    retrieved: 2026-12-24
+  # "plus" 2021, 83.7 kWh, 83.7 kW
+  6e9cd80b-1517-4ee4-9503-432d40becb4d:
+    model: Taycan
+    variant: Plus
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "4s sport turismo" 2022, 71 kWh, 71 kW
+  9055c6e5-1801-4257-933f-e7223a29a17f:
+    model: Taycan
+    variant: "4S Sport Turismo"
+    dc_max_kw: 225
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "sport turismo" 2022, 71 kWh, 71 kW
+  2492c495-ba4c-4e6c-a752-da14672de0e4:
+    model: Taycan
+    variant: Sport Turismo
+    dc_max_kw: 225
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "4s plus sport turismo" 2022, 83.7 kWh, 83.7 kW
+  dbf22ec4-739d-4ef2-bb45-84f8a53c3c9a:
+    model: Taycan
+    variant: "4S Plus Sport Turismo"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "gts" 2022, 83.7 kWh, 83.7 kW
+  970835f9-7367-4ad8-9116-7c4dc3951c76:
+    model: Taycan
+    variant: GTS
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "gts sport turismo" 2022, 83.7 kWh, 83.7 kW
+  3f353b98-02c2-4c38-bdb2-3c9acf29c14c:
+    model: Taycan
+    variant: GTS Sport Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "plus sport turismo" 2022, 83.7 kWh, 83.7 kW
+  56a8cfd0-552c-4086-879f-71a201264cea:
+    model: Taycan
+    variant: Plus Sport Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "turbo s sport turismo" 2022, 83.7 kWh, 83.7 kW
+  4061b0a0-db12-4cb6-97bd-a6f1535ce063:
+    model: Taycan
+    variant: Turbo S Sport Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "turbo sport turismo" 2022, 83.7 kWh, 83.7 kW
+  bce0fe82-1ffa-4701-a758-db296c47a108:
+    model: Taycan
+    variant: Turbo Sport Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "Taycan / 4S" 2023, 71 kWh, 223 kW
+  6330cebd-38e0-dd93-a2a4-0d50eaf8ac2d:
+    model: Taycan
+    variant: "4S"
+    dc_max_kw: 225
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "4s" 2023, 71 kWh, 71 kW
+  b651a7d9-8b25-4f28-a003-f5c60ddc7a4d:
+    duplicate_of: 6330cebd-38e0-dd93-a2a4-0d50eaf8ac2d
+  # "Taycan / 4 Cross Turismo" 2023, 83.7 kWh, 268 kW
+  d1dbbadd-45aa-3eb6-ee8d-dbfb1af7c946:
+    model: Taycan
+    variant: "4 Cross Turismo"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "4 cross turismo" 2023, 83.7 kWh, 83.7 kW
+  4d0e7c7c-4e21-4193-ba80-99ae7aa3eadb:
+    duplicate_of: d1dbbadd-45aa-3eb6-ee8d-dbfb1af7c946
+  # "Taycan / 4S Cross Turismo" 2023, 83.7 kWh, 268 kW
+  8e41db3c-c523-f652-b60c-0f79e97e404a:
+    model: Taycan
+    variant: "4S Cross Turismo"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "4s cross turismo" 2023, 83.7 kWh, 83.7 kW
+  d074954b-26e4-4fb1-aa85-3a0a4d6f8b11:
+    duplicate_of: 8e41db3c-c523-f652-b60c-0f79e97e404a
+  # "Taycan / 4S Plus" 2023, 83.7 kWh, 268 kW
+  a23c17ce-a077-2532-5185-a77e4d314764:
+    model: Taycan
+    variant: "4S Plus"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "4s plus" 2023, 83.7 kWh, 83.7 kW
+  ee36d24a-871d-4510-abda-19e6ca17db89:
+    duplicate_of: a23c17ce-a077-2532-5185-a77e4d314764
+  # "Taycan / Plus" 2023, 83.7 kWh, 268 kW
+  01ad6680-a348-0858-eb29-50ad62bc1e16:
+    model: Taycan
+    variant: Plus
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "plus" 2023, 83.7 kWh, 83.7 kW
+  4126c56c-2e0a-4a4c-832e-0da84837ce63:
+    duplicate_of: 01ad6680-a348-0858-eb29-50ad62bc1e16
+  # "Taycan / Turbo" 2023, 83.7 kWh, 268 kW
+  24c3db18-6329-33ff-21d4-99a84117ddca:
+    model: Taycan
+    variant: Turbo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "turbo" 2023, 83.7 kWh, 83.7 kW
+  ccb8cb04-f507-459d-96b5-cd8d86bb4424:
+    duplicate_of: 24c3db18-6329-33ff-21d4-99a84117ddca
+  # "Taycan / Turbo Cross Turismo" 2023, 83.7 kWh, 268 kW
+  b4268b3e-1840-d6bd-a9e8-67b069bb6116:
+    model: Taycan
+    variant: Turbo Cross Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "turbo cross turismo" 2023, 83.7 kWh, 83.7 kW
+  cf68058c-d7d1-4574-a3ef-5d810c998208:
+    duplicate_of: b4268b3e-1840-d6bd-a9e8-67b069bb6116
+  # "Taycan / Turbo S" 2023, 83.7 kWh, 268 kW
+  6d5895a8-8c34-7c91-2210-c6bb5b666a2d:
+    model: Taycan
+    variant: Turbo S
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "turbo s" 2023, 83.7 kWh, 83.7 kW
+  0bb916c9-284b-4434-af87-326a9ac0fd2d:
+    duplicate_of: 6d5895a8-8c34-7c91-2210-c6bb5b666a2d
+  # "turbo s cross turismo" 2023, 83.7 kWh, 83.7 kW
+  e665851e-9e5b-482b-bb60-51f4c9a9bbfb:
+    model: Taycan
+    variant: Turbo S Cross Turismo
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://newsroom.porsche.com/dam/jcr:0bf91231-daa1-4cf0-b4bd-51c665034a1f/MY23%20Porsche%20Taycan%20Technical%20Specifications.pdf
+    retrieved: 2026-12-24
+  # "Taycan" 2024, 82.3 kWh, 82.3 kW
+  0905f36e-df59-47b5-ae1b-047678b453d1:
+    model: Taycan
+    variant: null
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.porsche.com/international/models/taycan/taycan-models/taycan-4/
+    retrieved: 2026-12-24
+  # "Taycan 4S" 2024, 82.3 kWh, 82.3 kW
+  d53f838d-a398-44ce-8b71-d92ee2a1edee:
+    model: Taycan
+    variant: "4S"
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.porsche.com/international/models/taycan/taycan-models/taycan-4/
+    retrieved: 2026-12-24
+  # "4s plus" 2024, 97 kWh, 97 kW
+  e47fdfaa-1f5d-4ea9-a30f-6df68e6bae8a:
+    model: Taycan
+    variant: "4S Plus"
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://newsroom.porsche.com/dam/jcr:5d8aa8e0-5628-4fea-8c7c-2e4abf3cf828/pag-taycan-performance-battery-plus-td-en.pdf.PDF
+    retrieved: 2026-12-24
+  # "plus" 2024, 97 kWh, 97 kW
+  0886fc31-94d8-4a78-9655-f74db91ced7c:
+    model: Taycan
+    variant: Plus
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://newsroom.porsche.com/dam/jcr:5d8aa8e0-5628-4fea-8c7c-2e4abf3cf828/pag-taycan-performance-battery-plus-td-en.pdf.PDF
+    retrieved: 2026-12-24
+  # "turbo" 2024, 97 kWh, 97 kW
+  22566d2a-2f2c-45ef-b50c-b56bbf46ba82:
+    model: Taycan
+    variant: Turbo
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://newsroom.porsche.com/dam/jcr:5d8aa8e0-5628-4fea-8c7c-2e4abf3cf828/pag-taycan-performance-battery-plus-td-en.pdf.PDF
+    retrieved: 2026-12-24
+  # "turbo s" 2024, 97 kWh, 97 kW
+  609e339a-52f9-4118-968c-c08b1efc0ee6:
+    model: Taycan
+    variant: Turbo S
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://newsroom.porsche.com/dam/jcr:5d8aa8e0-5628-4fea-8c7c-2e4abf3cf828/pag-taycan-performance-battery-plus-td-en.pdf.PDF
+    retrieved: 2026-12-24
+  # "Macan 4 Electric" 2024, 95 kWh, 270 kW
+  ec4ffb9c-4808-42e9-b77b-66c9afbbc5cd:
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 21}
+    source_url: https://newsroom.porsche.com/dam/jcr:62d2acd3-1245-45a7-ab4c-86388a44e0fd/pag-macan-4-electric-td-en.pdf
+    retrieved: 2026-12-24
+  # "4 electric" 2024, 95 kWh, 95 kW
+  91acbc98-856c-4f57-a7e3-291885df2094:
+    duplicate_of: ec4ffb9c-4808-42e9-b77b-66c9afbbc5cd
+  # "Macan 4S Electric" 2024, 95 kWh, 270 kW
+  5b4f3d89-4685-473a-9228-3ee8f8d16222:
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 21}
+    source_url: https://newsroom.porsche.com/dam/jcr:62d2acd3-1245-45a7-ab4c-86388a44e0fd/pag-macan-4-electric-td-en.pdf
+    retrieved: 2026-12-24
+  # "Macan Electric" 2024, 95 kWh, 270 kW
+  b147e0eb-0c60-4576-84b2-58a58aa8039a:
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 21}
+    source_url: https://newsroom.porsche.com/dam/jcr:62d2acd3-1245-45a7-ab4c-86388a44e0fd/pag-macan-4-electric-td-en.pdf
+    retrieved: 2026-12-24
+  # "electric" 2024, 95 kWh, 95 kW
+  f66c3fd5-d6ef-4023-b376-c8deebd97268:
+    duplicate_of: b147e0eb-0c60-4576-84b2-58a58aa8039a
+  # "Macan Turbo Electric" 2024, 95 kWh, 270 kW
+  03d6b7fb-ede0-4c4f-b60a-65277e93758d:
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 21}
+    source_url: https://newsroom.porsche.com/dam/jcr:b1b5758e-afc4-49d4-b6ce-8a71a0577234/pag-macan-turbo-electric-td-en.pdf.pdf
+    retrieved: 2026-12-24
+  # "turbo electric" 2024, 95 kWh, 95 kW
+  443e359b-d942-40fd-b202-1cf363acfed9:
+    duplicate_of: 03d6b7fb-ede0-4c4f-b60a-65277e93758d

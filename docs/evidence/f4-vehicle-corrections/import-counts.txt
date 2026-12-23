@@ -5,7 +5,13 @@ make vehicles on the development database, counts from the vehicles table.
 before (Φ4-T1)        1270     12              426         545        395        863        12
 Audi, 24/12/2026      1239     12                0         510       1073        154        12
 Mercedes, smart       1208     12                0         442       1041        135        32
+VW group, Porsche     1153     12                0         358        998        123        32
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
 Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
 smart: 31 rows corrected, 14 copies deleted (45 -> 31 rows), 15 of them without DC.
+Volkswagen: 43 rows corrected, 17 copies deleted (68 -> 51 rows).
+Skoda: 23 rows corrected, 17 copies deleted (46 -> 29 rows).
+CUPRA: 8 rows corrected, 4 copies deleted (16 -> 12 rows).
+SEAT: 1 row corrected, 2 copies deleted (3 -> 1 row).
+Porsche: 36 rows corrected, 15 copies deleted (51 -> 36 rows).

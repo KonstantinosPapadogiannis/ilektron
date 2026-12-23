@@ -35,7 +35,12 @@ Approved on 24/12/2026:
 | Audi | 28 | Done: 38 rows corrected, 31 copies hidden |
 | Mercedes | 49 | Done: 75 rows corrected, 17 copies hidden |
 | smart | 9 | Done: 31 rows corrected, 14 copies hidden |
-| Tesla 40, Volkswagen 25, Opel / Vauxhall 19, Hyundai 19, Skoda 18, Porsche 18, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 37 brands | 340 | Not started |
+| Volkswagen | 25 | Done: 43 rows corrected, 17 copies hidden |
+| Skoda | 18 | Done: 23 rows corrected, 17 copies hidden |
+| CUPRA | 5 | Done: 8 rows corrected, 4 copies hidden |
+| SEAT | 1 | Done: 1 row corrected, 2 copies hidden |
+| Porsche | 18 | Done: 36 rows corrected, 15 copies hidden |
+| Tesla 40, Opel / Vauxhall 19, Hyundai 19, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 35 brands | 273 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -192,3 +197,69 @@ Not confirmed:
 - Pulse, Pure+ and the #5 Summit Edition are not columns in the tables read; smart gives them
   the consumption of the BRABUS and the Pro+, whose figures they take.
 - The 4.6 kW charger of the 2017 cars comes from the table of the later EQ cars.
+
+## Volkswagen
+
+- The ID.3, ID.4 and ID.5 take 100 to 135 kW until 2022 (source 118 to 175), 115 to 175 kW
+  after the change of 2023, and 185 kW as GTX (ID.3) with the 79 kWh battery.
+- The first ID.3 and ID.4 with 45 or 52 kWh came with 50 kW; 100 kW was an option. The rows
+  say 100, with a note.
+- The e-up! and the e-Golf take 40 kW. The e-up! of 2020 is slower in its own time (80 % in an
+  hour) than the first one (30 minutes for a battery half as large).
+- ID.7: 175 kW with 77 kWh and 200 kW with 86 kWh. ID. Buzz: 170 kW in 2022, then 185 (short
+  wheelbase) and 200 kW (long).
+- Two rows named only "pro 4motion" and "gtx" (2023) are taken for the ID.5, and one "pro
+  4motion" (2022) for the ID.4, from their consumption.
+
+Not confirmed:
+
+- ID. Buzz NWB Pure (59 kWh, 165 kW): no Volkswagen document found. The row is unchanged.
+- ID.3 Pro S of 2023: the guide gives 30 minutes but no kW. The source's 170 kW stays, which is
+  CUPRA's figure for the same battery and time.
+- ID.3 Pure and ID.5 Pure of 2024: the 25 minutes are said for the ID.4 Pure of 2025, with the
+  same battery and kW.
+- 28 minutes for the 175 kW cars of 2023 is the ID.7's figure for the same battery.
+- The rows "ID.3 58 kWh" and "ID.3 77 kWh" of 2020 (130 kW) keep the source's measured curve,
+  whose time agrees with the official one; Volkswagen's peak was 100 and 125 kW.
+- e-up! and e-Golf: Volkswagen gives gross sizes (18.7 and 24.2 kWh); the usable ones are the
+  source's.
+
+Gone (404), read in the archived copy: the pages on the battery system, the ID.5's data and the
+ID.4 Pro 4MOTION.
+
+## Skoda
+
+- Enyaq iV: 110 kW (50), 120 (60) and 135 (80, 80x, RS); the source has 50, 124, 143 and 175.
+  Since the 2024 model year the 85 takes 135 kW, and the 85x and RS 175, all in 28 minutes.
+- **Elroq 85: 135 kW.** Skoda's first sheet (October 2024) said 175; its sheets since December
+  2024 say 135.
+- The CITIGOe iV takes 40 kW. The hour to 80 % comes from SEAT's table for the Mii electric, the
+  same car.
+
+Not confirmed: Enyaq 50 of 2024 (52 kWh, 145 kW), no Skoda document found; the row is
+unchanged. The five rows of 2020 with a DC option in their name (50, 100 or 125 kW) are
+unchanged too.
+
+## CUPRA
+
+- Born: 120 kW with 58 kWh, 135 (2022) and 170 kW (2024) with 77, 165 with 59, 185 for the VZ.
+- **Tavascan VZ: 135 kW**, like the Endurance; the source has 175.
+
+Not confirmed: the Born with 45 kWh takes 100 kW in CUPRA's catalogue of 2021 and 110 in the
+Polish one. The row says 100 and is unchanged, like the other three that already had a curve of
+their own.
+
+## SEAT
+
+- One Mii electric stays out of three rows: 40 kW, 80 % in an hour.
+
+## Porsche
+
+- Taycan until 2023: 225 kW with the Performance Battery and 270 with the Plus, 22.5 minutes from
+  5 to 80 % for both. Taycan of 2024: 270 and 320 kW, 18 minutes from 10 to 80 %.
+- Macan: 270 kW, 21 minutes from 10 to 80 %, in all four versions.
+- 18 of the 36 rows had no "Taycan" in their name. "Plus" in the source stands for the
+  Performance Battery Plus and stays as the short form.
+
+Not confirmed: the usable 71 and 83.7 kWh of the first Taycan are the source's; Porsche's sheets
+give the gross 79.2 and 93.4.
