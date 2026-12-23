@@ -1,0 +1,402 @@
+{
+ "width": 390,
+ "page": "/",
+ "states": {
+  "closed": {
+   "aria": {
+    "value": "Tesla Model Y Long Range AWD Launch Series",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "browse": {
+   "aria": {
+    "value": "Tesla Model Y Long Range AWD Launch Series",
+    "expanded": "true",
+    "activedescendant": "Citroëne-C42024 46,3kWh100kW DC",
+    "options": 23,
+    "groups": [
+     "Ελεγμένα από εμάς"
+    ],
+    "status": "23 μοντέλα.",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#ps-prompt",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "kona": {
+   "aria": {
+    "value": "kona",
+    "expanded": "true",
+    "activedescendant": "HyundaiKona 39 kWh 7,2 kW-AC2018εκτιμώμενη καμπύλη 39,2kWh50kW DC",
+    "options": 10,
+    "groups": [
+     "Ελεγμένα από εμάς",
+     "Κατάλογος Open EV Data, χωρίς δικό μας έλεγχο"
+    ],
+    "status": "10 μοντέλα.",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "audi": {
+   "aria": {
+    "value": "audi",
+    "expanded": "true",
+    "activedescendant": "AudiQ4 Sportback e-tron 55 quattro2023 77kWh175kW DC",
+    "options": 21,
+    "groups": [
+     "Ελεγμένα από εμάς",
+     "Κατάλογος Open EV Data, χωρίς δικό μας έλεγχο"
+    ],
+    "status": "21 μοντέλα. Βλέπετε τα πρώτα 20. Γράψτε περισσότερα για να στενέψει η λίστα.",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "audi-end": {
+   "aria": {
+    "value": "audi",
+    "expanded": "true",
+    "activedescendant": "AudiQ4 Sportback e-tron 55 quattro2023 77kWh175kW DC",
+    "options": 21,
+    "groups": [
+     "Ελεγμένα από εμάς",
+     "Κατάλογος Open EV Data, χωρίς δικό μας έλεγχο"
+    ],
+    "status": "21 μοντέλα. Βλέπετε τα πρώτα 20. Γράψτε περισσότερα για να στενέψει η λίστα.",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#ps-g-catalogue",
+       "#ps-o-231b2a4e-b41d-428d-b416-d46fa583466a > .ps-name > .ps-brand",
+       "#ps-o-231b2a4e-b41d-428d-b416-d46fa583466a > .ps-name > .ps-model"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "nologo": {
+   "aria": {
+    "value": "cupra",
+    "expanded": "true",
+    "activedescendant": null,
+    "options": 16,
+    "groups": [
+     "Κατάλογος Open EV Data, χωρίς δικό μας έλεγχο"
+    ],
+    "status": "16 μοντέλα.",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 21
+   }
+  },
+  "opel": {
+   "aria": {
+    "value": "opel",
+    "expanded": "true",
+    "activedescendant": null,
+    "options": 20,
+    "groups": [
+     "Κατάλογος Open EV Data, χωρίς δικό μας έλεγχο"
+    ],
+    "status": "20 μοντέλα. Βλέπετε τα πρώτα 20. Γράψτε περισσότερα για να στενέψει η λίστα.",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "vinfast": {
+   "aria": {
+    "value": "vinfast",
+    "expanded": "true",
+    "activedescendant": null,
+    "options": 6,
+    "groups": [
+     "Κατάλογος Open EV Data, χωρίς δικό μας έλεγχο"
+    ],
+    "status": "6 μοντέλα.",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 21
+   }
+  },
+  "none": {
+   "aria": {
+    "value": "corsa",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "Κανένα μοντέλο για «corsa».",
+    "note": "Κανένα μοντέλο για «corsa».Ψάχνουμε στη μάρκα, το μοντέλο και την έκδοση, όπως τα γράφει το Open EV Data. Δοκιμάστε λιγότερες λέξεις. Κάποια μοντέλα λείπουν από τον κατάλογο.",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#ps-note > p",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "loading": {
+   "aria": {
+    "value": "ioniq",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "Ψάχνουμε…",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "error": {
+   "aria": {
+    "value": "ioniq 5",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "Η αναζήτηση δεν ολοκληρώθηκε.",
+    "note": "Η αναζήτηση δεν ολοκληρώθηκε.Κρατάμε το όχημα που είχατε: Tesla Model Y Long Range AWD Launch Series. Ξαναδοκιμάστε",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#ps-note > p",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "chosen": {
+   "aria": {
+    "value": "Hyundai Kona Electric 39 kWh",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "",
+    "note": "",
+    "chosen": "Το Hyundai Kona Electric 39 kWh είναι από τον κατάλογο Open EV Data, χωρίς δικό μας έλεγχο."
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "audi-1c": {
+   "aria": {
+    "value": "audi",
+    "expanded": "true",
+    "activedescendant": "AudiQ4 Sportback e-tron 55 quattro2023 77kWh175kW DC",
+    "options": 21,
+    "groups": [
+     "Ελεγμένα από εμάς",
+     "Κατάλογος Open EV Data, χωρίς δικό μας έλεγχο"
+    ],
+    "status": "21 μοντέλα. Βλέπετε τα πρώτα 20. Γράψτε περισσότερα για να στενέψει η λίστα.",
+    "note": "",
+    "chosen": "Το Hyundai Kona Electric 39 kWh είναι από τον κατάλογο Open EV Data, χωρίς δικό μας έλεγχο."
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#ps-more",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  }
+ },
+ "keys": {
+  "tabIn": "ps-input",
+  "tabOut": "soc_from",
+  "escape": {
+   "expanded": "false",
+   "value": "Tesla Model Y Long Range AWD Launch Series"
+  },
+  "retryInTabOrder": true,
+  "enter": {
+   "picked": "HyundaiKona Electric 39 kWh2021 39,2kWh44kW DC",
+   "value": "Hyundai Kona Electric 39 kWh"
+  }
+ },
+ "queries": [
+  "live kona limit=21",
+  "live audi limit=21",
+  "live cupra limit=21",
+  "live opel limit=21",
+  "live vinfast limit=21",
+  "live corsa limit=21",
+  "hold ioniq limit=21",
+  "fail ioniq 5 limit=21",
+  "live kona 39 limit=21",
+  "live audi limit=21"
+ ],
+ "errors": [
+  "404 /api/v1/handover/plan",
+  "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "500 /api/v1/vehicles?query=ioniq%205&limit=21",
+  "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+ ]
+}
