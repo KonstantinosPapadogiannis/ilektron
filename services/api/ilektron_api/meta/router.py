@@ -23,9 +23,11 @@ router = APIRouter(prefix="/v1", tags=["meta"])
 API_VERSION = "v1"
 
 # brief/legal.md, brief/rag-corpus.md §99, brief/business.md:80 -- only data already
-# ingested (ΜΥΦΑΗ via the worker's collector, OSM via the legacy osm_stations import).
-# Add a line here only once that source's ingest actually lands, per the project rule
-# against claiming anything not backed by a running pipeline.
+# ingested (ΜΥΦΑΗ via the worker's collector, OSM via the legacy osm_stations import,
+# Open EV Data via the worker's vehicles_import, ADR 0022). Add a line here only once
+# that source's ingest actually lands, per the project rule against claiming anything
+# not backed by a running pipeline. Open EV Data's licence is MIT with an attribution
+# requirement: the name and the repository's URL, in a visible place (its LICENSE).
 SOURCES = (
     SourceOut(
         name="ΜΥΦΑΗ -- Μητρώο Υποδομών Φόρτισης Ηλεκτρικών Αυτοκινήτων",
@@ -38,6 +40,12 @@ SOURCES = (
         license="ODbL",
         url="https://www.openstreetmap.org/copyright",
         attribution="© OpenStreetMap contributors, ODbL",
+    ),
+    SourceOut(
+        name="Open EV Data",
+        license="MIT (with attribution requirement)",
+        url="https://github.com/KilowattApp/open-ev-data",
+        attribution="Open EV Data (https://github.com/KilowattApp/open-ev-data)",
     ),
 )
 

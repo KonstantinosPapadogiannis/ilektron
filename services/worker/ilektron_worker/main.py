@@ -3,7 +3,9 @@
 Runs the scheduler and exposes ``/metrics`` on the metrics port (8713, loopback
 only). Jobs are registered by ``register_jobs``: the heartbeat, the MYFAH sync jobs of
 Φ1-T3 — dynamic every 5 minutes (N2), static on startup and then hourly (ADR 0006) — and
-the daily ``status_events`` partition maintenance of Φ1-T4 (decision 12). Each job has
+the daily ``status_events`` partition maintenance of Φ1-T4 (decision 12). The vehicle
+catalogue (Φ4-T1, ADR 0022) is imported once on startup, after both feeds; its source is
+frozen, so it has no interval job, and a failure leaves the rows as they were. Each job has
 ``max_instances=1``, so a slow run is skipped rather than overlapped (the swap's own
 advisory lock would also serialize the sync jobs, but skipping avoids a backlog of
 waiting GETs); ``coalesce=True`` collapses any missed firings into one.
@@ -16,6 +18,7 @@ import logging
 import signal
 import time
 from datetime import UTC, datetime
+from pathlib import Path
 
 import httpx
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -30,6 +33,7 @@ from ilektron_worker.collector.retention import ensure_partitions
 from ilektron_worker.collector.sync import sync_feed
 from ilektron_worker.exclusions import load_test_location_ids
 from ilektron_worker.ocpi.parse import FeedKind
+from ilektron_worker.vehicles_import import import_vehicles
 
 log = logging.getLogger("ilektron_worker")
 
@@ -54,6 +58,18 @@ async def _run_sync(
         "sync run",
         extra={"feed": feed, "outcome": result.outcome, "run_id": result.run_id},
     )
+
+
+async def _run_vehicles_import(
+    engine: AsyncEngine, client: httpx.AsyncClient, extra_path: Path
+) -> None:
+    try:
+        report = await import_vehicles(engine, client, extra_path=extra_path)
+    except Exception:
+        # Never fatal: the catalogue keeps its last good rows and the worker carries on.
+        log.exception("vehicles import failed")
+        return
+    log.info("vehicles import", extra=report.counts())
 
 
 async def _run_retention(engine: AsyncEngine) -> None:
@@ -129,6 +145,7 @@ async def main() -> None:
     # The interval jobs then fire for the first time one full period after this.
     await _run_sync(engine, client, "static", test_location_ids, brand_rules)
     await _run_sync(engine, client, "dynamic", test_location_ids, brand_rules)
+    await _run_vehicles_import(engine, client, settings.config_dir / "vehicles_extra.yaml")
     scheduler.start()
     log.info("worker started", extra={"jobs": [j.id for j in scheduler.get_jobs()]})
 

@@ -634,6 +634,139 @@
         }
       }
     },
+    "/v1/vehicles": {
+      "get": {
+        "tags": [
+          "vehicles"
+        ],
+        "summary": "List Vehicles",
+        "operationId": "list_vehicles_v1_vehicles_get",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "maxItems": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Vehicle ids, the parameter repeated once per vehicle (`?ids=A&ids=B`).",
+              "title": "Ids"
+            },
+            "description": "Vehicle ids, the parameter repeated once per vehicle (`?ids=A&ids=B`)."
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Words of the brand, model or variant, in any order, accents and Greek letters folded. Give either this or `ids`.",
+              "title": "Query"
+            },
+            "description": "Words of the brand, model or variant, in any order, accents and Greek letters folded. Give either this or `ids`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "At most this many matches of `query`.",
+              "default": 20,
+              "title": "Limit"
+            },
+            "description": "At most this many matches of `query`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleList"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vehicles/{vehicle_id}": {
+      "get": {
+        "tags": [
+          "vehicles"
+        ],
+        "summary": "Get Vehicle",
+        "operationId": "get_vehicle_v1_vehicles__vehicle_id__get",
+        "parameters": [
+          {
+            "name": "vehicle_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Vehicle Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/enquiries/token": {
       "get": {
         "tags": [
@@ -990,6 +1123,25 @@
           "start_at"
         ],
         "title": "CostEstimateRequest"
+      },
+      "CurvePointOut": {
+        "properties": {
+          "soc": {
+            "type": "number",
+            "title": "Soc",
+            "description": "State of charge, 0-100 %."
+          },
+          "kw": {
+            "type": "number",
+            "title": "Kw"
+          }
+        },
+        "type": "object",
+        "required": [
+          "soc",
+          "kw"
+        ],
+        "title": "CurvePointOut"
       },
       "EnquiryRequest": {
         "properties": {
@@ -2087,6 +2239,181 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VehicleList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VehicleOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "missing": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "title": "Missing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "missing"
+        ],
+        "title": "VehicleList"
+      },
+      "VehicleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant"
+          },
+          "release_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Year"
+          },
+          "usable_kwh": {
+            "type": "number",
+            "title": "Usable Kwh"
+          },
+          "consumption_kwh_100km": {
+            "type": "number",
+            "title": "Consumption Kwh 100Km"
+          },
+          "obc_kw": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Obc Kw",
+            "description": "On-board (AC) charger. Null when unknown, including a source value above 22 kW, which is the battery size copied into the field."
+          },
+          "ac_phases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ac Phases"
+          },
+          "ac_ports": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ac Ports",
+            "description": "Open EV Data's names: type1, type2."
+          },
+          "dc_max_kw": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc Max Kw"
+          },
+          "dc_ports": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dc Ports",
+            "description": "Open EV Data's names: ccs, chademo, tesla_ccs, tesla_suc."
+          },
+          "dc_curve": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CurvePointOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc Curve",
+            "description": "Sorted by soc. Null when the source has no curve for the model."
+          },
+          "dc_curve_is_default": {
+            "type": "boolean",
+            "title": "Dc Curve Is Default",
+            "description": "True when the curve is the source's generic shape, not the model's own."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "open-ev-data",
+              "extra"
+            ],
+            "title": "Source"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url",
+            "description": "The pinned Open EV Data file, or the official brochure of an extra row."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "brand",
+          "model",
+          "variant",
+          "release_year",
+          "usable_kwh",
+          "consumption_kwh_100km",
+          "obc_kw",
+          "ac_phases",
+          "ac_ports",
+          "dc_max_kw",
+          "dc_ports",
+          "dc_curve",
+          "dc_curve_is_default",
+          "source",
+          "source_url"
+        ],
+        "title": "VehicleOut"
       }
     }
   }

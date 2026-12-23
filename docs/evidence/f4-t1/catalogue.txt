@@ -1,0 +1,31 @@
+## rows per source
+    source    | rows | brands | no_curve | default_curve | no_variant | no_obc | no_dc | no_year
+--------------+------+--------+----------+---------------+------------+--------+-------+---------
+ extra        |   12 |      5 |       12 |             0 |          0 |      1 |     0 |      12
+ open-ev-data | 1258 |     63 |        0 |           395 |        674 |     47 |     0 |       0
+(2 rows)
+
+## size of the table with its indexes
+ rows | total
+------+--------
+ 1270 | 832 kB
+(1 row)
+
+## the search for «id3», as the router runs it (the filter only)
+                                                                                                 QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual time=4.653..4.726 rows=14 loops=1)
+   ->  Sort (actual time=4.649..4.681 rows=14 loops=1)
+         Sort Key: v.brand, v.model, v.variant NULLS FIRST, v.release_year DESC NULLS LAST, v.id
+         Sort Method: quicksort  Memory: 26kB
+         ->  Nested Loop (actual time=4.017..4.592 rows=14 loops=1)
+               Join Filter: (v.search_key ~ ALL ((array_agg((' '::text || array_to_string(regexp_split_to_array(regexp_replace(t.token, '[^a-z0-9]'::text, ''::text, 'g'::text), ''::text), ' ?'::text))))))
+               Rows Removed by Join Filter: 1256
+               ->  Aggregate (actual time=0.067..0.072 rows=1 loops=1)
+                     Filter: (array_agg((' '::text || array_to_string(regexp_split_to_array(regexp_replace(t.token, '[^a-z0-9]'::text, ''::text, 'g'::text), ''::text), ' ?'::text))) IS NOT NULL)
+                     ->  Function Scan on regexp_split_to_table t (actual time=0.045..0.048 rows=1 loops=1)
+                           Filter: (regexp_replace(token, '[^a-z0-9]'::text, ''::text, 'g'::text) <> ''::text)
+               ->  Seq Scan on vehicles v (actual time=0.003..1.876 rows=1270 loops=1)
+ Planning Time: 0.939 ms
+ Execution Time: 4.771 ms
+(14 rows)

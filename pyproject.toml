@@ -60,4 +60,5 @@ files = [
   "services/worker/ilektron_worker/ocpi",
   "services/worker/ilektron_worker/collector",
   "services/worker/ilektron_worker/exclusions.py",
+  "services/worker/ilektron_worker/vehicles_import.py",
 ]

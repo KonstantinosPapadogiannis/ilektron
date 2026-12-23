@@ -1,10 +1,12 @@
 // The fixture answers for /api/v1, shared by shot-home.cjs and audit.cjs: the values the approved reference
 // shows (design/reference-*.png), for layout comparison only. They are not live data.
 
-/** A fixture model in the API's shape; the curve as [soc, kW] pairs. */
+/** A fixture model in the API's shape (VehicleOut); the curve as [soc, kW] pairs. */
 const vehicle = (id, brand, model, variant, usable, consumption, maxKw, curve, estimate) => ({
-  id, brand, model, variant, usable_kwh: usable, consumption_kwh_100km: consumption, dc_max_kw: maxKw,
+  id, brand, model, variant, release_year: null, usable_kwh: usable, consumption_kwh_100km: consumption,
+  obc_kw: null, ac_phases: null, ac_ports: [], dc_max_kw: maxKw, dc_ports: [],
   dc_curve: curve.map(([soc, kw]) => ({ soc, kw })), dc_curve_is_default: estimate,
+  source: 'open-ev-data', source_url: 'https://example.org/fixture',
 });
 
 /** A fixture network and a fixture charger in the API's shape. */
@@ -28,21 +30,24 @@ const FIXTURE = {
   // The reference fleet list's twelve rows and the Dacia its comparison names. Battery, DC power and
   // range are read off the image; the curves follow its sparklines and are set so that the app's
   // charging maths gives its minutes and order. The reference lists 23 models, so its button reads (23).
-  '/vehicles': [
-    vehicle('fx-smart-1', 'smart', '#1', 'Pure', 47, 18.8, 130, [[0, 124], [75, 130], [100, 10]], true),
-    vehicle('fx-volkswagen-id-3', 'Volkswagen', 'ID.3', 'Pure', 52, 16.34, 145, [[0, 145], [50, 145], [100, 38]], false),
-    vehicle('fx-mg-mg4-ev', 'MG', 'MG4 EV', 'Long Range', 61.7, 16.9, 135, [[0, 128], [75, 135], [100, 10]], true),
-    vehicle('fx-volvo-ex30', 'Volvo', 'EX30', 'Single Motor ER', 64, 17.53, 153, [[0, 124], [75, 130], [100, 10]], true),
-    vehicle('fx-kia-ev6', 'Kia', 'EV6', 'Long Range 2WD', 77.4, 18.5, 250, [[0, 238], [75, 250], [100, 10]], true),
-    vehicle('f971d26b-2207-45d1-869b-6721d0b38a9b', 'Tesla', 'Model Y', 'Long Range AWD Launch Series', 75, 16.73, 250, [[0, 250], [50, 250], [80, 98], [100, 22]], false),
-    vehicle('fx-tesla-model-3', 'Tesla', 'Model 3', 'Long Range RWD', 75, 13.8, 250, [[0, 250], [50, 250], [80, 98], [100, 22]], false),
-    vehicle('fx-hyundai-ioniq-5', 'Hyundai', 'IONIQ 5', 'Long Range 2WD', 74, 18.5, 233, [[0, 206], [47, 228], [48, 174], [60, 174], [70, 165], [72, 109], [84, 109], [100, 5]], false),
-    vehicle('fx-citroen-e-c4', 'Citroën', 'e-C4', null, 46.3, 15.97, 100, [[0, 100], [50, 100], [100, 27]], false),
-    vehicle('fx-bmw-i4', 'BMW', 'i4', 'eDrive40', 80.7, 17.17, 207, [[0, 197], [75, 207], [100, 10]], true),
-    vehicle('fx-peugeot-e-208', 'Peugeot', 'e-208', '51 kWh', 48.1, 15.52, 100, [[0, 100], [50, 100], [100, 30]], false),
-    vehicle('fx-renault-megane-e-tech', 'Renault', 'Megane E-Tech', 'EV60 130hp', 60, 15.79, 129, [[0, 129], [50, 129], [100, 20]], false),
-    vehicle('005874fa-8049-4ee7-925c-d46134d024d4', 'Dacia', 'Spring Electric 45', null, 25, 14.56, 34, [[0, 34], [30, 34], [50, 31], [80, 25], [100, 12]], false),
-  ],
+  '/vehicles': {
+    items: [
+      vehicle('fx-smart-1', 'smart', '#1', 'Pure', 47, 18.8, 130, [[0, 124], [75, 130], [100, 10]], true),
+      vehicle('fx-volkswagen-id-3', 'Volkswagen', 'ID.3', 'Pure', 52, 16.34, 145, [[0, 145], [50, 145], [100, 38]], false),
+      vehicle('fx-mg-mg4-ev', 'MG', 'MG4 EV', 'Long Range', 61.7, 16.9, 135, [[0, 128], [75, 135], [100, 10]], true),
+      vehicle('fx-volvo-ex30', 'Volvo', 'EX30', 'Single Motor ER', 64, 17.53, 153, [[0, 124], [75, 130], [100, 10]], true),
+      vehicle('fx-kia-ev6', 'Kia', 'EV6', 'Long Range 2WD', 77.4, 18.5, 250, [[0, 238], [75, 250], [100, 10]], true),
+      vehicle('f971d26b-2207-45d1-869b-6721d0b38a9b', 'Tesla', 'Model Y', 'Long Range AWD Launch Series', 75, 16.73, 250, [[0, 250], [50, 250], [80, 98], [100, 22]], false),
+      vehicle('fx-tesla-model-3', 'Tesla', 'Model 3', 'Long Range RWD', 75, 13.8, 250, [[0, 250], [50, 250], [80, 98], [100, 22]], false),
+      vehicle('fx-hyundai-ioniq-5', 'Hyundai', 'IONIQ 5', 'Long Range 2WD', 74, 18.5, 233, [[0, 206], [47, 228], [48, 174], [60, 174], [70, 165], [72, 109], [84, 109], [100, 5]], false),
+      vehicle('fx-citroen-e-c4', 'Citroën', 'e-C4', null, 46.3, 15.97, 100, [[0, 100], [50, 100], [100, 27]], false),
+      vehicle('fx-bmw-i4', 'BMW', 'i4', 'eDrive40', 80.7, 17.17, 207, [[0, 197], [75, 207], [100, 10]], true),
+      vehicle('fx-peugeot-e-208', 'Peugeot', 'e-208', '51 kWh', 48.1, 15.52, 100, [[0, 100], [50, 100], [100, 30]], false),
+      vehicle('fx-renault-megane-e-tech', 'Renault', 'Megane E-Tech', 'EV60 130hp', 60, 15.79, 129, [[0, 129], [50, 129], [100, 20]], false),
+      vehicle('005874fa-8049-4ee7-925c-d46134d024d4', 'Dacia', 'Spring Electric 45', null, 25, 14.56, 34, [[0, 34], [30, 34], [50, 31], [80, 25], [100, 12]], false),
+    ],
+    missing: [],
+  },
   // The reference's summary: the total, the drivers' three figures and the strongest chargers.
   '/stations/summary': {
     total: 4591, dc_150kw_plus: 195, dc_50kw_plus: 883,

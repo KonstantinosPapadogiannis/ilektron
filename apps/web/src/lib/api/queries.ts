@@ -4,7 +4,7 @@ import { FLEET } from "@/lib/fleet";
 import { BOARD_RADIUS_KM } from "@/lib/plan";
 
 import { ApiError, apiGet, apiPost } from "./client";
-import type { EnquiryForm, EnquiryToken, HandoverPlan, HandoverPoint, Meta, Network, PlanRequest, StationsSummary, Vehicle } from "./types";
+import type { EnquiryForm, EnquiryToken, HandoverPlan, HandoverPoint, Meta, Network, PlanRequest, StationsSummary, VehicleList } from "./types";
 
 /** The points with the board's charger counts: one request feeds the planner, the slip and the board. */
 export function useHandoverPoints() {
@@ -15,11 +15,12 @@ export function useHandoverPoints() {
   });
 }
 
-/** The whole fleet in one request (the mockup made one per model). */
+/** The whole fleet in one request (the mockup made one per model), one `ids` per model. */
 export function useFleetVehicles() {
   return useQuery({
     queryKey: ["vehicles", FLEET],
-    queryFn: ({ signal }) => apiGet<Vehicle[]>(`/vehicles?${new URLSearchParams({ ids: FLEET.join(",") })}`, signal),
+    queryFn: async ({ signal }) =>
+      (await apiGet<VehicleList>(`/vehicles?${new URLSearchParams(FLEET.map((id) => ["ids", id]))}`, signal)).items,
   });
 }
 

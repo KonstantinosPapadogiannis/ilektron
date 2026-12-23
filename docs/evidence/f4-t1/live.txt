@@ -1,0 +1,92 @@
+## 1. the web's fleet: every FLEET id in one request, one ids= per model
+  200 0.007496s, 23 ids asked (fleet.ts)
+  items: 23, missing: []
+  same order as asked: True
+  DEFAULT_VEHICLE f971d26b-2207-45d1-869b-6721d0b38a9b present: True
+  COMPARE[1] 005874fa-8049-4ee7-925c-d46134d024d4 present: True
+    Tesla Model Y Long Range AWD Launch Series    75.0 kWh 16.7 kWh/100km  DC 250.0  4-point curve
+    Tesla Model 3 Long Range RWD                  75.0 kWh 13.8 kWh/100km  DC 250.0  4-point curve
+    Volkswagen ID.4 Pro 4MOTION                   77.0 kWh 18.1 kWh/100km  DC 135.0  7-point curve
+    Volkswagen ID.3 Pure                          52.0 kWh 16.3 kWh/100km  DC 145.0  4-point curve
+    Kia EV6 Long Range 2WD                        77.4 kWh 18.5 kWh/100km  DC 250.0  3-point curve (default)
+    Kia Niro EV                                   68.4 kWh 17.1 kWh/100km  DC 80.0  3-point curve (default)
+    Hyundai IONIQ 5 Long Range 2WD                74.0 kWh 18.5 kWh/100km  DC 233.0  9-point curve
+    Hyundai Kona Electric 65 kWh                  65.4 kWh 16.8 kWh/100km  DC 105.0  4-point curve
+    MG MG4 EV Long Range                          61.7 kWh 16.9 kWh/100km  DC 135.0  3-point curve (default)
+    Peugeot e-208 51 kWh                          48.1 kWh 15.5 kWh/100km  DC 100.0  4-point curve
+    Peugeot e-2008 54 kWh                         50.8 kWh 16.9 kWh/100km  DC 100.0  4-point curve
+    Skoda Enyaq 85                                77.0 kWh 17.1 kWh/100km  DC 135.0  5-point curve (default)
+    Volvo EX30 Single Motor ER                    64.0 kWh 17.5 kWh/100km  DC 153.0  3-point curve (default)
+    Renault Megane E-Tech EV60 130hp              60.0 kWh 15.8 kWh/100km  DC 129.0  4-point curve
+    BMW i4 eDrive40                               80.7 kWh 17.2 kWh/100km  DC 207.0  3-point curve (default)
+    Dacia Spring Electric 45                      25.0 kWh 15.2 kWh/100km  DC 34.0  4-point curve
+    Toyota bZ4X AWD                               64.0 kWh 18.6 kWh/100km  DC 147.0  6-point curve (default)
+    Jeep Avenger Electric                         50.8 kWh 16.4 kWh/100km  DC 100.0  4-point curve
+    Mercedes EQA 250                              66.5 kWh 16.8 kWh/100km  DC 112.0  4-point curve
+    Audi Q4 Sportback e-tron 55 quattro           77.0 kWh 18.6 kWh/100km  DC 175.0  4-point curve
+    Mini Cooper SE                                49.2 kWh 14.9 kWh/100km  DC 95.0  8-point curve
+    smart #1 Pure                                 47.0 kWh 18.8 kWh/100km  DC 130.0  3-point curve (default)
+    Citroën e-C4                                  46.3 kWh 16.0 kWh/100km  DC 100.0  4-point curve
+
+## 2. ids joined by commas are refused (the old client sent them so)
+  422 application/problem+json
+  code: validation_failed
+
+## 3. search by name, however it is typed
+  query=id3            200 0.007166s  5 items
+       eb33afca-159e-44f4-91cb-fd58369a68e1 | Volkswagen ID.3 1st | open-ev-data
+       0a7e79c1-ecd6-4639-bac1-9c9e49fec84c | Volkswagen ID.3 45 kWh | open-ev-data
+       d8044adf-2538-4d45-b2d8-2b2fd0951766 | Volkswagen ID.3 58 kWh | open-ev-data
+       cb995cc3-84d9-4c87-89dc-f9dee7a47156 | Volkswagen ID.3 77 kWh | open-ev-data
+       36e53134-e428-47c8-8b80-ded5494855e4 | Volkswagen ID.3 GTX | open-ev-data
+  query=ID.3           200 0.009425s  5 items
+       eb33afca-159e-44f4-91cb-fd58369a68e1 | Volkswagen ID.3 1st | open-ev-data
+       0a7e79c1-ecd6-4639-bac1-9c9e49fec84c | Volkswagen ID.3 45 kWh | open-ev-data
+       d8044adf-2538-4d45-b2d8-2b2fd0951766 | Volkswagen ID.3 58 kWh | open-ev-data
+       cb995cc3-84d9-4c87-89dc-f9dee7a47156 | Volkswagen ID.3 77 kWh | open-ev-data
+       36e53134-e428-47c8-8b80-ded5494855e4 | Volkswagen ID.3 GTX | open-ev-data
+  query=τέσλα     200 0.009622s  5 items
+       bdfe005e-bca2-4203-82b1-1de8c2363289 | Tesla 3  | open-ev-data
+       2614cb47-98f3-4e9f-82ef-508a56660a8b | Tesla 3 performance | open-ev-data
+       cc612db3-643d-435d-946a-d8a0a397fb51 | Tesla 3 performance | open-ev-data
+       02f746ce-7cb0-4ea6-9848-a61aa2c33120 | Tesla 3 long range performance | open-ev-data
+       52e1390c-970f-4b47-ab39-190206e2964c | Tesla 3 long range dual motor  | open-ev-data
+  query=urban cruiser  200 0.008667s  3 items
+       47660937-87b2-4a3e-bd25-535e454222b9 | Toyota Urban Cruiser 49 kWh 2WD | extra
+       57fec546-a153-4ac6-8411-2bbccbd1fe8e | Toyota Urban Cruiser 61 kWh 2WD | extra
+       1b788993-c460-46be-9afa-28d8460e3ffd | Toyota Urban Cruiser 61 kWh AWD | extra
+  query=dolphin surf   200 0.009312s  2 items
+       c2dd87b0-3bba-464b-a2d2-f74b68bd0de7 | BYD Dolphin Surf 30 kWh Active | extra
+       fedca9fa-4742-4115-b813-5a4742d9773a | BYD Dolphin Surf 43.2 kWh Boost/Comfort | extra
+  query=inster         200 0.008393s  2 items
+       ae97d97d-2783-43e0-84fd-e059ec54aac0 | Hyundai INSTER Long Range  | open-ev-data
+       f6b6f37b-91fd-4caf-84d5-daca24ef4b02 | Hyundai INSTER Standard Range  | open-ev-data
+  query=frontera       200 0.007329s  2 items
+       9e2eff80-e951-48c2-8d7a-fca913e749dc | Opel Frontera Electric 44 kWh | extra
+       490c1448-fd0d-432d-91a6-4b2d51507833 | Opel Frontera Electric 54 kWh | extra
+
+## 4. one vehicle: a catalogue row, an extra row, an unknown id, a bad id
+  /vehicles/f971d26b-2207-45d1-869b-6721d0b38a9b 200
+     Tesla Model Y Long Range AWD Launch Series | source: open-ev-data | https://raw.githubusercontent.com/KilowattApp/open-ev-data/32d7dc59e7b8b7391572ca1e132a1517be9a3b5e/data/ev-data.json
+  /vehicles/47660937-87b2-4a3e-bd25-535e454222b9 200
+     Toyota Urban Cruiser 49 kWh 2WD | source: extra | https://fr.toyota.be/content/dam/toyota/nmsc/belgium/local-assets/brochures/2026/Toyota_Urban%20Cruiser_102025_LUX.pdf
+  /vehicles/00000000-0000-4000-8000-0000000000ff 404 application/problem+json
+    code: not_found | instance: /v1/vehicles/00000000-0000-4000-8000-0000000000ff
+  /vehicles/not-a-uuid 422
+    code: validation_failed
+
+## 5. /sources names Open EV Data with its licence
+  - {"name": "ΜΥΦΑΗ -- Μητρώο Υποδομών Φόρτισης Ηλεκτρικών Αυτοκινήτων", "license": "CC BY 4.0", "url": "https://electrokinisi.yme.gov.gr/public/HelpMyfah/PublicData/", "attribution": "Δεδομένα: ΜΥΦΑΗ, CC BY 4.0"}
+  - {"name": "OpenStreetMap", "license": "ODbL", "url": "https://www.openstreetmap.org/copyright", "attribution": "© OpenStreetMap contributors, ODbL"}
+  - {"name": "Open EV Data", "license": "MIT (with attribution requirement)", "url": "https://github.com/KilowattApp/open-ev-data", "attribution": "Open EV Data (https://github.com/KilowattApp/open-ev-data)"}
+
+## 6. the OpenAPI document served through Caddy, against the committed one
+  servers=[{"url": "/api"}]; identical apart from servers: True
+    GET   /api/v1/vehicles
+    GET   /api/v1/vehicles/{vehicle_id}
+
+## 7. time per request (median of 15, through Caddy)
+  23 ids:         0.004609 s
+  query=id3:      0.005392 s
+  query=τέσλα:    0.006418 s
+  /vehicles/{id}: 0.003733 s

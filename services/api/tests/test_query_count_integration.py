@@ -14,6 +14,7 @@ transaction API and the pool's pre-ping through the dialect, so neither is count
 from __future__ import annotations
 
 import json
+import uuid
 from collections.abc import AsyncIterator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -44,6 +45,8 @@ STATION = "GR-QC-1"  # two EVSEs, a brand, tariffs and status events
 OTHER = "GR-QC-2"  # one EVSE, no brand, so /v1/stations has a second page
 UNKNOWN = "GR-QC-NONE"
 NETWORK = ("qc-net", "Δίκτυο δοκιμής")
+VEHICLE = "00000000-0000-4000-8000-00000000000a"
+NO_VEHICLE = "00000000-0000-4000-8000-00000000000b"
 
 
 @dataclass(frozen=True)
@@ -119,6 +122,18 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
             Probe("/v1/networks/no-such-network", 404, 1),
         ],
         "GET /v1/search": [Probe("/v1/search", 200, 1, params={"q": "ηρακλειο"})],
+        "GET /v1/vehicles": [
+            Probe(
+                "/v1/vehicles", 200, 1, params=QueryParams([("ids", VEHICLE), ("ids", NO_VEHICLE)])
+            ),
+            Probe("/v1/vehicles", 200, 1, params={"query": "test car"}),
+            Probe("/v1/vehicles", 422, 0),  # neither query nor ids
+        ],
+        "GET /v1/vehicles/{vehicle_id}": [
+            Probe(f"/v1/vehicles/{VEHICLE}", 200, 1),
+            Probe(f"/v1/vehicles/{NO_VEHICLE}", 404, 1),
+            Probe("/v1/vehicles/not-a-uuid", 422, 0),
+        ],
         "GET /v1/sync/status": [Probe("/v1/sync/status", 200, 1)],
         "GET /v1/sources": [Probe("/v1/sources", 200, 0)],
         "GET /v1/meta": [Probe("/v1/meta", 200, 1)],
@@ -165,8 +180,13 @@ async def engine(migrated_db: Settings) -> AsyncIterator[AsyncEngine]:
 
 async def _seed(engine: AsyncEngine) -> int:
     """Both stations, their EVSEs and connectors, two tariffs on STATION's DC connector,
-    four status events and a run of each feed. Returns that connector's id."""
+    four status events, a run of each feed and one vehicle. Returns that connector's id."""
     async with driver_connection(engine) as conn:
+        await conn.execute(
+            "INSERT INTO vehicles (id, brand, model, usable_kwh, consumption_kwh_100km,"
+            " source, source_url) VALUES ($1, 'Test', 'Car', 50, 16, 'extra', 'https://example.org')",
+            uuid.UUID(VEHICLE),
+        )
         brand_id = await conn.fetchval(
             "INSERT INTO brands (slug, display_name, source) VALUES ($1, $2, 'test') RETURNING id",
             *NETWORK,

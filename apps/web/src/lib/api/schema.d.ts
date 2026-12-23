@@ -288,6 +288,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/vehicles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Vehicles */
+        get: operations["list_vehicles_v1_vehicles_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/vehicles/{vehicle_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Vehicle */
+        get: operations["get_vehicle_v1_vehicles__vehicle_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/enquiries/token": {
         parameters: {
             query?: never;
@@ -445,6 +479,16 @@ export interface components {
              * @default 0
              */
             parking_minutes: number;
+        };
+        /** CurvePointOut */
+        CurvePointOut: {
+            /**
+             * Soc
+             * @description State of charge, 0-100 %.
+             */
+            soc: number;
+            /** Kw */
+            kw: number;
         };
         /** EnquiryRequest */
         EnquiryRequest: {
@@ -834,6 +878,72 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** VehicleList */
+        VehicleList: {
+            /** Items */
+            items: components["schemas"]["VehicleOut"][];
+            /** Missing */
+            missing: string[];
+        };
+        /** VehicleOut */
+        VehicleOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Brand */
+            brand: string;
+            /** Model */
+            model: string;
+            /** Variant */
+            variant: string | null;
+            /** Release Year */
+            release_year: number | null;
+            /** Usable Kwh */
+            usable_kwh: number;
+            /** Consumption Kwh 100Km */
+            consumption_kwh_100km: number;
+            /**
+             * Obc Kw
+             * @description On-board (AC) charger. Null when unknown, including a source value above 22 kW, which is the battery size copied into the field.
+             */
+            obc_kw: number | null;
+            /** Ac Phases */
+            ac_phases: number | null;
+            /**
+             * Ac Ports
+             * @description Open EV Data's names: type1, type2.
+             */
+            ac_ports: string[];
+            /** Dc Max Kw */
+            dc_max_kw: number | null;
+            /**
+             * Dc Ports
+             * @description Open EV Data's names: ccs, chademo, tesla_ccs, tesla_suc.
+             */
+            dc_ports: string[];
+            /**
+             * Dc Curve
+             * @description Sorted by soc. Null when the source has no curve for the model.
+             */
+            dc_curve: components["schemas"]["CurvePointOut"][] | null;
+            /**
+             * Dc Curve Is Default
+             * @description True when the curve is the source's generic shape, not the model's own.
+             */
+            dc_curve_is_default: boolean;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "open-ev-data" | "extra";
+            /**
+             * Source Url
+             * @description The pinned Open EV Data file, or the official brochure of an extra row.
+             */
+            source_url: string;
         };
     };
     responses: never;
@@ -1277,6 +1387,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MetaOut"];
+                };
+            };
+        };
+    };
+    list_vehicles_v1_vehicles_get: {
+        parameters: {
+            query?: {
+                /** @description Vehicle ids, the parameter repeated once per vehicle (`?ids=A&ids=B`). */
+                ids?: string[] | null;
+                /** @description Words of the brand, model or variant, in any order, accents and Greek letters folded. Give either this or `ids`. */
+                query?: string | null;
+                /** @description At most this many matches of `query`. */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VehicleList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_vehicle_v1_vehicles__vehicle_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                vehicle_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VehicleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

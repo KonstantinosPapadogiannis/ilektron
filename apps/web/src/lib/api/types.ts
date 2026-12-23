@@ -2,11 +2,9 @@
  * The shapes the home page reads. Endpoints the API serves take their types from
  * `schema.d.ts`, which `make api-types` generates from the API's OpenAPI document, so a
  * change on the server breaks the typecheck here instead of the page in the browser.
- * The rest (handover and vehicles, Φ4) are still written by hand from the
- * approved mockup and move to the generated schema when their endpoints land.
+ * The rest (handover, Φ4) are still written by hand from the approved mockup and move
+ * to the generated schema when their endpoints land.
  */
-import type { ChargingProfile } from "@/lib/charging";
-
 import type { components } from "./schema";
 
 type Schemas = components["schemas"];
@@ -35,14 +33,10 @@ export interface HandoverPoint {
   dc_50kw_plus: number;
 }
 
-/** GET /vehicles?ids= */
-export interface Vehicle extends ChargingProfile {
-  /** Open EV Data UUID. */
-  id: string;
-  brand: string;
-  model: string;
-  variant?: string | null;
-}
+/** One model: Open EV Data's UUID, its specs and curve, and where they come from. */
+export type Vehicle = Schemas["VehicleOut"];
+/** GET /vehicles?ids=&ids=: the models found, in the order asked, and the ids that were not. */
+export type VehicleList = Schemas["VehicleList"];
 
 /**
  * POST /handover/plan. The mockup sent these as GET query parameters; the body keeps

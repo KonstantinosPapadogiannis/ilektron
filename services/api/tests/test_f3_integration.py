@@ -285,12 +285,20 @@ async def test_search_with_no_match_returns_an_empty_list(client: AsyncClient) -
 # ---- /meta, /sync/status, /sources ----
 
 
-async def test_sources_lists_myfah_and_osm_with_their_licenses(client: AsyncClient) -> None:
+async def test_sources_lists_every_ingested_source_with_its_license(
+    client: AsyncClient,
+) -> None:
     r = await client.get("/v1/sources")
     assert r.status_code == 200
-    licenses = {s["name"]: s["license"] for s in r.json()["items"]}
+    sources = {s["name"]: s for s in r.json()["items"]}
+    licenses = {name: s["license"] for name, s in sources.items()}
     assert licenses["ΜΥΦΑΗ -- Μητρώο Υποδομών Φόρτισης Ηλεκτρικών Αυτοκινήτων"] == "CC BY 4.0"
     assert licenses["OpenStreetMap"] == "ODbL"
+    assert licenses["Open EV Data"] == "MIT (with attribution requirement)"
+    # The wording its LICENSE asks for: the name and the repository's URL.
+    assert sources["Open EV Data"]["attribution"] == (
+        "Open EV Data (https://github.com/KilowattApp/open-ev-data)"
+    )
 
 
 async def test_sync_status_is_empty_with_no_sync_runs_yet(client: AsyncClient) -> None:
@@ -328,7 +336,7 @@ async def test_meta_bundles_api_version_sync_status_and_sources(client: AsyncCli
     body = r.json()
     assert body["api_version"] == "v1"
     assert body["sync_status"]["latest"] == []
-    assert len(body["sources"]["items"]) == 2
+    assert len(body["sources"]["items"]) == 3
 
 
 # ---- /stations/{id}/tariffs ----

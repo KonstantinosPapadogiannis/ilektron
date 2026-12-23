@@ -5,7 +5,7 @@ import i18n from "@/i18n";
 import type { HandoverPlan, HandoverPoint, PlanOption, PlanStation, Vehicle } from "@/lib/api/types";
 import { COMPARE, DEFAULT_VEHICLE } from "@/lib/fleet";
 import { GEO_OPTION } from "@/lib/planner";
-import { never, problem, stubApi } from "@/test/api";
+import { never, problem, stubApi, testVehicle, vehicleList } from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
 
 import { Home } from "./Home";
@@ -27,7 +27,7 @@ const POINTS: HandoverPoint[] = [
 
 // Test data, not live values: the planner's default and the model the fleet section compares it with.
 const VEHICLES: Vehicle[] = [
-  {
+  testVehicle({
     id: DEFAULT_VEHICLE,
     brand: "Tesla",
     model: "Model Y",
@@ -35,18 +35,15 @@ const VEHICLES: Vehicle[] = [
     usable_kwh: 75,
     consumption_kwh_100km: 16.7,
     dc_max_kw: 250,
-    dc_curve: null,
-  },
-  {
+  }),
+  testVehicle({
     id: COMPARE[1],
     brand: "Dacia",
     model: "Spring Electric 45",
-    variant: null,
     usable_kwh: 25,
     consumption_kwh_100km: 14.6,
     dc_max_kw: 30,
-    dc_curve: null,
-  },
+  }),
 ];
 
 function option(over: Partial<Omit<PlanOption, "station">> & { station?: Partial<PlanStation> }): PlanOption {
@@ -102,7 +99,7 @@ const PLAN: HandoverPlan = {
   ],
 };
 
-const LISTS = { "/handover/points": POINTS, "/vehicles": VEHICLES };
+const LISTS = { "/handover/points": POINTS, "/vehicles": vehicleList(VEHICLES) };
 
 function planBodies(fetchMock: ReturnType<typeof stubApi>) {
   return fetchMock.mock.calls

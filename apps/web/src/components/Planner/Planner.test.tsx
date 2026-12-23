@@ -6,7 +6,7 @@ import i18n from "@/i18n";
 import type { HandoverPoint, Vehicle } from "@/lib/api/types";
 import { DEFAULT_VEHICLE, FLEET } from "@/lib/fleet";
 import { GEO_OPTION, type PlanQuery } from "@/lib/planner";
-import { never, stubApi } from "@/test/api";
+import { never, stubApi, testVehicle, vehicleList } from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
 
 import { Planner, type PlannerHandle } from "./Planner";
@@ -24,7 +24,7 @@ const POINTS: HandoverPoint[] = [
 
 /** The planner reads only the names; the charging fields matter from the slip on. */
 function vehicle(id: string, brand: string, model: string, variant: string | null = null): Vehicle {
-  return { id, brand, model, variant, usable_kwh: 0, consumption_kwh_100km: 0, dc_max_kw: null, dc_curve: null };
+  return testVehicle({ id, brand, model, variant });
 }
 
 const VEHICLES: Vehicle[] = [
@@ -34,7 +34,7 @@ const VEHICLES: Vehicle[] = [
   vehicle("test-ioniq", "Hyundai", "Ioniq 5"),
 ];
 
-const LOADED = { "/handover/points": POINTS, "/vehicles": VEHICLES };
+const LOADED = { "/handover/points": POINTS, "/vehicles": vehicleList(VEHICLES) };
 
 function renderPlanner(route = "/") {
   const onPlan = vi.fn<(query: PlanQuery) => void>();
@@ -110,10 +110,10 @@ it("starts on the airport and the mockup's model, with the fleet grouped by bran
     ["Tesla", ["Tesla Model Y Long Range AWD"]],
   ]);
 
-  // The whole fleet comes in one request.
+  // The whole fleet comes in one request, one `ids` per model.
   const vehicleUrls = fetchMock.mock.calls.map(([url]) => String(url)).filter((url) => url.startsWith("/api/v1/vehicles"));
   expect(vehicleUrls).toHaveLength(1);
-  expect(new URL(vehicleUrls[0]!, "http://localhost").searchParams.get("ids")).toBe(FLEET.join(","));
+  expect(new URL(vehicleUrls[0]!, "http://localhost").searchParams.getAll("ids")).toEqual([...FLEET]);
 });
 
 it("uses the English names under /en", async () => {

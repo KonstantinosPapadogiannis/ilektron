@@ -1,0 +1,14 @@
+$ make lint   (api-types-check runs first and prints nothing when schema.d.ts is current)
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+183 files already formatted
+uv run mypy
+Success: no issues found in 28 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+make lint exit: 0
+
+$ uv run mypy --strict services/api/ilektron_api/vehicles services/worker/ilektron_worker/vehicles_import.py packages/py-db/ilektron_db/models/vehicle.py
+Success: no issues found in 5 source files
+mypy exit: 0

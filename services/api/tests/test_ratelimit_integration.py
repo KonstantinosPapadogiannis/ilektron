@@ -43,6 +43,8 @@ POLICY_OF = {
     "GET /v1/networks": "read",
     "GET /v1/networks/{slug}": "read",
     "GET /v1/search": "read",
+    "GET /v1/vehicles": "read",
+    "GET /v1/vehicles/{vehicle_id}": "read",
     "GET /v1/sync/status": "read",
     "GET /v1/sources": "read",
     "GET /v1/meta": "read",

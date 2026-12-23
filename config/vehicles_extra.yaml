@@ -1,0 +1,227 @@
+# Models Open EV Data lacks (it froze in 04/2025), read by the worker's vehicles_import
+# with the catalogue (Φ4-T1, ADR 0022). Rows approved by Konstantinos on 23/12/2026.
+#
+# Every row carries source_url, an official page or brochure of the maker or its national
+# importer; ask before adding a row without one. A figure the source does not give stays
+# out (NULL), and a value we chose rather than read is said so in notes. Decided on
+# 23/12/2026:
+# - usable_kwh is the battery capacity as the brochure gives it. Only Toyota says net;
+#   the others say "battery capacity" and may mean gross, which makes the range a few
+#   per cent optimistic.
+# - Where the brochure names no connector, the ports are type2 and ccs, the standard of
+#   the EU market, and notes says so.
+# - Where a maker gives one consumption for the whole range and it differs by country,
+#   the higher one.
+# release_year stays empty (the brochures do not give it) and so does dc_curve (none
+# gives a curve; M2 then charges at dc_max_kw).
+#
+# Keys: id (a fresh UUID, never reused), brand, model, variant, release_year,
+# usable_kwh, consumption_kwh_100km (WLTP combined), obc_kw, ac_phases, ac_ports
+# (type1, type2), dc_max_kw, dc_ports (ccs, chademo, tesla_ccs, tesla_suc), dc_curve
+# ([{soc, kw}]), dc_curve_is_default, source_url, notes.
+vehicles:
+  - id: c2dd87b0-3bba-464b-a2d2-f74b68bd0de7
+    brand: BYD
+    model: Dolphin Surf
+    variant: 30 kWh Active
+    usable_kwh: 30
+    consumption_kwh_100km: 15.5
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 65
+    dc_ports: [ccs]
+    source_url: https://www.byd.com/es-es/coches-electricos/dolphin-surf
+    notes: >
+      BYD Spain, seen 23/12/2026: 15.5 kWh/100 km (30 kWh battery). Capacity, 65 kW DC
+      and 11 kW three-phase AC from BYD Europe's launch release
+      (https://www.byd.com/eu/news-list/BYD_brings_fun_future_ready_DOLPHIN_SURF_to_European_customers).
+      Ports not named; EU-market standard.
+
+  - id: fedca9fa-4742-4115-b813-5a4742d9773a
+    brand: BYD
+    model: Dolphin Surf
+    variant: 43.2 kWh Boost/Comfort
+    usable_kwh: 43.2
+    consumption_kwh_100km: 16
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 85
+    dc_ports: [ccs]
+    source_url: https://www.byd.com/es-es/coches-electricos/dolphin-surf
+    notes: >
+      BYD Spain, seen 23/12/2026: 16 kWh/100 km (43.2 kWh battery). Capacity, 85 kW DC
+      and 11 kW three-phase AC from BYD Europe's launch release
+      (https://www.byd.com/eu/news-list/BYD_brings_fun_future_ready_DOLPHIN_SURF_to_European_customers).
+      Ports not named; EU-market standard.
+
+  - id: aed33ad7-1f7c-4a0f-9fdd-44d1574ba26d
+    brand: BYD
+    model: Atto 2
+    variant: 45.1 kWh Active/Boost
+    usable_kwh: 45.1
+    consumption_kwh_100km: 17.4
+    obc_kw: 11
+    ac_ports: [type2]
+    dc_max_kw: 65
+    dc_ports: [ccs]
+    source_url: https://www.byd.com/pl/samochody-elektryczne/atto-2
+    notes: >
+      BYD Poland, seen 23/12/2026: 17.4 kWh/100 km for the range; BYD Germany and Spain
+      give 16, and the higher one is used. Capacity, 65 kW DC and 11 kW AC from BYD
+      Spain (https://www.byd.com/es-es/coches-electricos/atto-2); AC phases not given.
+      Ports not named; EU-market standard.
+
+  - id: 93f3f111-6ccc-4956-a5ee-86fe23aecda1
+    brand: BYD
+    model: Atto 2
+    variant: 64.8 kWh Comfort
+    usable_kwh: 64.8
+    consumption_kwh_100km: 17.4
+    obc_kw: 11
+    ac_ports: [type2]
+    dc_max_kw: 155
+    dc_ports: [ccs]
+    source_url: https://www.byd.com/pl/samochody-elektryczne/atto-2
+    notes: >
+      BYD Poland, seen 23/12/2026: 17.4 kWh/100 km for the range; BYD Germany and Spain
+      give 16, and the higher one is used. Capacity, 155 kW DC and 11 kW AC from BYD
+      Spain (https://www.byd.com/es-es/coches-electricos/atto-2); AC phases not given.
+      Ports not named; EU-market standard.
+
+  - id: a7955678-c6db-4da7-89a8-c680e2516de1
+    brand: Leapmotor
+    model: B10
+    variant: 67.1 kWh
+    usable_kwh: 67.1
+    consumption_kwh_100km: 17.4
+    ac_ports: [type2]
+    dc_max_kw: 168
+    dc_ports: [ccs]
+    source_url: https://www.leapmotor.net/docs/lpmiwebsiteengblibraries/price---spec-guides/stel_12593729_q1_27_leapmotor_spec_sheet_b10_b10_hev_combined_retailer.pdf
+    notes: >
+      Leapmotor UK spec sheet (Q1 2027): 67.1 kWh, 17.4 kWh/100 km WLTP combined, Type 2
+      cables. 168 kW DC from the B10 page (https://www.leapmotor.net/en-gb/models/b10).
+      On-board charger not given. DC port not named; EU-market standard.
+
+  - id: 5f113436-eae4-4e61-bb4c-f361479b1770
+    brand: Alfa Romeo
+    model: Junior Elettrica
+    variant: 54 kWh 115 kW
+    usable_kwh: 54
+    consumption_kwh_100km: 15.3
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 100
+    dc_ports: [ccs]
+    source_url: https://www.alfaromeo.ie/content/dam/alfa/ie/2025/AR_Junior_Product%20Guide%2004.04.2025_LMA.pdf
+    notes: >
+      Alfa Romeo Ireland product guide, 04/2025: 54 kWh, 15.3 kWh/100 km WLTP mixed,
+      100 kW DC, 11 kW on-board charger with a three-phase Mode 3 cable. Ports not named;
+      EU-market standard.
+
+  - id: 4d9aad66-b433-4895-ad9d-37c774dc3fb1
+    brand: Alfa Romeo
+    model: Junior Elettrica
+    variant: Veloce 54 kWh 207 kW
+    usable_kwh: 54
+    consumption_kwh_100km: 18.6
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 100
+    dc_ports: [ccs]
+    source_url: https://www.alfaromeo.ie/content/dam/alfa/ie/2025/AR_Junior_Product%20Guide%2004.04.2025_LMA.pdf
+    notes: >
+      Alfa Romeo Ireland product guide, 04/2025: 54 kWh, 18.6 kWh/100 km WLTP mixed,
+      100 kW DC, 11 kW on-board charger with a three-phase Mode 3 cable. Ports not named;
+      EU-market standard.
+
+  - id: 9e2eff80-e951-48c2-8d7a-fca913e749dc
+    brand: Opel
+    model: Frontera Electric
+    variant: 44 kWh
+    usable_kwh: 44
+    consumption_kwh_100km: 18.3
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 100
+    dc_ports: [ccs]
+    source_url: https://www.opel.ie/content/dam/opel/ireland/brochure-library/brochures/passenger-cars/NewFronteraPriceSpecGuide.pdf
+    notes: >
+      Opel Ireland price and specification guide, effective 01/01/2027: 44 kWh,
+      18.3 kWh/100 km, 100 kW DC, 11 kW AC. Three-phase on-board charger, Type 2 and
+      CCS from the Vauxhall UK guide of 1/10/2025
+      (https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/Cars/frontera/Frontera_PSG_MY26_1_October_Library.pdf).
+
+  - id: 490c1448-fd0d-432d-91a6-4b2d51507833
+    brand: Opel
+    model: Frontera Electric
+    variant: 54 kWh
+    usable_kwh: 54
+    consumption_kwh_100km: 16.1
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 100
+    dc_ports: [ccs]
+    source_url: https://www.opel.ie/content/dam/opel/ireland/brochure-library/brochures/passenger-cars/NewFronteraPriceSpecGuide.pdf
+    notes: >
+      Opel Ireland price and specification guide, effective 01/01/2027: 54 kWh,
+      16.1 kWh/100 km, 100 kW DC, 11 kW AC. Three-phase on-board charger, Type 2 and
+      CCS from the Vauxhall UK guide of 1/10/2025
+      (https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/Cars/frontera/Frontera_PSG_MY26_1_October_Library.pdf).
+
+  - id: 47660937-87b2-4a3e-bd25-535e454222b9
+    brand: Toyota
+    model: Urban Cruiser
+    variant: 49 kWh 2WD
+    usable_kwh: 48
+    consumption_kwh_100km: 14.9
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 53
+    dc_ports: [ccs]
+    source_url: https://fr.toyota.be/content/dam/toyota/nmsc/belgium/local-assets/brochures/2026/Toyota_Urban%20Cruiser_102025_LUX.pdf
+    notes: >
+      Toyota Luxembourg/Belgium price and specification list, 10/2025: 49/48 kWh
+      gross/net, 14.9 kWh/100 km WLTP, 11 kW three-phase on-board charger, 53 kW CCS2.
+      AC port not named (a Mode 3 cable); EU-market standard.
+
+  - id: 57fec546-a153-4ac6-8411-2bbccbd1fe8e
+    brand: Toyota
+    model: Urban Cruiser
+    variant: 61 kWh 2WD
+    usable_kwh: 60
+    consumption_kwh_100km: 15.1
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 67
+    dc_ports: [ccs]
+    source_url: https://fr.toyota.be/content/dam/toyota/nmsc/belgium/local-assets/brochures/2026/Toyota_Urban%20Cruiser_102025_LUX.pdf
+    notes: >
+      Toyota Luxembourg/Belgium price and specification list, 10/2025: 61/60 kWh
+      gross/net, 15.1 kWh/100 km WLTP, 11 kW three-phase on-board charger, 67 kW CCS2.
+      AC port not named (a Mode 3 cable); EU-market standard.
+
+  - id: 1b788993-c460-46be-9afa-28d8460e3ffd
+    brand: Toyota
+    model: Urban Cruiser
+    variant: 61 kWh AWD
+    usable_kwh: 60
+    consumption_kwh_100km: 16.6
+    obc_kw: 11
+    ac_phases: 3
+    ac_ports: [type2]
+    dc_max_kw: 67
+    dc_ports: [ccs]
+    source_url: https://fr.toyota.be/content/dam/toyota/nmsc/belgium/local-assets/brochures/2026/Toyota_Urban%20Cruiser_102025_LUX.pdf
+    notes: >
+      Toyota Luxembourg/Belgium price and specification list, 10/2025: 61/60 kWh
+      gross/net, 16.6 kWh/100 km WLTP, 11 kW three-phase on-board charger, 67 kW CCS2.
+      AC port not named (a Mode 3 cable); EU-market standard.

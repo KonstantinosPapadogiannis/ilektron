@@ -1,6 +1,7 @@
 import { vi } from "vitest";
 
 import { API_BASE } from "@/lib/api/client";
+import type { Vehicle, VehicleList } from "@/lib/api/types";
 
 /** A status code alone answers with the API's problem+json; anything else is served as a 200 JSON body. */
 export type Reply = number | Response | object;
@@ -39,3 +40,26 @@ export function stubApi(routes: Record<string, Route>) {
 
 /** A request that never answers, for loading states. */
 export const never = () => new Promise<never>(() => {});
+
+/** Test data, not a real model: the fields a test leaves out get neutral values. */
+export function testVehicle(over: Pick<Vehicle, "id" | "brand" | "model"> & Partial<Vehicle>): Vehicle {
+  return {
+    variant: null,
+    release_year: null,
+    usable_kwh: 0,
+    consumption_kwh_100km: 0,
+    obc_kw: null,
+    ac_phases: null,
+    ac_ports: [],
+    dc_max_kw: null,
+    dc_ports: [],
+    dc_curve: null,
+    dc_curve_is_default: false,
+    source: "open-ev-data",
+    source_url: "https://example.org/ev-data.json",
+    ...over,
+  };
+}
+
+/** GET /vehicles' body: the models given, none missing. */
+export const vehicleList = (items: Vehicle[]): VehicleList => ({ items, missing: [] });

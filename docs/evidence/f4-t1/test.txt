@@ -1,0 +1,11 @@
+$ uv run pytest -m "not integration" -q --tb=short
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+233 passed, 206 deselected in 1.13s
+
+$ pnpm --dir apps/web exec vitest run
+ Test Files  17 passed (17)
+      Tests  199 passed (199)
+   Duration  4.38s (environment 51%, tests 26%, import 11%, setup 9%, transform 3%, worker 1%)

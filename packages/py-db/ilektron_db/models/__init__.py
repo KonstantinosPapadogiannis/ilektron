@@ -14,6 +14,7 @@ from ilektron_db.models.network import (
 )
 from ilektron_db.models.quality import DataQualityIssue
 from ilektron_db.models.sync import OperatorHeartbeat, StatusEvent, SyncRun
+from ilektron_db.models.vehicle import Vehicle
 
 __all__ = [
     "Base",
@@ -30,4 +31,5 @@ __all__ = [
     "SyncRun",
     "Tariff",
     "TariffPriceComponent",
+    "Vehicle",
 ]

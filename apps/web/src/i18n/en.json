@@ -213,7 +213,7 @@
     "data": "Data",
     "myfah": "MYFAH (Greek charge point registry)",
     "photos": "Unsplash photos",
-    "dataLegal": "Data: MYFAH, Greek Ministry of Infrastructure and Transport (CC BY 4.0). Each charge point operator is responsible for the accuracy of its data. Vehicle specs: Open EV Data, MIT licence. Base map: © OpenStreetMap contributors, ODbL licence; Protomaps.",
+    "dataLegal": "Data: MYFAH, Greek Ministry of Infrastructure and Transport (CC BY 4.0). Each charge point operator is responsible for the accuracy of its data. Vehicle specs: Open EV Data (catalogue up to 04/2025), MIT licence. Base map: © OpenStreetMap contributors, ODbL licence; Protomaps.",
     "live": "Each charger’s status is the one its operator reports to MYFAH, shown with the time of the last update. A station may still be busy or out of order when the driver arrives.",
     "trademarks": "Charging network and manufacturer names and logos belong to their owners. They appear only to show which network a station belongs to and which model is being calculated. They don’t imply any partnership."
   },

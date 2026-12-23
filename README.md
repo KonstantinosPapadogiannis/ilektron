@@ -12,7 +12,7 @@ A fleet picks a handover point, such as an airport or a port, and a car model. i
 ![Every charging network registered in ΜΥΦΑΗ, with station counts and the most powerful chargers in Greece](docs/screenshots/networks.png)
 <sub>The networks section running locally against the real API on 23 December 2026. Station counts come live from ΜΥΦΑΗ (4,343 stations at the 13:34 update), CC BY 4.0.</sub>
 
-> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). The home page is wired to the real API. The planner's own endpoints (vehicles, handover points, ranking) come next, in Φ4. Until then the planner shows its designed error state. See [Roadmap](#roadmap).
+> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 has begun: the vehicle catalogue is live, and the home page's fleet section reads it. The planner's other endpoints (handover points, ranking) come next, so until then the planner shows its designed error state. See [Roadmap](#roadmap).
 
 ---
 
@@ -40,7 +40,7 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 | ![Drivers section with live counts of fast chargers and CCS2 sockets](docs/screenshots/drivers.jpg) | ![Contact form with a required consent checkbox](docs/screenshots/contact.jpg) |
 | **For drivers.** Live counts of stations with chargers of 150 kW or more, stations with DC of 50 kW or more, and CCS2 sockets. | **Enquiries.** A required, unticked consent checkbox, a honeypot and a single-use time token. No third-party captcha. |
 | ![English home page with the planner in its error state](docs/screenshots/home-en.jpg) | ![Approved design mockup of the planner with sample data](docs/screenshots/planner-mockup.jpg) |
-| **English, live.** The planner's endpoints land in Φ4, so today it shows its error state, with a retry. | **Approved design mockup (16 Dec 2026), sample data, not live.** This is how the planner looks once Φ4 lands. |
+| **English, live.** The planner's handover points land in Φ4-T2, so today it shows its error state, with a retry. | **Approved design mockup (16 Dec 2026), sample data, not live.** This is how the planner looks once Φ4 lands. |
 
 <p>
   <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="300">
@@ -62,6 +62,11 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 - An OCPI 2.2.1 tariff engine. It splits a session into periods by time of day, day of week, power and duration, and bills energy, time, parking and flat fees in each dimension's `step_size`.
 - Applies `min_price` / `max_price` as session caps. When a connector has more than one current tariff, as DEI Blue's do, it prices each one and returns the range.
 - Answers through `POST /v1/cost/estimate` with a line-by-line breakdown.
+
+**Vehicle catalogue (Φ4)**
+- 1,270 car models: [Open EV Data](https://github.com/KilowattApp/open-ev-data) at its last commit, pinned by SHA-256 (the project was archived in May 2025), plus 12 newer models from the makers' own brochures, each row with its URL.
+- Cleaned on import: motorbikes, microcars, entries the source marks unfinished and impossible consumption figures are left out with a reason; an on-board charger figure above 22 kW, which is the battery size copied into the field, becomes empty rather than a guess ([ADR 0022](docs/adr/0022-vehicle-catalogue.md)).
+- Many models in one call in the order asked, and search by name however it is typed: «ID.3», «id3» and «id 3» find the same car, «τέσλα» finds Tesla.
 
 **Public API v1 (FastAPI)**
 - Stations, most recently updated first, with keyset pagination and an available-now filter. Also: a compact GeoJSON feed for the map with an optional bounding box and an `ETag`, station detail, tariffs, status history, live status for many stations in one call, national and per-network totals, data freshness and sources. Stations near a point or in a box come in Φ4.
@@ -138,6 +143,8 @@ All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.jso
 | POST | `/v1/cost/estimate` | Session cost from the OCPI tariff, line by line |
 | GET | `/v1/networks` | Every network with its station count |
 | GET | `/v1/networks/{slug}` | One network: EVSEs by live status, DC stations and top DC power, sockets, tariff coverage |
+| GET | `/v1/vehicles?ids=`, `/v1/vehicles?query=` | Up to 100 car models in the order asked (`ids` repeated once per model, the unknown ones listed), or a search by name |
+| GET | `/v1/vehicles/{id}` | One model: specs, DC curve and where they come from |
 | GET | `/v1/search` | Stations by name, address or city, with or without accents, in Greeklish or English place names |
 | GET | `/v1/meta`, `/v1/sync/status`, `/v1/sources` | API version, data freshness per feed, sources and licences |
 | GET / POST | `/v1/enquiries/token`, `/v1/enquiries` | Time token, then the consented enquiry |
@@ -165,7 +172,7 @@ make dev        # builds and starts the stack, applies migrations, starts Vite
 # open http://127.0.0.1:8740/
 ```
 
-On startup the worker fetches both ΜΥΦΑΗ feeds once, then keeps them fresh on its schedule. `make sync-once` runs a single pass on demand.
+On startup the worker fetches both ΜΥΦΑΗ feeds once, then keeps them fresh on its schedule. `make sync-once` runs a single pass on demand. It also imports the vehicle catalogue once on startup; `make vehicles` reruns the import (`ARGS=--details` lists every model left out).
 
 **Configuration.** Settings use the `ILEKTRON_` prefix and are read from an env file *outside* the repository, by default `~/.config/ilektron/env` (`chmod 600`). `.env.example` lists the variables without values. The current features need no keys. Paid services (Anthropic, ElevenLabs) stay off until their own phase.
 
@@ -188,7 +195,7 @@ make test       # Python unit tests and web tests
 make test-int   # integration tests against the running stack (real Postgres and Redis)
 ```
 
-At the close of Φ3 that is 183 Python unit tests, 170 integration tests and 199 web tests, all passing ([evidence](docs/evidence/f3-close/)).
+With the vehicle catalogue (Φ4-T1) that is 233 Python unit tests, 206 integration tests and 199 web tests, all passing ([evidence](docs/evidence/f4-t1/)).
 
 - Integration tests run against a separate database (`ilektron_test`) and Redis database 15. A test pins time through an injected clock dependency and never reads the wall clock.
 - A snapshot test of the OpenAPI document catches unintended API changes. `make lint` fails if the generated TypeScript types are stale.
@@ -201,10 +208,10 @@ At the close of Φ3 that is 183 Python unit tests, 170 integration tests and 199
 ```
 apps/web/            React 19 + Vite front end, i18n, generated API types
 services/api/        FastAPI app: stations, networks, search, cost, enquiries
-services/worker/     ΜΥΦΑΗ collector: OCPI parser, staged swap, retention
+services/worker/     ΜΥΦΑΗ collector: OCPI parser, staged swap, retention; vehicle import
 packages/py-common/  Settings, logging, problem+json, staleness rule
 packages/py-db/      Models and Alembic migrations, shared by api and worker
-config/              Reviewed rules: network brands, exclusions
+config/              Reviewed rules: network brands, exclusions, extra vehicle models
 infra/               Compose, Postgres image, Caddy, OSRM and tiles scripts
 design/              Approved mockup, reference shots, Playwright/axe scripts
 docs/adr/            Architecture decision records
@@ -226,6 +233,7 @@ Every major choice is written down as an [architecture decision record](docs/adr
 - [0019](docs/adr/0019-one-statement-per-request.md): one SQL statement per request, held by a test.
 - [0020](docs/adr/0020-english-place-names-in-search.md): English names of Greek places in search.
 - [0021](docs/adr/0021-same-origin-no-cors.md): one origin behind Caddy, so no CORS middleware.
+- [0022](docs/adr/0022-vehicle-catalogue.md): the vehicle catalogue, Open EV Data at a pinned commit plus an extra file of newer models.
 
 ## Data sources and licences
 
@@ -233,7 +241,8 @@ Every major choice is written down as an [architecture decision record](docs/adr
 |---|---|---|
 | [ΜΥΦΑΗ](https://electrokinisi.yme.gov.gr/public/HelpMyfah/PublicData/), Greek Ministry of Infrastructure and Transport | Stations, connectors, live status, tariffs | CC BY 4.0. Each charge point operator is responsible for the accuracy of its own data. |
 | © OpenStreetMap contributors, Protomaps | Basemap and routing graph | ODbL |
-| Open EV Data | Vehicle specifications and charging curves (from Φ4) | MIT |
+| [Open EV Data](https://github.com/KilowattApp/open-ev-data), at commit `32d7dc5` (catalogue up to 04/2025) | Vehicle specifications and DC charging curves | MIT License with Attribution Requirement, © 2024 Tijs Teulings |
+| The makers' official brochures and spec sheets | 12 models Open EV Data lacks; each row's URL is in [`config/vehicles_extra.yaml`](config/vehicles_extra.yaml) | Specifications cited with their source |
 | Unsplash | Photography | [Unsplash License](https://unsplash.com/license) |
 
 Network and car-maker logos belong to their owners. Each one appears only next to that network's real station data or that model's real specifications, and does not imply a partnership. Each file's origin is recorded in [`LOGOS.md`](LOGOS.md). The product shows no invented testimonials, statistics or customer logos.
@@ -246,7 +255,7 @@ Network and car-maker logos belong to their owners. Each one appears only next t
 | Φ1 | ΜΥΦΑΗ ingestion, status collector, staleness rule, stations API | Done |
 | Φ2 | OCPI 2.2.1 tariff engine and cost estimate | Done |
 | Φ3 | Public API v1: summary, networks, search, meta, rate limits, enquiries | Done: 16 operations under `/api/v1` plus the health checks, `problem+json` codes, `ETag` and 304, keyset pagination, generated TypeScript types, search with or without accents and in Greeklish or English, consented enquiries, at most one SQL statement per request ([evidence](docs/evidence/f3-close/)). Stations near a point or in a box moved to Φ4 |
-| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | Next |
+| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | In progress: the vehicle catalogue is done ([evidence](docs/evidence/f4-t1/)); handover points and OSRM next |
 | Φ5 | Public front end: home page (done), map, station page, network pages | Partly done |
 | Φ6 | Accounts with passkeys and Google sign-in | Planned |
 | Φ7 | Cookie consent and legal pages | Planned |

@@ -1,9 +1,9 @@
 """Response shapes for ``/api/v1/meta``, ``/sync/status`` and ``/sources`` (plan §2.4).
 
-``SourceOut`` only lists data actually ingested so far (ΜΥΦΑΗ, CC BY 4.0; OSM, ODbL):
-Open EV Data and OCPI appear here once their ingest lands (plan §1.3, brief/legal.md),
-not before -- a license line for data we do not yet serve would be a claim we cannot
-back.
+``SourceOut`` only lists data actually ingested so far (ΜΥΦΑΗ, CC BY 4.0; OSM, ODbL;
+Open EV Data, MIT with attribution, since Φ4-T1): OCPI appears here once its ingest
+lands (plan §1.3, brief/legal.md), not before -- a license line for data we do not yet
+serve would be a claim we cannot back.
 """
 
 from __future__ import annotations

@@ -34,6 +34,7 @@ DATA_TABLES = (
     "brands",
     "operators",
     "sync_runs",
+    "vehicles",
 )
 
 

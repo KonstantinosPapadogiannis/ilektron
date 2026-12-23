@@ -5,7 +5,7 @@ import i18n from "@/i18n";
 import type { Vehicle } from "@/lib/api/types";
 import type { CurvePoint } from "@/lib/charging";
 import { COMPARE } from "@/lib/fleet";
-import { never, problem, stubApi } from "@/test/api";
+import { never, problem, stubApi, testVehicle, vehicleList } from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
 
 import { Fleet } from "./Fleet";
@@ -20,7 +20,7 @@ function vehicle(
   dc_max_kw: number | null,
   curve?: { points: CurvePoint[]; estimate: boolean },
 ): Vehicle {
-  return {
+  return testVehicle({
     id,
     brand,
     model,
@@ -30,7 +30,7 @@ function vehicle(
     dc_max_kw,
     dc_curve: curve?.points ?? null,
     dc_curve_is_default: curve?.estimate ?? false,
-  };
+  });
 }
 
 // Test data, not live values. On the reference session (20→80% on 150 kW) a flat curve takes
@@ -66,7 +66,7 @@ async function loaded(count = MODELS.length) {
 }
 
 it("lists the models quickest first, with their figures, curves and minutes", async () => {
-  const fetchMock = stubApi({ "/vehicles": MODELS });
+  const fetchMock = stubApi({ "/vehicles": vehicleList(MODELS) });
   const onPlan = vi.fn();
   const user = userEvent.setup();
   renderWithProviders(<Fleet onPlan={onPlan} />);
@@ -84,7 +84,7 @@ it("lists the models quickest first, with their figures, curves and minutes", as
 
   await loaded();
   expect(fetchMock.mock.calls.map(([url]) => decodeURIComponent(String(url)))).toEqual([
-    expect.stringMatching(/^\/api\/v1\/vehicles\?ids=f971d26b-2207-45d1-869b-6721d0b38a9b,/),
+    expect.stringMatching(/^\/api\/v1\/vehicles\?ids=f971d26b-2207-45d1-869b-6721d0b38a9b&ids=/),
   ]);
   expect(table()).toHaveAttribute("aria-busy", "false");
   expect(status()).toBeNull();
@@ -130,7 +130,7 @@ it("lists the models quickest first, with their figures, curves and minutes", as
 });
 
 it("compares the Model Y with the Dacia Spring on the same charger", async () => {
-  stubApi({ "/vehicles": [DACIA, TESLA, ...MODELS] });
+  stubApi({ "/vehicles": vehicleList([DACIA, TESLA, ...MODELS]) });
   renderWithProviders(<Fleet onPlan={vi.fn()} />);
   await loaded(5);
 
@@ -147,7 +147,7 @@ it("compares the Model Y with the Dacia Spring on the same charger", async () =>
 });
 
 it("leaves the comparison out when the figures do not bear it out", async () => {
-  stubApi({ "/vehicles": [TESLA, { ...DACIA, dc_max_kw: 150 }] });
+  stubApi({ "/vehicles": vehicleList([TESLA, { ...DACIA, dc_max_kw: 150 }]) });
   renderWithProviders(<Fleet onPlan={vi.fn()} />);
   await loaded(2);
 
@@ -156,7 +156,7 @@ it("leaves the comparison out when the figures do not bear it out", async () => 
 });
 
 it("prints the names in the comparison as text", async () => {
-  stubApi({ "/vehicles": [TESLA, { ...DACIA, model: "Spring <img src=x>" }] });
+  stubApi({ "/vehicles": vehicleList([TESLA, { ...DACIA, model: "Spring <img src=x>" }]) });
   renderWithProviders(<Fleet onPlan={vi.fn()} />);
   await loaded(2);
 
@@ -166,7 +166,7 @@ it("prints the names in the comparison as text", async () => {
 
 it("lists twelve models until asked for all of them, and folds them back", async () => {
   const many = Array.from({ length: 14 }, (_, i) => vehicle(`t-${i}`, ["Kia", `EV${i}`, null], 40 + i, 15, 100));
-  stubApi({ "/vehicles": many });
+  stubApi({ "/vehicles": vehicleList(many) });
   const user = userEvent.setup();
   renderWithProviders(<Fleet onPlan={vi.fn()} />);
   await loaded(12);
@@ -209,7 +209,7 @@ it("draws ghost rows and a blank comparison while the models are on their way", 
 
 it("says the list is blank when the models fail, and tries again on request", async () => {
   let requests = 0;
-  stubApi({ "/vehicles": () => (++requests === 1 ? problem(500) : [DACIA, TESLA]) });
+  stubApi({ "/vehicles": () => (++requests === 1 ? problem(500) : vehicleList([DACIA, TESLA])) });
   const user = userEvent.setup();
   renderWithProviders(<Fleet onPlan={vi.fn()} />);
 
@@ -229,7 +229,7 @@ it("says the list is blank when the models fail, and tries again on request", as
 });
 
 it("keeps the list blank, with the same message, when there are no models", async () => {
-  stubApi({ "/vehicles": [] });
+  stubApi({ "/vehicles": vehicleList([]) });
   renderWithProviders(<Fleet onPlan={vi.fn()} />);
 
   await waitFor(() => expect(status()).toHaveTextContent(el("fleet.failTitle")));
@@ -239,7 +239,7 @@ it("keeps the list blank, with the same message, when there are no models", asyn
 
 it("uses the English texts and number format under /en", async () => {
   await i18n.changeLanguage("en");
-  stubApi({ "/vehicles": [{ ...DACIA, usable_kwh: 30 }, TESLA, CITROEN, SMART] });
+  stubApi({ "/vehicles": vehicleList([{ ...DACIA, usable_kwh: 30 }, TESLA, CITROEN, SMART]) });
   renderWithProviders(<Fleet onPlan={vi.fn()} />, { route: "/en" });
   await loaded(4);
 

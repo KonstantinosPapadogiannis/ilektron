@@ -19,6 +19,7 @@ from ilektron_api.ratelimit import COMPUTE, ENQUIRY, READ, RateLimit, hmac_key
 from ilektron_api.search.router import router as search_router
 from ilektron_api.stations.router import router as stations_router
 from ilektron_api.status.router import router as status_router
+from ilektron_api.vehicles.router import router as vehicles_router
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import Settings, get_settings
 from ilektron_db.session import make_engine, make_sessionmaker
@@ -73,6 +74,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(networks_router, dependencies=read)
     app.include_router(search_router, dependencies=read)
     app.include_router(meta_router, dependencies=read)
+    app.include_router(vehicles_router, dependencies=read)
     app.include_router(enquiry_token_router, dependencies=read)
     app.include_router(enquiries_router, dependencies=enquiry)
     app.mount("/metrics", make_asgi_app())
