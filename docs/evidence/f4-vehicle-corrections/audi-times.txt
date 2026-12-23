@@ -1,0 +1,7 @@
+family                     SoC   Audi  1C row   twin   flat  chart  fit
+e-tron 55 quattro         5-80     30    58.8   27.9   26.0   26.8  150 kW to 48.6 %, then 30 kW at 100 % = 30.0 min
+Q4 45 (2023)             10-80     28    55.8   24.6   24.0      -  135 kW to 48.4 %, then 27 kW at 100 % = 28.0 min
+Q4 55 quattro (2023)     10-80     28    55.8   21.5   18.5      -  175 kW to 14.3 %, then 35 kW at 100 % = 28.0 min
+Q8 50                    10-80     28    55.8   24.8   24.9      -  150 kW to 53.9 %, then 30 kW at 100 % = 28.0 min
+SQ8                      10-80     31    55.8   29.6   26.2   30.2  170 kW to 46.7 %, then 34 kW at 100 % = 31.0 min
+e-tron GT quattro         5-80   22.5    49.7   20.3   14.0      -  270 kW to 2.6 %, then 54 kW at 100 % = 22.5 min
