@@ -6,7 +6,6 @@ import { useMeta, useNetworks, useStationsSummary } from "@/lib/api/queries";
 import type { Network } from "@/lib/api/types";
 import { formatDateTime, formatNumber } from "@/lib/format";
 import { networkLogo } from "@/lib/logos";
-import { stationName } from "@/lib/plan";
 
 import styles from "./Networks.module.css";
 
@@ -19,49 +18,50 @@ const GHOSTS = ["", styles.gLogoB, styles.gLogoC, styles.gLogoD];
 /** The strongest chargers' places: names and towns of different lengths. */
 const STRONG_GHOSTS = [styles.gNameA, styles.gNameB, styles.gNameC, styles.gNameA, styles.gNameB];
 
-/** Only plain web links from the data become links. */
-const webLink = (url: string | null | undefined) => (url && /^https?:\/\//i.test(url) ? url : null);
-
 /** The network's logo when we have one, else its name. */
 function NetworkName({ network }: { network: Network }) {
-  const logo = networkLogo(network.slug) ?? networkLogo(network.name);
-  const href = webLink(network.website);
-  const content = logo ? (
-    <span className={styles.netLogo}>
-      <img
-        src={logo.src}
-        alt={network.name}
-        className={logo.light ? styles.light : undefined}
-        loading="lazy"
-        decoding="async"
-      />
+  const logo = networkLogo(network.slug) ?? networkLogo(network.display_name);
+  return logo ? (
+    <span className={styles.net}>
+      <span className={styles.netLogo}>
+        <img
+          src={logo.src}
+          alt={network.display_name}
+          className={logo.light ? styles.light : undefined}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
     </span>
   ) : (
-    <span className={styles.netName}>{network.name}</span>
-  );
-  return href ? (
-    <a className={styles.net} href={href} target="_blank" rel="noopener noreferrer">
-      {content}
-    </a>
-  ) : (
-    <span className={styles.net}>{content}</span>
+    <span className={styles.net}>
+      <span className={styles.netName}>{network.display_name}</span>
+    </span>
   );
 }
 
-/** Where the station data comes from and when it was last read; blank lines until /meta answers. */
+/** Where the station data comes from and when it was last read; blank lines until both answer. */
 function Stamp() {
   const { t } = useTranslation();
   const locale = useLocale();
   const meta = useMeta();
-  if (!meta.data) {
+  const summary = useStationsSummary();
+  const updated_at = meta.data?.sync_status.latest
+    .map((r) => r.finished_at)
+    .filter((d): d is string => d !== null)
+    .sort()
+    .at(-1);
+  const stations = summary.data?.total_stations;
+
+  if (updated_at === undefined || stations === undefined) {
+    const failed = meta.isError || summary.isError;
     return (
-      <div className={`${styles.stampBlank} ${meta.isError ? "" : styles.busy}`} aria-hidden="true">
+      <div className={`${styles.stampBlank} ${failed ? "" : styles.busy}`} aria-hidden="true">
         <span className={styles.blank} />
         <span className={`${styles.blank} ${styles.blankEnd}`} />
       </div>
     );
   }
-  const { stations, updated_at } = meta.data.myfah;
   return <p className={styles.stamp}>{t("networks.stamp", { count: stations, updated: formatDateTime(updated_at, locale) })}</p>;
 }
 
@@ -83,12 +83,12 @@ function Strongest() {
           {stations.map((s) => (
             <li key={s.id}>
               <b>
-                {formatNumber(s.max_dc_kw, locale)}
+                {formatNumber(Number(s.max_dc_kw), locale)}
                 <small>{t("units.kw")}</small>
               </b>
               <span>
-                {stationName(s, locale) ?? t("slip.stationFallback")}
-                {s.address?.city && <em>{s.address.city}</em>}
+                {s.name ?? s.brand ?? t("slip.stationFallback")}
+                {s.address.city && <em>{s.address.city}</em>}
               </span>
             </li>
           ))}
@@ -135,13 +135,13 @@ export function Networks() {
   // Nothing to list is a failure too: the table stays blank and offers the same retry.
   const failed = (networks.isError && !networks.data) || networks.data?.length === 0;
   const list = failed ? undefined : networks.data;
-  const sorted = useMemo(() => list && [...list].sort((a, b) => b.stations - a.stations), [list]);
+  const sorted = useMemo(() => list && [...list].sort((a, b) => b.station_count - a.station_count), [list]);
   const busy = !sorted && !failed;
   const fmt = (n: number) => formatNumber(n, locale);
 
   const top = sorted?.slice(0, NETS_SHOWN);
   const rest = sorted?.slice(NETS_SHOWN) ?? [];
-  const max = top?.[0]?.stations ?? 0;
+  const max = top?.[0]?.station_count ?? 0;
 
   return (
     <section className={styles.networks} id="networks" aria-labelledby="networks-title">
@@ -160,12 +160,6 @@ export function Networks() {
               <th scope="col" className={`${styles.num} ${styles.colCount}`}>
                 {t("networks.colStations")}
               </th>
-              <th scope="col" className={`${styles.num} ${styles.colDc}`}>
-                {t("networks.colDc")}
-              </th>
-              <th scope="col" className={`${styles.num} ${styles.colMax}`}>
-                {t("networks.colMax")}
-              </th>
             </tr>
           </thead>
           <tbody>
@@ -177,31 +171,20 @@ export function Networks() {
                 <td className={`${styles.num} ${styles.colCount}`}>
                   <span className={styles.count}>
                     <span className={styles.track} aria-hidden="true">
-                      <i style={{ width: `${Math.max(3, (n.stations / max) * 100).toFixed(1)}%` }} />
+                      <i style={{ width: `${Math.max(3, (n.station_count / max) * 100).toFixed(1)}%` }} />
                     </span>
-                    <span className={styles.countN}>{fmt(n.stations)}</span>
+                    <span className={styles.countN}>{fmt(n.station_count)}</span>
                   </span>
-                </td>
-                <td className={`${styles.num} ${styles.colDc}`}>{fmt(n.dc_stations)}</td>
-                <td className={`${styles.num} ${styles.colMax}`}>
-                  {n.max_dc_kw ? (
-                    <>
-                      {fmt(n.max_dc_kw)}
-                      <small>{t("units.kw")}</small>
-                    </>
-                  ) : (
-                    <span className={styles.none}>{t("common.acOnly")}</span>
-                  )}
                 </td>
               </tr>
             ))}
 
             {rest.length > 0 && (
               <tr className={styles.more}>
-                <td colSpan={4}>
+                <td colSpan={2}>
                   {t("networks.otherNets", {
                     count: rest.length,
-                    list: rest.map((n) => `${n.name} (${fmt(n.stations)})`).join(", "),
+                    list: rest.map((n) => `${n.display_name} (${fmt(n.station_count)})`).join(", "),
                   })}
                 </td>
               </tr>
@@ -210,7 +193,7 @@ export function Networks() {
             {!sorted && (
               <>
                 <tr className={styles.status}>
-                  <td colSpan={4}>
+                  <td colSpan={2}>
                     <div className={styles.say} aria-live="polite">
                       {failed ? (
                         <>
@@ -246,12 +229,6 @@ export function Networks() {
                         <span className={`${styles.g} ${styles.gTrack}`} />
                         <span className={`${styles.g} ${styles.gNum}`} />
                       </span>
-                    </td>
-                    <td className={`${styles.num} ${styles.colDc}`}>
-                      <span className={`${styles.g} ${styles.gNum} ${styles.gNumS}`} />
-                    </td>
-                    <td className={`${styles.num} ${styles.colMax}`}>
-                      <span className={`${styles.g} ${styles.gNum}`} />
                     </td>
                   </tr>
                 ))}

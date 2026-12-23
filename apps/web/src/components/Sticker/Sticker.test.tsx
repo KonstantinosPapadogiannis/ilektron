@@ -17,7 +17,7 @@ it.each([
   ["en", "/en", "4,591"],
 ] as const)("prints the live count in %s", async (lng, route, shown) => {
   await i18n.changeLanguage(lng);
-  stubApi({ "/stations/summary": { total: 4591 } });
+  stubApi({ "/stations/summary": { total_stations: 4591 } });
   renderWithProviders(<Sticker />, { route });
   expect(await screen.findByText(shown)).toBeInTheDocument();
   expect(screen.getByText(i18n.t("hero.sticker"))).toBeInTheDocument();

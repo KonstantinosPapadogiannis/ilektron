@@ -11,7 +11,11 @@ const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...option
 
 // Test data, not live values; the four-digit count checks the number format.
 const SUMMARY: StationsSummary = {
-  total: 4358,
+  total_stations: 4358,
+  total_evses: 10120,
+  evses_by_effective_status: { AVAILABLE: 8100 },
+  stations_by_brand: { "χωρίς δίκτυο": 4358 },
+  most_powerful: [],
   dc_150kw_plus: 195,
   dc_50kw_plus: 883,
   sockets: [

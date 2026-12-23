@@ -32,47 +32,59 @@ export interface Vehicle extends ChargingProfile {
 export interface PowerfulStation {
   id: string;
   name: string | null;
-  name_en?: string | null;
   brand: string | null;
-  max_dc_kw: number;
-  address: { city: string | null } | null;
+  /** A decimal string, e.g. "300.0" (NUMERIC(7,1) on the wire). */
+  max_dc_kw: string;
+  address: { city: string | null };
 }
 
-/** GET /stations/summary. A count left out or null is one the data cannot give. */
+/** One OCPI connector standard's count in GET /stations/summary, standard already shortened to SocketCode. */
+export interface SocketCount {
+  socket: SocketCode;
+  count: number;
+}
+
+/** GET /stations/summary (`SummaryOut`, services/api/ilektron_api/stations/schemas.py). */
 export interface StationsSummary {
-  total: number;
-  /** Stations with a DC charger of at least 150 kW and 50 kW. */
-  dc_150kw_plus?: number | null;
-  dc_50kw_plus?: number | null;
-  /** Connectors per socket standard across the country. */
-  sockets?: { socket: SocketCode; count: number }[];
-  /** Strongest first. */
-  most_powerful?: PowerfulStation[];
+  total_stations: number;
+  total_evses: number;
+  evses_by_effective_status: Record<string, number>;
+  stations_by_brand: Record<string, number>;
+  /** Strongest first, capped at 5. */
+  most_powerful: PowerfulStation[];
+  /** Stations (not connectors) with at least one DC connector at or above the threshold. */
+  dc_50kw_plus: number | null;
+  dc_150kw_plus: number | null;
+  /** Connector count per socket standard; only the standards actually seen are present. */
+  sockets: SocketCount[] | null;
 }
 
 /**
- * GET /networks: every network with its station counts. Unlike the mockup's `?limit=40`, the list is
- * whole, so the line under the table can name and count every smaller network.
+ * GET /networks: every brand in `brands` with its station count (`NetworkOut`,
+ * services/api/ilektron_api/networks/schemas.py). No logo/website/DC breakdown yet --
+ * `brands` carries only slug, display_name and a logo path the API never exposes.
  */
 export interface Network {
   /** Brand slug, the logo's key when we have one. */
   slug: string;
-  name: string;
-  stations: number;
-  dc_stations: number;
-  /** Null when the network has AC chargers only. */
-  max_dc_kw: number | null;
-  website?: string | null;
+  display_name: string;
+  station_count: number;
 }
 
-/** GET /meta: where the station data comes from and how fresh it is. */
+/** One feed's latest sync run in GET /meta's `sync_status.latest` (`SyncRunOut`). */
+export interface SyncRun {
+  feed: "static" | "dynamic" | (string & {});
+  started_at: string;
+  finished_at: string | null;
+  outcome: string;
+}
+
+/** GET /meta (`MetaOut`, services/api/ilektron_api/meta/schemas.py): no `myfah` block --
+ * the station count comes from /stations/summary, freshness from sync_status.latest. */
 export interface Meta {
-  myfah: {
-    /** ISO 8601 time of the last ΜΥΦΑΗ import. */
-    updated_at: string;
-    /** Published locations in that import. */
-    stations: number;
-  };
+  api_version: string;
+  sync_status: { latest: SyncRun[] };
+  sources: { items: { name: string; license: string; url: string; attribution: string }[] };
 }
 
 /**

@@ -10,43 +10,54 @@ import { NETS_SHOWN, Networks } from "./Networks";
 
 const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...options });
 
-const net = (slug: string, name: string, stations: number, dc_stations: number, max_dc_kw: number | null, website?: string) =>
-  ({ slug, name, stations, dc_stations, max_dc_kw, website: website ?? null }) satisfies Network;
+const net = (slug: string, display_name: string, station_count: number) => ({ slug, display_name, station_count }) satisfies Network;
 
-// Test data, not live values. Out of order on purpose: the table sorts by stations. Four networks have
-// logos (one of them white), eight have none, ChargePlus is AC only and the two smallest share the last line.
-const FILLERS = Array.from({ length: 8 }, (_, i) => net(`t-${i + 1}`, `Test ${i + 1}`, 300 - i, 1, 50));
+// Test data, not live values. Out of order on purpose: the table sorts by station_count. Four
+// networks have logos (one of them white), eight have none, and the two smallest share the last line.
+const FILLERS = Array.from({ length: 8 }, (_, i) => net(`t-${i + 1}`, `Test ${i + 1}`, 300 - i));
 const NETWORKS: Network[] = [
-  net("joltie", "Joltie", 436, 90, 160),
-  net("plugq", "PlugQ", 26, 2, 120),
-  net("nrg", "nrg incharge", 1082, 239, 500, "https://nrg.example"),
+  net("joltie", "Joltie", 436),
+  net("plugq", "PlugQ", 26),
+  net("nrg", "nrg incharge", 1082),
   ...FILLERS,
-  net("deiblue", "ΔΕΗ blue", 1073, 338, 360),
-  net("acrovolt", "AcroVolt", 9, 0, null),
-  net("chargeplus", "ChargePlus", 35, 0, null),
+  net("deiblue", "ΔΕΗ blue", 1073),
+  net("acrovolt", "AcroVolt", 9),
+  net("chargeplus", "ChargePlus", 35),
 ];
 
-const station = (id: string, name: string | null, max_dc_kw: number, city: string | null, extra: Partial<PowerfulStation> = {}) =>
-  ({ id, name, brand: "nrg", max_dc_kw, address: city ? { city } : null, ...extra }) satisfies PowerfulStation;
+const station = (id: string, name: string | null, max_dc_kw: string, city: string | null, extra: Partial<PowerfulStation> = {}) =>
+  ({ id, name, brand: "nrg", max_dc_kw, address: { city }, ...extra }) satisfies PowerfulStation;
 
 const SUMMARY: StationsSummary = {
-  total: 4358,
-  most_powerful: [
-    station("s1", "Σταθμός Α", 500, "Λάρισα", { name_en: "Station A" }),
-    station("s2", null, 480, null),
-  ],
+  total_stations: 4358,
+  total_evses: 10120,
+  evses_by_effective_status: { AVAILABLE: 8100 },
+  stations_by_brand: { "χωρίς δίκτυο": 4358 },
+  most_powerful: [station("s1", "Σταθμός Α", "500.0", "Λάρισα"), station("s2", null, "480.0", null)],
+  dc_150kw_plus: 195,
+  dc_50kw_plus: 883,
+  sockets: [],
 };
 
-// 12:32 UTC is 14:32 in Athens in December.
-const META: Meta = { myfah: { updated_at: "2026-12-16T12:32:00Z", stations: 4358 } };
+// 12:32 UTC is 14:32 in Athens in December. The dynamic feed is the later of the two finishes.
+const META: Meta = {
+  api_version: "v1",
+  sync_status: {
+    latest: [
+      { feed: "static", started_at: "2026-12-16T12:20:00Z", finished_at: "2026-12-16T12:22:00Z", outcome: "ok" },
+      { feed: "dynamic", started_at: "2026-12-16T12:31:00Z", finished_at: "2026-12-16T12:32:00Z", outcome: "ok" },
+    ],
+  },
+  sources: { items: [] },
+};
 
 const section = () => screen.getByRole("region", { name: el("networks.title") });
 const table = () => screen.getByRole("table");
 const status = () => table().querySelector("[aria-live]");
 /** The body's rows, the status and ghost rows included. */
 const bodyRows = () => [...table().querySelectorAll("tbody tr")] as HTMLElement[];
-/** The networks' own rows: four cells each. */
-const rows = () => bodyRows().filter((r) => r.children.length === 4);
+/** The networks' own rows: two cells each. */
+const rows = () => bodyRows().filter((r) => r.children.length === 2);
 const cells = (r: HTMLElement) => [...r.children].map((c) => c.textContent);
 const strongest = () => screen.getByRole("complementary", { name: el("networks.strongTitle") });
 /** By id, not by name: the name changes with the language. */
@@ -57,51 +68,37 @@ async function loaded() {
 }
 
 it("lists the networks with the most stations first, the rest on one line", async () => {
-  stubApi({ "/networks": NETWORKS, "/stations/summary": SUMMARY, "/meta": META });
+  stubApi({ "/networks": { items: NETWORKS }, "/stations/summary": SUMMARY, "/meta": META });
   renderWithProviders(<Networks />);
   await loaded();
 
   expect(section()).toHaveAttribute("id", "networks");
   expect(table()).toHaveAccessibleName(el("networks.caption"));
   expect(table()).toHaveAttribute("aria-busy", "false");
-  expect(within(table()).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([
-    "Δίκτυο",
-    "Σταθμοί",
-    "Με DC",
-    "Μέγιστη ισχύς",
-  ]);
+  expect(within(table()).getAllByRole("columnheader").map((h) => h.textContent)).toEqual([el("networks.colName"), el("networks.colStations")]);
   expect(rows().map((r) => r.children[0]!.textContent || r.querySelector("img")?.alt)).toEqual([
     "nrg incharge",
     "ΔΕΗ blue",
     "Joltie",
-    ...FILLERS.map((n) => n.name),
+    ...FILLERS.map((n) => n.display_name),
     "ChargePlus",
   ]);
-  expect(cells(rows()[0]!).slice(1)).toEqual(["1.082", "239", "500kW"]);
-  expect(cells(rows()[11]!).slice(1)).toEqual(["35", "0", el("common.acOnly")]);
+  expect(cells(rows()[0]!).slice(1)).toEqual(["1.082"]);
   expect(bodyRows().at(-1)).toHaveTextContent(el("networks.otherNets", { count: 2, list: "PlugQ (26), AcroVolt (9)" }));
   expect(status()).toBeNull();
 });
 
-it("shows logos next to their data, links only real websites and scales the bars to the biggest network", async () => {
-  stubApi({
-    "/networks": [...NETWORKS.slice(0, -1), net("chargeplus", "ChargePlus", 35, 0, null, "javascript:alert(1)")],
-  });
+it("shows logos when we have one, scales the bars to the biggest network", async () => {
+  stubApi({ "/networks": { items: NETWORKS } });
   renderWithProviders(<Networks />);
   await loaded();
 
   const [nrg, dei, joltie] = rows();
-  const link = within(nrg!).getByRole("link", { name: "nrg incharge" });
-  expect(link).toHaveAttribute("href", "https://nrg.example");
-  expect(link).toHaveAttribute("target", "_blank");
-  expect(link).toHaveAttribute("rel", "noopener noreferrer");
   expect(within(dei!).getByRole("img", { name: "ΔΕΗ blue" })).toHaveClass("light");
   expect(within(joltie!).getByRole("img", { name: "Joltie" })).not.toHaveClass("light");
   // No logo: the name in text.
   expect(within(rows()[3]!).queryByRole("img")).toBeNull();
   expect(within(rows()[3]!).getByText("Test 1")).toBeInTheDocument();
-  // Not a web address: no link.
-  expect(within(rows()[11]!).queryByRole("link")).toBeNull();
 
   const bar = (r: HTMLElement) => (r.querySelector(".track i") as HTMLElement).style.width;
   expect(bar(nrg!)).toBe("100%");
@@ -122,7 +119,7 @@ it("draws ghost rows while the networks are on their way", () => {
 
 it("says the table is blank when the networks fail, and tries again on request", async () => {
   let requests = 0;
-  stubApi({ "/networks": () => (++requests === 1 ? problem(500) : NETWORKS) });
+  stubApi({ "/networks": () => (++requests === 1 ? problem(500) : { items: NETWORKS }) });
   const user = userEvent.setup();
   renderWithProviders(<Networks />);
 
@@ -140,7 +137,7 @@ it("says the table is blank when the networks fail, and tries again on request",
 });
 
 it("keeps the table blank, with the same message, when there are no networks", async () => {
-  stubApi({ "/networks": [] });
+  stubApi({ "/networks": { items: [] } });
   renderWithProviders(<Networks />);
 
   await waitFor(() => expect(status()).toHaveTextContent(el("networks.failTitle")));
@@ -149,7 +146,7 @@ it("keeps the table blank, with the same message, when there are no networks", a
 });
 
 it("leaves no line under the table when every network has a row", async () => {
-  stubApi({ "/networks": NETWORKS.slice(0, 5) });
+  stubApi({ "/networks": { items: NETWORKS.slice(0, 5) } });
   renderWithProviders(<Networks />);
   await waitFor(() => expect(rows()).toHaveLength(5));
   expect(bodyRows()).toHaveLength(5);
@@ -157,7 +154,7 @@ it("leaves no line under the table when every network has a row", async () => {
 
 describe("the stamp", () => {
   it("names ΜΥΦΑΗ, the last update in Greek time and the station count", async () => {
-    stubApi({ "/meta": META });
+    stubApi({ "/meta": META, "/stations/summary": SUMMARY });
     renderWithProviders(<Networks />);
     await waitFor(() =>
       expect(stamp()).toHaveTextContent("Στοιχεία ΜΥΦΑΗ, τελευταία ενημέρωση 16 Δεκεμβρίου 2026, 14:32, 4.358 σταθμοί."),
@@ -165,7 +162,7 @@ describe("the stamp", () => {
   });
 
   it("is two ruled lines that breathe while /meta is on its way", () => {
-    stubApi({ "/meta": never });
+    stubApi({ "/meta": never, "/stations/summary": never });
     renderWithProviders(<Networks />);
     expect(stamp()).toHaveClass("stampBlank", "busy");
     expect(stamp()).toHaveAttribute("aria-hidden", "true");
@@ -213,7 +210,7 @@ describe("the strongest chargers", () => {
   });
 
   it("count as failed when the summary has no list", async () => {
-    stubApi({ "/stations/summary": { total: 4358 } });
+    stubApi({ "/stations/summary": { ...SUMMARY, most_powerful: [] } });
     renderWithProviders(<Networks />);
 
     expect(await within(strongest()).findByText(el("networks.strongFail"))).toBeInTheDocument();
@@ -223,19 +220,19 @@ describe("the strongest chargers", () => {
 
 it("uses the English texts, names and number format under /en", async () => {
   await i18n.changeLanguage("en");
-  stubApi({ "/networks": NETWORKS, "/stations/summary": SUMMARY, "/meta": META });
+  stubApi({ "/networks": { items: NETWORKS }, "/stations/summary": SUMMARY, "/meta": META });
   renderWithProviders(<Networks />, { route: "/en" });
   await loaded();
 
   expect(screen.getByRole("region", { name: "Every network on one map" })).toBeInTheDocument();
   expect(table()).toHaveAccessibleName("Charging networks in Greece, by number of stations");
-  expect(cells(rows()[0]!).slice(1)).toEqual(["1,082", "239", "500kW"]);
-  expect(cells(rows()[11]!)[3]).toBe("AC only");
+  expect(cells(rows()[0]!).slice(1)).toEqual(["1,082"]);
   expect(bodyRows().at(-1)).toHaveTextContent("2 more networks with fewer stations: PlugQ (26), AcroVolt (9).");
   await waitFor(() => expect(stamp()).toHaveTextContent("MYFAH data, last updated 16 December 2026, 14:32, 4,358 stations."));
   const items = await within(screen.getByRole("complementary", { name: "The most powerful chargers in Greece" })).findAllByRole(
     "listitem",
   );
-  expect(items[0]).toHaveTextContent("500kWStation AΛάρισα");
+  // Station names have no translation: the Greek name shows under /en too.
+  expect(items[0]).toHaveTextContent("500kWΣταθμός ΑΛάρισα");
   await i18n.changeLanguage("el");
 });

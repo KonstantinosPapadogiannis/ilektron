@@ -18,7 +18,7 @@ export function Sticker() {
 
   return (
     <p className={styles.sticker}>
-      <strong className={styles.total}>{formatNumber(summary.data.total, locale)}</strong>
+      <strong className={styles.total}>{formatNumber(summary.data.total_stations, locale)}</strong>
       <span className={styles.text}>{t("hero.sticker")}</span>
     </p>
   );

@@ -33,7 +33,7 @@ export function useStationsSummary() {
 export function useNetworks() {
   return useQuery({
     queryKey: ["networks"],
-    queryFn: ({ signal }) => apiGet<Network[]>("/networks", signal),
+    queryFn: async ({ signal }) => (await apiGet<{ items: Network[] }>("/networks", signal)).items,
   });
 }
 
