@@ -37,6 +37,10 @@ it("labels every field the mockup has, plus an unchecked consent that links to t
   expect(within(section()).getAllByRole("radio")).toHaveLength(4);
   expect(consent()).not.toBeChecked();
   expect(within(section()).getByRole("link", { name: "σημείωση απορρήτου" })).toHaveAttribute("href", "/legal/privacy");
+  // The wording approved on 2026-12-23; changing it needs a new PRIVACY_NOTE_VERSION.
+  expect(consent()).toHaveAccessibleName(
+    "Συμφωνώ να κρατήσετε αυτά τα στοιχεία για έως 12 μήνες, μόνο για να απαντήσετε στο μήνυμά μου, όπως εξηγεί η σημείωση απορρήτου.",
+  );
   // The honeypot is labelled but hidden from people and out of the tab order.
   const trap = section().querySelector<HTMLInputElement>('input[name="website"]')!;
   expect(trap).toHaveAttribute("tabindex", "-1");
@@ -226,6 +230,9 @@ it("links the English privacy note under /en", async () => {
     stubApi({});
     renderWithProviders(<Contact />, { route: "/en" });
     expect(screen.getByRole("link", { name: "privacy note" })).toHaveAttribute("href", "/en/legal/privacy");
+    expect(screen.getByRole("checkbox")).toHaveAccessibleName(
+      "I agree to you keeping these details for up to 12 months, only to reply to my message, as the privacy note explains.",
+    );
   } finally {
     await i18n.changeLanguage("el");
   }

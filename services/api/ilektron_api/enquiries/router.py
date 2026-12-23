@@ -28,10 +28,11 @@ token_router = APIRouter(prefix="/v1/enquiries", tags=["enquiries"])
 router = APIRouter(prefix="/v1/enquiries", tags=["enquiries"])
 
 # The privacy note versions a sender may agree to (apps/web/src/lib/privacy.ts). A new
-# version of the note is added here before the web app starts sending it.
-CONSENT_VERSIONS = frozenset({"draft-2026-12-17"})
-# How long an enquiry is kept. Provisional until the retention periods are decided
-# (brief/legal.md §5); the retention job (Φ7) deletes past it.
+# version of the note is added here before the web app starts sending it. 2026-12-23 is
+# the consent wording approved that day (ADR 0016); the earlier draft never was.
+CONSENT_VERSIONS = frozenset({"2026-12-23"})
+# How long an enquiry is kept, approved with the consent wording: "for up to 12 months",
+# and 365 days never outlast 12 months. The retention job (Φ7) deletes past it.
 RETENTION = timedelta(days=365)
 # The form's check, plus a dot in the domain; deliverability is not checked.
 EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]{2,}")

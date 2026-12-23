@@ -1,0 +1,11 @@
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+158 files already formatted
+uv run mypy
+Success: no issues found in 26 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+
+$ uv run mypy --strict services/api/ilektron_api/enquiries services/api/tests/test_enquiry_terms.py
+Success: no issues found in 5 source files

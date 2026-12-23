@@ -1,6 +1,7 @@
 # 0016. Enquiries: consent, honeypot, time token and rate limit
 
-Status: Proposed. Implemented in Φ3-T5.
+Status: Proposed. Implemented in Φ3-T5. The consent wording and the 365-day retention were
+approved on 23/12/2026 (consent version `2026-12-23`); the rest is still proposed.
 
 ## Context
 The plan asks for `POST /api/v1/enquiries` "with consent, rate limit, honeypot and a
@@ -32,6 +33,18 @@ counts per client.
 of the privacy note is added there before the web app sends it. The full consent
 register (`consents`, `/v1/consents`) is Φ7; until then the version lives on the row.
 
+The checkbox reads, as approved on 23/12/2026:
+- EL: «Συμφωνώ να κρατήσετε αυτά τα στοιχεία για έως 12 μήνες, μόνο για να απαντήσετε
+  στο μήνυμά μου, όπως εξηγεί η σημείωση απορρήτου.»
+- EN: "I agree to you keeping these details for up to 12 months, only to reply to my
+  message, as the privacy note explains."
+
+Its version is `2026-12-23`, the date of approval (the plan asks for a version and a
+date). It is the only one accepted: the earlier `draft-2026-12-17` named a wording that
+was never approved, so nobody may have agreed to it. A test reads `PRIVACY_NOTE_VERSION`
+from `apps/web/src/lib/privacy.ts` and checks the API accepts it, and the web test pins
+the wording as the checkbox's accessible name, so a change to either needs a new version.
+
 **Honeypot.** A filled `website` gets the same 204 as a stored enquiry, and nothing is
 stored, so the answer tells a bot nothing. The token is spent first, so a bot cannot
 probe with one token.
@@ -45,8 +58,9 @@ correction.
 
 **What is stored.** The form's fields, the locale, `consent_version`, `received_at`
 (the `Now` clock) and `retention_until = received_at + 365 days`. No address, user
-agent or token. The 365 days are provisional (brief/legal.md §5, open question on
-retention); the job that deletes past `retention_until` is Φ7's `retention.py`.
+agent or token. The 365 days were approved with the wording, which promises "up to 12
+months": 365 days never outlast 12 months, even across 29 February (tested). The job
+that deletes past `retention_until` is Φ7's `retention.py`.
 
 **No third parties.** No captcha service, no email provider: the enquiry is only stored.
 

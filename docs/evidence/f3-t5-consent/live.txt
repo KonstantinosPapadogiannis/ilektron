@@ -1,0 +1,16 @@
+## 1. the draft version -> 422 unknown_consent_version
+{"type":"about:blank","title":"Unknown privacy note version","status":422,"code":"unknown_consent_version","detail":"Load the form again to see the current privacy note.","instance":"/api/v1/enquiries"}
+HTTP 422
+
+## 2. the approved version 2026-12-23 -> 204
+HTTP 204
+
+## 3. the stored row
+ id |        name         | consent_version |          received_at          |        retention_until        |   kept
+----+---------------------+-----------------+-------------------------------+-------------------------------+----------
+  2 | Δοκιμή συγκατάθεσης | 2026-12-23      | 2026-12-23 12:22:17.196135+00 | 2027-12-23 12:22:17.196135+00 | 365 days
+(1 row)
+
+
+## 4. the test row deleted from the dev database afterwards
+DELETE 1

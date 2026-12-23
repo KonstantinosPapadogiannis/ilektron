@@ -1,0 +1,58 @@
+$ pytest -m integration test_enquiries_integration.py (tests on version 2026-12-23, code still on draft-2026-12-17)
+E   assert 422 == 204
+E   assert 422 == 204
+E   assert 204 == 422
+E   AssertionError: assert 'unknown_consent_version' == 'invalid_email'
+/home/papadooo/Documents/Ilektron/services/api/tests/test_enquiries_integration.py:178: AssertionError: assert 'unknown_consent_version' == 'invalid_email'
+E   AssertionError: assert 'unknown_consent_version' == 'invalid_email'
+/home/papadooo/Documents/Ilektron/services/api/tests/test_enquiries_integration.py:178: AssertionError: assert 'unknown_consent_version' == 'invalid_email'
+E   AssertionError: assert 'unknown_consent_version' == 'form_token_invalid'
+/home/papadooo/Documents/Ilektron/services/api/tests/test_enquiries_integration.py:178: AssertionError: assert 'unknown_consent_version' == 'form_token_invalid'
+E   AssertionError: assert 'unknown_consent_version' == 'form_too_fast'
+/home/papadooo/Documents/Ilektron/services/api/tests/test_enquiries_integration.py:189: AssertionError: assert 'unknown_consent_version' == 'form_too_fast'
+E   AssertionError: assert 'unknown_consent_version' == 'form_token_invalid'
+/home/papadooo/Documents/Ilektron/services/api/tests/test_enquiries_integration.py:200: AssertionError: assert 'unknown_consent_version' == 'form_token_invalid'
+E   assert 422 == 204
+E   AssertionError: assert 'unknown_consent_version' == 'form_token_invalid'
+/home/papadooo/Documents/Ilektron/services/api/tests/test_enquiries_integration.py:221: AssertionError: assert 'unknown_consent_version' == 'form_token_invalid'
+E   assert 422 == 204
+E   assert 422 == 204
+FAILED services/api/tests/test_enquiries_integration.py::test_an_enquiry_is_stored_with_its_consent_and_retention
+FAILED services/api/tests/test_enquiries_integration.py::test_a_filled_honeypot_gets_the_same_answer_and_stores_nothing
+FAILED services/api/tests/test_enquiries_integration.py::test_an_enquiry_without_what_it_needs_is_422_and_not_stored[changes2-unknown_consent_version]
+FAILED services/api/tests/test_enquiries_integration.py::test_an_enquiry_without_what_it_needs_is_422_and_not_stored[changes3-invalid_email]
+FAILED services/api/tests/test_enquiries_integration.py::test_an_enquiry_without_what_it_needs_is_422_and_not_stored[changes4-invalid_email]
+FAILED services/api/tests/test_enquiries_integration.py::test_an_enquiry_without_what_it_needs_is_422_and_not_stored[changes5-form_token_invalid]
+FAILED services/api/tests/test_enquiries_integration.py::test_a_form_sent_the_moment_it_loads_is_told_to_wait
+FAILED services/api/tests/test_enquiries_integration.py::test_an_expired_token_is_refused
+FAILED services/api/tests/test_enquiries_integration.py::test_a_token_is_good_for_one_enquiry
+FAILED services/api/tests/test_enquiries_integration.py::test_a_token_is_spent_even_by_the_honeypot
+FAILED services/api/tests/test_enquiries_integration.py::test_the_sixth_enquiry_in_an_hour_is_429
+FAILED services/api/tests/test_enquiries_integration.py::test_without_redis_enquiries_are_still_taken
+12 failed, 6 passed in 2.35s
+
+$ the stored-enquiry test alone: version 2026-12-23 is refused (422). The draft is still accepted: changes2 above gets 204 where 422 is expected.
+    assert r.status_code == 204
+E   assert 422 == 204
+E    +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+1 failed, 17 deselected in 1.07s
+
+$ pytest test_enquiry_terms.py (API on 2026-12-23, web still sends the draft)
+E   assert 'draft-2026-12-17' in frozenset({'2026-12-23'})
+1 failed, 1 passed in 0.04s
+
+
+$ vitest Contact.test.tsx (the approved wording pinned, i18n still on the earlier draft wording)
+   × labels every field the mockup has, plus an unchecked consent that links to the privacy note 122ms
+   × links the English privacy note under /en 10ms
+
+Expected element to have accessible name:
+  Συμφωνώ να κρατήσετε αυτά τα στοιχεία για έως 12 μήνες, μόνο για να απαντήσετε στο μήνυμά μου, όπως εξηγεί η σημείωση απορρήτου.
+Received:
+  Συμφωνώ να κρατήσετε αυτά τα στοιχεία για να μου απαντήσετε, όπως εξηγεί η σημείωση απορρήτου.
+Expected element to have accessible name:
+  I agree to you keeping these details for up to 12 months, only to reply to my message, as the privacy note explains.
+Received:
+  I agree to you keeping these details to reply to me, as the privacy note explains.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 10 passed (12)

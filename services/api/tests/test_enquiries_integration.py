@@ -99,7 +99,7 @@ def _enquiry(token: str, **changes: Any) -> dict[str, Any]:
         "message": "Θέλουμε demo για 30 οχήματα.",
         "locale": "el",
         "consent": True,
-        "consent_version": "draft-2026-12-17",
+        "consent_version": "2026-12-23",
         "form_token": token,
         "website": "",
     }
@@ -132,7 +132,7 @@ async def test_an_enquiry_is_stored_with_its_consent_and_retention(
     assert row["company"] is None
     assert row["fleet_size"] == "11-50"
     assert row["locale"] == "el"
-    assert row["consent_version"] == "draft-2026-12-17"
+    assert row["consent_version"] == "2026-12-23"
     assert row["received_at"] == clock.now
     assert row["retention_until"] == clock.now + RETENTION
     # Nothing about the request itself is kept.
@@ -156,6 +156,8 @@ async def test_a_filled_honeypot_gets_the_same_answer_and_stores_nothing(
     [
         ({"consent": False}, "consent_required"),
         ({"consent_version": "2025-01-01"}, "unknown_consent_version"),
+        # The draft wording was never approved, so nobody may have agreed to it.
+        ({"consent_version": "draft-2026-12-17"}, "unknown_consent_version"),
         ({"email": "ops@example"}, "invalid_email"),
         ({"email": "ops @example.gr"}, "invalid_email"),
         ({"form_token": FORGED}, "form_token_invalid"),
