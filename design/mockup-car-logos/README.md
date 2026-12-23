@@ -94,7 +94,17 @@ the same area.
 The model column widens from 36 px to 56 px, so the make and model move 20 px right; the
 row layout is otherwise the approved one, on desktop and on the phone.
 
-## Open questions
+## Decision (23/12/2026)
+
+B, with the answers below, now on the live page (`docs/evidence/f4-car-logos/`):
+
+1. B.
+2. Hyundai and Škoda in their own colour.
+3. Dacia keeps the khaki tile.
+4. Citroën keeps the emblem over the name; no Škoda arrow.
+5. Tesla and Volvo keep the simple-icons glyphs until press-kit files are supplied by hand.
+
+## Open questions (as asked)
 
 1. A or B.
 2. Hyundai and Škoda: their own colour, as in the mockup, or black like the rest.

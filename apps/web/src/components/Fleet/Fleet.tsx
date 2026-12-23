@@ -8,7 +8,7 @@ import type { Vehicle } from "@/lib/api/types";
 import { chargeMinutes, curveSamples, rangeKm, REFERENCE_SESSION, sparklinePoints } from "@/lib/charging";
 import { COMPARE, vehicleName } from "@/lib/fleet";
 import { formatNumber } from "@/lib/format";
-import { carLogoSrc } from "@/lib/logos";
+import { CAR_TINTS, carLogo, tintFilterId } from "@/lib/logos";
 
 import styles from "./Fleet.module.css";
 
@@ -45,6 +45,23 @@ const byMinutes = (vehicles: readonly Vehicle[]): ModelRow[] =>
 
 /** Where the curve is read out for screen readers: the reference session's ends and its middle. */
 const CURVE_SOCS = [from, 50, to] as const;
+
+/**
+ * The fills for the logos drawn in their maker's colour: each keeps the file's shape (its alpha) and floods
+ * it with the colour, so the file itself stays as delivered.
+ */
+function LogoTints() {
+  return (
+    <svg className={styles.tints} width="0" height="0" aria-hidden="true">
+      {CAR_TINTS.map((hex) => (
+        <filter key={hex} id={tintFilterId(hex)} colorInterpolationFilters="sRGB">
+          <feFlood floodColor={hex} />
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+      ))}
+    </svg>
+  );
+}
 
 /** The DC curve on the sparkline scale; dashed when it is an estimate. Screen readers get the kW it shows. */
 function Sparkline({ vehicle }: { vehicle: Vehicle }) {
@@ -127,6 +144,7 @@ export function Fleet({ onPlan }: FleetProps) {
 
   return (
     <section className={`wrap ${styles.fleet}`} id="fleet" aria-labelledby="fleet-title">
+      <LogoTints />
       <div className={styles.intro}>
         <figure className={styles.photo}>
           <img
@@ -167,13 +185,20 @@ export function Fleet({ onPlan }: FleetProps) {
 
           <div id={listId} role="rowgroup">
             {shown?.map(({ vehicle: v, minutes, km }) => {
-              const logo = carLogoSrc(v.brand);
+              const logo = carLogo(v.brand);
               const range = fmt(km);
               return (
                 <div key={v.id} className={styles.row} role="row">
                   <div className={styles.model} role="cell">
                     {logo ? (
-                      <img className={styles.logo} src={logo} alt="" width={32} height={32} loading="lazy" decoding="async" />
+                      <img
+                        className={`${styles.logo} ${logo.light ? styles.light : ""}`}
+                        src={logo.src}
+                        alt=""
+                        style={{ width: logo.w, height: logo.h, filter: logo.tint && `url(#${tintFilterId(logo.tint)})` }}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : (
                       <span className={styles.logo} />
                     )}

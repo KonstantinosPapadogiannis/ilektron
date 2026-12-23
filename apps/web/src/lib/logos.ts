@@ -32,11 +32,51 @@ export const NET_LOGOS = {
 
 export type NetworkSlug = keyof typeof NET_LOGOS;
 
-/** Makes that have an SVG in public/logos/cars/<key>.svg. */
-export const CAR_LOGOS: ReadonlySet<string> = new Set([
-  "tesla", "volkswagen", "kia", "hyundai", "mg", "peugeot", "skoda", "volvo", "renault", "bmw", "dacia", "toyota",
-  "opel", "jeep", "mercedes", "audi", "mini", "smart", "citroen", "polestar", "nissan", "ford", "fiat",
-]);
+export interface CarLogoEntry {
+  file: string;
+  /** White original: render with `filter: brightness(0)` on white. */
+  light?: true;
+  /** No colour of its own, or white: render filled with the maker's colour (sRGB hex). */
+  tint?: string;
+  /**
+   * The <img> box in CSS px. Every mark gets the same visual area (about 30 × 30, at most 56 × 32), and the
+   * box keeps the file's own margin around it: measured by design/tools/logo-bounds.cjs.
+   */
+  w: number;
+  h: number;
+}
+
+/**
+ * Keyed by brandKey(). The maker's own file where we have one, kept as delivered; tesla, volvo, opel,
+ * polestar, nissan, ford and fiat are still simple-icons files.
+ */
+export const CAR_LOGOS = {
+  bmw: { file: "bmw.svg", w: 30, h: 31 },
+  volkswagen: { file: "volkswagen.png", w: 30, h: 30 },
+  kia: { file: "kia.svg", w: 56, h: 13 },
+  hyundai: { file: "hyundai.svg", tint: "#002C5F", w: 42, h: 21.5 },
+  peugeot: { file: "peugeot.png", w: 38, h: 38 },
+  mg: { file: "mg.svg", w: 30, h: 30 },
+  skoda: { file: "skoda.svg", tint: "#0E3A2F", w: 56, h: 7.5 },
+  renault: { file: "renault.svg", w: 24.5, h: 32 },
+  dacia: { file: "dacia.png", w: 30, h: 30 },
+  toyota: { file: "toyota.svg", w: 37.5, h: 37.5 },
+  jeep: { file: "jeep.png", light: true, w: 47.5, h: 19 },
+  mercedes: { file: "mercedes.svg", light: true, w: 31, h: 30 },
+  audi: { file: "audi.svg", light: true, w: 51, h: 17.5 },
+  mini: { file: "mini.svg", w: 45.5, h: 21 },
+  smart: { file: "smart.svg", w: 38.5, h: 38.5 },
+  citroen: { file: "citroen.png", w: 49, h: 31.5 },
+  tesla: { file: "tesla.svg", w: 30, h: 30 },
+  volvo: { file: "volvo.svg", w: 30, h: 30 },
+  opel: { file: "opel.svg", w: 38, h: 38 },
+  polestar: { file: "polestar.svg", w: 30, h: 30 },
+  nissan: { file: "nissan.svg", w: 33, h: 33 },
+  ford: { file: "ford.svg", w: 49, h: 49 },
+  fiat: { file: "fiat.svg", w: 30, h: 30 },
+} as const satisfies Record<string, CarLogoEntry>;
+
+export type CarMake = keyof typeof CAR_LOGOS;
 
 /** IATA codes for the airport handover points, by point slug. */
 export const AIRPORT_CODES: Readonly<Record<string, string>> = {
@@ -77,12 +117,26 @@ export function networkLogo(brand: string | null | undefined): NetworkLogo | nul
   return { slug, src: `${import.meta.env.BASE_URL}logos/networks/${entry.file}`, light: entry.light };
 }
 
-/** Logo path for a car make; null when we have none. */
-export function carLogoSrc(brand: string | null | undefined): string | null {
+export interface CarLogo extends Omit<CarLogoEntry, "file"> {
+  src: string;
+}
+
+/** Logo for a car make, with how to draw it; null when we have none. */
+export function carLogo(brand: string | null | undefined): CarLogo | null {
   if (!brand) return null;
   const key = brandKey(brand);
-  return CAR_LOGOS.has(key) ? `${import.meta.env.BASE_URL}logos/cars/${key}.svg` : null;
+  if (!Object.hasOwn(CAR_LOGOS, key)) return null;
+  const { file, ...look }: CarLogoEntry = CAR_LOGOS[key as CarMake];
+  return { src: `${import.meta.env.BASE_URL}logos/cars/${file}`, ...look };
 }
+
+/** The id of the SVG filter that fills a logo with a tint colour; the fleet table renders the filters. */
+export const tintFilterId = (hex: string) => `car-tint-${hex.slice(1).toLowerCase()}`;
+
+/** Every tint colour in CAR_LOGOS, once. */
+export const CAR_TINTS: readonly string[] = [
+  ...new Set(Object.values(CAR_LOGOS as Record<string, CarLogoEntry>).flatMap((e) => (e.tint ? [e.tint] : []))),
+];
 
 /** IATA code for an airport handover point; null for other kinds of point. */
 export function airportCode(pointSlug: string): string | null {

@@ -106,7 +106,7 @@ it("lists the models quickest first, with their figures, curves and minutes", as
   expect(within(smart).getByText("12 λεπτά, +200 χλμ. αυτονομία")).toHaveClass("sr-only");
   expect(smart.querySelector(".time [aria-hidden]")).toHaveTextContent(/^12λεπτά, \+200 χλμ\.$/);
 
-  expect(citroen.querySelector("img")).toHaveAttribute("src", "/logos/cars/citroen.svg");
+  expect(citroen.querySelector("img")).toHaveAttribute("src", "/logos/cars/citroen.png");
   expect(cells(citroen)[1]).toHaveTextContent("46,3kWh");
   expect(citroen.querySelector("polyline")).not.toHaveAttribute("stroke-dasharray");
   expect(within(citroen).queryByText(el("fleet.curveEst"))).not.toBeInTheDocument();
@@ -127,6 +127,29 @@ it("lists the models quickest first, with their figures, curves and minutes", as
 
   await user.click(within(citroen).getByRole("button", { name: el("fleet.planLabel", { name: "Citroën e-C4" }) }));
   expect(onPlan).toHaveBeenCalledWith("t-c4");
+});
+
+it("draws each logo in its own box, a white one dark and an uncoloured one in its maker's colour", async () => {
+  const HYUNDAI = vehicle("t-ioniq5", ["Hyundai", "Ioniq 5", null], 74, 17, 230);
+  const AUDI = vehicle("t-q4", ["Audi", "Q4 e-tron", null], 77, 18, 175);
+  stubApi({ "/vehicles": vehicleList([HYUNDAI, AUDI, CITROEN]) });
+  renderWithProviders(<Fleet onPlan={vi.fn()} />);
+  await loaded(3);
+  const logo = (brand: string) => rows().find((r) => within(r).queryByText(brand))!.querySelector("img")!;
+  const look = (img: HTMLImageElement) => ({ width: img.style.width, height: img.style.height, filter: img.style.filter });
+
+  expect(logo("Hyundai")).toHaveAttribute("src", "/logos/cars/hyundai.svg");
+  expect(look(logo("Hyundai"))).toEqual({ width: "42px", height: "21.5px", filter: 'url("#car-tint-002c5f")' });
+  expect(logo("Audi")).toHaveClass("logo", "light");
+  expect(look(logo("Audi"))).toEqual({ width: "51px", height: "17.5px", filter: "" });
+  expect(logo("Citroën")).not.toHaveClass("light");
+  expect(look(logo("Citroën"))).toEqual({ width: "49px", height: "31.5px", filter: "" });
+
+  // The fill a tinted logo refers to is in the section, once, and out of the accessibility tree.
+  const fills = section().querySelectorAll("filter#car-tint-002c5f > feFlood");
+  expect(fills).toHaveLength(1);
+  expect(fills[0]).toHaveAttribute("flood-color", "#002C5F");
+  expect(fills[0]!.closest("svg")).toHaveAttribute("aria-hidden", "true");
 });
 
 it("compares the Model Y with the Dacia Spring on the same charger", async () => {

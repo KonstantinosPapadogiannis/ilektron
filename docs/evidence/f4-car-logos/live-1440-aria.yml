@@ -1,0 +1,366 @@
+- link "Μετάβαση στο πλάνο φόρτισης":
+  - /url: "#plan"
+- banner:
+  - link "ilektron, αρχική":
+    - /url: /
+    - text: i lektron
+  - navigation "Κύρια":
+    - link "Πλάνο φόρτισης":
+      - /url: /#plan
+    - link "Σημεία παράδοσης":
+      - /url: /#points
+    - link "Μοντέλα στόλου":
+      - /url: /#fleet
+    - link "Δίκτυα":
+      - /url: /#networks
+    - link "Για οδηγούς":
+      - /url: /#drivers
+  - group "Γλώσσα":
+    - button "EL" [pressed]
+    - button "EN"
+  - link "Ζητήστε παρουσίαση":
+    - /url: /#contact
+- main:
+  - region "Φεύγει στις 14:00 από το αεροδρόμιο. Πού φορτίζει μέχρι τότε;":
+    - heading "Φεύγει στις 14:00 από το αεροδρόμιο. Πού φορτίζει μέχρι τότε;" [level=1]
+    - paragraph: Για εταιρείες ενοικίασης, leasing και car sharing με ηλεκτρικά αυτοκίνητα. Διαλέγετε σημείο παράδοσης και μοντέλο. Το ilektron βρίσκει τους συμβατούς φορτιστές γύρω από το σημείο και υπολογίζει πόσα λεπτά θέλει η φόρτιση, με την καμπύλη φόρτισης του συγκεκριμένου μοντέλου.
+    - text: Σημείο παράδοσης
+    - combobox "Σημείο παράδοσης" [disabled] [required]:
+      - option "Δεν φορτώθηκαν" [selected]
+    - text: Όχημα
+    - combobox "Όχημα" [required]
+    - text: Μπαταρία τώρα
+    - spinbutton "Μπαταρία τώρα": "20"
+    - text: Στόχος
+    - spinbutton "Στόχος": "80"
+    - paragraph: Πάνω από το 80% η φόρτιση DC πέφτει απότομα. Για παράδοση, το 80% είναι συνήθως αρκετό.
+    - alert: Δεν φορτώθηκαν τα σημεία παράδοσης. Χωρίς αυτά δεν υπολογίζεται πλάνο.
+    - button "Ξαναδοκιμάστε"
+    - button "Βρες φορτιστή" [disabled]
+    - figure:
+      - img "Δύο άνθρωποι στον φορτιστή ενός πάρκινγκ, ο ένας συνδέει το καλώδιο σε λευκό Peugeot e-208"
+      - paragraph:
+        - strong: "4.343"
+        - text: σταθμοί φόρτισης σε όλη την Ελλάδα, ζωντανά από το ΜΥΦΑΗ
+  - region "Φύλλο φόρτισης":
+    - article:
+      - heading "Φύλλο φόρτισης" [level=2]
+      - term: Όχημα
+      - definition
+      - term: Παράδοση
+      - definition
+      - term: Φόρτιση
+      - definition
+      - term: Ενέργεια
+      - definition
+      - term: Αυτονομία που προστίθεται
+      - definition
+      - paragraph
+      - paragraph: Το φύλλο είναι ακόμη κενό.
+      - paragraph: Συμπληρώνεται μόλις φορτωθούν τα σημεία παράδοσης και τα μοντέλα.
+      - button "Ξαναδοκιμάστε"
+      - region "Χάρτης φορτιστών":
+        - button "Μεγέθυνση"
+        - button "Σμίκρυνση"
+        - paragraph:
+          - link "© OpenStreetMap":
+            - /url: https://www.openstreetmap.org/copyright
+  - region "Πού παραδίδετε σήμερα;":
+    - figure:
+      - img "Ο Πειραιάς από ψηλά, με τη μαρίνα και το λιμάνι"
+    - heading "Πού παραδίδετε σήμερα;" [level=2]
+    - paragraph: Αεροδρόμια, λιμάνια και σταθμοί όπου γίνονται οι περισσότερες παραλαβές. Δίπλα σε κάθε σημείο, πόσοι φορτιστές υπάρχουν σε ακτίνα 10 χλμ. Πατήστε ένα σημείο για να βγει το πλάνο φόρτισης.
+    - table "Φορτιστές ανά σημείο παράδοσης":
+      - row "Σημείο Φορτιστές DC DC 50 kW+ Ενέργεια":
+        - columnheader "Σημείο"
+        - columnheader "Φορτιστές"
+        - columnheader "DC"
+        - columnheader "DC 50 kW+"
+        - columnheader "Ενέργεια"
+      - rowgroup:
+        - row "Ο πίνακας είναι ακόμη κενός. Συμπληρώνεται μόλις φορτωθούν τα σημεία παράδοσης και οι φορτιστές γύρω τους. Ξαναδοκιμάστε":
+          - cell "Ο πίνακας είναι ακόμη κενός. Συμπληρώνεται μόλις φορτωθούν τα σημεία παράδοσης και οι φορτιστές γύρω τους. Ξαναδοκιμάστε":
+            - paragraph: Ο πίνακας είναι ακόμη κενός.
+            - paragraph: Συμπληρώνεται μόλις φορτωθούν τα σημεία παράδοσης και οι φορτιστές γύρω τους.
+            - button "Ξαναδοκιμάστε"
+  - region "Κάθε μοντέλο φορτίζει αλλιώς":
+    - figure:
+      - img "Ταξιδιώτισσα με βαλίτσα περπατά ανάμεσα σε σταθμευμένα αυτοκίνητα ενοικίασης κάτω από στέγαστρα"
+    - heading "Κάθε μοντέλο φορτίζει αλλιώς" [level=2]
+    - paragraph: Στον ίδιο φορτιστή των 150 kW, ένα Tesla Model Y πάει από 20% σε 80% σε 19 λεπτά. Ένα Dacia Spring Electric 45, με μπαταρία 3 φορές μικρότερη, θέλει 30 λεπτά, γιατί δεν δέχεται πάνω από 34 kW.
+    - paragraph: Γι’ αυτό δεν δουλεύουμε με μέσους όρους. Για κάθε μοντέλο κρατάμε τη μπαταρία, τις πρίζες και την καμπύλη φόρτισης DC, και υπολογίζουμε τον χρόνο ανά 1% φόρτισης, με όριο την ισχύ του φορτιστή.
+    - table "Μοντέλα ηλεκτρικών για στόλους":
+      - row "Μοντέλο Μπαταρία Μέγ. DC Καμπύλη DC 20→80% σε 150 kW":
+        - columnheader "Μοντέλο"
+        - columnheader "Μπαταρία"
+        - columnheader "Μέγ. DC"
+        - columnheader "Καμπύλη DC"
+        - columnheader "20→80% σε 150 kW"
+      - rowgroup:
+        - 'row "smart Πλάνο φόρτισης για smart #1 Pure 47kWh 130kW Ισχύς DC: 125 kW στο 20%, 128 kW στο 50%, 105 kW στο 80% εκτιμώμενη καμπύλη 13 λεπτά, +150 χλμ. αυτονομία"':
+          - 'cell "smart Πλάνο φόρτισης για smart #1 Pure"':
+            - text: smart
+            - 'button "Πλάνο φόρτισης για smart #1 Pure"': "#1 Pure"
+          - cell "47kWh"
+          - cell "130kW"
+          - 'cell "Ισχύς DC: 125 kW στο 20%, 128 kW στο 50%, 105 kW στο 80% εκτιμώμενη καμπύλη"':
+            - 'img "Ισχύς DC: 125 kW στο 20%, 128 kW στο 50%, 105 kW στο 80%"'
+            - text: εκτιμώμενη καμπύλη
+          - cell "13 λεπτά, +150 χλμ. αυτονομία"
+        - 'row "Volkswagen Πλάνο φόρτισης για Volkswagen ID.3 Pure 52kWh 145kW Ισχύς DC: 145 kW στο 20%, 145 kW στο 50%, 73 kW στο 80% 15 λεπτά, +191 χλμ. αυτονομία"':
+          - cell "Volkswagen Πλάνο φόρτισης για Volkswagen ID.3 Pure":
+            - text: Volkswagen
+            - button "Πλάνο φόρτισης για Volkswagen ID.3 Pure": ID.3 Pure
+          - cell "52kWh"
+          - cell "145kW"
+          - 'cell "Ισχύς DC: 145 kW στο 20%, 145 kW στο 50%, 73 kW στο 80%"':
+            - 'img "Ισχύς DC: 145 kW στο 20%, 145 kW στο 50%, 73 kW στο 80%"'
+          - cell "15 λεπτά, +191 χλμ. αυτονομία"
+        - 'row "MG Πλάνο φόρτισης για MG MG4 EV Long Range 61,7kWh 135kW Ισχύς DC: 130 kW στο 20%, 133 kW στο 50%, 110 kW στο 80% εκτιμώμενη καμπύλη 17 λεπτά, +219 χλμ. αυτονομία"':
+          - cell "MG Πλάνο φόρτισης για MG MG4 EV Long Range":
+            - text: MG
+            - button "Πλάνο φόρτισης για MG MG4 EV Long Range": MG4 EV Long Range
+          - cell "61,7kWh"
+          - cell "135kW"
+          - 'cell "Ισχύς DC: 130 kW στο 20%, 133 kW στο 50%, 110 kW στο 80% εκτιμώμενη καμπύλη"':
+            - 'img "Ισχύς DC: 130 kW στο 20%, 133 kW στο 50%, 110 kW στο 80%"'
+            - text: εκτιμώμενη καμπύλη
+          - cell "17 λεπτά, +219 χλμ. αυτονομία"
+        - 'row "Volvo Πλάνο φόρτισης για Volvo EX30 Single Motor ER 64kWh 153kW Ισχύς DC: 129 kW στο 20%, 132 kW στο 50%, 109 kW στο 80% εκτιμώμενη καμπύλη 18 λεπτά, +219 χλμ. αυτονομία"':
+          - cell "Volvo Πλάνο φόρτισης για Volvo EX30 Single Motor ER":
+            - text: Volvo
+            - button "Πλάνο φόρτισης για Volvo EX30 Single Motor ER": EX30 Single Motor ER
+          - cell "64kWh"
+          - cell "153kW"
+          - 'cell "Ισχύς DC: 129 kW στο 20%, 132 kW στο 50%, 109 kW στο 80% εκτιμώμενη καμπύλη"':
+            - 'img "Ισχύς DC: 129 kW στο 20%, 132 kW στο 50%, 109 kW στο 80%"'
+            - text: εκτιμώμενη καμπύλη
+          - cell "18 λεπτά, +219 χλμ. αυτονομία"
+        - 'row "Kia Πλάνο φόρτισης για Kia EV6 Long Range 2WD 77,4kWh 250kW Ισχύς DC: 241 kW στο 20%, 246 kW στο 50%, 202 kW στο 80% εκτιμώμενη καμπύλη 19 λεπτά, +251 χλμ. αυτονομία"':
+          - cell "Kia Πλάνο φόρτισης για Kia EV6 Long Range 2WD":
+            - text: Kia
+            - button "Πλάνο φόρτισης για Kia EV6 Long Range 2WD": EV6 Long Range 2WD
+          - cell "77,4kWh"
+          - cell "250kW"
+          - 'cell "Ισχύς DC: 241 kW στο 20%, 246 kW στο 50%, 202 kW στο 80% εκτιμώμενη καμπύλη"':
+            - 'img "Ισχύς DC: 241 kW στο 20%, 246 kW στο 50%, 202 kW στο 80%"'
+            - text: εκτιμώμενη καμπύλη
+          - cell "19 λεπτά, +251 χλμ. αυτονομία"
+        - 'row "Tesla Πλάνο φόρτισης για Tesla Model Y Long Range AWD Launch Series 75kWh 250kW Ισχύς DC: 250 kW στο 20%, 250 kW στο 50%, 100 kW στο 80% 19 λεπτά, +269 χλμ. αυτονομία"':
+          - cell "Tesla Πλάνο φόρτισης για Tesla Model Y Long Range AWD Launch Series":
+            - text: Tesla
+            - button "Πλάνο φόρτισης για Tesla Model Y Long Range AWD Launch Series": Model Y Long Range AWD Launch Series
+          - cell "75kWh"
+          - cell "250kW"
+          - 'cell "Ισχύς DC: 250 kW στο 20%, 250 kW στο 50%, 100 kW στο 80%"':
+            - 'img "Ισχύς DC: 250 kW στο 20%, 250 kW στο 50%, 100 kW στο 80%"'
+          - cell "19 λεπτά, +269 χλμ. αυτονομία"
+        - 'row "Tesla Πλάνο φόρτισης για Tesla Model 3 Long Range RWD 75kWh 250kW Ισχύς DC: 250 kW στο 20%, 250 kW στο 50%, 100 kW στο 80% 19 λεπτά, +326 χλμ. αυτονομία"':
+          - cell "Tesla Πλάνο φόρτισης για Tesla Model 3 Long Range RWD":
+            - text: Tesla
+            - button "Πλάνο φόρτισης για Tesla Model 3 Long Range RWD": Model 3 Long Range RWD
+          - cell "75kWh"
+          - cell "250kW"
+          - 'cell "Ισχύς DC: 250 kW στο 20%, 250 kW στο 50%, 100 kW στο 80%"':
+            - 'img "Ισχύς DC: 250 kW στο 20%, 250 kW στο 50%, 100 kW στο 80%"'
+          - cell "19 λεπτά, +326 χλμ. αυτονομία"
+        - 'row "Hyundai Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD 74kWh 233kW Ισχύς DC: 220 kW στο 20%, 175 kW στο 50%, 110 kW στο 80% 19 λεπτά, +240 χλμ. αυτονομία"':
+          - cell "Hyundai Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD":
+            - text: Hyundai
+            - button "Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD": IONIQ 5 Long Range 2WD
+          - cell "74kWh"
+          - cell "233kW"
+          - 'cell "Ισχύς DC: 220 kW στο 20%, 175 kW στο 50%, 110 kW στο 80%"':
+            - 'img "Ισχύς DC: 220 kW στο 20%, 175 kW στο 50%, 110 kW στο 80%"'
+          - cell "19 λεπτά, +240 χλμ. αυτονομία"
+        - 'row "Citroën Πλάνο φόρτισης για Citroën e-C4 46,3kWh 100kW Ισχύς DC: 100 kW στο 20%, 100 kW στο 50%, 60 kW στο 80% 19 λεπτά, +174 χλμ. αυτονομία"':
+          - cell "Citroën Πλάνο φόρτισης για Citroën e-C4":
+            - text: Citroën
+            - button "Πλάνο φόρτισης για Citroën e-C4": e-C4
+          - cell "46,3kWh"
+          - cell "100kW"
+          - 'cell "Ισχύς DC: 100 kW στο 20%, 100 kW στο 50%, 60 kW στο 80%"':
+            - 'img "Ισχύς DC: 100 kW στο 20%, 100 kW στο 50%, 60 kW στο 80%"'
+          - cell "19 λεπτά, +174 χλμ. αυτονομία"
+        - 'row "BMW Πλάνο φόρτισης για BMW i4 eDrive40 80,7kWh 207kW Ισχύς DC: 199 kW στο 20%, 204 kW στο 50%, 168 kW στο 80% εκτιμώμενη καμπύλη 19 λεπτά, +282 χλμ. αυτονομία"':
+          - cell "BMW Πλάνο φόρτισης για BMW i4 eDrive40":
+            - text: BMW
+            - button "Πλάνο φόρτισης για BMW i4 eDrive40": i4 eDrive40
+          - cell "80,7kWh"
+          - cell "207kW"
+          - 'cell "Ισχύς DC: 199 kW στο 20%, 204 kW στο 50%, 168 kW στο 80% εκτιμώμενη καμπύλη"':
+            - 'img "Ισχύς DC: 199 kW στο 20%, 204 kW στο 50%, 168 kW στο 80%"'
+            - text: εκτιμώμενη καμπύλη
+          - cell "19 λεπτά, +282 χλμ. αυτονομία"
+        - 'row "Peugeot Πλάνο φόρτισης για Peugeot e-208 51 kWh 48,1kWh 100kW Ισχύς DC: 100 kW στο 20%, 100 kW στο 50%, 60 kW στο 80% 20 λεπτά, +186 χλμ. αυτονομία"':
+          - cell "Peugeot Πλάνο φόρτισης για Peugeot e-208 51 kWh":
+            - text: Peugeot
+            - button "Πλάνο φόρτισης για Peugeot e-208 51 kWh": e-208 51 kWh
+          - cell "48,1kWh"
+          - cell "100kW"
+          - 'cell "Ισχύς DC: 100 kW στο 20%, 100 kW στο 50%, 60 kW στο 80%"':
+            - 'img "Ισχύς DC: 100 kW στο 20%, 100 kW στο 50%, 60 kW στο 80%"'
+          - cell "20 λεπτά, +186 χλμ. αυτονομία"
+        - 'row "Renault Πλάνο φόρτισης για Renault Megane E-Tech EV60 130hp 60kWh 129kW Ισχύς DC: 129 kW στο 20%, 129 kW στο 50%, 65 kW στο 80% 20 λεπτά, +228 χλμ. αυτονομία"':
+          - cell "Renault Πλάνο φόρτισης για Renault Megane E-Tech EV60 130hp":
+            - text: Renault
+            - button "Πλάνο φόρτισης για Renault Megane E-Tech EV60 130hp": Megane E-Tech EV60 130hp
+          - cell "60kWh"
+          - cell "129kW"
+          - 'cell "Ισχύς DC: 129 kW στο 20%, 129 kW στο 50%, 65 kW στο 80%"':
+            - 'img "Ισχύς DC: 129 kW στο 20%, 129 kW στο 50%, 65 kW στο 80%"'
+          - cell "20 λεπτά, +228 χλμ. αυτονομία"
+    - button "Όλα τα μοντέλα (23)"
+  - region "Όλα τα δίκτυα σε έναν χάρτη":
+    - heading "Όλα τα δίκτυα σε έναν χάρτη" [level=2]
+    - paragraph: Ο οδηγός σας δεν χρειάζεται πέντε εφαρμογές για να βρει φορτιστή. Βλέπουμε τους σταθμούς όλων των δικτύων που είναι καταχωρισμένοι στο ΜΥΦΑΗ, το εθνικό μητρώο φόρτισης, μαζί με την ισχύ, τις πρίζες και την κατάστασή τους.
+    - paragraph: Στοιχεία ΜΥΦΑΗ, τελευταία ενημέρωση 23 Δεκεμβρίου 2026, 20:08, 4.343 σταθμοί.
+    - table "Δίκτυα φόρτισης στην Ελλάδα, με αριθμό σταθμών":
+      - caption: Δίκτυα φόρτισης στην Ελλάδα, με αριθμό σταθμών
+      - rowgroup:
+        - row "Δίκτυο Σταθμοί":
+          - columnheader "Δίκτυο"
+          - columnheader "Σταθμοί"
+      - rowgroup:
+        - row "DEI Blue 1.053":
+          - cell "DEI Blue":
+            - img "DEI Blue"
+          - cell "1.053"
+        - row "nrg 894":
+          - cell "nrg":
+            - img "nrg"
+          - cell "894"
+        - row "Protergia 503":
+          - cell "Protergia"
+          - cell "503"
+        - row "Joltie 428":
+          - cell "Joltie":
+            - img "Joltie"
+          - cell "428"
+        - row "BLINK 307":
+          - cell "BLINK":
+            - img "BLINK"
+          - cell "307"
+        - row "EV Loader 232":
+          - cell "EV Loader":
+            - img "EV Loader"
+          - cell "232"
+        - row "EKO Charge&Go 223":
+          - cell "EKO Charge&Go":
+            - img "EKO Charge&Go"
+          - cell "223"
+        - row "ERMIS 96":
+          - cell "ERMIS"
+          - cell "96"
+        - row "ElpeFuture 85":
+          - cell "ElpeFuture"
+          - cell "85"
+        - row "Electrip 81":
+          - cell "Electrip":
+            - img "Electrip"
+          - cell "81"
+        - row "EVZIIIN 69":
+          - cell "EVZIIIN":
+            - img "EVZIIIN"
+          - cell "69"
+        - row "Fortisis 60":
+          - cell "Fortisis"
+          - cell "60"
+        - 'row "Ακόμη 30 δίκτυα με λιγότερους σταθμούς: InCharge (48), ChargePlus (33), PlugQ Roaming (29), Open Mobility (26), DAEM (19), TotalEnergies (10), AcroVolt (7), EcoCharge (7), DALAST (6), Joule (4), OTO Parking (4), ZAP Taxi Club (4), Aegean Melathron Hotel (2), HERON (2), Aigli Skala Maries Deluxe (1), CEV (1), Chrousso Village Hotel (1), ENGAIA (1), EV PLUS (1), GROUPAMA Ασφαλιστική (1), Hyperinso (1), Olia Seaside Residence (1), Platon Diagnosis (1), Smile Energy (1), Ανεξάρτητος φορέας λειτουργίας (1), Ανεξάρτητος φορέας λειτουργίας (1), Παπαδόπουλος Κώννος και Σια ΟΕ (1), Φυσικό Αέριο Ελλάδος (1), Spark-ES (0), Watt+Volt (0)."':
+          - 'cell "Ακόμη 30 δίκτυα με λιγότερους σταθμούς: InCharge (48), ChargePlus (33), PlugQ Roaming (29), Open Mobility (26), DAEM (19), TotalEnergies (10), AcroVolt (7), EcoCharge (7), DALAST (6), Joule (4), OTO Parking (4), ZAP Taxi Club (4), Aegean Melathron Hotel (2), HERON (2), Aigli Skala Maries Deluxe (1), CEV (1), Chrousso Village Hotel (1), ENGAIA (1), EV PLUS (1), GROUPAMA Ασφαλιστική (1), Hyperinso (1), Olia Seaside Residence (1), Platon Diagnosis (1), Smile Energy (1), Ανεξάρτητος φορέας λειτουργίας (1), Ανεξάρτητος φορέας λειτουργίας (1), Παπαδόπουλος Κώννος και Σια ΟΕ (1), Φυσικό Αέριο Ελλάδος (1), Spark-ES (0), Watt+Volt (0)."'
+    - complementary "Οι πιο ισχυροί φορτιστές στην Ελλάδα":
+      - heading "Οι πιο ισχυροί φορτιστές στην Ελλάδα" [level=3]
+      - list:
+        - listitem:
+          - text: 500kW AVIN ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ
+          - emphasis: Άγιος Κωνσταντίνος
+        - listitem:
+          - text: 500kW Chargespot - Alesco EKO Komotinis
+          - emphasis: Komotini
+        - listitem:
+          - text: 500kW Chargespot - Alesco EKO Litochorou
+          - emphasis: Λιτόχωρο
+        - listitem:
+          - text: 500kW Chargespot - Alesco Aegean Amfilochias
+          - emphasis: Amfilochia
+        - listitem:
+          - text: 500kW Chargespot - Alesco Artas
+          - emphasis: Arta
+  - region "Ο οδηγός ξέρει από πριν πού θα φορτίσει":
+    - heading "Ο οδηγός ξέρει από πριν πού θα φορτίσει" [level=2]
+    - paragraph: "Μαζί με τα κλειδιά παίρνει το φύλλο φόρτισης: τον σταθμό, την πρίζα που ταιριάζει στο αυτοκίνητό του, πόσο απέχει και πόσα λεπτά θα μείνει στη φόρτιση."
+    - paragraph: Με ένα πάτημα ανοίγει η διαδρομή στους χάρτες του κινητού του. Δεν ψάχνει φορτιστή στον δρόμο και δεν φτάνει σε πρίζα που δεν ταιριάζει.
+    - term: σταθμοί με φορτιστή από 150 kW
+    - definition: "204"
+    - term: σταθμοί με DC από 50 kW
+    - definition: "888"
+    - term: πρίζες CCS2 σε όλη τη χώρα
+    - definition: "2.397"
+    - figure:
+      - img "Οδηγός ακουμπά σε Volkswagen ID.4 που φορτίζει σε επιτοίχιο φορτιστή"
+  - region "Πείτε μας για τον στόλο σας":
+    - figure:
+      - img "Κίτρινο ταξί σε διασταύρωση στο κέντρο της Αθήνας, ανάμεσα σε νεοκλασικά κτίρια"
+    - heading "Πείτε μας για τον στόλο σας" [level=2]
+    - paragraph: Πόσα ηλεκτρικά έχετε και από πού τα παραδίδετε. Σας στέλνουμε πλάνο φόρτισης για τα δικά σας σημεία και τα δικά σας μοντέλα.
+    - text: Ονοματεπώνυμο
+    - textbox "Ονοματεπώνυμο" [required]
+    - text: Εταιρεία
+    - textbox "Εταιρεία"
+    - text: Email
+    - textbox "Email" [required]
+    - text: Τηλέφωνο (προαιρετικό)
+    - textbox "Τηλέφωνο (προαιρετικό)"
+    - group "Ηλεκτρικά στον στόλο":
+      - text: Ηλεκτρικά στον στόλο
+      - radio "1–10"
+      - text: 1–10
+      - radio "11–50"
+      - text: 11–50
+      - radio "51–200"
+      - text: 51–200
+      - radio "200+"
+      - text: 200+
+    - text: Σημεία παράδοσης και ό,τι άλλο θέλετε να ξέρουμε (προαιρετικό)
+    - textbox "Σημεία παράδοσης και ό,τι άλλο θέλετε να ξέρουμε (προαιρετικό)"
+    - checkbox "Συμφωνώ να κρατήσετε αυτά τα στοιχεία για έως 12 μήνες, μόνο για να απαντήσετε στο μήνυμά μου, όπως εξηγεί η σημείωση απορρήτου." [required]
+    - text: Συμφωνώ να κρατήσετε αυτά τα στοιχεία για έως 12 μήνες, μόνο για να απαντήσετε στο μήνυμά μου, όπως εξηγεί η
+    - link "σημείωση απορρήτου":
+      - /url: /legal/privacy
+    - text: .
+    - button "Αποστολή"
+- contentinfo:
+  - navigation "Υποσέλιδο":
+    - heading "Προϊόν" [level=2]
+    - link "Πλάνο φόρτισης":
+      - /url: /#plan
+    - link "Σημεία παράδοσης":
+      - /url: /#points
+    - link "Μοντέλα στόλου":
+      - /url: /#fleet
+    - link "Δίκτυα":
+      - /url: /#networks
+    - heading "Για ποιους" [level=2]
+    - link "Εταιρείες ενοικίασης":
+      - /url: /#contact
+    - link "Leasing και μακροχρόνια μίσθωση":
+      - /url: /#contact
+    - link "Car sharing και συνδρομή αυτοκινήτου":
+      - /url: /#contact
+    - link "Για οδηγούς":
+      - /url: /#drivers
+    - heading "Δεδομένα" [level=2]
+    - link "ΜΥΦΑΗ":
+      - /url: https://electrokinisi.yme.gov.gr/public/HelpMyfah/PublicData/
+    - link "Open EV Data":
+      - /url: https://github.com/KilowattApp/open-ev-data
+    - link "OpenStreetMap":
+      - /url: https://www.openstreetmap.org/copyright
+    - link "Protomaps":
+      - /url: https://protomaps.com
+    - link "Φωτογραφίες Unsplash":
+      - /url: https://unsplash.com/license
+  - paragraph: "Δεδομένα: ΜΥΦΑΗ, Υπουργείο Υποδομών και Μεταφορών (CC BY 4.0). Για την ακρίβεια των στοιχείων ευθύνεται ο κάθε φορέας ηλεκτροκίνησης. Προδιαγραφές οχημάτων: Open EV Data (κατάλογος έως 04/2025), άδεια MIT. Χαρτογραφικό υπόβαθρο: © συντελεστές του OpenStreetMap, άδεια ODbL· Protomaps."
+  - paragraph: Η κατάσταση κάθε φορτιστή είναι αυτή που δηλώνει ο φορέας του στο ΜΥΦΑΗ, μαζί με την ώρα της τελευταίας ενημέρωσης. Ένας σταθμός μπορεί και πάλι να είναι κατειλημμένος ή εκτός λειτουργίας όταν φτάσει ο οδηγός.
+  - paragraph: Τα ονόματα και τα σήματα των δικτύων φόρτισης και των κατασκευαστών ανήκουν στους κατόχους τους και εμφανίζονται μόνο για να δείξουν σε ποιο δίκτυο ανήκει κάθε σταθμός και ποιο μοντέλο υπολογίζεται. Δεν υπονοούν συνεργασία.
+  - paragraph: © 2026 ilektron

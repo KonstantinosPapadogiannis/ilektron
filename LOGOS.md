@@ -1,6 +1,6 @@
 # Logos and photos: provenance
 
-Every file below is served from `apps/web/public/`. It was copied unchanged from the approved mockup (`design/mockup-approved/`) on 16/12/2026; the hashes match the mockup's own `LOGOS.md`.
+Every file below is served from `apps/web/public/`. The network logos, the simple-icons car files and the photos were copied unchanged from the approved mockup (`design/mockup-approved/`) on 16/12/2026; their hashes match the mockup's own `LOGOS.md`. The makers' own car logos came later, on 23/12/2026, as recorded in their section.
 
 Trademarks belong to their owners. A network logo appears only next to that network's real station data (ΜΥΦΑΗ). A car logo appears only next to that model's real specifications (Open EV Data). Neither implies a partnership, and the site has no "partners" section.
 
@@ -29,35 +29,53 @@ Where they appear: in the charging slip (`#plan`), next to the station that netw
 
 ## Car makes (`public/logos/cars/`)
 
-Source: simple-icons (`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/<slug>.svg`). The SVG data is CC0; the marks belong to the manufacturers.
+### The makers' own files
 
-Missing, because simple-icons does not carry them: BYD, Cupra, Lexus, XPeng, NIO, Leapmotor. They must come from each maker's official press kit before use; until then those models show no logo.
+Fetched 2026-12-23 from each maker's own site: a logo file the site serves, or the header SVG as the page draws it. They are kept byte for byte as delivered, with one exception: the Škoda SVG lacked `xmlns`, without which an SVG file does not render as an image, and that attribute was added. The mockup that chose them, with every source and measurement, is `design/mockup-car-logos/` (approved 2026-12-23, variant B).
+
+How the fleet table draws them (`apps/web/src/lib/logos.ts`, `CAR_LOGOS`):
+
+- **White, drawn black.** Published for dark headers; rendered with `filter: brightness(0)`, as the light network logos are.
+- **Drawn in the maker's colour.** An SVG filter keeps the file's shape (its alpha) and fills it with the colour, so the file itself is unchanged. (1) Hyundai: the fill of the colour lockup on the Hyundai newsroom, https://www.hyundai.news/newsroom/etc.clientlibs/newsroom/clientlibs/main/resources/img/logo.svg (`fill="#002C5F"`). (2) Škoda: the colour skoda-auto.com paints its header wordmark, `rgb(14, 58, 47)`.
+- **Size.** Every mark is shown at the same visual area, about 30 × 30 CSS px and at most 56 × 32, in a 56 px slot. The box of each file is measured from its pixels by `design/tools/logo-bounds.cjs`.
+
+| File | Make | Source (maker's official site) | Drawn | sha256[:16] |
+|---|---|---|---|---|
+| audi.svg | Audi | https://static.audi.com/assets/images/frontend/Audi_Rings_wh-RGB-5SRAGCO4.svg | white, drawn black | 0dbd99e789070a2c |
+| bmw.svg | BMW | https://www.bmwgroup.com/etc.clientlibs/grpw-web/clientlibs/grpw-base/resources/images/logo/BMW_light.svg | as delivered | 8cd81000c450d260 |
+| citroen.png | Citroën | https://www.citroen.gr/content/dam/citroen/master/b2c/home/logo/logo858x558.PNG | as delivered | 4c634f41f608c035 |
+| dacia.png | Dacia | https://www.dacia.gr/images/apple-touch-icon.png | as delivered | b570938e998e387d |
+| hyundai.svg | Hyundai | https://www.hyundai.com/etc.clientlibs/hyundai-wwn3/clientlibs/main/resources/img/hyundai-logo.svg | white, drawn `#002C5F` (1) | 9e4c90927a1269b0 |
+| jeep.png | Jeep | https://www.jeep.gr/content/dam/jeep-ee/master/logo-jeep.png | white, drawn black | 573d01beb1decb68 |
+| kia.svg | Kia | inline SVG from the header of worldwide.kia.com/en (saved with Playwright) | as delivered | 9aef4f416e606fcc |
+| mercedes.svg | Mercedes-Benz | https://www.mercedes-benz.com/logos/mb-star-white.svg | white, drawn black | be9f132184cf1164 |
+| mg.svg | MG | inline SVG from the header of mgmotor.eu (saved with Playwright) | as delivered (no colour of its own: black) | 29ffb5602bb1e27a |
+| mini.svg | MINI | https://www.mini.com/etc.clientlibs/settings/wcm/designs/minidigital-white/images/logo/resources/mini-logo.svg | as delivered | ea346222466008d7 |
+| peugeot.png | Peugeot | https://www.peugeot.com/etc/designs/peugeot/favicon.png | as delivered | 35c22e1f0cbb11da |
+| renault.svg | Renault | inline SVG from the header of renault.gr (saved with Playwright) | as delivered (no colour of its own: black) | 62a4626a9a83fd1d |
+| skoda.svg | Škoda | inline SVG from the header of skoda-auto.com, the same on skoda.gr (saved with Playwright; `xmlns` added) | no colour of its own, drawn `#0E3A2F` (2) | 340ccd0aac02bd19 |
+| smart.svg | smart | https://gd-gr.smart.com/__app__/website/005507f/assets/favicon-light.svg | as delivered | eb1835bae8448e5f |
+| toyota.svg | Toyota | inline SVG from the header of toyota.gr (saved with Playwright) | as delivered (no colour of its own: black) | eba5cdfae0572f31 |
+| volkswagen.png | Volkswagen | https://www.volkswagen.de/etc.clientlibs/clientlibs/vwa-ngw18/ngw18-frontend/apps/resources/statics/favicons/apple-touch-icon.png | as delivered | d897ec2534af9d26 |
+
+### simple-icons files
+
+Source: simple-icons (`https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/<slug>.svg`). The SVG data is CC0; the marks belong to the manufacturers. Drawn as delivered, in black.
+
+- Tesla and Volvo: tesla.com and volvocars.com answer 403 to automated requests, so their official files must be supplied by hand (press kits). The block was not worked around.
+- Opel, Polestar, Nissan, Ford and Fiat have no model in the fleet table today, so their official files were not fetched.
 
 | File | sha256[:16] |
 |---|---|
-| audi.svg | daebead0fb61bc8c |
-| bmw.svg | d2a396f98f388b06 |
-| citroen.svg | 99a313e559f14eec |
-| dacia.svg | 761cb03b30cead56 |
 | fiat.svg | 73801d77295b1e30 |
 | ford.svg | 933a0ad57caec864 |
-| hyundai.svg | dcd2d6c20e7c4bc4 |
-| jeep.svg | b06a5248c18bf0c0 |
-| kia.svg | bbdeeab899331fc6 |
-| mercedes.svg | 26417721062cb3dc |
-| mg.svg | 51b79569d32c05fb |
-| mini.svg | b6a2b61d674bf15e |
 | nissan.svg | 97980fa3135dfeff |
 | opel.svg | ce74d329dfd29a97 |
-| peugeot.svg | 52eac20d95c79791 |
 | polestar.svg | 543ac583c8f61131 |
-| renault.svg | 59a8b5df584c85f6 |
-| skoda.svg | 72ca42ed6cc6d393 |
-| smart.svg | ae7c0c92c9ebd055 |
 | tesla.svg | 4b94d9eaf23849d6 |
-| toyota.svg | 70a20e8335255cff |
-| volkswagen.svg | de8379968dc31340 |
 | volvo.svg | 3323cdf4d0f8aabe |
+
+Missing, because simple-icons does not carry them: BYD, Cupra, Lexus, XPeng, NIO, Leapmotor. They must come from each maker's official press kit before use; until then those models show no logo.
 
 ## Photos (`public/img/`)
 

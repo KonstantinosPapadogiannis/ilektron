@@ -1,0 +1,63 @@
+## 1. every file in public/logos/cars, served through Caddy, against its LOGOS.md hash
+  audi.svg        200 image/svg+xml    0dbd99e789070a2c  LOGOS.md match  same as on disk
+  bmw.svg         200 image/svg+xml    8cd81000c450d260  LOGOS.md match  same as on disk
+  citroen.png     200 image/png        4c634f41f608c035  LOGOS.md match  same as on disk
+  dacia.png       200 image/png        b570938e998e387d  LOGOS.md match  same as on disk
+  fiat.svg        200 image/svg+xml    73801d77295b1e30  LOGOS.md match  same as on disk
+  ford.svg        200 image/svg+xml    933a0ad57caec864  LOGOS.md match  same as on disk
+  hyundai.svg     200 image/svg+xml    9e4c90927a1269b0  LOGOS.md match  same as on disk
+  jeep.png        200 image/png        573d01beb1decb68  LOGOS.md match  same as on disk
+  kia.svg         200 image/svg+xml    9aef4f416e606fcc  LOGOS.md match  same as on disk
+  mercedes.svg    200 image/svg+xml    be9f132184cf1164  LOGOS.md match  same as on disk
+  mg.svg          200 image/svg+xml    29ffb5602bb1e27a  LOGOS.md match  same as on disk
+  mini.svg        200 image/svg+xml    ea346222466008d7  LOGOS.md match  same as on disk
+  nissan.svg      200 image/svg+xml    97980fa3135dfeff  LOGOS.md match  same as on disk
+  opel.svg        200 image/svg+xml    ce74d329dfd29a97  LOGOS.md match  same as on disk
+  peugeot.png     200 image/png        35c22e1f0cbb11da  LOGOS.md match  same as on disk
+  polestar.svg    200 image/svg+xml    543ac583c8f61131  LOGOS.md match  same as on disk
+  renault.svg     200 image/svg+xml    62a4626a9a83fd1d  LOGOS.md match  same as on disk
+  skoda.svg       200 image/svg+xml    340ccd0aac02bd19  LOGOS.md match  same as on disk
+  smart.svg       200 image/svg+xml    eb1835bae8448e5f  LOGOS.md match  same as on disk
+  tesla.svg       200 image/svg+xml    4b94d9eaf23849d6  LOGOS.md match  same as on disk
+  toyota.svg      200 image/svg+xml    eba5cdfae0572f31  LOGOS.md match  same as on disk
+  volkswagen.png  200 image/png        d897ec2534af9d26  LOGOS.md match  same as on disk
+  volvo.svg       200 image/svg+xml    3323cdf4d0f8aabe  LOGOS.md match  same as on disk
+
+## 2. the mockup's files (as fetched; Škoda with xmlns added there), against public/logos/cars
+  audi.svg        identical
+  bmw.svg         identical
+  citroen.png     identical
+  dacia.png       identical
+  hyundai.svg     identical
+  jeep.png        identical
+  kia.svg         identical
+  mercedes.svg    identical
+  mg.svg          identical
+  mini.svg        identical
+  peugeot.png     identical
+  renault.svg     identical
+  skoda.svg       identical
+  smart.svg       identical
+  toyota.svg      identical
+  volkswagen.png  identical
+
+## 3. each logo as the page draws it, 1440 px, every model listed
+  18 makes in the table; tint filters in the section: #car-tint-002c5f flood #002C5F (svg aria-hidden=true), #car-tint-0e3a2f flood #0E3A2F (svg aria-hidden=true)
+  smart          smart.svg       alt=''  box 38.5 x 38.5 filter none                         most used ink: #141413 (386 px), #262625 (16 px)
+  Volkswagen     volkswagen.png  alt=''  box 30 x 30     filter none                         most used ink: #001E50 (56 px), #8A98AE (11 px)
+  MG             mg.svg          alt=''  box 30 x 30     filter none                         most used ink: #000000 (63 px), #202020 (32 px)
+  Volvo          volvo.svg       alt=''  box 30 x 30     filter none                         most used ink: #000000 (100 px), #7F7F7F (14 px)
+  Kia            kia.svg         alt=''  box 56 x 13     filter none                         most used ink: #05141F (257 px), #424E56 (30 px)
+  Tesla          tesla.svg       alt=''  box 30 x 30     filter none                         most used ink: #000000 (130 px), #060606 (4 px)
+  Hyundai        hyundai.svg     alt=''  box 42 x 21.5   filter url("#car-tint-002c5f")      most used ink: #002C5F (249 px), #3F6087 (8 px)
+  Citroën        citroen.png     alt=''  box 49 x 31.5   filter none                         most used ink: #413F3E (5 px), #3B3938 (4 px)
+  BMW            bmw.svg         alt=''  box 30 x 31     filter none                         most used ink: #0066B1 (103 px), #7FB2D8 (16 px)
+  Peugeot        peugeot.png     alt=''  box 38 x 38     filter none                         most used ink: #000000 (165 px), #010101 (20 px)
+  Renault        renault.svg     alt=''  box 24.5 x 32   filter none                         most used ink: #000000 (119 px), #171717 (10 px)
+  Audi           audi.svg        alt=''  box 51 x 17.5   filter brightness(0)                most used ink: #000000 (188 px), #080808 (7 px)
+  Jeep           jeep.png        alt=''  box 47.5 x 19   filter brightness(0)                most used ink: #000000 (221 px), #7D7D7D (14 px)
+  Toyota         toyota.svg      alt=''  box 37.5 x 37.5 filter none                         most used ink: #000000 (224 px), #BFBFBF (12 px)
+  Mini           mini.svg        alt=''  box 45.5 x 21   filter none                         most used ink: #3F3F3F (86 px), #7F7F7F (28 px)
+  Skoda          skoda.svg       alt=''  box 56 x 7.5    filter url("#car-tint-0e3a2f")      most used ink: #0E3A2F (106 px), #4A6B62 (30 px)
+  Mercedes       mercedes.svg    alt=''  box 31 x 30     filter brightness(0)                most used ink: #000000 (95 px), #060606 (5 px)
+  Dacia          dacia.png       alt=''  box 30 x 30     filter none                         most used ink: #646B51 (728 px), #686F56 (28 px)

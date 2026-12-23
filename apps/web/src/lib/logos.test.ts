@@ -1,9 +1,21 @@
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { AIRPORT_CODES, CAR_LOGOS, NET_LOGOS, airportCode, brandKey, carLogoSrc, networkLogo } from "./logos";
+import {
+  AIRPORT_CODES,
+  CAR_LOGOS,
+  CAR_TINTS,
+  NET_LOGOS,
+  airportCode,
+  brandKey,
+  carLogo,
+  networkLogo,
+  tintFilterId,
+} from "./logos";
 
 const publicDir = `${resolve(import.meta.dirname, "../../public")}/`;
+const logosMd = readFileSync(resolve(import.meta.dirname, "../../../../LOGOS.md"), "utf8");
 
 describe("brandKey", () => {
   it("lowercases and keeps the first word", () => {
@@ -20,21 +32,52 @@ describe("brandKey", () => {
   });
 });
 
-describe("carLogoSrc", () => {
-  it("returns the SVG for makes we have", () => {
-    expect(carLogoSrc("Citroën")).toBe("/logos/cars/citroen.svg");
-    expect(carLogoSrc("Mercedes-Benz")).toBe("/logos/cars/mercedes.svg");
+describe("carLogo", () => {
+  it("returns the file, its box and how to draw it", () => {
+    expect(carLogo("Citroën")).toEqual({ src: "/logos/cars/citroen.png", w: 49, h: 31.5 });
+    expect(carLogo("Mercedes-Benz")).toEqual({ src: "/logos/cars/mercedes.svg", light: true, w: 31, h: 30 });
+    expect(carLogo("Škoda")).toEqual({ src: "/logos/cars/skoda.svg", tint: "#0E3A2F", w: 56, h: 7.5 });
+    expect(carLogo("Tesla")).toEqual({ src: "/logos/cars/tesla.svg", w: 30, h: 30 });
   });
 
-  it("returns null for makes without an official logo on file", () => {
-    for (const make of ["BYD", "Cupra", "Lexus", "XPeng", "NIO", "Leapmotor", "", null, undefined]) {
-      expect(carLogoSrc(make)).toBeNull();
+  it("returns null for makes without a logo on file", () => {
+    for (const make of ["BYD", "Cupra", "Lexus", "XPeng", "NIO", "Leapmotor", "constructor", "", null, undefined]) {
+      expect(carLogo(make)).toBeNull();
     }
   });
 
-  it("has a file for every make in the set", () => {
-    for (const key of CAR_LOGOS) {
-      expect(existsSync(`${publicDir}logos/cars/${key}.svg`), key).toBe(true);
+  it("marks exactly the white originals, and tints only Hyundai and Škoda", () => {
+    const entries = Object.entries(CAR_LOGOS) as [string, { light?: true; tint?: string }][];
+    expect(entries.filter(([, e]) => e.light).map(([key]) => key).sort()).toEqual(["audi", "jeep", "mercedes"]);
+    expect(Object.fromEntries(entries.filter(([, e]) => e.tint).map(([key, e]) => [key, e.tint]))).toEqual({
+      hyundai: "#002C5F",
+      skoda: "#0E3A2F",
+    });
+    expect(CAR_TINTS).toEqual(["#002C5F", "#0E3A2F"]);
+    expect(tintFilterId("#0E3A2F")).toBe("car-tint-0e3a2f");
+  });
+
+  it("fits every box in the 56 px slot", () => {
+    for (const [key, e] of Object.entries(CAR_LOGOS)) {
+      expect(e.w, key).toBeGreaterThan(0);
+      expect(e.w, key).toBeLessThanOrEqual(56);
+    }
+  });
+
+  it("has a file for every make, named after it, and no other file", () => {
+    for (const [key, e] of Object.entries(CAR_LOGOS)) {
+      expect(e.file.split(".")[0]).toBe(key);
+      expect(existsSync(`${publicDir}logos/cars/${e.file}`), e.file).toBe(true);
+    }
+    expect(readdirSync(`${publicDir}logos/cars`).sort()).toEqual(Object.values(CAR_LOGOS).map((e) => e.file).sort());
+  });
+
+  it("serves every file as recorded in LOGOS.md", () => {
+    for (const { file } of Object.values(CAR_LOGOS)) {
+      const sha = createHash("sha256").update(readFileSync(`${publicDir}logos/cars/${file}`)).digest("hex");
+      const line = logosMd.split("\n").find((l) => l.startsWith(`| ${file} |`));
+      expect(line, file).toBeDefined();
+      expect(line!.split("|").at(-2)!.trim(), file).toBe(sha.slice(0, 16));
     }
   });
 });

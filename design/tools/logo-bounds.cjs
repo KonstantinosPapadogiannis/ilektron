@@ -1,9 +1,10 @@
-// usage: node design/tools/logo-bounds.cjs [--area=30] [--max-w=56] [--max-h=32] > design/mockup-car-logos/bounds.json
+// usage: node design/tools/logo-bounds.cjs [--area=30] [--max-w=56] [--max-h=32] [--keys=opel,ford] > design/mockup-car-logos/bounds.json
 // Measures where each car logo in design/mockup-car-logos/logos.json actually draws on a white page:
 // the box of the pixels that are not white once the file's treatment is applied ("light" and "tint"
 // files are drawn black for this), as a share of the file's own width and height. An opaque icon on
 // a coloured tile measures as the whole tile, which is what the reader sees. Makes without an
-// official file are measured from today's simple-icons file in apps/web/public/logos/cars/.
+// official file are measured from today's simple-icons file in apps/web/public/logos/cars/, and so are
+// the makes named in --keys, which have a file there but are not in logos.json.
 //
 // It then sizes each logo for the fleet table so the marks carry the same visual weight: a mark of
 // aspect a gets sqrt(area^2 * a) by sqrt(area^2 / a) CSS px, capped at max-w by max-h, and the <img>
@@ -18,6 +19,7 @@ const arg = (name, fallback) => Number((process.argv.find((a) => a.startsWith(`-
 const AREA = arg('area', 30);
 const MAX_W = arg('max-w', 56);
 const MAX_H = arg('max-h', 32);
+const KEYS = ((process.argv.find((a) => a.startsWith('--keys=')) || '').split('=')[1] || '').split(',').filter(Boolean);
 
 /** The file's own size: width/height attributes, else the viewBox, else the raster's. */
 function intrinsic(file, buf) {
@@ -33,7 +35,8 @@ function intrinsic(file, buf) {
 }
 
 (async () => {
-  const { makes } = JSON.parse(fs.readFileSync(path.join(dir, 'logos.json'), 'utf8'));
+  const listed = JSON.parse(fs.readFileSync(path.join(dir, 'logos.json'), 'utf8')).makes;
+  const makes = [...listed, ...KEYS.map((key) => ({ key, file: null, treatment: 'none' }))];
   const items = makes.map((m) => {
     const file = m.file ? path.join(dir, 'logos', m.file) : path.join(root, 'apps', 'web', 'public', 'logos', 'cars', `${m.key}.svg`);
     const buf = fs.readFileSync(file);
