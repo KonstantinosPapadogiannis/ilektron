@@ -2,7 +2,8 @@
 //          [--hold=/a,/b] [--fail=/a,/b] [--reduce]
 // Audits the home page behind Caddy (:8740) the way T9 needs it, and writes <out-prefix>-audit.json
 // and the page's accessibility tree to <out-prefix>-aria.yml:
-//   axe      axe-core 4.14 with the WCAG 2.0/2.1 A and AA rules, after a scroll through the page
+//   axe      axe-core 4.14 with the WCAG 2.0/2.1 A and AA rules and 2.2 AA (target-size), after a scroll
+//            through the page
 //   keys     every stop of the Tab key from the top: what it is, whether it is on screen, whether it
 //            shows a focus outline and whether something else (e.g. the sticky header) covers it
 //   targets  controls under 24×24 (WCAG 2.2 2.5.8, AA) and under 44×44 (2.5.5, AAA); links inside
@@ -66,7 +67,7 @@ const { FIXTURE } = require('./fixture.cjs');
   await p.addScriptTag({ path: axePath });
   const axe = await p.evaluate(async () => {
     // eslint-disable-next-line no-undef
-    const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+    const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
     return {
       violations: r.violations.map((v) => ({
         id: v.id, impact: v.impact, help: v.help,

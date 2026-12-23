@@ -71,7 +71,12 @@ The same measurement found one target that fails: the map's **© OpenStreetMap**
 does not see the map as a target, since a canvas has no widget role. "After" shows it as a 24 px
 tall target, which makes it 2 px taller than today's 22 px strip (`*-credit.png`).
 
-## Questions
+## Decision (23/12/2026)
+
+Both questions answered yes: the cropped file, recorded in `LOGOS.md`, and the OpenStreetMap
+credit at 24 px. Now on the live page (`docs/evidence/f4-fleet-fixes/`).
+
+## Questions (as asked)
 
 1. Citroën: the cropped file above, recorded in `LOGOS.md` with the source's URL and both
    hashes? The other option keeps the 45 kB file byte for byte and crops it on the page, which

@@ -101,7 +101,8 @@ B, with the answers below, now on the live page (`docs/evidence/f4-car-logos/`):
 1. B.
 2. Hyundai and Škoda in their own colour.
 3. Dacia keeps the khaki tile.
-4. Citroën keeps the emblem over the name; no Škoda arrow.
+4. Citroën keeps the emblem over the name; no Škoda arrow. (Changed in step 1b: Citroën's
+   emblem alone, see `design/mockup-fleet-1b/`.)
 5. Tesla and Volvo keep the simple-icons glyphs until press-kit files are supplied by hand.
 
 ## Open questions (as asked)

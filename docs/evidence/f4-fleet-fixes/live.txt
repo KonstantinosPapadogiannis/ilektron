@@ -1,0 +1,15 @@
+## 1. citroen.png, served through Caddy, against LOGOS.md and the approved mockup's file
+  200 image/png  318 x 394  fa3b5490760d7e21  LOGOS.md match
+  against design/mockup-fleet-1b/citroen.png: identical
+
+## 2. the makes as the page writes them (1440 px, every model listed), and the 2.5.8 targets (1440 and 390)
+  fleet rows: 23; makes: smart, Volkswagen, MG, Volvo, Kia, Tesla, Hyundai, Citroën, BMW, Peugeot, Renault, Audi, Jeep, Toyota, MINI, Škoda, Mercedes-Benz, Dacia
+    smart          /logos/cars/smart.svg      button: Πλάνο φόρτισης για smart #1 Pure
+    Citroën        /logos/cars/citroen.png    button: Πλάνο φόρτισης για Citroën e-C4
+    MINI           /logos/cars/mini.svg       button: Πλάνο φόρτισης για MINI Cooper SE
+    Škoda          /logos/cars/skoda.svg      button: Πλάνο φόρτισης για Škoda Enyaq 85
+    Mercedes-Benz  /logos/cars/mercedes.svg   button: Πλάνο φόρτισης για Mercedes-Benz EQA 250
+  rows still in Open EV Data's spelling: 0
+  planner's groups: Audi, BMW, Citroën, Dacia, Hyundai, Jeep, Kia, Mercedes-Benz, MG, MINI, Peugeot, Renault, Škoda, smart, Tesla, Toyota, Volkswagen, Volvo
+  1440: axe-core 4.14.1 target-size, every model listed: 0 violations, 67 nodes pass; map's OSM credit 122.796875 x 24
+  390: axe-core 4.14.1 target-size, every model listed: 0 violations, 61 nodes pass; map's OSM credit 122.796875 x 24

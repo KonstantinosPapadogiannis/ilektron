@@ -47,8 +47,8 @@ export interface CarLogoEntry {
 }
 
 /**
- * Keyed by brandKey(). The maker's own file where we have one, kept as delivered; tesla, volvo, opel,
- * polestar, nissan, ford and fiat are still simple-icons files.
+ * Keyed by brandKey(). The maker's own file where we have one, kept as delivered (Citroën's emblem is cut
+ * from its file, see LOGOS.md); tesla, volvo, opel, polestar, nissan, ford and fiat are still simple-icons files.
  */
 export const CAR_LOGOS = {
   bmw: { file: "bmw.svg", w: 30, h: 31 },
@@ -66,7 +66,7 @@ export const CAR_LOGOS = {
   audi: { file: "audi.svg", light: true, w: 51, h: 17.5 },
   mini: { file: "mini.svg", w: 45.5, h: 21 },
   smart: { file: "smart.svg", w: 38.5, h: 38.5 },
-  citroen: { file: "citroen.png", w: 49, h: 31.5 },
+  citroen: { file: "citroen.png", w: 26, h: 32 },
   tesla: { file: "tesla.svg", w: 30, h: 30 },
   volvo: { file: "volvo.svg", w: 30, h: 30 },
   opel: { file: "opel.svg", w: 38, h: 38 },

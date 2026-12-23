@@ -24,18 +24,34 @@ export const DEFAULT_VEHICLE = "f971d26b-2207-45d1-869b-6721d0b38a9b";
 /** The fleet section's comparison, as in the mockup: Tesla Model Y against Dacia Spring Electric 45. */
 export const COMPARE = [DEFAULT_VEHICLE, "005874fa-8049-4ee7-925c-d46134d024d4"] as const;
 
-export function vehicleName(v: Pick<Vehicle, "brand" | "model" | "variant">): string {
-  return [v.brand, v.model, v.variant].filter(Boolean).join(" ");
+/**
+ * Makes as their makers write them, where Open EV Data spells them otherwise. The database keeps the
+ * source's spelling; the page shows these. smart is lowercase as smart writes it.
+ */
+const BRAND_NAMES: ReadonlyMap<string, string> = new Map([
+  ["Skoda", "Škoda"],
+  ["Mercedes", "Mercedes-Benz"],
+  ["Mini", "MINI"],
+]);
+
+/** A make as its maker writes it: "Skoda" → "Škoda". */
+export function brandName(brand: string): string {
+  return BRAND_NAMES.get(brand) ?? brand;
 }
 
-/** Vehicles sorted by full name and grouped by brand, for the planner's <optgroup>s. */
+export function vehicleName(v: Pick<Vehicle, "brand" | "model" | "variant">): string {
+  return [brandName(v.brand), v.model, v.variant].filter(Boolean).join(" ");
+}
+
+/** Vehicles sorted by full name and grouped by brand as its maker writes it, for the planner's <optgroup>s. */
 export function groupByBrand(vehicles: readonly Vehicle[], locale: Locale): [string, Vehicle[]][] {
   const groups = new Map<string, Vehicle[]>();
   const sorted = [...vehicles].sort((a, b) => vehicleName(a).localeCompare(vehicleName(b), locale));
   for (const v of sorted) {
-    const list = groups.get(v.brand);
+    const brand = brandName(v.brand);
+    const list = groups.get(brand);
     if (list) list.push(v);
-    else groups.set(v.brand, [v]);
+    else groups.set(brand, [v]);
   }
   return [...groups];
 }

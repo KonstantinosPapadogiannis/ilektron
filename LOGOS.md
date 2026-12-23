@@ -31,7 +31,7 @@ Where they appear: in the charging slip (`#plan`), next to the station that netw
 
 ### The makers' own files
 
-Fetched 2026-12-23 from each maker's own site: a logo file the site serves, or the header SVG as the page draws it. They are kept byte for byte as delivered, with one exception: the Škoda SVG lacked `xmlns`, without which an SVG file does not render as an image, and that attribute was added. The mockup that chose them, with every source and measurement, is `design/mockup-car-logos/` (approved 2026-12-23, variant B).
+Fetched 2026-12-23 from each maker's own site: a logo file the site serves, or the header SVG as the page draws it. They are kept byte for byte as delivered, with two exceptions. (a) The Škoda SVG lacked `xmlns`, without which an SVG file does not render as an image, and that attribute was added. (b) Citroën publishes its emblem only above its name, so the emblem is cut from that file (below). The mockup that chose them, with every source and measurement, is `design/mockup-car-logos/` (approved 2026-12-23, variant B).
 
 How the fleet table draws them (`apps/web/src/lib/logos.ts`, `CAR_LOGOS`):
 
@@ -43,7 +43,7 @@ How the fleet table draws them (`apps/web/src/lib/logos.ts`, `CAR_LOGOS`):
 |---|---|---|---|---|
 | audi.svg | Audi | https://static.audi.com/assets/images/frontend/Audi_Rings_wh-RGB-5SRAGCO4.svg | white, drawn black | 0dbd99e789070a2c |
 | bmw.svg | BMW | https://www.bmwgroup.com/etc.clientlibs/grpw-web/clientlibs/grpw-base/resources/images/logo/BMW_light.svg | as delivered | 8cd81000c450d260 |
-| citroen.png | Citroën | https://www.citroen.gr/content/dam/citroen/master/b2c/home/logo/logo858x558.PNG | as delivered | 4c634f41f608c035 |
+| citroen.png | Citroën | the emblem, cut from https://www.citroen.com/content/dam/citroen/master/b2c/home/logo/logo858x558.PNG (b) | as delivered | fa3b5490760d7e21 |
 | dacia.png | Dacia | https://www.dacia.gr/images/apple-touch-icon.png | as delivered | b570938e998e387d |
 | hyundai.svg | Hyundai | https://www.hyundai.com/etc.clientlibs/hyundai-wwn3/clientlibs/main/resources/img/hyundai-logo.svg | white, drawn `#002C5F` (1) | 9e4c90927a1269b0 |
 | jeep.png | Jeep | https://www.jeep.gr/content/dam/jeep-ee/master/logo-jeep.png | white, drawn black | 573d01beb1decb68 |
@@ -57,6 +57,13 @@ How the fleet table draws them (`apps/web/src/lib/logos.ts`, `CAR_LOGOS`):
 | smart.svg | smart | https://gd-gr.smart.com/__app__/website/005507f/assets/favicon-light.svg | as delivered | eb1835bae8448e5f |
 | toyota.svg | Toyota | inline SVG from the header of toyota.gr (saved with Playwright) | as delivered (no colour of its own: black) | eba5cdfae0572f31 |
 | volkswagen.png | Volkswagen | https://www.volkswagen.de/etc.clientlibs/clientlibs/vwa-ngw18/ngw18-frontend/apps/resources/statics/favicons/apple-touch-icon.png | as delivered | d897ec2534af9d26 |
+
+(b) Citroën, fetched 2026-12-23. citroen.gr, where the first file came from, and the other country sites now answer 403; the block was not worked around. citroen.com serves the same file (the same pixels; only its `pHYs` chunk differs, sha256[:16] `9ff723dc97422907`): the emblem over the name, 858 × 558. No file with the emblem alone is published, and the site's favicons are the same lockup. `citroen.png` is the emblem cut from it along the edge of its transparent pixels, above the name: 318 × 394 from (270, 19), its pixels unchanged (`compare -metric AE` 0 against that region). The mockup that chose it is `design/mockup-fleet-1b/` (approved 2026-12-23).
+
+```sh
+convert logo858x558.PNG -crop 858x445+0+0 +repage -trim +repage \
+  -define png:exclude-chunks=date,time,pHYs citroen.png
+```
 
 ### simple-icons files
 

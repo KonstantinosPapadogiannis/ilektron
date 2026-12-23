@@ -6,7 +6,7 @@ import { useLocale } from "@/i18n/useLocale";
 import { useFleetVehicles } from "@/lib/api/queries";
 import type { Vehicle } from "@/lib/api/types";
 import { chargeMinutes, curveSamples, rangeKm, REFERENCE_SESSION, sparklinePoints } from "@/lib/charging";
-import { COMPARE, vehicleName } from "@/lib/fleet";
+import { brandName, COMPARE, vehicleName } from "@/lib/fleet";
 import { formatNumber } from "@/lib/format";
 import { CAR_TINTS, carLogo, tintFilterId } from "@/lib/logos";
 
@@ -106,9 +106,9 @@ function Compare({ vehicles }: { vehicles: readonly Vehicle[] }) {
           stationKw: fmt(stationKw),
           from: fmt(from),
           to: fmt(to),
-          a: `${a.brand} ${a.model}`,
+          a: `${brandName(a.brand)} ${a.model}`,
           aMinutes: fmt(aMinutes),
-          b: `${b.brand} ${b.model}`,
+          b: `${brandName(b.brand)} ${b.model}`,
           bMinutes: fmt(bMinutes),
           ratio: fmt(a.usable_kwh / b.usable_kwh, 1),
           bKw: fmt(b.dc_max_kw),
@@ -203,7 +203,7 @@ export function Fleet({ onPlan }: FleetProps) {
                       <span className={styles.logo} />
                     )}
                     <div>
-                      <span className={styles.brand}>{v.brand}</span>
+                      <span className={styles.brand}>{brandName(v.brand)}</span>
                       <button
                         type="button"
                         className={styles.name}

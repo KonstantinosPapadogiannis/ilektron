@@ -1,0 +1,21 @@
+uv run pytest -m "not integration" -q
+........................................................................ [ 30%]
+........................................................................ [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+233 passed, 206 deselected in 1.14s
+pnpm --dir apps/web test --run
+$ vitest --run
+
+ RUN  v5.1.2 /home/papadooo/Documents/Ilektron/apps/web
+
+
+ Test Files  18 passed (18)
+      Tests  208 passed (208)
+   Start at  21:35:15
+   Duration  4.90s (environment 50%, tests 26%, import 10%, setup 8%, transform 5%, worker 1%)
+
+    Isolate  18 workers spawned · ~1.42s startup each (spawn + environment, per file)
+             at least ~283ms faster with isolate: false — reuses workers across files instead of one per file
+
+exit 0

@@ -34,7 +34,7 @@ describe("brandKey", () => {
 
 describe("carLogo", () => {
   it("returns the file, its box and how to draw it", () => {
-    expect(carLogo("Citroën")).toEqual({ src: "/logos/cars/citroen.png", w: 49, h: 31.5 });
+    expect(carLogo("Citroën")).toEqual({ src: "/logos/cars/citroen.png", w: 26, h: 32 });
     expect(carLogo("Mercedes-Benz")).toEqual({ src: "/logos/cars/mercedes.svg", light: true, w: 31, h: 30 });
     expect(carLogo("Škoda")).toEqual({ src: "/logos/cars/skoda.svg", tint: "#0E3A2F", w: 56, h: 7.5 });
     expect(carLogo("Tesla")).toEqual({ src: "/logos/cars/tesla.svg", w: 30, h: 30 });

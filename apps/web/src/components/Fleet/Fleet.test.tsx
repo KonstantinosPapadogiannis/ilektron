@@ -143,13 +143,35 @@ it("draws each logo in its own box, a white one dark and an uncoloured one in it
   expect(logo("Audi")).toHaveClass("logo", "light");
   expect(look(logo("Audi"))).toEqual({ width: "51px", height: "17.5px", filter: "" });
   expect(logo("Citroën")).not.toHaveClass("light");
-  expect(look(logo("Citroën"))).toEqual({ width: "49px", height: "31.5px", filter: "" });
+  expect(look(logo("Citroën"))).toEqual({ width: "26px", height: "32px", filter: "" });
 
   // The fill a tinted logo refers to is in the section, once, and out of the accessibility tree.
   const fills = section().querySelectorAll("filter#car-tint-002c5f > feFlood");
   expect(fills).toHaveLength(1);
   expect(fills[0]).toHaveAttribute("flood-color", "#002C5F");
   expect(fills[0]!.closest("svg")).toHaveAttribute("aria-hidden", "true");
+});
+
+it("writes each make as its maker writes it, where the data spells it otherwise", async () => {
+  const SKODA = vehicle("t-enyaq", ["Skoda", "Enyaq", "85"], 77, 17, 135);
+  const MERCEDES = vehicle("t-eqa", ["Mercedes", "EQA", "250+"], 70.5, 17, 100);
+  const MINI = vehicle("t-cooper", ["Mini", "Cooper", "E"], 36.6, 14, 75);
+  stubApi({ "/vehicles": vehicleList([SKODA, MERCEDES, MINI, SMART]) });
+  renderWithProviders(<Fleet onPlan={vi.fn()} />);
+  await loaded(4);
+  const byModel = (model: string) => rows().find((r) => within(r).getByRole("button").textContent === model)!;
+
+  for (const [model, brand, file] of [
+    ["Enyaq 85", "Škoda", "skoda.svg"],
+    ["EQA 250+", "Mercedes-Benz", "mercedes.svg"],
+    ["Cooper E", "MINI", "mini.svg"],
+    ["#1 Pure", "smart", "smart.svg"],
+  ] as const) {
+    const r = byModel(model);
+    expect(r.querySelector(".brand")).toHaveTextContent(new RegExp(`^${brand}$`));
+    expect(within(r).getByRole("button")).toHaveAccessibleName(el("fleet.planLabel", { name: `${brand} ${model}` }));
+    expect(r.querySelector("img")).toHaveAttribute("src", `/logos/cars/${file}`);
+  }
 });
 
 it("compares the Model Y with the Dacia Spring on the same charger", async () => {

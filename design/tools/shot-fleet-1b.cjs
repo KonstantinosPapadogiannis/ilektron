@@ -8,6 +8,7 @@
 // Writes <out-prefix>-fleet.png (the section), <out-prefix>-rows.png (the rows of those four makes, at
 // 2x, stacked) and <out-prefix>-credit.png (the map's corner with the OpenStreetMap credit, at 2x).
 // Nothing in apps/web changes: the file is swapped on the wire and the text and CSS are set on the page.
+// Since step 1b is live, "today" is the page with the fixes, and the rows are found by either spelling.
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -87,8 +88,8 @@ const ROWS = ['Citroën', 'Skoda', 'Mercedes', 'Mini'];
   const parts = [];
   await shoot(2, async (p) => {
     for (const [i, brand] of ROWS.entries()) {
-      const want = after ? (NAMES[brand] || brand) : brand;
-      const row = p.locator('#fleet [role="rowgroup"] > [role="row"]').filter({ has: p.locator('[class*="brand"]', { hasText: new RegExp(`^${want}$`) }) }).first();
+      const spellings = [brand, NAMES[brand]].filter(Boolean).join('|');
+      const row = p.locator('#fleet [role="rowgroup"] > [role="row"]').filter({ has: p.locator('[class*="brand"]', { hasText: new RegExp(`^(${spellings})$`) }) }).first();
       await row.scrollIntoViewIfNeeded();
       const file = `${out}-row${i}.png`;
       await row.screenshot({ path: file });
