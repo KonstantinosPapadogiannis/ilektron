@@ -8,20 +8,28 @@ is about what the API does with rows that are already there.
 from __future__ import annotations
 
 from collections.abc import AsyncIterator
-from datetime import UTC, datetime, timedelta
+from dataclasses import dataclass
+from datetime import datetime, timedelta
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from ilektron_api.clock import get_now
 from ilektron_api.main import create_app
 from ilektron_common.settings import Settings
+from ilektron_common.staleness import ATHENS
 from ilektron_db.session import driver_connection, make_engine
 from ilektron_db.testing import DATA_TABLES, alembic, make_test_settings, recreate_database
 
 pytestmark = pytest.mark.integration
 
-NOW = datetime.now(UTC)
+# The N1 rule masks a quiet operator only during 07:00-23:00 Athens, so the app's clock
+# is pinned (``get_now`` overridden) instead of read: DAY and NIGHT sit on either side
+# of that window, and the suite gives the same result whatever hour it runs at.
+DAY = datetime(2026, 12, 17, 12, 0, tzinfo=ATHENS)
+NIGHT = datetime(2026, 12, 17, 23, 30, tzinfo=ATHENS)
+NOW = DAY
 FRESH = NOW - timedelta(minutes=5)
 STALE = NOW - timedelta(hours=3)
 
@@ -119,10 +127,21 @@ async def _seed_station(
         )
 
 
+@dataclass
+class FrozenClock:
+    now: datetime = DAY
+
+
 @pytest.fixture
-async def client(engine: AsyncEngine) -> AsyncIterator[AsyncClient]:
+def clock() -> FrozenClock:
+    return FrozenClock()
+
+
+@pytest.fixture
+async def client(engine: AsyncEngine, clock: FrozenClock) -> AsyncIterator[AsyncClient]:
     settings = Settings(env="test", postgres_db=engine.url.database, _env_file=None)  # type: ignore[call-arg]
     app = create_app(settings)
+    app.dependency_overrides[get_now] = lambda: clock.now
     async with app.router.lifespan_context(app):
         app.state.engine = engine
         transport = ASGITransport(app=app)
@@ -151,6 +170,20 @@ async def test_stale_operator_masks_status_as_unknown(
     assert body["evses"][0]["stale"] is True
 
 
+async def test_quiet_operator_keeps_real_status_outside_the_window(
+    engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
+) -> None:
+    clock.now = NIGHT
+    await _seed_station(
+        engine, location_id="GR-NIGHT", operator_last_change_at=NIGHT - timedelta(hours=3)
+    )
+    r = await client.get("/v1/stations/GR-NIGHT")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["evses"][0]["effective_status"] == "AVAILABLE"
+    assert body["evses"][0]["stale"] is False
+
+
 async def test_unknown_station_is_404_problem_json(client: AsyncClient) -> None:
     r = await client.get("/v1/stations/does-not-exist")
     assert r.status_code == 404
@@ -166,6 +199,46 @@ async def test_available_filter_excludes_stale_operators(
     assert r.status_code == 200
     ids = [item["id"] for item in r.json()["items"]]
     assert ids == ["GR-FRESH"]
+
+
+async def test_available_filter_keeps_quiet_operators_outside_the_window(
+    engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
+) -> None:
+    clock.now = NIGHT
+    await _seed_station(
+        engine, location_id="GR-FRESH", operator_last_change_at=NIGHT - timedelta(minutes=5)
+    )
+    await _seed_station(
+        engine, location_id="GR-QUIET", operator_last_change_at=NIGHT - timedelta(hours=3)
+    )
+    r = await client.get("/v1/stations", params={"status": "available"})
+    assert r.status_code == 200
+    ids = {item["id"] for item in r.json()["items"]}
+    assert ids == {"GR-FRESH", "GR-QUIET"}
+
+
+@pytest.mark.parametrize(
+    ("now", "expected"),
+    [(DAY, {"AVAILABLE": 1, "UNKNOWN": 1}), (NIGHT, {"AVAILABLE": 2})],
+    ids=["inside-window", "outside-window"],
+)
+async def test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window(
+    engine: AsyncEngine,
+    client: AsyncClient,
+    clock: FrozenClock,
+    now: datetime,
+    expected: dict[str, int],
+) -> None:
+    clock.now = now
+    await _seed_station(
+        engine, location_id="GR-SUM-FRESH", operator_last_change_at=now - timedelta(minutes=5)
+    )
+    await _seed_station(
+        engine, location_id="GR-SUM-QUIET", operator_last_change_at=now - timedelta(hours=3)
+    )
+    r = await client.get("/v1/stations/summary")
+    assert r.status_code == 200
+    assert r.json()["evses_by_effective_status"] == expected
 
 
 async def test_station_with_a_brand_shows_its_display_name(

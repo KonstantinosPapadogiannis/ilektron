@@ -1,0 +1,86 @@
+RED: routes still call datetime.now(UTC); the get_now override has no effect. Real wall clock: 2026-12-23T12:04:05+02:00
+$ uv run pytest services/api/tests/test_stations_integration.py services/api/tests/test_clock.py -q --tb=short
+F.F.FFFF.........                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_fresh_station_shows_real_status _____________________
+services/api/tests/test_stations_integration.py:157: in test_fresh_station_shows_real_status
+    assert body["evses"][0]["effective_status"] == "AVAILABLE"
+E   AssertionError: assert 'UNKNOWN' == 'AVAILABLE'
+E
+E     - AVAILABLE
+E     + UNKNOWN
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-23T10:04:07.420+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations/GR-TEST-1 \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/GR-TEST-1 "HTTP/1.1 200 OK"
+___________ test_quiet_operator_keeps_real_status_outside_the_window ___________
+services/api/tests/test_stations_integration.py:183: in test_quiet_operator_keeps_real_status_outside_the_window
+    assert body["evses"][0]["effective_status"] == "AVAILABLE"
+E   AssertionError: assert 'UNKNOWN' == 'AVAILABLE'
+E
+E     - AVAILABLE
+E     + UNKNOWN
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-23T10:04:07.626+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations/GR-NIGHT \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/GR-NIGHT "HTTP/1.1 200 OK"
+________________ test_available_filter_excludes_stale_operators ________________
+services/api/tests/test_stations_integration.py:201: in test_available_filter_excludes_stale_operators
+    assert ids == ["GR-FRESH"]
+E   AssertionError: assert [] == ['GR-FRESH']
+E
+E     Right contains one more item: 'GR-FRESH'
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-23T10:04:07.796+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations?status=available \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations?status=available "HTTP/1.1 200 OK"
+________ test_available_filter_keeps_quiet_operators_outside_the_window ________
+services/api/tests/test_stations_integration.py:217: in test_available_filter_keeps_quiet_operators_outside_the_window
+    assert ids == {"GR-FRESH", "GR-QUIET"}
+E   AssertionError: assert set() == {'GR-FRESH', 'GR-QUIET'}
+E
+E     Extra items in the right set:
+E     'GR-QUIET'
+E     'GR-FRESH'
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-23T10:04:07.890+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations?status=available \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations?status=available "HTTP/1.1 200 OK"
+_ test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window[inside-window] _
+services/api/tests/test_stations_integration.py:241: in test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window
+    assert r.json()["evses_by_effective_status"] == expected
+E   AssertionError: assert {'UNKNOWN': 2} == {'AVAILABLE': 1, 'UNKNOWN': 1}
+E
+E     Differing items:
+E     {'UNKNOWN': 2} != {'UNKNOWN': 1}
+E     Right contains 1 more item:
+E     {'AVAILABLE': 1}
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-23T10:04:07.970+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations/summary \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/summary "HTTP/1.1 200 OK"
+_ test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window[outside-window] _
+services/api/tests/test_stations_integration.py:241: in test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window
+    assert r.json()["evses_by_effective_status"] == expected
+E   AssertionError: assert {'UNKNOWN': 2} == {'AVAILABLE': 2}
+E
+E     Left contains 1 more item:
+E     {'UNKNOWN': 2}
+E     Right contains 1 more item:
+E     {'AVAILABLE': 2}
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-23T10:04:08.054+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations/summary \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/summary "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED services/api/tests/test_stations_integration.py::test_fresh_station_shows_real_status
+FAILED services/api/tests/test_stations_integration.py::test_quiet_operator_keeps_real_status_outside_the_window
+FAILED services/api/tests/test_stations_integration.py::test_available_filter_excludes_stale_operators
+FAILED services/api/tests/test_stations_integration.py::test_available_filter_keeps_quiet_operators_outside_the_window
+FAILED services/api/tests/test_stations_integration.py::test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window[inside-window]
+FAILED services/api/tests/test_stations_integration.py::test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window[outside-window]
+6 failed, 11 passed in 2.37s

@@ -1,0 +1,12 @@
+Live stack after uvicorn's reload picked up clock.py and router.py (2026-12-23T12:03:10+02:00):
+WARNING:  WatchFiles detected changes in 'tests/test_clock.py', 'tests/test_stations_integration.py', 'ilektron_api/stations/router.py', 'ilektron_api/clock.py'. Reloading...
+INFO:     Started server process [789]
+GET 200 /api/v1/stations/summary
+GET 200 /api/v1/stations?limit=1&status=available
+GET 200 /api/v1/stations/GR-PPC-Scs36090-L
+
+summary.evses_by_effective_status:
+{'AVAILABLE': 7767, 'CHARGING': 620, 'OUTOFORDER': 211, 'UNKNOWN': 1034, 'RESERVED': 1, 'INOPERATIVE': 546}
+
+$ git diff --stat -- apps/web/src/lib/api/   (OpenAPI unchanged: the dependency takes no request parameters)
+(empty)

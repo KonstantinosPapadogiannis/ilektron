@@ -1,0 +1,67 @@
+Before the fix (HEAD acd2b7b, no local changes under services/): the station tests with the process clock at 02:00 Athens.
+$ PYTHONPATH=<scratchpad> uv run --with time-machine pytest -p night_clock -m integration services/api/tests/test_stations_integration.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+wall clock pinned by time-machine: 2026-12-24T02:00:00.006657+02:00
+rootdir: /home/papadooo/Documents/Ilektron
+configfile: pyproject.toml
+plugins: time-machine-3.6.0, anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collected 12 items
+
+services/api/tests/test_stations_integration.py .F.F........             [100%]
+
+=================================== FAILURES ===================================
+_________________ test_stale_operator_masks_status_as_unknown __________________
+
+engine = <sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x7f45aa27f390>
+client = <httpx.AsyncClient object at 0x7f45a9ea62a0>
+
+    async def test_stale_operator_masks_status_as_unknown(
+        engine: AsyncEngine, client: AsyncClient
+    ) -> None:
+        await _seed_station(engine, location_id="GR-TEST-2", operator_last_change_at=STALE)
+        r = await client.get("/v1/stations/GR-TEST-2")
+        assert r.status_code == 200
+        body = r.json()
+        assert body["evses"][0]["status"] == "AVAILABLE"
+>       assert body["evses"][0]["effective_status"] == "UNKNOWN"
+E       AssertionError: assert 'AVAILABLE' == 'UNKNOWN'
+E
+E         - UNKNOWN
+E         + AVAILABLE
+
+services/api/tests/test_stations_integration.py:150: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-24T00:00:01.197+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations/GR-TEST-2 \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/GR-TEST-2 "HTTP/1.1 200 OK"
+________________ test_available_filter_excludes_stale_operators ________________
+
+engine = <sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x7f45a9ec24d0>
+client = <httpx.AsyncClient object at 0x7f45a9ea4e30>
+
+    async def test_available_filter_excludes_stale_operators(
+        engine: AsyncEngine, client: AsyncClient
+    ) -> None:
+        await _seed_station(engine, location_id="GR-FRESH", operator_last_change_at=FRESH)
+        await _seed_station(engine, location_id="GR-STALE", operator_last_change_at=STALE)
+        r = await client.get("/v1/stations", params={"status": "available"})
+        assert r.status_code == 200
+        ids = [item["id"] for item in r.json()["items"]]
+>       assert ids == ["GR-FRESH"]
+E       AssertionError: assert ['GR-STALE', 'GR-FRESH'] == ['GR-FRESH']
+E
+E         At index 0 diff: 'GR-STALE' != 'GR-FRESH'
+E         Left contains one more item: 'GR-FRESH'
+E         Use -v to get more diff
+
+services/api/tests/test_stations_integration.py:168: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-24T00:00:01.413+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET http://test/v1/stations?status=available \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations?status=available "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED services/api/tests/test_stations_integration.py::test_stale_operator_masks_status_as_unknown
+FAILED services/api/tests/test_stations_integration.py::test_available_filter_excludes_stale_operators
+========================= 2 failed, 10 passed in 2.11s =========================

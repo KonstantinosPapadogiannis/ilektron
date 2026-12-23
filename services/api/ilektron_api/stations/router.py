@@ -15,13 +15,14 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import AsyncIterator, Sequence
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import Row, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ilektron_api.clock import Now
 from ilektron_api.stations.cursor import (
     InvalidCursor,
     decode_cursor,
@@ -143,11 +144,11 @@ def _rows_to_stations(rows: Sequence[Row[Any]], now: datetime) -> list[StationOu
 @router.get("", response_model=StationPage)
 async def list_stations(
     session: Annotated[AsyncSession, Depends(get_session)],
+    now: Now,
     status: Literal["available"] | None = None,
     limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
     cursor: str | None = None,
 ) -> StationPage:
-    now = datetime.now(UTC)
     params: dict[str, Any] = {}
     where_extra = ""
     if cursor is not None:
@@ -210,8 +211,9 @@ async def list_stations(
 
 
 @router.get("/summary", response_model=SummaryOut)
-async def stations_summary(session: Annotated[AsyncSession, Depends(get_session)]) -> SummaryOut:
-    now = datetime.now(UTC)
+async def stations_summary(
+    session: Annotated[AsyncSession, Depends(get_session)], now: Now
+) -> SummaryOut:
     rows = (
         await session.execute(
             text(
@@ -385,9 +387,8 @@ async def list_stations_geo(
 
 @router.get("/{station_id}", response_model=StationOut)
 async def get_station(
-    station_id: str, session: Annotated[AsyncSession, Depends(get_session)]
+    station_id: str, session: Annotated[AsyncSession, Depends(get_session)], now: Now
 ) -> StationOut:
-    now = datetime.now(UTC)
     rows = (
         await session.execute(
             text(

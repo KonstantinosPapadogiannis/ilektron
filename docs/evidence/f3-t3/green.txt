@@ -1,0 +1,29 @@
+GREEN: the three station routes take now: Now (Depends(get_now)). Real wall clock: 2026-12-23T12:00:20+02:00
+$ uv run pytest services/api/tests/test_stations_integration.py services/api/tests/test_clock.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/papadooo/Documents/Ilektron/.venv/bin/python
+rootdir: /home/papadooo/Documents/Ilektron
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 17 items
+
+services/api/tests/test_stations_integration.py::test_fresh_station_shows_real_status PASSED [  5%]
+services/api/tests/test_stations_integration.py::test_stale_operator_masks_status_as_unknown PASSED [ 11%]
+services/api/tests/test_stations_integration.py::test_quiet_operator_keeps_real_status_outside_the_window PASSED [ 17%]
+services/api/tests/test_stations_integration.py::test_unknown_station_is_404_problem_json PASSED [ 23%]
+services/api/tests/test_stations_integration.py::test_available_filter_excludes_stale_operators PASSED [ 29%]
+services/api/tests/test_stations_integration.py::test_available_filter_keeps_quiet_operators_outside_the_window PASSED [ 35%]
+services/api/tests/test_stations_integration.py::test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window[inside-window] PASSED [ 41%]
+services/api/tests/test_stations_integration.py::test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window[outside-window] PASSED [ 47%]
+services/api/tests/test_stations_integration.py::test_station_with_a_brand_shows_its_display_name PASSED [ 52%]
+services/api/tests/test_stations_integration.py::test_station_without_a_brand_shows_null_not_the_operator_name PASSED [ 58%]
+services/api/tests/test_stations_integration.py::test_geo_returns_a_compact_feature_per_station PASSED [ 64%]
+services/api/tests/test_stations_integration.py::test_geo_bbox_filters_out_stations_outside_it PASSED [ 70%]
+services/api/tests/test_stations_integration.py::test_geo_rejects_a_malformed_bbox PASSED [ 76%]
+services/api/tests/test_stations_integration.py::test_geo_etag_matches_on_an_unchanged_body PASSED [ 82%]
+services/api/tests/test_stations_integration.py::test_geo_etag_changes_when_a_station_is_added PASSED [ 88%]
+services/api/tests/test_stations_integration.py::test_list_paginates_with_cursor PASSED [ 94%]
+services/api/tests/test_clock.py::test_the_real_clock_is_timezone_aware_utc PASSED [100%]
+
+============================== 17 passed in 2.31s ==============================
