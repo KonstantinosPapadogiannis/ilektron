@@ -43,13 +43,11 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 | **English, live.** The planner's endpoints land in Φ4, so today it shows its error state, with a retry. | **Approved design mockup (16 Dec 2026), sample data, not live.** This is how the planner looks once Φ4 lands. |
 
 <p>
-  <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="260">
-  &nbsp;
-  <img src="docs/screenshots/mobile-networks.png" alt="Networks table on a phone" width="260">
-  &nbsp;
-  <img src="docs/screenshots/api-docs.png" alt="Interactive OpenAPI documentation" width="420">
+  <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="300">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-networks.png" alt="Networks table on a phone" width="300">
 </p>
-<sub>Mobile at 390 px, and the OpenAPI documentation the API serves at <code>/api/v1/docs</code>.</sub>
+<sub>On a phone, at 390 px.</sub>
 
 ## What works today
 
@@ -80,24 +78,21 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 
 ```mermaid
 flowchart LR
+  web["Browser<br/>React 19 · TanStack Query"]
   myfah["ΜΥΦΑΗ<br/>OCPI 2.2 feeds"]
   subgraph stack["Docker Compose"]
-    worker["worker<br/>APScheduler · conditional GET<br/>staged swap · status_events"]
+    caddy["Caddy :8740<br/>web app · /api proxy"]
+    api["api · FastAPI<br/>/api/v1 · tariff engine"]
+    worker["worker<br/>conditional GET<br/>staged swap"]
     db[("PostgreSQL 16<br/>PostGIS · pgvector")]
-    redis[("Redis<br/>rate limits · cache · form tokens")]
-    api["api · FastAPI<br/>/api/v1 · OCPI tariff engine"]
-    caddy["Caddy :8740"]
-    osrm["OSRM (Greece, MLD)"]
+    redis[("Redis<br/>limits · cache · tokens")]
+    osrm["OSRM · Greece"]
   end
-  web["Browser<br/>React 19 · TanStack Query"]
-
-  myfah -->|every 5 min / hourly| worker --> db
+  web --> caddy -->|/api| api
   api --> db
   api --> redis
-  web --> caddy
-  caddy -->|/api| api
-  caddy -->|/| vite["Vite dev server<br/>or static build"]
   api -. Φ4 .-> osrm
+  myfah -->|5 min / 1 h| worker --> db
 ```
 
 The services and ports, all bound to `127.0.0.1`:
@@ -126,6 +121,8 @@ The services and ports, all bound to `127.0.0.1`:
 ## Public API
 
 All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.json` and the interactive docs at `/api/v1/docs`.
+
+<img src="docs/screenshots/api-docs.png" alt="Interactive OpenAPI documentation served by the API" width="640">
 
 | Method | Path | What it returns |
 |---|---|---|
@@ -198,16 +195,16 @@ At Φ3-T5 that is 172 Python unit tests, 106 integration tests and 199 web tests
 ## Repository layout
 
 ```
-apps/web/              React 19 + Vite front end (i18n, CSS Modules, generated API types)
-services/api/          FastAPI app: stations, networks, search, meta, cost, enquiries, rate limits
-services/worker/       ΜΥΦΑΗ collector: OCPI parser, conditional GET, staged swap, retention
-packages/py-common/    Settings, logging, problem+json, staleness rule
-packages/py-db/        SQLAlchemy models and Alembic migrations, shared by api and worker
-config/                Reviewed rules: network brands, exclusions
-infra/                 Compose file, Postgres image, Caddy, OSRM and tiles scripts
-design/                Approved mockup, reference screenshots, Playwright and axe scripts
-docs/adr/              Architecture decision records
-docs/evidence/         Proof for each completed task
+apps/web/            React 19 + Vite front end, i18n, generated API types
+services/api/        FastAPI app: stations, networks, search, cost, enquiries
+services/worker/     ΜΥΦΑΗ collector: OCPI parser, staged swap, retention
+packages/py-common/  Settings, logging, problem+json, staleness rule
+packages/py-db/      Models and Alembic migrations, shared by api and worker
+config/              Reviewed rules: network brands, exclusions
+infra/               Compose, Postgres image, Caddy, OSRM and tiles scripts
+design/              Approved mockup, reference shots, Playwright/axe scripts
+docs/adr/            Architecture decision records
+docs/evidence/       Proof for each completed task
 ```
 
 ## Design decisions
