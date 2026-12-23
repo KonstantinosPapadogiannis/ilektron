@@ -77,22 +77,22 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   web["Browser<br/>React 19 · TanStack Query"]
   myfah["ΜΥΦΑΗ<br/>OCPI 2.2 feeds"]
   subgraph stack["Docker Compose"]
     caddy["Caddy :8740<br/>web app · /api proxy"]
+    worker["worker<br/>conditional GET · staged swap"]
     api["api · FastAPI<br/>/api/v1 · tariff engine"]
-    worker["worker<br/>conditional GET<br/>staged swap"]
     db[("PostgreSQL 16<br/>PostGIS · pgvector")]
     redis[("Redis<br/>limits · cache · tokens")]
     osrm["OSRM · Greece"]
   end
   web --> caddy -->|/api| api
+  myfah -->|5 min / 1 h| worker --> db
   api --> db
   api --> redis
   api -. Φ4 .-> osrm
-  myfah -->|5 min / 1 h| worker --> db
 ```
 
 The services and ports, all bound to `127.0.0.1`:
