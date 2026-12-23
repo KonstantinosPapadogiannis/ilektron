@@ -61,3 +61,11 @@ the board and brings the slip into view") covers the same flow.
   plan button; ghost rows while loading; failure and retry; an empty list; `/en`; counters
   at 0 until seen, then the timing of the turns; reduced motion.
 - Whole suite: 13 files, 150 tests passed. `pnpm typecheck` clean, `pnpm build` passes.
+
+## Copy
+
+`points.failTitle` «Ο πίνακας είναι ακόμη κενός.» / "The board is still blank." and
+`points.failText` «Συμπληρώνεται μόλις φορτωθούν τα σημεία παράδοσης και οι φορτιστές γύρω
+τους.» / "It fills in once the handover points and the chargers around them load." are new:
+`design/mockup-states/` has no failure state for the board. Approved unchanged on
+23/12/2026.

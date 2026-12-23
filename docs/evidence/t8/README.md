@@ -14,7 +14,8 @@ Departures from the mockup, decided by Κωνσταντίνος on 17/12:
   for the API to store in `consents`.
 - A honeypot field `website`, off screen, `aria-hidden`, `tabindex=-1`, labelled.
 - A 429 gets its own message (rate limit). Its wording, the consent wording and the honeypot
-  label are new copy awaiting approval.
+  label are new copy awaiting approval. All three were approved on 23/12/2026: the
+  consent wording in a revised form (ADR 0016), the other two unchanged.
 
 | File | State |
 |---|---|

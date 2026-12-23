@@ -95,6 +95,8 @@ model picked in the fleet list and brings the slip into view") covers the same f
 
 ## Copy awaiting approval
 
+Approved unchanged on 23/12/2026.
+
 `fleet.failTitle` «Η λίστα των μοντέλων είναι ακόμη κενή.» / "The model list is still blank."
 and `fleet.failText` «Συμπληρώνεται μόλις φορτωθούν τα στοιχεία των μοντέλων: μπαταρία, ισχύς
 DC και καμπύλη φόρτισης.» / "It fills in once the models’ figures load: battery, DC power and

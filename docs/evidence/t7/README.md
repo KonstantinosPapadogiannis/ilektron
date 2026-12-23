@@ -117,6 +117,8 @@ These values are read off the reference image for layout only; they are not live
 
 ## Copy awaiting approval
 
+Approved unchanged on 23/12/2026.
+
 | Key | Ελληνικά | English |
 |---|---|---|
 | `networks.failTitle` | «Ο πίνακας των δικτύων είναι ακόμη κενός.» | "The network table is still blank." |

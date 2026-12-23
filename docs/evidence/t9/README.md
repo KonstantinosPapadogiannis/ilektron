@@ -70,6 +70,7 @@ accessibility tree (fixture, el, 1440):
 
 New copy, awaiting approval: `fleet.curveText`, el «Ισχύς DC: {{kw1}} kW στο {{soc1}}%, …», en
 "DC power: {{kw1}} kW at {{soc1}}%, …". Screen readers only; nothing on screen changes.
+Approved unchanged on 23/12/2026.
 
 ### (γ) The `#fleet` title breaks into 3 lines on /en at 1440
 
