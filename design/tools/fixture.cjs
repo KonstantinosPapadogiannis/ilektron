@@ -9,9 +9,29 @@ const vehicle = (id, brand, model, variant, usable, consumption, maxKw, curve, e
   source: 'open-ev-data', source_url: 'https://example.org/fixture',
 });
 
-/** A fixture network and a fixture charger in the API's shape. */
-const network = (slug, name, stations, dc_stations, max_dc_kw) => ({ slug, name, stations, dc_stations, max_dc_kw, website: null });
-const powerful = (id, name, brand, max_dc_kw, city) => ({ id, name, brand, max_dc_kw, address: { city } });
+/** A fixture network (NetworkOut) and a fixture charger (PowerfulStationOut) in the API's shape. */
+const network = (slug, display_name, station_count) => ({ slug, display_name, station_count });
+const powerful = (id, name, brand, max_dc_kw, city) => ({ id, name, brand, max_dc_kw: String(max_dc_kw), address: { city } });
+
+// The reference table's twelve networks and the 21 on its last line (design/reference-desktop-full.png).
+// Its DC and strongest-charger columns left the table with Φ3's NetworkOut, so only the counts remain.
+const NETWORKS = [
+  network('nrg', 'nrg incharge', 1082), network('deiblue', 'ΔΕΗ blue', 1073),
+  network('chargespot', 'Chargespot', 511), network('joltie', 'Joltie', 436),
+  network('eko', 'EKO Charge&Go', 329), network('blink', 'Blink', 312),
+  network('evloader', 'EV Loader', 236), network('lidl', 'Lidl', 93),
+  network('electrip', 'electrip', 90), network('evziiin', 'EVziiin', 66),
+  network('fortizo', 'Fortizo', 63), network('chargeplus', 'ChargePlus', 35),
+  ...[
+    ['PlugQ', 26], ['AthensCharge', 20], ['eVplus', 19], ['Open Mobility', 13], ['EcoCharge Greece', 11],
+    ['TotalEnergies', 10], ['AcroVolt', 9], ['Tesla Supercharger', 8], ['HPΩN Pulse', 4], ['Zap Taxi Club', 4],
+    ['Procredit Bank', 3], ['CEV', 2], ['EVPoint', 2], ['Fysiko Aerio', 1], ['ChargePoint', 1], ['ΔΕΗ blue', 1],
+    ['Incharge', 1], ['ΟΑΣΘ', 1], ['Spark EV', 1], ['WATT AND VOLT', 1], ['SOLAR EV CHARGING STATION', 1],
+  ].map(([name, stations], i) => network(`fx-other-${i + 1}`, name, stations)),
+];
+
+/** A sync run (SyncRunOut) that finished at `finished_at`. */
+const run = (feed, finished_at) => ({ feed, started_at: finished_at, finished_at, outcome: 'ok' });
 
 const FIXTURE = {
   // The reference board's points and counts (design/reference-desktop-full.png), read off the image.
@@ -29,7 +49,8 @@ const FIXTURE = {
   ],
   // The reference fleet list's twelve rows and the Dacia its comparison names. Battery, DC power and
   // range are read off the image; the curves follow its sparklines and are set so that the app's
-  // charging maths gives its minutes and order. The reference lists 23 models, so its button reads (23).
+  // charging maths gives its minutes and order. The button counts these 13, where the reference's reads
+  // (23); the live API has all 23 (docs/evidence/f4-t1/live-1440-fleet.png).
   '/vehicles': {
     items: [
       vehicle('fx-smart-1', 'smart', '#1', 'Pure', 47, 18.8, 130, [[0, 124], [75, 130], [100, 10]], true),
@@ -49,8 +70,12 @@ const FIXTURE = {
     missing: [],
   },
   // The reference's summary: the total, the drivers' three figures and the strongest chargers.
+  // SummaryOut: the page prints neither the EVSE counts nor the brands, so the first stay empty and the
+  // brands repeat the networks below.
   '/stations/summary': {
-    total: 4591, dc_150kw_plus: 195, dc_50kw_plus: 883,
+    total_stations: 4591, total_evses: 0, evses_by_effective_status: {},
+    stations_by_brand: Object.fromEntries(NETWORKS.map((n) => [n.display_name, n.station_count])),
+    dc_150kw_plus: 195, dc_50kw_plus: 883,
     sockets: [{ socket: 'T2_COMBO', count: 2260 }],
     most_powerful: [
       powerful('fx-s1', 'nrg - Detox mobile Engaia Πλατύκαμπος', 'nrg incharge', 500, 'Λάρισα'),
@@ -60,23 +85,26 @@ const FIXTURE = {
       powerful('fx-s5', 'Chargespot - Alesco EKO Κομοτηνή DC', 'Chargespot', 480, 'Κομοτηνή'),
     ],
   },
-  // The reference table's twelve networks and the 21 on its last line. The reference prints no
-  // update time, so the stamp's time is made up for the fixture.
-  '/networks': [
-    network('nrg', 'nrg incharge', 1082, 239, 500), network('deiblue', 'ΔΕΗ blue', 1073, 338, 360),
-    network('chargespot', 'Chargespot', 511, 54, 480), network('joltie', 'Joltie', 436, 90, 160),
-    network('eko', 'EKO Charge&Go', 329, 249, 360), network('blink', 'Blink', 312, 4, 50),
-    network('evloader', 'EV Loader', 236, 9, 240), network('lidl', 'Lidl', 93, 93, 50),
-    network('electrip', 'electrip', 90, 68, 400), network('evziiin', 'EVziiin', 66, 3, 75),
-    network('fortizo', 'Fortizo', 63, 7, 180), network('chargeplus', 'ChargePlus', 35, 0, null),
-    ...[
-      ['PlugQ', 26], ['AthensCharge', 20], ['eVplus', 19], ['Open Mobility', 13], ['EcoCharge Greece', 11],
-      ['TotalEnergies', 10], ['AcroVolt', 9], ['Tesla Supercharger', 8], ['HPΩN Pulse', 4], ['Zap Taxi Club', 4],
-      ['Procredit Bank', 3], ['CEV', 2], ['EVPoint', 2], ['Fysiko Aerio', 1], ['ChargePoint', 1], ['ΔΕΗ blue', 1],
-      ['Incharge', 1], ['ΟΑΣΘ', 1], ['Spark EV', 1], ['WATT AND VOLT', 1], ['SOLAR EV CHARGING STATION', 1],
-    ].map(([name, stations], i) => network(`fx-other-${i + 1}`, name, stations, 0, null)),
-  ],
-  '/meta': { myfah: { updated_at: '2026-12-16T12:32:00Z', stations: 4591 } },
+  '/networks': { items: NETWORKS },
+  // MetaOut. The reference prints no update time, so the runs' time is made up for the fixture; the
+  // sources are the live API's.
+  '/meta': {
+    api_version: 'v1',
+    sync_status: { latest: [run('dynamic', '2026-12-16T12:32:00Z'), run('static', '2026-12-16T12:02:00Z')] },
+    sources: {
+      items: [
+        { name: 'ΜΥΦΑΗ -- Μητρώο Υποδομών Φόρτισης Ηλεκτρικών Αυτοκινήτων', license: 'CC BY 4.0', url: 'https://electrokinisi.yme.gov.gr/public/HelpMyfah/PublicData/', attribution: 'Δεδομένα: ΜΥΦΑΗ, CC BY 4.0' },
+        { name: 'OpenStreetMap', license: 'ODbL', url: 'https://www.openstreetmap.org/copyright', attribution: '© OpenStreetMap contributors, ODbL' },
+        { name: 'Open EV Data', license: 'MIT (with attribution requirement)', url: 'https://github.com/KilowattApp/open-ev-data', attribution: 'Open EV Data (https://github.com/KilowattApp/open-ev-data)' },
+      ],
+    },
+  },
+  // EnquiryTokenOut, so the contact form mounts as it does live; the form is never sent in fixture mode.
+  '/enquiries/token': {
+    token: 'fixture',
+    not_before: new Date(Date.now() + 3_000).toISOString(),
+    expires_at: new Date(Date.now() + 2 * 3_600_000).toISOString(),
+  },
   // The reference slip; station coordinates are read off the reference map, not surveyed.
   '/handover/plan': {
     origin: { id: 'ath-airport', lat: 37.9364, lon: 23.9445 },
