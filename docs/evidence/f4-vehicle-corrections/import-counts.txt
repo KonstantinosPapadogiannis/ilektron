@@ -4,5 +4,8 @@ make vehicles on the development database, counts from the vehicles table.
                       rows  extra  kW=kWh unmarked  kW=kWh all  estimates  own curve  no curve
 before (Φ4-T1)        1270     12              426         545        395        863        12
 Audi, 24/12/2026      1239     12                0         510       1073        154        12
+Mercedes, smart       1208     12                0         442       1041        135        32
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
+Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
+smart: 31 rows corrected, 14 copies deleted (45 -> 31 rows), 15 of them without DC.

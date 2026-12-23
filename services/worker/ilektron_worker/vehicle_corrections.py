@@ -13,6 +13,8 @@ The curve of a corrected row says where it comes from (``dc_curve_basis``):
 - ``fitted``: an estimate, from the official peak and the official charge time;
 - ``scaled``: an estimate, the row's own shape under the official peak.
 
+``dc_max_kw: null`` says the car has no DC charging, whatever the source gives it.
+
 ``dc_curve_is_default`` is what the site shows as "εκτιμώμενη καμπύλη". Besides the
 estimates above, it is set on two kinds of row nobody has corrected: a curve that follows
 one of the source's formulas, and a DC maximum equal to the battery.
@@ -214,7 +216,10 @@ def _fields(entry: Mapping[Any, Any], where: str) -> dict[str, Any]:
         out["release_year"] = year
     limits = (("usable_kwh", USABLE_KWH_MAX), ("obc_kw", OBC_KW_MAX), ("dc_max_kw", DC_KW_MAX))
     for name, limit in limits:
-        if name in entry:
+        if name == "dc_max_kw" and name in entry and entry[name] is None:
+            out |= {"dc_max_kw": None, "dc_ports": (), "dc_curve": None}
+            out["dc_curve_is_default"] = False
+        elif name in entry:
             out[name] = _limited(entry[name], limit, name, where)
     return out
 
@@ -229,6 +234,11 @@ def _correction(entry: Mapping[Any, Any], charts: Mapping[str, Chart], where: st
         if (basis == owner) != (entry.get(key) is not None):
             raise VehiclesError(f"{where}: {key} goes with dc_curve_basis: {owner}")
     time = _charge_time(entry.get("charge_time"), where)
+    if "dc_max_kw" in entry and entry["dc_max_kw"] is None:
+        if text_or_none(entry.get("notes")) is None:
+            raise VehiclesError(f"{where}: no DC charging needs notes")
+        if basis is not None or time is not None:
+            raise VehiclesError(f"{where}: no DC charging, so no curve and no charge_time")
     if basis == "fitted" and time is None:
         raise VehiclesError(f"{where}: a fitted curve needs charge_time")
     chart = None
@@ -299,7 +309,7 @@ def _corrected(
     row = replace(source, **change.fields)
     where = f"correction of {source.id} ({source.label})"
     if change.dc_curve_basis is None:
-        if row.dc_max_kw != source.dc_max_kw:
+        if row.dc_max_kw is not None and row.dc_max_kw != source.dc_max_kw:
             raise VehiclesError(f"{where}: a new dc_max_kw needs dc_curve_basis")
         return row
     if row.dc_max_kw is None:

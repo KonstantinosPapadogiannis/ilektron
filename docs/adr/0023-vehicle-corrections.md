@@ -38,6 +38,11 @@ it at 100 %; that SoC is solved so that the time equals the maker's. Where the t
 longer than that shape allows even with the peak held only to the SoC the maker starts from
 (a short peak, as on 250 kW cars), the fall bends: steep first, then flat.
 
+**A car without DC charging** gets `dc_max_kw: null`: the row loses its DC port, maximum and
+curve. The source gives 100 or 150 kW to cars that charge on AC only (smart EQ fortwo and
+forfour, B 250 e, the first eVito Tourer). A maker rarely writes "no DC", so `notes` is
+required and says what it does list.
+
 **`dc_curve_is_default` now means "an estimate"**, the site's «εκτιμώμενη καμπύλη». Besides
 the source's 395 it is set on the fitted and scaled curves, on the 291 formula curves and on
 every row still giving its battery as its power.
@@ -46,7 +51,7 @@ every row still giving its battery as its power.
 another battery or maximum, a twin with another maximum, a copy of a hidden row or a new DC
 maximum without a basis stops the import before anything is written. Tests apply the repo's
 own file to the whole pinned catalogue (kept compressed beside its licence, 85 kB), and hold
-every corrected curve within 15 % of the maker's time and every fleet id visible.
+every corrected curve within 15 % of the maker's time, and every fleet car visible and with DC.
 
 ## Consequences
 - The catalogue has fewer rows than the source: a hidden copy is deleted by the import.
@@ -54,6 +59,9 @@ every corrected curve within 15 % of the maker's time and every fleet id visible
 - Fleet cars whose curve is a formula now show the estimate mark.
 - `charge_minutes` leaves out charging losses, so an official chart comes out faster than
   the maker's own time (Audi e-tron 55, 5–80 %: 26.8 against 30 minutes).
+- A row without DC is new to the planner: `charging.ts` assumes a default power when the
+  maximum is null, so the model search has to say that such a car has no fast charging. No
+  fleet car is one.
 - The maker's charts are images, and stay out of the repo; the file holds their points,
   page and SHA-256.
 - Research and progress, brand by brand: `docs/research/vehicle-corrections.md`.

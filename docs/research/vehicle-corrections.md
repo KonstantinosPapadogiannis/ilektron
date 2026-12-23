@@ -2,7 +2,8 @@
 
 Research behind `config/vehicles_corrections.yaml` (task A of the planner search work).
 **Status on 24/12/2026: Konstantinos approved the Audi sample and its six proposals. The
-importer applies the file (ADR 0023) and Audi is in it; the other brands follow in groups.**
+importer applies the file (ADR 0023); the brands are done in groups, see Progress.** Every
+entry of the file carries its own source; the sections below hold what the file cannot say.
 
 A "1C" row is one where the source gives `dc_max_kw == usable_kwh` with a curve not marked
 as generic. No Audi document read so far gives such a figure: it looks like the battery
@@ -32,7 +33,9 @@ Approved on 24/12/2026:
 | Brand | 1C rows | State |
 |---|---|---|
 | Audi | 28 | Done: 38 rows corrected, 31 copies hidden |
-| Mercedes 49, Tesla 40, Volkswagen 25, Opel / Vauxhall 19, Hyundai 19, Skoda 18, Porsche 18, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 38 brands | 398 | Not started |
+| Mercedes | 49 | Done: 75 rows corrected, 17 copies hidden |
+| smart | 9 | Done: 31 rows corrected, 14 copies hidden |
+| Tesla 40, Volkswagen 25, Opel / Vauxhall 19, Hyundai 19, Skoda 18, Porsche 18, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 37 brands | 340 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -147,3 +150,45 @@ GT = `https://www.audi.com/en/emotive-design-and-revolutionary-technologythe-aud
 | A18 | GT `battery-and-thermal-management-13784` |
 | A19 | Release 14518 of 3/3/2022, gone from audi.com: `https://web.archive.org/web/20260213041631/https://www.audi-mediacenter.com/en/press-releases/higher-charging-capacity-and-expanded-online-features-for-the-audi-q4-e-tron-14518` |
 | A20 | `https://press.audi.co.uk/releases/894` |
+
+## Mercedes
+
+- Every EQ car charges slower or faster than the source says: the EQA and EQB take 100 kW
+  (source 66.5 to 113), the EQC 110 (125), the EQE and the small EQS 170 (89 to 173), the
+  large EQS 200 (107.8 to 204).
+- **The source leaves the series out of the name** ("250", "suv 350"). The battery tells the
+  EQE from the EQS; the EQA and the EQB share one, so those rows were told apart by their
+  consumption, which equals the right-named row's to the first decimal.
+- The EQS SUV of 2022 has 108.4 kWh usable (Austrian release and US release), not 107.8.
+- The eVito Tourer 90 kWh takes 50 kW as standard and 110 as an option; the rows say 110.
+- **No DC**: the B 250 e and the first eVito Tourer (41.4 kWh installed). The source gives
+  them its default 150 kW, or 35.
+
+Not confirmed:
+
+- EQA 250+ and EQB 250+: no official charge time found, so their curve is the source's shape
+  under 100 kW.
+- EQE 350 4MATIC: usable 90.6 kWh in two years and 89 in one; Mercedes's pages name both sizes.
+- EQS 500 4MATIC (2022): no data sheet found; its figures are those of the EQS 450+ and 580
+  4MATIC of the same battery.
+- EQE 350+ and EQE SUV: the British brochures give whole numbers (96 and 90 kWh).
+- 41 kWh eVito Tourer: 41.4 kWh is the installed size. The source gives 35 and 41 as usable.
+
+Refused (403), left alone: `tax.mercedes-benz.co.uk`, and the EQA, EQB, EQV and G-Class
+brochures of `tools.mercedes-benz.co.uk`.
+
+## smart
+
+- **The EQ and electric drive cars (fortwo, cabrio, forfour) have no DC charging.** The source
+  gives them 100 or 150 kW in 20 rows. smart's table of technical data lists a 4.6 or 22 kW
+  onboard charger and AC times only; that page is gone and was read in its archived copy.
+- One row stays per body, year and charger: 15 of the 20.
+- #1 and #3: 130 kW for the Pro and Pure (47 kWh), 150 for the others (62 kWh), 30 minutes for
+  all. #5: 400 kW and 18 minutes, except the Pro (150 kW, 30 minutes).
+
+Not confirmed:
+
+- The usable 16.7 kWh of the EQ cars is the source's; smart gives 17.6 for the battery.
+- Pulse, Pure+ and the #5 Summit Edition are not columns in the tables read; smart gives them
+  the consumption of the BRABUS and the Pro+, whose figures they take.
+- The 4.6 kW charger of the 2017 cars comes from the table of the later EQ cars.

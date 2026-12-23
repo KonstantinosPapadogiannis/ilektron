@@ -12,9 +12,10 @@
 # gone may be cited from web.archive.org, and notes says so. The research, brand by brand,
 # is in docs/research/vehicle-corrections.md.
 #
-# Keys: model, variant (null clears it), release_year, usable_kwh, obc_kw, dc_max_kw,
-# charge_time ({from, to, minutes}, the maker's DC time), source_url, retrieved, notes and
-# dc_curve_basis, where the curve comes from:
+# Keys: model, variant (null clears it), release_year, usable_kwh, obc_kw, dc_max_kw (null:
+# the car charges on AC only, and notes says how the maker shows it), charge_time ({from, to,
+# minutes}, the maker's DC time), source_url, retrieved, notes and dc_curve_basis, where the
+# curve comes from:
 # - official: a chart the maker publishes, listed under charts, for this car or for a
 #   sister model with the same battery and DC maximum;
 # - twin: the curve of the source's row dc_curve_from, which has the same DC maximum;
@@ -580,3 +581,1184 @@ corrections:
     charge_time: {from: 10, to: 80, minutes: 18}
     source_url: https://press.audi.co.uk/releases/894
     retrieved: 2026-12-24
+  # --- Mercedes ---
+  # "B-Klasse" 2014, 28 kWh, 150 kW
+  71cc8552-391f-49b0-b106-2202fa222161:
+    dc_max_kw: null
+    source_url: https://media.mbusa.com/news/2017-mercedes-benz-b250e-specifications
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes's specifications of the B 250 e list charging at 240 V alternating
+      current and no DC charging; the source's 150 kW is its default. The 2014 car is
+      the same one under its first name.
+  # "B 250e" 2015, 28 kWh, 150 kW
+  94766af6-063d-4516-9775-2246a3a01d1d:
+    model: B 250 e
+    variant: null
+    dc_max_kw: null
+    source_url: https://media.mbusa.com/news/2017-mercedes-benz-b250e-specifications
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes's specifications of the B 250 e list charging at 240 V alternating
+      current and no DC charging; the source's 150 kW is its default.
+  # "EQA / 250" 2021, 66.6 kWh, 99 kW
+  0fad0871-8a99-6506-9c09-837f9ede132d:
+    model: EQA 250
+    variant: null
+    usable_kwh: 66.5
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://media.mercedes-benz.com/article/3ba19c89-566c-45ae-aba7-971d5ed2362d
+    retrieved: 2026-12-24
+    notes: >
+      The source's own curve would take 35 minutes under 100 kW, so it is not used.
+  # "250" 2021, 66.5 kWh, 66.5 kW
+  a0bd5a2f-0283-4923-bee8-1879848149d3:
+    duplicate_of: 0fad0871-8a99-6506-9c09-837f9ede132d
+  # "300 / 4matic" 2021, 66.5 kWh, 66.5 kW
+  213b923f-1751-494e-9061-8701ef476850:
+    model: EQA 300 4MATIC
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://media.mercedes-benz.at/news-die-eqa-modellfamilie-waechst-zuegig?id=133789&menueid=10018&l=deutsch
+    retrieved: 2026-12-24
+  # "350 / 4matic" 2021, 66.5 kWh, 66.5 kW
+  a49ea1aa-c0a8-43b1-9a52-4069832f5997:
+    model: EQA 350 4MATIC
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://media.mercedes-benz.at/news-die-eqa-modellfamilie-waechst-zuegig?id=133789&menueid=10018&l=deutsch
+    retrieved: 2026-12-24
+  # "250" 2022, 66.5 kWh, 66.5 kW
+  abea9db4-0999-44c7-b320-5091af63cc18:
+    model: EQA 250
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://media.mercedes-benz.com/article/3ba19c89-566c-45ae-aba7-971d5ed2362d
+    retrieved: 2026-12-24
+    notes: >
+      The source's name leaves the series out; its consumption is the EQA 250's.
+  # "EQA / 250" 2023, 66.5 kWh, 112 kW
+  dbd87e96-697f-4cf9-a2b8-1c3f57c54f8b:
+    model: EQA 250
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://media.mercedes-benz.com/article/3ba19c89-566c-45ae-aba7-971d5ed2362d
+    retrieved: 2026-12-24
+  # "250" 2023, 66.5 kWh, 66.5 kW
+  f70e0100-8c9e-4df2-bb1f-e6b143bb49b3:
+    duplicate_of: dbd87e96-697f-4cf9-a2b8-1c3f57c54f8b
+  # "EQA / 250+" 2023, 70.5 kWh, 102 kW
+  783fe9c0-b151-4d5d-95ac-28cc282d2c69:
+    model: EQA 250+
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://media.mercedes-benz.com/article/3ba19c89-566c-45ae-aba7-971d5ed2362d
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives the 70.5 kWh in its environmental check and 100 kW for the series;
+      it gives no time for this battery.
+  # "250+" 2022, 70.5 kWh, 70.5 kW
+  496cdb3c-1b54-4e54-8c54-bf2db78f4a1c:
+    model: EQA 250+
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://media.mercedes-benz.com/article/3ba19c89-566c-45ae-aba7-971d5ed2362d
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives the 70.5 kWh in its environmental check and 100 kW for the series;
+      it gives no time for this battery. The source's name leaves the series out; its
+      consumption is the EQA 250+'s.
+  # "EQB / 250" 2022, 66.5 kWh, 113 kW
+  252bc870-b9cf-7729-362a-ffc48dc486f5:
+    model: EQB 250
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/the-new-eqb-family-size-electric-mobility
+    retrieved: 2026-12-24
+  # "300 / 4matic" 2022, 66.5 kWh, 66.5 kW
+  e05cfb30-1b7d-4788-823e-f2c90f5adf6e:
+    model: EQB 300 4MATIC
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/the-new-eqb-family-size-electric-mobility
+    retrieved: 2026-12-24
+    notes: >
+      The source's name leaves the series out; its consumption is the EQB 300 4MATIC's.
+  # "EQB / 300 4MATIC" 2023, 66.5 kWh, 112 kW
+  12e04cfb-632a-4cf8-bb24-5abb08338bb5:
+    model: EQB 300 4MATIC
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/the-new-eqb-family-size-electric-mobility
+    retrieved: 2026-12-24
+  # "300 / 4matic" 2023, 66.5 kWh, 66.5 kW
+  b4cc6307-3a3a-4760-81f1-07c8791c8b09:
+    duplicate_of: 12e04cfb-632a-4cf8-bb24-5abb08338bb5
+  # "EQB / 350 4MATIC" 2023, 66.5 kWh, 112 kW
+  3c0bd61a-e37f-4cf3-bb5a-e4df78035395:
+    model: EQB 350 4MATIC
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/the-new-eqb-family-size-electric-mobility
+    retrieved: 2026-12-24
+  # "EQB / 250+" 2023, 70.5 kWh, 102 kW
+  4ab6673a-2a09-be10-27f4-23007e36d166:
+    model: EQB 250+
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://media.mbusa.com/news/the-new-eqb-family-size-electric-mobility
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives the 70.5 kWh in its environmental check and 100 kW for the series;
+      it gives no time for this battery.
+  # "250+" 2023, 70.5 kWh, 70.5 kW
+  2eaf83b3-23ad-401f-9ac7-6226ba1037d1:
+    duplicate_of: 4ab6673a-2a09-be10-27f4-23007e36d166
+  # "EQC / 7,4 kW-AC" 2019, 80 kWh, 125 kW
+  5335d545-cfeb-4bca-bb11-cf0966f1b5ca:
+    model: EQC 400 4MATIC
+    variant: null
+    dc_max_kw: 110
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 40}
+    source_url: https://media.mercedes-benz.com/article/1727e4fb-a36b-4934-987e-5fb17c3f6d87
+    retrieved: 2026-12-24
+  # "400 / 4matic" 2019, 80 kWh, 80 kW
+  03257e23-bb58-47d8-8cf7-0556e90d7c07:
+    duplicate_of: 5335d545-cfeb-4bca-bb11-cf0966f1b5ca
+  # "EQC / 11 kW-AC" 2020, 80 kWh, 125 kW
+  8a5cd1a2-f84a-22b9-b397-470fe5ca5bca:
+    model: EQC 400 4MATIC
+    variant: "11 kW AC"
+    dc_max_kw: 110
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 40}
+    source_url: https://media.mercedes-benz.com/article/1727e4fb-a36b-4934-987e-5fb17c3f6d87
+    retrieved: 2026-12-24
+    notes: >
+      The 11 kW charger is the source's; the release of 2019 gives 7.4 kW.
+  # "400 / 4matic" 2020, 80 kWh, 80 kW
+  8c082310-578a-4502-a7d3-8417c9786f38:
+    duplicate_of: 8a5cd1a2-f84a-22b9-b397-470fe5ca5bca
+  # "CLA / 250+" 2025, 85 kWh, 320 kW
+  976be64e-a7d0-4ac1-b488-65ec5cafba71:
+    model: CLA 250+ with EQ Technology
+    variant: null
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 22}
+    source_url: https://media.mbusa.com/news/mercedes-benz-usa-announces-pricing-for-all-new-electric-cla
+    retrieved: 2026-12-24
+  # "300" 2022, 89 kWh, 89 kW
+  24d3239e-4f0b-4177-835e-4ee7b8b0d343:
+    model: EQE 300
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://gebrauchtwagen.mercedes-benz.de/vehicle?vehicle=18501777
+    retrieved: 2026-12-24
+  # "350" 2022, 89 kWh, 89 kW
+  9ca73e61-b139-4c4a-a530-417961f72cd4:
+    model: EQE 350
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://gebrauchtwagen.mercedes-benz.de/senger/vehicle?vehicle=19209475
+    retrieved: 2026-12-24
+  # "350 / 4matic" 2022, 90.6 kWh, 90.6 kW
+  fb2d135c-d36b-4569-839a-817d7b34680b:
+    model: EQE 350 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQE.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 170 kW for the whole series; the 32 minutes are those of its EQE
+      350+ and EQE 500 4MATIC.
+  # "350+" 2022, 90.6 kWh, 90.6 kW
+  9013dd03-0cb9-485a-b255-b7042298c075:
+    model: EQE 350+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQE.pdf
+    retrieved: 2026-12-24
+  # "amg 43 / 4matic" 2022, 90.6 kWh, 90.6 kW
+  465614c8-b1ad-4f6f-9a8f-75bb525736dc:
+    model: AMG EQE 43 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/2023-mercedes-amg-eqe-quick-reference-guide
+    retrieved: 2026-12-24
+  # "amg 53 / 4matic+" 2022, 90.6 kWh, 90.6 kW
+  ecfd8cef-9c6d-4211-aab1-9cd7f8674bac:
+    model: AMG EQE 53 4MATIC+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/2023-mercedes-amg-eqe-quick-reference-guide
+    retrieved: 2026-12-24
+    notes: >
+      The British brochure gives 30 minutes for the AMG EQE 53.
+  # "300" 2023, 89 kWh, 89 kW
+  07792012-57e7-4960-b898-2bc4a16b73b3:
+    model: EQE 300
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://gebrauchtwagen.mercedes-benz.de/vehicle?vehicle=18501777
+    retrieved: 2026-12-24
+  # "350" 2023, 89 kWh, 89 kW
+  4248b363-7d13-4e07-8fc2-d8b7a7ddfa13:
+    model: EQE 350
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://gebrauchtwagen.mercedes-benz.de/senger/vehicle?vehicle=19209475
+    retrieved: 2026-12-24
+  # "350 / 4matic" 2023, 89 kWh, 89 kW
+  9f1de197-1707-4089-aef2-26bcfb41aa36:
+    model: EQE 350 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQE.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 170 kW for the whole series; the 32 minutes are those of its EQE
+      350+ and EQE 500 4MATIC.
+  # "350+" 2023, 90.6 kWh, 90.6 kW
+  34233f8b-9855-44c3-a60e-489be4140642:
+    model: EQE 350+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQE.pdf
+    retrieved: 2026-12-24
+  # "500 / 4matic" 2023, 90.6 kWh, 90.6 kW
+  fee2b8ad-7b16-471e-84da-dfb9e26bc574:
+    model: EQE 500 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQE.pdf
+    retrieved: 2026-12-24
+  # "amg 43 / 4matic" 2023, 90.6 kWh, 90.6 kW
+  07885a3d-249c-4320-88f8-407f7cd11d17:
+    model: AMG EQE 43 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/2023-mercedes-amg-eqe-quick-reference-guide
+    retrieved: 2026-12-24
+  # "amg 53 / 4matic+" 2023, 90.6 kWh, 90.6 kW
+  1617dc37-af4b-4d9c-816b-98f56fe5803b:
+    model: AMG EQE 53 4MATIC+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/2023-mercedes-amg-eqe-quick-reference-guide
+    retrieved: 2026-12-24
+    notes: >
+      The British brochure gives 30 minutes for the AMG EQE 53.
+  # "EQE / 300" 2024, 89 kWh, 170 kW
+  2bd6c024-17a0-4913-ad73-db3eb98b177a:
+    model: EQE 300
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://gebrauchtwagen.mercedes-benz.de/vehicle?vehicle=18501777
+    retrieved: 2026-12-24
+  # "EQE / 350 4MATIC" 2024, 90.6 kWh, 173 kW
+  3a5b6286-e757-434e-a73d-33c6f71c84de:
+    model: EQE 350 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQE.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 170 kW for the whole series; the 32 minutes are those of its EQE
+      350+ and EQE 500 4MATIC.
+  # "EQE / 350+" 2024, 96 kWh, 173 kW
+  8ad87428-e2a0-430c-ae31-903743d903ab:
+    model: EQE 350+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQE.pdf
+    retrieved: 2026-12-24
+  # "suv 350 / 4matic" 2022, 89 kWh, 89 kW
+  941dd6c2-daee-418a-b2e8-09236f9bb4fe:
+    model: EQE SUV 350 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/the-new-eqe-suv-high-tech-and-luxury-meet-versatility
+    retrieved: 2026-12-24
+  # "suv 350+" 2022, 90.6 kWh, 90.6 kW
+  b01dfaf7-e106-4e32-831c-fa1a45b57dce:
+    model: EQE SUV 350+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/the-new-eqe-suv-high-tech-and-luxury-meet-versatility
+    retrieved: 2026-12-24
+  # "suv 500 / 4matic" 2022, 90.6 kWh, 90.6 kW
+  2303827e-7e61-4073-8575-e111f9dc193a:
+    model: EQE SUV 500 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/the-new-eqe-suv-high-tech-and-luxury-meet-versatility
+    retrieved: 2026-12-24
+  # "suv amg 43 / 4matic" 2022, 90.6 kWh, 90.6 kW
+  f1b54619-1aad-4ef0-a6e6-183166744672:
+    model: AMG EQE SUV 43 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqe-suv.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 170 kW for the whole series; the 32 minutes are those of its other
+      models, the AMG 53 among them.
+  # "suv 300" 2023, 89 kWh, 89 kW
+  79177de0-f825-447f-80e0-f6a2d1a46423:
+    model: EQE SUV 300
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqe-suv.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes Austria lists the 180 kW car with 170 kW of DC; the 32 minutes are the
+      British brochure's for every EQE SUV.
+  # "suv 350 / 4matic" 2023, 90.6 kWh, 90.6 kW
+  20f461e5-8fd1-4b05-ae6e-61643b335bee:
+    model: EQE SUV 350 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqe-suv.pdf
+    retrieved: 2026-12-24
+  # "suv amg 53 / 4matic+" 2023, 90.6 kWh, 90.6 kW
+  0f497d45-6c2c-45be-8e30-d8806684f0b2:
+    model: AMG EQE SUV 53 4MATIC+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqe-suv.pdf
+    retrieved: 2026-12-24
+  # "EQE / SUV 350+" 2023, 96 kWh, 173 kW
+  998cbadb-1318-4405-9df2-8ae243b18c37:
+    model: EQE SUV 350+
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqe-suv.pdf
+    retrieved: 2026-12-24
+  # "suv 350+" 2023, 96 kWh, 96 kW
+  7e7388bc-d14a-48f4-8160-f95c28f6d843:
+    duplicate_of: 998cbadb-1318-4405-9df2-8ae243b18c37
+  # "suv 500 / 4matic" 2023, 96 kWh, 96 kW
+  df67b334-304b-4771-9187-3ee93ba96ca3:
+    model: EQE SUV 500 4MATIC
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqe-suv.pdf
+    retrieved: 2026-12-24
+  # "EQS / 350" 2021, 90.6 kWh, 173 kW
+  590529f1-5b6d-43d8-bf1c-4bdeb8fcc488:
+    model: EQS 350
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqs.pdf
+    retrieved: 2026-12-24
+  # "350" 2021, 90.6 kWh, 90.6 kW
+  4481f790-0c16-490b-a0c9-c6002030d9c5:
+    duplicate_of: 590529f1-5b6d-43d8-bf1c-4bdeb8fcc488
+  # "EQS / 350" 2022, 90.6 kWh, 170 kW
+  63b33ddb-0e5d-5b8f-7dda-d564e5994781:
+    model: EQS 350
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqs.pdf
+    retrieved: 2026-12-24
+  # "EQS / 450+" 2021, 107.8 kWh, 204 kW
+  045fc120-bfb5-7dd7-04fa-f21456f0730a:
+    model: EQS 450+
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/the-eqs-the-first-electric-vehicle-in-the-luxury-class
+    retrieved: 2026-12-24
+  # "450+" 2021, 107.8 kWh, 107.8 kW
+  c6642b67-79c9-433e-b953-c3876887aef5:
+    duplicate_of: 045fc120-bfb5-7dd7-04fa-f21456f0730a
+  # "EQS / 580 4MATIC" 2021, 107.8 kWh, 204 kW
+  7d0d2ee9-c319-59c4-772e-53cd41a475d2:
+    model: EQS 580 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/the-eqs-the-first-electric-vehicle-in-the-luxury-class
+    retrieved: 2026-12-24
+  # "580 / 4matic" 2021, 107.8 kWh, 107.8 kW
+  ae6895f8-7fe1-463d-a43f-8988f641a27a:
+    duplicate_of: 7d0d2ee9-c319-59c4-772e-53cd41a475d2
+  # "EQS / AMG 53 4MATIC+" 2021, 107.8 kWh, 204 kW
+  68ef80a1-d23f-1a07-1872-73e7c7bd220c:
+    model: AMG EQS 53 4MATIC+
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: scaled
+    source_url: https://media.mercedes-benz.com/article/8da8cbcb-8772-4e8b-9d02-bbe006985162
+    retrieved: 2026-12-24
+  # "450 / 4matic" 2022, 107.8 kWh, 107.8 kW
+  b8c6e510-766b-4f05-845b-d33c24f4b40f:
+    model: EQS 450 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/the-eqs-the-first-electric-vehicle-in-the-luxury-class
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 200 kW and 31 minutes for the EQS 450+ and 580 4MATIC of the same
+      battery.
+  # "500 / 4matic" 2022, 107.8 kWh, 107.8 kW
+  470fde3a-f80f-45fd-970c-23ea27d84171:
+    model: EQS 500 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/the-eqs-the-first-electric-vehicle-in-the-luxury-class
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 200 kW and 31 minutes for the EQS 450+ and 580 4MATIC of the same
+      battery.
+  # "450 / 4matic" 2023, 108.4 kWh, 108.4 kW
+  8de85dfa-cb12-4e68-95e1-53772d322493:
+    model: EQS 450 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/the-eqs-the-first-electric-vehicle-in-the-luxury-class
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 200 kW and 31 minutes for the EQS 450+ and 580 4MATIC of the same
+      battery.
+  # "450+" 2023, 108.4 kWh, 108.4 kW
+  0e360fbf-ef63-4c5a-a615-961dbf23bf1b:
+    model: EQS 450+
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/the-eqs-the-first-electric-vehicle-in-the-luxury-class
+    retrieved: 2026-12-24
+  # "580 / 4matic" 2023, 108.4 kWh, 108.4 kW
+  f6bafa49-7a99-4088-affa-01a7adde6be9:
+    model: EQS 580 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/the-eqs-the-first-electric-vehicle-in-the-luxury-class
+    retrieved: 2026-12-24
+  # "EQS / 450+" 2024, 118 kWh, 200 kW
+  376b14a1-046d-462c-957c-9755c160a886:
+    model: EQS 450+
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqs.pdf
+    retrieved: 2026-12-24
+  # "EQS / 580 4MATIC" 2024, 118 kWh, 200 kW
+  7a148b48-4207-40b5-b207-aed3091efac2:
+    model: EQS 580 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/eqs.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The 31 minutes are those of the EQS 450+ and 450 4MATIC with the same battery.
+  # "EQS / SUV 450 4MATIC" 2022, 107.8 kWh, 204 kW
+  283e5f3c-1397-d7c6-2c2a-cb0f83536b0d:
+    model: EQS SUV 450 4MATIC
+    variant: null
+    usable_kwh: 108.4
+    dc_max_kw: 200
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://presse.mercedes-benz.at/news-der-eqs-suv-neu-definierter-suv-luxus?id=165345&l=deutsch
+    retrieved: 2026-12-24
+  # "suv 450 / 4matic" 2022, 108.4 kWh, 108.4 kW
+  c06cac0c-d8b2-4adf-b2a4-3c373450c878:
+    duplicate_of: 283e5f3c-1397-d7c6-2c2a-cb0f83536b0d
+  # "EQS / SUV 450+" 2022, 107.8 kWh, 204 kW
+  5465a6b6-eeb9-2ff1-c4eb-64bfa7cf3032:
+    model: EQS SUV 450+
+    variant: null
+    usable_kwh: 108.4
+    dc_max_kw: 200
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://presse.mercedes-benz.at/news-der-eqs-suv-neu-definierter-suv-luxus?id=165345&l=deutsch
+    retrieved: 2026-12-24
+  # "suv 450+" 2022, 108.4 kWh, 108.4 kW
+  786de0ba-bd05-4ccf-83b7-a1ebc90ddffe:
+    duplicate_of: 5465a6b6-eeb9-2ff1-c4eb-64bfa7cf3032
+  # "EQS / SUV 580 4MATIC" 2022, 107.8 kWh, 204 kW
+  c9a64184-35b7-87f7-38da-01971ec202a2:
+    model: EQS SUV 580 4MATIC
+    variant: null
+    usable_kwh: 108.4
+    dc_max_kw: 200
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://presse.mercedes-benz.at/news-der-eqs-suv-neu-definierter-suv-luxus?id=165345&l=deutsch
+    retrieved: 2026-12-24
+  # "suv 580 / 4matic" 2022, 108.4 kWh, 108.4 kW
+  4768e132-a290-42f5-a50b-caae2e5cb23a:
+    duplicate_of: c9a64184-35b7-87f7-38da-01971ec202a2
+  # "EQS / SUV 450 4MATIC" 2023, 118 kWh, 200 kW
+  d4a2a219-e9f5-4858-b547-acc49679f439:
+    model: EQS SUV 450 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQS_SUV.pdf
+    retrieved: 2026-12-24
+  # "suv 450 / 4matic" 2023, 118 kWh, 118 kW
+  692b0020-961d-4472-90ab-0311e4d3a233:
+    duplicate_of: d4a2a219-e9f5-4858-b547-acc49679f439
+  # "EQS / SUV 580 4MATIC" 2023, 118 kWh, 200 kW
+  12607c6f-2b65-427c-b2e8-1bf637c08bd7:
+    model: EQS SUV 580 4MATIC
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQS_SUV.pdf
+    retrieved: 2026-12-24
+  # "suv 580 / 4matic" 2023, 118 kWh, 118 kW
+  6fc2cc98-84b1-4fdd-83d5-7846f37394c5:
+    duplicate_of: 12607c6f-2b65-427c-b2e8-1bf637c08bd7
+  # "suv 450+" 2023, 118 kWh, 118 kW
+  2600d76e-815e-4767-b42d-250eb76473a5:
+    model: EQS SUV 450+
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://tools.mercedes-benz.co.uk/current/passenger-cars/e-brochures/EQS_SUV.pdf
+    retrieved: 2026-12-24
+  # "EQS / SUV Maybach 680" 2024, 118 kWh, 200 kW
+  95e2738d-9030-435b-8c1b-bb4eb6b01152:
+    model: Maybach EQS 680 SUV
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://media.mbusa.com/news/mercedes-maybach-eqs-suv-premiere-of-the-legendary-brands-first-all-electric-model
+    retrieved: 2026-12-24
+  # "suv maybach 680" 2024, 118 kWh, 118 kW
+  c5ae7311-cd35-4a15-ba30-8dbc6ae54fed:
+    duplicate_of: 95e2738d-9030-435b-8c1b-bb4eb6b01152
+  # "G 580" 2024, 116 kWh, 200 kW
+  01c982f2-355e-462f-9a4a-c578fc4371fe:
+    model: G 580 with EQ Technology
+    variant: null
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://media.mbusa.com/news/2025-mercedes-benz-g-580-with-eq-technology-quick-reference-guide
+    retrieved: 2026-12-24
+  # "200 standard" 2023, 45 kWh, 45 kW
+  89666c9e-dab5-4f22-abac-beb0aa1c78d7:
+    model: EQT 200 standard
+    variant: null
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://media.mercedes-benz.com/article/04468d79-2817-4626-a1d8-c1d423176265
+    retrieved: 2026-12-24
+  # "EQV / 300 Long" 2020, 90 kWh, 110 kW
+  6bbd3cdd-2b11-43cd-85b9-4556937f9f82:
+    model: EQV 300 long
+    variant: null
+    dc_max_kw: 110
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://media.mercedes-benz.com/article/90243882-a0fa-4c4d-a14c-750e28cc6a6d
+    retrieved: 2026-12-24
+  # "300 long" 2020, 90 kWh, 90 kW
+  05e6e7f8-9fa7-49de-aa43-e0ff02c7abbe:
+    duplicate_of: 6bbd3cdd-2b11-43cd-85b9-4556937f9f82
+  # "300 extra-long" 2020, 90 kWh, 90 kW
+  e376f1bc-61bf-4c53-b9aa-a0c734aca504:
+    model: EQV 300 extra-long
+    variant: null
+    dc_max_kw: 110
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://media.mercedes-benz.com/article/90243882-a0fa-4c4d-a14c-750e28cc6a6d
+    retrieved: 2026-12-24
+  # "EQV / 300 Long" 2024, 90 kWh, 110 kW
+  7d3a2f16-c439-4093-9de6-4b03c5794b4a:
+    model: EQV 300 long
+    variant: null
+    dc_max_kw: 110
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 40}
+    source_url: https://media.mercedes-benz.com/article/3801ccf2-ec19-488c-aec2-afce0527a545
+    retrieved: 2026-12-24
+  # "250 long" 2021, 60 kWh, 60 kW
+  c353518d-0bcf-4cad-ac71-043bb124808c:
+    model: EQV 250 long
+    variant: null
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://media.mercedes-benz.com/article/3801ccf2-ec19-488c-aec2-afce0527a545
+    retrieved: 2026-12-24
+  # "250 extra-long" 2021, 60 kWh, 60 kW
+  54e200bd-6308-480f-b096-3b84b38e9a27:
+    model: EQV 250 extra-long
+    variant: null
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://media.mercedes-benz.com/article/3801ccf2-ec19-488c-aec2-afce0527a545
+    retrieved: 2026-12-24
+  # "tourer long / 90kwh" 2020, 90 kWh, 90 kW
+  8183f209-9b60-4ef0-ae5a-e858479e4b1c:
+    model: eVito Tourer long
+    variant: "90 kWh"
+    dc_max_kw: 110
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://presse.mercedes-benz.at/News_Detail.aspx?id=110431&menueid=21860
+    retrieved: 2026-12-24
+    notes: >
+      110 kW is the option; the standard car takes 50 kW and about 80 minutes.
+  # "tourer extra-long / 90kwh" 2020, 90 kWh, 90 kW
+  1254839c-4552-4b45-9c6e-df78a85f833f:
+    model: eVito Tourer extra-long
+    variant: "90 kWh"
+    dc_max_kw: 110
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://presse.mercedes-benz.at/News_Detail.aspx?id=110431&menueid=21860
+    retrieved: 2026-12-24
+    notes: >
+      110 kW is the option; the standard car takes 50 kW and about 80 minutes.
+  # "tourer long / 60kwh" 2022, 60 kWh, 60 kW
+  bd9067e1-3f1d-44c5-9819-6e74cbf88df3:
+    model: eVito Tourer long
+    variant: "60 kWh"
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://media.mercedes-benz.com/article/3801ccf2-ec19-488c-aec2-afce0527a545
+    retrieved: 2026-12-24
+  # "tourer extra-long / 60kwh" 2022, 60 kWh, 60 kW
+  9e98b9fd-0ae9-4141-9477-b4fbbbd71116:
+    model: eVito Tourer extra-long
+    variant: "60 kWh"
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://media.mercedes-benz.com/article/3801ccf2-ec19-488c-aec2-afce0527a545
+    retrieved: 2026-12-24
+  # "tourer long / 41kwh" 2019, 35 kWh, 35 kW
+  78c1b443-2a75-43fc-9e00-444150fe505a:
+    model: eVito Tourer long
+    variant: "41 kWh"
+    obc_kw: 7.2
+    dc_max_kw: null
+    source_url: https://media.mercedes-benz.at/News_Export.aspx?id=99822&type=textlong
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 41.4 kWh installed and six hours for a full charge, without DC; its
+      release of the next eVito (Austria, id 146733) says that DC charging becomes
+      possible with it. The source gives 35 kW of AC here and 7.2 kW for the car without
+      a length.
+  # "tourer extra-long / 41kwh" 2019, 35 kWh, 35 kW
+  b6e48812-caa5-463a-ba6f-2c4dd4db8b9f:
+    model: eVito Tourer extra-long
+    variant: "41 kWh"
+    obc_kw: 7.2
+    dc_max_kw: null
+    source_url: https://media.mercedes-benz.at/News_Export.aspx?id=99822&type=textlong
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 41.4 kWh installed and six hours for a full charge, without DC; its
+      release of the next eVito (Austria, id 146733) says that DC charging becomes
+      possible with it. The source gives 35 kW of AC here and 7.2 kW for the car without
+      a length.
+  # "eVito / Tourer" 2019, 41 kWh, 150 kW
+  5ca66d3a-8a33-48f5-a0b9-d8bbf25a6e24:
+    model: eVito Tourer
+    variant: "41 kWh"
+    dc_max_kw: null
+    source_url: https://media.mercedes-benz.at/News_Export.aspx?id=99822&type=textlong
+    retrieved: 2026-12-24
+    notes: >
+      Mercedes gives 41.4 kWh installed and six hours for a full charge, without DC; its
+      release of the next eVito (Austria, id 146733) says that DC charging becomes
+      possible with it.
+  # --- smart ---
+  # "ForTwo Electric Drive" 2017, 16.7 kWh, 150 kW
+  ee0e58a8-6c62-4a38-8c9a-48af62a8b610:
+    model: fortwo electric drive
+    variant: "4.6 kW AC"
+    obc_kw: 4.6
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only. The
+      electric drive is the same car under its first name.
+  # "fortwo ED" 2017, 17.6 kWh, 150 kW
+  785c65be-3122-44ad-b574-9291c0793c37:
+    duplicate_of: ee0e58a8-6c62-4a38-8c9a-48af62a8b610
+  # "ForTwo Cabrio Electric Drive" 2017, 16.7 kWh, 150 kW
+  2a17d5c7-8d48-4448-baca-8e0f4836e557:
+    model: fortwo cabrio electric drive
+    variant: "4.6 kW AC"
+    obc_kw: 4.6
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only. The
+      electric drive is the same car under its first name.
+  # "ForFour Electric Drive" 2017, 16.7 kWh, 150 kW
+  c8ebb855-2d9e-4007-a4e7-0733d6f53e1e:
+    model: forfour electric drive
+    variant: "4.6 kW AC"
+    obc_kw: 4.6
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only. The
+      electric drive is the same car under its first name.
+  # "forfour EQ" 2017, 17.6 kWh, 150 kW
+  6a3a76f6-a0d0-41ff-afc9-5ad2f0879b4d:
+    duplicate_of: c8ebb855-2d9e-4007-a4e7-0733d6f53e1e
+  # "ForTwo Electric / Drive" 2017, 16.7 kWh, 100 kW
+  fb8b55ba-e20b-4d0a-81bd-3053830faa71:
+    model: fortwo electric drive
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.mercedes-benz.at/News_Export.aspx?id=45091&type=textlong
+    retrieved: 2026-12-24
+    notes: >
+      smart lists the 22 kW onboard charger (80 per cent in under 45 minutes, on three
+      phases) as its fast charging, and no DC. It gives 17.6 kWh for the battery; the
+      source's 16.7 usable stays.
+  # "fortwo ED / 22 kW-AC" 2017, 17.6 kWh, 150 kW
+  e3525b59-d3b9-4eef-9a01-1408358c5534:
+    duplicate_of: fb8b55ba-e20b-4d0a-81bd-3053830faa71
+  # "fortwo EQ / 22 kW-AC" 2017, 17.6 kWh, 150 kW
+  f0b185de-9b9d-4a08-924f-450c4dadc7a6:
+    duplicate_of: fb8b55ba-e20b-4d0a-81bd-3053830faa71
+  # "ForTwo Cabrio Electric / Drive" 2017, 16.7 kWh, 100 kW
+  0463887d-0e86-4d37-ba39-ae6eba9f8ee0:
+    model: fortwo cabrio electric drive
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.mercedes-benz.at/News_Export.aspx?id=45091&type=textlong
+    retrieved: 2026-12-24
+    notes: >
+      smart lists the 22 kW onboard charger (80 per cent in under 45 minutes, on three
+      phases) as its fast charging, and no DC. It gives 17.6 kWh for the battery; the
+      source's 16.7 usable stays.
+  # "ForFour Electric / Drive" 2017, 16.7 kWh, 100 kW
+  1443881c-8094-4eec-b5bf-59741b790371:
+    model: forfour electric drive
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.mercedes-benz.at/News_Export.aspx?id=45091&type=textlong
+    retrieved: 2026-12-24
+    notes: >
+      smart lists the 22 kW onboard charger (80 per cent in under 45 minutes, on three
+      phases) as its fast charging, and no DC. It gives 17.6 kWh for the battery; the
+      source's 16.7 usable stays.
+  # "forfour EQ / 22 kW-AC" 2017, 17.6 kWh, 150 kW
+  805b5810-074c-449b-ad19-d6c852ebf8f6:
+    duplicate_of: 1443881c-8094-4eec-b5bf-59741b790371
+  # "fortwo coupe" 2018, 16.7 kWh, 100 kW
+  27fdfc4a-2159-43d0-b368-0444a3873f76:
+    model: EQ fortwo
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "fortwo cabrio" 2018, 16.7 kWh, 100 kW
+  e4c4213b-6346-4c07-bbdd-2698f7314838:
+    model: EQ fortwo cabrio
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "forfour" 2018, 16.7 kWh, 100 kW
+  490a59d9-e4ec-4716-99e8-6e7b38a6923c:
+    model: EQ forfour
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "fortwo coupe" 2020, 16.7 kWh, 100 kW
+  1f03d907-8573-45d6-b075-7fb05111d3cf:
+    model: EQ fortwo
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "fortwo cabrio" 2020, 16.7 kWh, 100 kW
+  817b5710-988d-4271-962e-8bae53a426ce:
+    model: EQ fortwo cabrio
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "forfour" 2020, 16.7 kWh, 100 kW
+  a2c06701-4c10-4e15-8f4a-0863fe7295b0:
+    model: EQ forfour
+    variant: "22 kW AC"
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "EQ fortwo coupe" 2020, 16.7 kWh, 150 kW
+  2cdf228e-5f4a-447c-98e2-447e6e1e4fb8:
+    model: EQ fortwo
+    variant: "4.6 kW AC"
+    obc_kw: 4.6
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "EQ fortwo cabrio" 2020, 16.7 kWh, 150 kW
+  533f5a6a-d9d8-4375-9148-e47d7b1b95ab:
+    model: EQ fortwo cabrio
+    variant: "4.6 kW AC"
+    obc_kw: 4.6
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "EQ forfour" 2020, 16.7 kWh, 150 kW
+  b5751928-c916-40fb-b369-49de888edd7c:
+    model: EQ forfour
+    variant: "4.6 kW AC"
+    obc_kw: 4.6
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210805085005/https://www.smart.com/de/de/modelle/technische-daten-eq
+    retrieved: 2026-12-24
+    notes: >
+      smart's table of technical data, read in the archived copy of 5/8/2021 (the page
+      is gone), lists a 4.6 or 22 kW onboard charger and charging times on AC only.
+  # "#1 Pro" 2023, 47 kWh, 130 kW
+  f361d0f6-7d0c-484a-b46c-a445b00a8644:
+    model: "#1"
+    variant: Pro
+    obc_kw: 7.4
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-one/specifications/
+    retrieved: 2026-12-24
+  # "pro" 2023, 47 kWh, 47 kW
+  633f8fd1-dea0-4789-8230-693141a6b649:
+    duplicate_of: f361d0f6-7d0c-484a-b46c-a445b00a8644
+  # "#1 / Pure" 2024, 47 kWh, 130 kW
+  9a8e280a-5f21-9a8d-0f82-9623f72f1ae0:
+    model: "#1"
+    variant: Pure
+    obc_kw: 7.4
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-one/specifications/
+    retrieved: 2026-12-24
+  # "#1 Pro+" 2023, 62 kWh, 150 kW
+  7b8a8b63-5b87-48dc-a921-b6b2c9348915:
+    model: "#1"
+    variant: Pro+
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-one/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      22 kW of AC on the Swiss page, 7.4 on the British one.
+  # "pro+" 2023, 62 kWh, 62 kW
+  e01d4301-2fa0-47b6-bc23-9651fcf13ffb:
+    duplicate_of: 7b8a8b63-5b87-48dc-a921-b6b2c9348915
+  # "#1 Premium" 2023, 62 kWh, 150 kW
+  722eca8b-c407-4ccd-bde0-722f331d243a:
+    model: "#1"
+    variant: Premium
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-one/specifications/
+    retrieved: 2026-12-24
+  # "premium" 2023, 62 kWh, 62 kW
+  00c9be9e-e266-494f-a990-7769325e52a8:
+    duplicate_of: 722eca8b-c407-4ccd-bde0-722f331d243a
+  # "#1 Brabus" 2023, 62 kWh, 150 kW
+  9f31eb55-a879-49ea-bbbd-c6f81b2a9eab:
+    model: "#1"
+    variant: BRABUS
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-one/specifications/
+    retrieved: 2026-12-24
+  # "brabus" 2023, 62 kWh, 62 kW
+  ea3d0666-c2c2-47ad-b1b3-2c15435a90fc:
+    duplicate_of: 9f31eb55-a879-49ea-bbbd-c6f81b2a9eab
+  # "#1 Pulse" 2023, 62 kWh, 150 kW
+  d9815311-3ed7-4ac8-a860-99c22177dd20:
+    model: "#1"
+    variant: Pulse
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-one/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      smart puts it on one line with the BRABUS (same WLTP consumption), whose figures
+      these are.
+  # "pulse" 2023, 62 kWh, 62 kW
+  698db25a-107f-4a40-b776-9b798f99b9af:
+    duplicate_of: d9815311-3ed7-4ac8-a860-99c22177dd20
+  # "#1 / Pure+" 2024, 62 kWh, 150 kW
+  d07fd904-7020-eaf0-80d6-cee9d0a1aeba:
+    model: "#1"
+    variant: Pure+
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-one/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      smart puts it on one line with the Pro+ (same WLTP consumption), whose figures
+      these are.
+  # "#3 / Pro" 2024, 47 kWh, 130 kW
+  a73b3673-dd96-ce38-5ff4-7b025e4de2fd:
+    model: "#3"
+    variant: Pro
+    obc_kw: 7.4
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-three/specifications/
+    retrieved: 2026-12-24
+  # "pro" 2024, 47 kWh, 47 kW
+  e087caf0-4daf-47e0-b279-a1235be0934e:
+    duplicate_of: a73b3673-dd96-ce38-5ff4-7b025e4de2fd
+  # "#3 / Pro+" 2024, 62 kWh, 150 kW
+  ab46b7de-739e-90ee-fad7-5480f2ffd0d8:
+    model: "#3"
+    variant: Pro+
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-three/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      22 kW of AC on the Swiss page, 7.4 on the British one.
+  # "pro+" 2024, 62 kWh, 62 kW
+  fa6c9c77-4310-4d9f-aeda-d8830da2c52a:
+    duplicate_of: ab46b7de-739e-90ee-fad7-5480f2ffd0d8
+  # "#3 Premium" 2024, 62 kWh, 150 kW
+  474f02fc-bea6-461a-bf02-a54a7b2ac898:
+    model: "#3"
+    variant: Premium
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-three/specifications/
+    retrieved: 2026-12-24
+  # "premium" 2024, 62 kWh, 62 kW
+  506e60d7-3dbd-4d6c-9023-5bd5bcb8c50d:
+    duplicate_of: 474f02fc-bea6-461a-bf02-a54a7b2ac898
+  # "#3 / Brabus" 2024, 62 kWh, 150 kW
+  91b0b879-2d1d-10ef-ca7c-45c45991b4c4:
+    model: "#3"
+    variant: BRABUS
+    obc_kw: 22
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://ch.smart.com/de/models/hashtag-three/specifications/
+    retrieved: 2026-12-24
+  # "brabus" 2024, 62 kWh, 62 kW
+  7d98758f-01aa-4381-ade2-28e87d323f43:
+    duplicate_of: 91b0b879-2d1d-10ef-ca7c-45c45991b4c4
+  # "#5 Pro" 2025, 74.4 kWh, 150 kW
+  0720da11-25f4-4e74-9324-bc2eca611d0e:
+    model: "#5"
+    variant: Pro
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://media.smart.com/en-CEU/265127-why-fast-charging-isn-t-always-about-speed/
+    retrieved: 2026-12-24
+    notes: >
+      76 kWh gross; the 74.4 usable are in smart's table for the Emirates.
+  # "#5 Pro+" 2025, 94 kWh, 400 kW
+  4416a83a-9121-4da5-99e6-b4f7be052167:
+    model: "#5"
+    variant: Pro+
+    obc_kw: 22
+    dc_max_kw: 400
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://ch.smart.com/de/models/hashtag-five/specifications/
+    retrieved: 2026-12-24
+  # "#5 Premium" 2025, 94 kWh, 400 kW
+  8a2df956-eb5c-401d-9944-91199ec6c47b:
+    model: "#5"
+    variant: Premium
+    obc_kw: 22
+    dc_max_kw: 400
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://ch.smart.com/de/models/hashtag-five/specifications/
+    retrieved: 2026-12-24
+  # "#5 Pulse" 2025, 94 kWh, 400 kW
+  5373bd8f-2558-408d-9901-47aeac5d3769:
+    model: "#5"
+    variant: Pulse
+    obc_kw: 22
+    dc_max_kw: 400
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://ch.smart.com/de/models/hashtag-five/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      smart puts it on one line with the BRABUS (same WLTP consumption), whose figures
+      these are.
+  # "#5 Summit Edition" 2025, 94 kWh, 400 kW
+  e62405a3-6147-4594-b173-51757a7dae56:
+    model: "#5"
+    variant: Summit Edition
+    obc_kw: 22
+    dc_max_kw: 400
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://ch.smart.com/de/models/hashtag-five/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      smart puts it on one line with the BRABUS (same WLTP consumption), whose figures
+      these are.

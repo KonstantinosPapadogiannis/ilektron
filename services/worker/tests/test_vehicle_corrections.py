@@ -148,6 +148,12 @@ def test_a_twin_with_another_maximum_is_refused(tmp_path: Path) -> None:
         _apply_one(tmp_path, body, twin)
 
 
+def test_a_car_without_dc_charging_loses_its_dc_figures(tmp_path: Path) -> None:
+    row = _apply_one(tmp_path, HEAD + "    dc_max_kw: null\n    notes: AC only\n")
+    assert (row.dc_max_kw, row.dc_ports, row.dc_curve) == (None, (), None)
+    assert not row.dc_curve_is_default and row.ac_ports == ("type2",)
+
+
 def test_a_duplicate_is_left_out_and_counted(tmp_path: Path) -> None:
     corrections = _load(tmp_path, HEAD + f"  {COPY}:\n    duplicate_of: {KEPT}\n")
     rows, report = apply_corrections([_row(), _row(COPY)], corrections)
@@ -209,6 +215,16 @@ def test_a_measured_curve_is_not_marked(tmp_path: Path) -> None:
         (HEAD + "    usable_kwh: 300\n", "usable_kwh"),
         (HEAD + "    obc_kw: 43\n", "obc_kw"),
         (HEAD + "    dc_max_kw: -1\n", "dc_max_kw"),
+        (HEAD + "    dc_max_kw: null\n", "no DC charging needs notes"),
+        (
+            HEAD + "    dc_max_kw: null\n    notes: AC\n    dc_curve_basis: scaled\n",
+            "no DC charging",
+        ),
+        (
+            HEAD + "    dc_max_kw: null\n    notes: AC\n"
+            "    charge_time: {from: 10, to: 80, minutes: 40}\n",
+            "no DC charging",
+        ),
         (HEAD + "    release_year: 1990\n", "release_year"),
         (HEAD + "    dc_curve_basis: guess\n", "dc_curve_basis"),
         (HEAD + "    dc_curve_basis: official\n", "chart"),
@@ -296,12 +312,15 @@ def test_every_repo_correction_was_read_on_a_date_that_has_passed() -> None:
     assert all(c.retrieved <= today for c in corrections.changes.values())
 
 
-def test_no_fleet_vehicle_is_hidden() -> None:
+def test_every_fleet_vehicle_stays_and_charges_on_dc() -> None:
     src = (REPO / "apps" / "web" / "src" / "lib" / "fleet.ts").read_text("utf-8")
     block = src.split("export const FLEET = [", 1)[1].split("]", 1)[0]
     fleet = {uuid.UUID(i) for i in re.findall(r'"([0-9a-f-]{36})"', block)}
     assert len(fleet) == 23
-    assert fleet.isdisjoint(load_corrections(REPO_FILE).hidden)
+    corrections = load_corrections(REPO_FILE)
+    assert fleet.isdisjoint(corrections.hidden)
+    ac_only = {v for v, c in corrections.changes.items() if c.fields.get("dc_max_kw", 1) is None}
+    assert ac_only and fleet.isdisjoint(ac_only)
 
 
 def test_every_corrected_curve_is_near_the_makers_time(catalogue: list[VehicleRow]) -> None:
