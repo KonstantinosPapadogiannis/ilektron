@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
@@ -87,6 +87,11 @@ export function Contact() {
   const form = useRef<HTMLFormElement>(null);
   const sent = useRef<HTMLDivElement>(null);
 
+  // The form is gone once sent; focus moves to the note that replaced it, after it is drawn.
+  useEffect(() => {
+    if (sentTo) sent.current?.focus();
+  }, [sentTo]);
+
   const messages: Errors = Object.fromEntries(Object.entries(errors).map(([f, k]) => [f, t(`contact.${k}`)]));
 
   /** The props that tie a field to its error message. */
@@ -120,8 +125,6 @@ export function Contact() {
       onSuccess: () => {
         dropDraft();
         setSentTo(body.email);
-        // The form is gone; focus moves to the note that replaced it.
-        requestAnimationFrame(() => sent.current?.focus());
       },
       onError: (error) => {
         // The API rejected the address the browser accepted: say so on the field, as the mockup does.
