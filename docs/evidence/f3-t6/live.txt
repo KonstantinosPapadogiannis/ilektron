@@ -1,0 +1,141 @@
+## 1. /status: a real id, one with a space, a hidden one, an unknown one, a repeat
+$ curl -s --compressed 'http://127.0.0.1:8740/api/v1/status?ids=GR-2E4-S0eb5b75743-L&ids=GR-HEC-SR010%20t&ids=GR-EMU-S2187142528830296584912912-L&ids=GR-NOPE-1&ids=GR-2E4-S0eb5b75743-L'
+HTTP/1.1 200 OK
+Cache-Control: no-cache
+Content-Encoding: zstd
+Content-Type: application/json
+Etag: "f9d0c36419f33e4b6649eb9e96cd29e7f5bed1b6ee99c42eb94391be098b6912-zstd"
+{
+    "items": [
+        {
+            "id": "GR-2E4-S0eb5b75743-L",
+            "evses": [
+                {
+                    "id": 10005,
+                    "effective_status": "CHARGING",
+                    "stale": false,
+                    "last_updated": "2026-12-23T08:28:37.710000Z"
+                },
+                {
+                    "id": 10006,
+                    "effective_status": "AVAILABLE",
+                    "stale": false,
+                    "last_updated": "2026-12-23T09:58:37.640000Z"
+                }
+            ]
+        },
+        {
+            "id": "GR-HEC-SR010 t",
+            "evses": [
+                {
+                    "id": 7335,
+                    "effective_status": "AVAILABLE",
+                    "stale": false,
+                    "last_updated": "2025-05-05T06:14:59Z"
+                },
+                {
+                    "id": 7336,
+                    "effective_status": "AVAILABLE",
+                    "stale": false,
+                    "last_updated": "2025-05-05T06:14:59Z"
+                }
+            ]
+        }
+    ],
+    "missing": [
+        "GR-EMU-S2187142528830296584912912-L",
+        "GR-NOPE-1"
+    ]
+}
+
+## 2. the same request with If-None-Match: "f9d0c36419f33e4b6649eb9e96cd29e7f5bed1b6ee99c42eb94391be098b6912-zstd" -> 304, empty body
+HTTP/1.1 304 Not Modified
+Cache-Control: no-cache
+Etag: "f9d0c36419f33e4b6649eb9e96cd29e7f5bed1b6ee99c42eb94391be098b6912"
+body bytes: 0
+
+## 3. If-None-Match with another tag -> 200
+200
+
+## 4. no ids -> 422 problem+json
+HTTP/1.1 422 Unprocessable Entity
+Content-Type: application/problem+json
+{"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/status","errors":[{"loc":["query","ids"],"type":"missing","msg":"Field required"}]}
+
+## 5. 100 ids -> 200, 101 ids -> 422
+100: 200
+101: 422
+validation_failed 422
+
+## 6. /networks/dei-blue
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+    "slug": "dei-blue",
+    "display_name": "DEI Blue",
+    "station_count": 1053,
+    "evse_count": 3630,
+    "evses_by_effective_status": {
+        "CHARGING": 282,
+        "AVAILABLE": 3164,
+        "OUTOFORDER": 97,
+        "UNKNOWN": 87
+    },
+    "dc_station_count": 395,
+    "max_dc_kw": "360.0",
+    "sockets": [
+        {
+            "socket": "T2",
+            "count": 2810
+        },
+        {
+            "socket": "T2_COMBO",
+            "count": 829
+        },
+        {
+            "socket": "CHADEMO",
+            "count": 27
+        }
+    ],
+    "connector_count": 3666,
+    "connectors_with_tariff": 3666
+}
+
+## 6. /networks/blink
+HTTP/1.1 200 OK
+Content-Type: application/json
+{
+    "slug": "blink",
+    "display_name": "BLINK",
+    "station_count": 307,
+    "evse_count": 500,
+    "evses_by_effective_status": {
+        "UNKNOWN": 500
+    },
+    "dc_station_count": 4,
+    "max_dc_kw": "50.0",
+    "sockets": [
+        {
+            "socket": "T2",
+            "count": 620
+        },
+        {
+            "socket": "T2_COMBO",
+            "count": 5
+        },
+        {
+            "socket": "CHADEMO",
+            "count": 3
+        }
+    ],
+    "connector_count": 628,
+    "connectors_with_tariff": 0
+}
+
+## 7. station_count matches the /networks list
+{'blink': 307, 'dei-blue': 1053}
+
+## 8. unknown slug -> 404 problem+json
+HTTP/1.1 404 Not Found
+Content-Type: application/problem+json
+{"type":"about:blank","title":"Network not found","status":404,"code":"not_found","instance":"/v1/networks/no-such-network"}

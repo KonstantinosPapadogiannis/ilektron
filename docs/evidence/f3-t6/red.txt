@@ -1,0 +1,59 @@
+$ pytest test_etag.py
+=========================== short test summary info ============================
+ERROR services/api/tests/test_etag.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s
+
+$ pytest test_status_and_network_integration.py test_ratelimit_integration.py::test_every_public_operation_is_limited
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/sources "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/v1/cost/estimate "HTTP/1.1 422 Unprocessable Entity"
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/v1/enquiries "HTTP/1.1 422 Unprocessable Entity"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/summary "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/geo "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/1 "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/1/tariffs "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/stations/1/history "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/v1/cost/estimate "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/networks "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/search "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/sync/status "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/sources "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/meta "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://test/v1/enquiries/token "HTTP/1.1 429 Too Many Requests"
+INFO     httpx:_client.py:1740 HTTP Request: POST http://test/v1/enquiries "HTTP/1.1 429 Too Many Requests"
+/home/papadooo/Documents/Ilektron/services/api/tests/test_ratelimit_integration.py:175: AssertionError: assert {'GET /v1/sta...'read']), ...} == {'GET /v1/sta...'read']), ...}
+=========================== short test summary info ============================
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_lists_each_evse_effective_status_in_the_order_asked
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_leaves_out_the_raw_ocpi_status
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_masks_a_quiet_operator_as_unknown_inside_the_n1_window
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_reports_unknown_and_hidden_ids_as_missing
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_leaves_out_a_removed_evse
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_takes_ids_with_a_space_or_a_comma
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_answers_a_repeated_id_once
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_without_ids_is_422_problem_json
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_takes_up_to_100_ids
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_is_revalidated_on_every_poll
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_if_none_match_on_an_unchanged_body_is_304
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_etag_changes_when_an_evse_changes_status
+FAILED services/api/tests/test_status_and_network_integration.py::test_status_etag_changes_when_the_n1_window_opens_without_a_row_changing
+FAILED services/api/tests/test_status_and_network_integration.py::test_network_counts_its_stations_evses_and_dc
+FAILED services/api/tests/test_status_and_network_integration.py::test_network_counts_a_quiet_operator_as_unknown_only_inside_the_n1_window
+FAILED services/api/tests/test_status_and_network_integration.py::test_network_counts_the_connectors_with_a_published_tariff
+FAILED services/api/tests/test_status_and_network_integration.py::test_network_leaves_out_hidden_stations_and_removed_evses
+FAILED services/api/tests/test_status_and_network_integration.py::test_network_with_no_visible_station_is_all_zeroes
+FAILED services/api/tests/test_status_and_network_integration.py::test_network_station_count_matches_the_networks_list
+FAILED services/api/tests/test_ratelimit_integration.py::test_every_public_operation_is_limited
+20 failed, 1 passed in 2.56s
+
+$ pytest -k "unknown_network or order_asked" (failure reasons)
+E   assert 404 == 200
+E    +  where 404 = <Response [404 Not Found]>.status_code
+E   AssertionError: assert 'Not Found' == 'Network not found'
+E
+E     - Network not found
+E     + Not Found
+2 failed, 18 deselected in 1.13s
+$ old geo handler + new assertion
+..                                                                       [100%]
+2 passed, 19 deselected in 1.32s

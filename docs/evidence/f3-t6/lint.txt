@@ -1,0 +1,11 @@
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+157 files already formatted
+uv run mypy
+Success: no issues found in 26 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+
+$ uv run mypy --strict (the new and changed API modules; services/api is not in [tool.mypy].files)
+Success: no issues found in 8 source files

@@ -13,7 +13,6 @@ draws pins, it does not need tariffs or live status to do that.
 
 from __future__ import annotations
 
-import hashlib
 from collections.abc import AsyncIterator, Sequence
 from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal
@@ -24,6 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ilektron_api.cache import ResponseCache
 from ilektron_api.clock import Now
+from ilektron_api.etag import etag_of, none_match
 from ilektron_api.stations.cursor import (
     InvalidCursor,
     decode_cursor,
@@ -361,7 +361,7 @@ async def list_stations_geo(
     request: Request,
     response: Response,
     bbox: str | None = None,
-) -> GeoFeatureCollection:
+) -> GeoFeatureCollection | Response:
     where_extra = ""
     params: dict[str, Any] = {}
     if bbox is not None:
@@ -388,12 +388,9 @@ async def list_stations_geo(
     # The ETag is a fingerprint of exactly what the body contains (ids + last_updated),
     # not a separate "whole table changed" flag -- it still matches across requests
     # that return the same bbox slice, and still changes the moment any row in it does.
-    fingerprint = "|".join(f"{r.id}:{r.last_updated.isoformat()}" for r in rows)
-    etag = f'"{hashlib.sha256(fingerprint.encode()).hexdigest()}"'
-    if request.headers.get("if-none-match") == etag:
-        response.status_code = 304
-        response.headers["ETag"] = etag
-        return GeoFeatureCollection(features=[])
+    etag = etag_of("|".join(f"{r.id}:{r.last_updated.isoformat()}" for r in rows))
+    if none_match(request.headers.get("if-none-match"), etag):
+        return Response(status_code=304, headers={"ETag": etag})
     response.headers["ETag"] = etag
 
     return GeoFeatureCollection(

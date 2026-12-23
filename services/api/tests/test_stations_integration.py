@@ -441,6 +441,7 @@ async def test_geo_etag_matches_on_an_unchanged_body(
 
     second = await client.get("/v1/stations/geo", headers={"if-none-match": etag})
     assert second.status_code == 304
+    assert second.content == b""
     assert second.headers["etag"] == etag
 
 

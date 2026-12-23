@@ -18,6 +18,7 @@ from ilektron_api.networks.router import router as networks_router
 from ilektron_api.ratelimit import COMPUTE, ENQUIRY, READ, RateLimit, hmac_key
 from ilektron_api.search.router import router as search_router
 from ilektron_api.stations.router import router as stations_router
+from ilektron_api.status.router import router as status_router
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import Settings, get_settings
 from ilektron_db.session import make_engine, make_sessionmaker
@@ -67,6 +68,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     enquiry = [Depends(RateLimit(ENQUIRY))]
     app.include_router(health_router)
     app.include_router(stations_router, dependencies=read)
+    app.include_router(status_router, dependencies=read)
     app.include_router(cost_router, dependencies=compute)
     app.include_router(networks_router, dependencies=read)
     app.include_router(search_router, dependencies=read)

@@ -361,6 +361,55 @@
         }
       }
     },
+    "/v1/status": {
+      "get": {
+        "tags": [
+          "status"
+        ],
+        "summary": "Live Status",
+        "operationId": "live_status_v1_status_get",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "description": "Station ids, the parameter repeated once per station (`?ids=A&ids=B`). OCPI ids may contain a space or a comma, so they are never joined.",
+              "title": "Ids"
+            },
+            "description": "Station ids, the parameter repeated once per station (`?ids=A&ids=B`). OCPI ids may contain a space or a comma, so they are never joined."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/cost/estimate": {
       "post": {
         "tags": [
@@ -416,6 +465,48 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NetworkList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/networks/{slug}": {
+      "get": {
+        "tags": [
+          "networks"
+        ],
+        "summary": "Get Network",
+        "operationId": "get_network_v1_networks__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1072,6 +1163,35 @@
         ],
         "title": "EvseOut"
       },
+      "EvseStatusOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "effective_status": {
+            "type": "string",
+            "title": "Effective Status"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "last_updated": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Updated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "effective_status",
+          "stale",
+          "last_updated"
+        ],
+        "title": "EvseStatusOut"
+      },
       "GeoFeature": {
         "properties": {
           "type": {
@@ -1226,6 +1346,78 @@
           "sources"
         ],
         "title": "MetaOut"
+      },
+      "NetworkDetailOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "station_count": {
+            "type": "integer",
+            "title": "Station Count"
+          },
+          "evse_count": {
+            "type": "integer",
+            "title": "Evse Count"
+          },
+          "evses_by_effective_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Evses By Effective Status"
+          },
+          "dc_station_count": {
+            "type": "integer",
+            "title": "Dc Station Count"
+          },
+          "max_dc_kw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Dc Kw"
+          },
+          "sockets": {
+            "items": {
+              "$ref": "#/components/schemas/SocketCountOut"
+            },
+            "type": "array",
+            "title": "Sockets"
+          },
+          "connector_count": {
+            "type": "integer",
+            "title": "Connector Count"
+          },
+          "connectors_with_tariff": {
+            "type": "integer",
+            "title": "Connectors With Tariff"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "display_name",
+          "station_count",
+          "evse_count",
+          "evses_by_effective_status",
+          "dc_station_count",
+          "max_dc_kw",
+          "sockets",
+          "connector_count",
+          "connectors_with_tariff"
+        ],
+        "title": "NetworkDetailOut",
+        "description": "One network's page (plan §2.4). ``station_count`` counts the same locations as\n``NetworkOut``'s, so the list and the page never disagree."
       },
       "NetworkList": {
         "properties": {
@@ -1619,6 +1811,27 @@
         ],
         "title": "StationPage"
       },
+      "StationStatusOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "evses": {
+            "items": {
+              "$ref": "#/components/schemas/EvseStatusOut"
+            },
+            "type": "array",
+            "title": "Evses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "evses"
+        ],
+        "title": "StationStatusOut"
+      },
       "StationTariffsOut": {
         "properties": {
           "station_id": {
@@ -1675,6 +1888,30 @@
           "previous_status"
         ],
         "title": "StatusEventOut"
+      },
+      "StatusOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StationStatusOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "missing"
+        ],
+        "title": "StatusOut"
       },
       "SummaryAddressOut": {
         "properties": {

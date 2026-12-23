@@ -152,6 +152,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Live Status */
+        get: operations["live_status_v1_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/cost/estimate": {
         parameters: {
             query?: never;
@@ -178,6 +195,23 @@ export interface paths {
         };
         /** List Networks */
         get: operations["list_networks_v1_networks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/networks/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Network */
+        get: operations["get_network_v1_networks__slug__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -479,6 +513,20 @@ export interface components {
             /** Connectors */
             connectors: components["schemas"]["ConnectorOut"][];
         };
+        /** EvseStatusOut */
+        EvseStatusOut: {
+            /** Id */
+            id: number;
+            /** Effective Status */
+            effective_status: string;
+            /** Stale */
+            stale: boolean;
+            /**
+             * Last Updated
+             * Format: date-time
+             */
+            last_updated: string;
+        };
         /** GeoFeature */
         GeoFeature: {
             /**
@@ -540,6 +588,35 @@ export interface components {
             api_version: string;
             sync_status: components["schemas"]["SyncStatusOut"];
             sources: components["schemas"]["SourcesOut"];
+        };
+        /**
+         * NetworkDetailOut
+         * @description One network's page (plan §2.4). ``station_count`` counts the same locations as
+         *     ``NetworkOut``'s, so the list and the page never disagree.
+         */
+        NetworkDetailOut: {
+            /** Slug */
+            slug: string;
+            /** Display Name */
+            display_name: string;
+            /** Station Count */
+            station_count: number;
+            /** Evse Count */
+            evse_count: number;
+            /** Evses By Effective Status */
+            evses_by_effective_status: {
+                [key: string]: number;
+            };
+            /** Dc Station Count */
+            dc_station_count: number;
+            /** Max Dc Kw */
+            max_dc_kw: string | null;
+            /** Sockets */
+            sockets: components["schemas"]["SocketCountOut"][];
+            /** Connector Count */
+            connector_count: number;
+            /** Connectors With Tariff */
+            connectors_with_tariff: number;
         };
         /** NetworkList */
         NetworkList: {
@@ -663,6 +740,13 @@ export interface components {
             /** Next Cursor */
             next_cursor: string | null;
         };
+        /** StationStatusOut */
+        StationStatusOut: {
+            /** Id */
+            id: string;
+            /** Evses */
+            evses: components["schemas"]["EvseStatusOut"][];
+        };
         /** StationTariffsOut */
         StationTariffsOut: {
             /** Station Id */
@@ -683,6 +767,13 @@ export interface components {
             status: string;
             /** Previous Status */
             previous_status: string | null;
+        };
+        /** StatusOut */
+        StatusOut: {
+            /** Items */
+            items: components["schemas"]["StationStatusOut"][];
+            /** Missing */
+            missing: string[];
         };
         /** SummaryAddressOut */
         SummaryAddressOut: {
@@ -982,6 +1073,38 @@ export interface operations {
             };
         };
     };
+    live_status_v1_status_get: {
+        parameters: {
+            query: {
+                /** @description Station ids, the parameter repeated once per station (`?ids=A&ids=B`). OCPI ids may contain a space or a comma, so they are never joined. */
+                ids: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatusOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     estimate_v1_cost_estimate_post: {
         parameters: {
             query?: never;
@@ -1031,6 +1154,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["NetworkList"];
+                };
+            };
+        };
+    };
+    get_network_v1_networks__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NetworkDetailOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
