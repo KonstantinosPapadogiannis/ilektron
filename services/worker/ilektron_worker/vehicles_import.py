@@ -1,4 +1,5 @@
-"""Open EV Data and ``config/vehicles_extra.yaml`` into ``vehicles`` (Φ4-T1, N7, ADR 0022).
+"""Open EV Data, corrected, and ``config/vehicles_extra.yaml`` into ``vehicles`` (Φ4-T1, N7,
+ADR 0022, ADR 0023).
 
 Open EV Data was archived on 4/5/2025, so the file is fetched at its last commit and
 checked against a pinned SHA-256: a different body is an error, never a new catalogue.
@@ -8,13 +9,17 @@ can be, is skipped with a reason. A field that cannot be trusted is NULL: an on-
 charger above 22 kW is the battery size copied into the field (BMW i5 136 kW, Kia EV9
 160 kW), and a curve that does not run from low to high SoC is dropped.
 
+``config/vehicles_corrections.yaml`` then corrects the rows the source has wrong and hides
+its second copies of a car (``vehicle_corrections``).
+
 The extra file holds the models the catalogue lacks, each with the URL of an official
 brochure. It is checked strictly, since we write it: a bad row stops the import.
 
-``import_vehicles`` writes both in one transaction: every row is upserted by id, and a
-row in neither source any more is deleted. Nothing references ``vehicles`` yet; once
-``saved_vehicles`` (Φ6) or ``fleet_vehicles`` (Φ11) do, deleting has to give way to
-marking (ADR 0022). The worker runs it once on startup; ``make vehicles`` runs it by hand.
+``import_vehicles`` writes them in one transaction: every row is upserted by id, and a
+row that is in neither source any more, or is hidden, is deleted. Nothing references
+``vehicles`` yet; once ``saved_vehicles`` (Φ6) or ``fleet_vehicles`` (Φ11) do, deleting has
+to give way to marking (ADR 0022). The worker runs it once on startup; ``make vehicles``
+runs it by hand.
 """
 
 from __future__ import annotations
@@ -23,7 +28,6 @@ import argparse
 import asyncio
 import hashlib
 import json
-import math
 import sys
 import uuid
 from collections.abc import Mapping, Sequence
@@ -37,6 +41,23 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_common.settings import get_settings
 from ilektron_db.session import driver_connection, make_engine
+from ilektron_worker.vehicle_corrections import (
+    DEFAULT_CORRECTIONS_PATH,
+    CorrectionReport,
+    apply_corrections,
+    load_corrections,
+)
+from ilektron_worker.vehicle_rows import (
+    CONSUMPTION_RANGE,
+    OBC_KW_MAX,
+    USABLE_KWH_MAX,
+    YEAR_RANGE,
+    VehicleRow,
+    VehiclesError,
+    number_or_none,
+    parse_curve,
+    text_or_none,
+)
 
 PIN = "32d7dc59e7b8b7391572ca1e132a1517be9a3b5e"
 OPEN_EV_DATA_URL = (
@@ -49,13 +70,6 @@ MAX_BYTES = 8 * 1024 * 1024
 
 DEFAULT_EXTRA_PATH = Path("config/vehicles_extra.yaml")
 
-# What a car's figures can be. Outside these the source has a typo (DS 3 Crossback
-# 81.1 kWh/100 km, Artega Karo 7.2) and M2/M3 would compute nonsense from it.
-USABLE_KWH_MAX = 250.0
-CONSUMPTION_RANGE = (10.0, 40.0)
-OBC_KW_MAX = 22.0
-YEAR_RANGE = (2000, 2035)
-
 EXTRA_KEYS = frozenset({
     "id", "brand", "model", "variant", "release_year", "usable_kwh", "consumption_kwh_100km",
     "obc_kw", "ac_phases", "ac_ports", "dc_max_kw", "dc_ports", "dc_curve",
@@ -66,47 +80,12 @@ AC_PORTS = frozenset({"type1", "type2"})
 DC_PORTS = frozenset({"ccs", "chademo", "tesla_ccs", "tesla_suc"})
 
 
-class VehiclesError(ValueError):
-    """The download, its checksum or the extra file is wrong; nothing is written."""
-
-
 class Skip(Exception):
     """``normalize_vehicle`` leaves this entry out, for ``reason``."""
 
     def __init__(self, reason: str) -> None:
         super().__init__(reason)
         self.reason = reason
-
-
-@dataclass(frozen=True)
-class CurvePoint:
-    soc: float
-    kw: float
-
-
-@dataclass(frozen=True)
-class VehicleRow:
-    id: uuid.UUID
-    brand: str
-    model: str
-    variant: str | None
-    release_year: int | None
-    usable_kwh: float
-    consumption_kwh_100km: float
-    obc_kw: float | None
-    ac_phases: int | None
-    ac_ports: tuple[str, ...]
-    dc_max_kw: float | None
-    dc_ports: tuple[str, ...]
-    dc_curve: tuple[CurvePoint, ...] | None
-    dc_curve_is_default: bool
-    source: str
-    source_url: str
-
-    @property
-    def label(self) -> str:
-        name = " ".join(p for p in (self.brand, self.model, self.variant) if p)
-        return f"{name} ({self.release_year})" if self.release_year else name
 
 
 @dataclass
@@ -117,6 +96,7 @@ class ImportReport:
     # reason -> labels of the entries left out / of the rows with a field set to NULL
     skipped: dict[str, list[str]] = field(default_factory=dict)
     nulled: dict[str, list[str]] = field(default_factory=dict)
+    corrections: CorrectionReport = field(default_factory=CorrectionReport)
 
     def counts(self) -> dict[str, Any]:
         return {
@@ -125,42 +105,8 @@ class ImportReport:
             "deleted": self.deleted,
             "skipped": {k: len(v) for k, v in sorted(self.skipped.items())},
             "nulled": {k: len(v) for k, v in sorted(self.nulled.items())},
+            "corrections": asdict(self.corrections),
         }
-
-
-def _text(value: Any) -> str | None:
-    if value is None:
-        return None
-    s = str(value).strip()
-    return s or None
-
-
-def _number(value: Any) -> float | None:
-    if isinstance(value, bool) or not isinstance(value, int | float):
-        return None
-    f = float(value)
-    return f if math.isfinite(f) else None
-
-
-def _curve(points: Any, dc_max_kw: float | None) -> tuple[CurvePoint, ...] | None:
-    """The curve sorted by SoC, or None if it has fewer than two usable points, repeats
-    a SoC, leaves 0-100 % or exceeds the car's own DC maximum."""
-    if not isinstance(points, list):
-        return None
-    out: list[CurvePoint] = []
-    for p in points:
-        if not isinstance(p, Mapping):
-            return None
-        soc, kw = _number(p.get("percentage", p.get("soc"))), _number(p.get("power", p.get("kw")))
-        if soc is None or kw is None or not 0 <= soc <= 100 or kw <= 0:
-            return None
-        if dc_max_kw is not None and kw > dc_max_kw:
-            return None
-        out.append(CurvePoint(soc=soc, kw=kw))
-    out.sort(key=lambda c: c.soc)
-    if len(out) < 2 or len({c.soc for c in out}) != len(out):
-        return None
-    return tuple(out)
 
 
 def normalize_vehicle(
@@ -174,7 +120,7 @@ def normalize_vehicle(
         raise Skip("not_a_car")
     if raw.get("status") or raw.get("error"):
         raise Skip("pending_in_source")
-    brand, model = _text(raw.get("brand")), _text(raw.get("model"))
+    brand, model = text_or_none(raw.get("brand")), text_or_none(raw.get("model"))
     if not brand or not model:
         raise Skip("no_name")
     try:
@@ -182,10 +128,10 @@ def normalize_vehicle(
     except ValueError:
         raise Skip("bad_id") from None
 
-    usable = _number(raw.get("usable_battery_size"))
+    usable = number_or_none(raw.get("usable_battery_size"))
     if usable is None or not 0 < usable <= USABLE_KWH_MAX:
         raise Skip("battery_out_of_range")
-    consumption = _number((raw.get("energy_consumption") or {}).get("average_consumption"))
+    consumption = number_or_none((raw.get("energy_consumption") or {}).get("average_consumption"))
     if consumption is None or not CONSUMPTION_RANGE[0] <= consumption <= CONSUMPTION_RANGE[1]:
         raise Skip("consumption_out_of_range")
 
@@ -197,17 +143,17 @@ def normalize_vehicle(
         raise Skip("unknown_port")
 
     nulled: list[str] = []
-    obc = _number(ac.get("max_power"))
+    obc = number_or_none(ac.get("max_power"))
     if obc is not None and not 0 < obc <= OBC_KW_MAX:
         obc = None
         nulled.append("obc_kw")
     phases = ac.get("usable_phases")
-    dc_max = _number(dc.get("max_power"))
+    dc_max = number_or_none(dc.get("max_power"))
     if dc_max is not None and dc_max <= 0:
         dc_max = None
     curve = None
     if dc.get("charging_curve"):
-        curve = _curve(dc.get("charging_curve"), dc_max)
+        curve = parse_curve(dc.get("charging_curve"), dc_max)
         if curve is None:
             nulled.append("dc_curve")
     year = raw.get("release_year")
@@ -216,7 +162,7 @@ def normalize_vehicle(
         id=vid,
         brand=brand,
         model=model,
-        variant=_text(raw.get("variant")),
+        variant=text_or_none(raw.get("variant")),
         release_year=(
             year if isinstance(year, int) and YEAR_RANGE[0] <= year <= YEAR_RANGE[1] else None
         ),
@@ -271,7 +217,7 @@ def _positive(entry: Mapping[str, Any], key: str, where: str, *, required: bool)
         if required:
             raise VehiclesError(f"{where}: {key} is required")
         return None
-    num = _number(value)
+    num = number_or_none(value)
     if num is None or num <= 0:
         raise VehiclesError(f"{where}: {key} must be a positive number")
     return num
@@ -292,7 +238,7 @@ def _extra_row(entry: Any, index: int, path: Path) -> VehicleRow:
     url = str(_require(entry, "source_url", where))
     if not url.startswith("https://"):
         raise VehiclesError(f"{where}: source_url must be an https URL")
-    brand, model = _text(entry.get("brand")), _text(entry.get("model"))
+    brand, model = text_or_none(entry.get("brand")), text_or_none(entry.get("model"))
     if not brand or not model:
         raise VehiclesError(f"{where}: brand and model are required")
 
@@ -317,7 +263,7 @@ def _extra_row(entry: Any, index: int, path: Path) -> VehicleRow:
     dc_max = _positive(entry, "dc_max_kw", where, required=False)
     curve = None
     if entry.get("dc_curve") is not None:
-        curve = _curve(entry["dc_curve"], dc_max)
+        curve = parse_curve(entry["dc_curve"], dc_max)
         if curve is None:
             raise VehiclesError(f"{where}: dc_curve is not a valid curve")
     year = entry.get("release_year")
@@ -328,7 +274,7 @@ def _extra_row(entry: Any, index: int, path: Path) -> VehicleRow:
         id=vid,
         brand=brand,
         model=model,
-        variant=_text(entry.get("variant")),
+        variant=text_or_none(entry.get("variant")),
         release_year=year,
         usable_kwh=usable,
         consumption_kwh_100km=consumption,
@@ -429,17 +375,20 @@ async def import_vehicles(
     client: httpx.AsyncClient,
     *,
     extra_path: Path = DEFAULT_EXTRA_PATH,
+    corrections_path: Path = DEFAULT_CORRECTIONS_PATH,
     url: str = OPEN_EV_DATA_URL,
     sha256: str = OPEN_EV_DATA_SHA256,
 ) -> ImportReport:
-    """Fetch, check and clean the catalogue, load the extra file, and write both."""
+    """Fetch, check, clean and correct the catalogue, load the extra file, and write both."""
     report = ImportReport()
     extra = load_extra_vehicles(extra_path)
+    corrections = load_corrections(corrections_path)
     body = await fetch_open_ev_data(client, url=url, sha256=sha256)
     rows = parse_open_ev_data(body, report, source_url=url)
     clash = {r.id for r in rows} & {r.id for r in extra}
     if clash:
         raise VehiclesError(f"{extra_path}: ids already in Open EV Data: {sorted(map(str, clash))}")
+    rows, report.corrections = apply_corrections(rows, corrections)
     report.imported = {"open-ev-data": len(rows), "extra": len(extra)}
     report.deleted = await write_vehicles(engine, [*rows, *extra])
     return report
@@ -456,7 +405,10 @@ async def _main(argv: Sequence[str] | None = None) -> int:
     try:
         async with httpx.AsyncClient() as client:
             report = await import_vehicles(
-                engine, client, extra_path=settings.config_dir / "vehicles_extra.yaml"
+                engine,
+                client,
+                extra_path=settings.config_dir / "vehicles_extra.yaml",
+                corrections_path=settings.config_dir / "vehicles_corrections.yaml",
             )
     except VehiclesError as exc:
         print(json.dumps({"outcome": "failed", "error": str(exc)}, ensure_ascii=False))

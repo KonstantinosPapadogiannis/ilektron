@@ -39,7 +39,7 @@ migrate: ## Apply Alembic migrations
 sync-once: ## One conditional-GET pass of both MYFAH feeds against the running stack
 	$(UV) run python -m ilektron_worker.collector.sync_once
 
-vehicles: ## Import Open EV Data (pinned) and config/vehicles_extra.yaml; ARGS=--details lists what was left out
+vehicles: ## Import Open EV Data (pinned, with config/vehicles_corrections.yaml) and config/vehicles_extra.yaml; ARGS=--details lists what was left out
 	$(UV) run python -m ilektron_worker.vehicles_import $(ARGS)
 
 dev: up migrate ## Stack + migrations + Vite on :5273

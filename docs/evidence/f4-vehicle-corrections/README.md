@@ -19,3 +19,5 @@ The images are Audi's and stay out of the repo. Seen on 24/12/2026:
 
 The second is served as AVIF; the script reads a PNG made with
 `convert sq8-curve.jpg -strip sq8-curve.png`.
+
+- `import-counts.txt`: the development database before and after each `make vehicles`.

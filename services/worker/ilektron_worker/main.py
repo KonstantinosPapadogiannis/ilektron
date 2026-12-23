@@ -61,10 +61,15 @@ async def _run_sync(
 
 
 async def _run_vehicles_import(
-    engine: AsyncEngine, client: httpx.AsyncClient, extra_path: Path
+    engine: AsyncEngine, client: httpx.AsyncClient, config_dir: Path
 ) -> None:
     try:
-        report = await import_vehicles(engine, client, extra_path=extra_path)
+        report = await import_vehicles(
+            engine,
+            client,
+            extra_path=config_dir / "vehicles_extra.yaml",
+            corrections_path=config_dir / "vehicles_corrections.yaml",
+        )
     except Exception:
         # Never fatal: the catalogue keeps its last good rows and the worker carries on.
         log.exception("vehicles import failed")
@@ -145,7 +150,7 @@ async def main() -> None:
     # The interval jobs then fire for the first time one full period after this.
     await _run_sync(engine, client, "static", test_location_ids, brand_rules)
     await _run_sync(engine, client, "dynamic", test_location_ids, brand_rules)
-    await _run_vehicles_import(engine, client, settings.config_dir / "vehicles_extra.yaml")
+    await _run_vehicles_import(engine, client, settings.config_dir)
     scheduler.start()
     log.info("worker started", extra={"jobs": [j.id for j in scheduler.get_jobs()]})
 

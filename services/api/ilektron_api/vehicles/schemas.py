@@ -1,4 +1,5 @@
-"""Response shapes for ``GET /api/v1/vehicles`` and ``/vehicles/{id}`` (plan §2.4, ADR 0022)."""
+"""Response shapes for ``GET /api/v1/vehicles`` and ``/vehicles/{id}`` (plan §2.4, ADR 0022,
+ADR 0023)."""
 
 from __future__ import annotations
 
@@ -36,7 +37,8 @@ class VehicleOut(BaseModel):
         description="Sorted by soc. Null when the source has no curve for the model."
     )
     dc_curve_is_default: bool = Field(
-        description="True when the curve is the source's generic shape, not the model's own."
+        description="True when the curve is an estimate: a generic shape, or one worked out"
+        " from the maker's peak power and charge time."
     )
     source: Literal["open-ev-data", "extra"]
     source_url: str = Field(

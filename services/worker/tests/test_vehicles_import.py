@@ -16,14 +16,13 @@ from typing import Any
 import httpx
 import pytest
 
+from ilektron_worker.vehicle_rows import CurvePoint, VehiclesError
 from ilektron_worker.vehicles_import import (
     OPEN_EV_DATA_SHA256,
     OPEN_EV_DATA_URL,
     PIN,
-    CurvePoint,
     ImportReport,
     Skip,
-    VehiclesError,
     fetch_open_ev_data,
     load_extra_vehicles,
     normalize_vehicle,
@@ -167,6 +166,12 @@ def test_the_fixture_reports_each_rule_once() -> None:
         "deleted": 0,
         "skipped": {"consumption_out_of_range": 1, "not_a_car": 2, "pending_in_source": 1},
         "nulled": {"obc_kw": 1},
+        "corrections": {
+            "corrected": 0,
+            "hidden": 0,
+            "formula_curves": 0,
+            "battery_as_power": 0,
+        },
     }
     assert report.skipped["pending_in_source"] == ["Honda e"]
     assert report.nulled["obc_kw"] == ["BMW i5 xDrive40 Touring (2025)"]

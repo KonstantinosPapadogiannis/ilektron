@@ -234,6 +234,7 @@ Every major choice is written down as an [architecture decision record](docs/adr
 - [0020](docs/adr/0020-english-place-names-in-search.md): English names of Greek places in search.
 - [0021](docs/adr/0021-same-origin-no-cors.md): one origin behind Caddy, so no CORS middleware.
 - [0022](docs/adr/0022-vehicle-catalogue.md): the vehicle catalogue, Open EV Data at a pinned commit plus an extra file of newer models.
+- [0023](docs/adr/0023-vehicle-corrections.md): the makers' own figures over the source's wrong ones, and what counts as an estimated curve.
 
 ## Data sources and licences
 
@@ -242,7 +243,7 @@ Every major choice is written down as an [architecture decision record](docs/adr
 | [ΜΥΦΑΗ](https://electrokinisi.yme.gov.gr/public/HelpMyfah/PublicData/), Greek Ministry of Infrastructure and Transport | Stations, connectors, live status, tariffs | CC BY 4.0. Each charge point operator is responsible for the accuracy of its own data. |
 | © OpenStreetMap contributors, Protomaps | Basemap and routing graph | ODbL |
 | [Open EV Data](https://github.com/KilowattApp/open-ev-data), at commit `32d7dc5` (catalogue up to 04/2025) | Vehicle specifications and DC charging curves | MIT License with Attribution Requirement, © 2024 Tijs Teulings |
-| The makers' official brochures and spec sheets | 12 models Open EV Data lacks; each row's URL is in [`config/vehicles_extra.yaml`](config/vehicles_extra.yaml) | Specifications cited with their source |
+| The makers' official brochures, spec sheets and press releases | 12 models Open EV Data lacks, and corrections to its rows; each URL is in [`config/vehicles_extra.yaml`](config/vehicles_extra.yaml) or [`config/vehicles_corrections.yaml`](config/vehicles_corrections.yaml) | Specifications cited with their source |
 | Unsplash | Photography | [Unsplash License](https://unsplash.com/license) |
 
 Network and car-maker logos belong to their owners. Each one appears only next to that network's real station data or that model's real specifications, and does not imply a partnership. Each file's origin is recorded in [`LOGOS.md`](LOGOS.md). The product shows no invented testimonials, statistics or customer logos.

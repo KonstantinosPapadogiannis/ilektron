@@ -2,8 +2,10 @@
 
 Rows come from Open EV Data at a pinned commit and from ``config/vehicles_extra.yaml``,
 both written by the worker's ``vehicles_import``. A row's id is the source's UUID, so the
-web's fleet keeps its ids. ``source_url`` is the pinned file for Open EV Data and the
-official brochure for a row of the extra file.
+web's fleet keeps its ids. ``config/vehicles_corrections.yaml`` corrects source rows from
+the makers' documents and leaves out second copies of a car (ADR 0023);
+``dc_curve_is_default`` marks a curve that is an estimate. ``source_url`` is the pinned
+file for Open EV Data and the official brochure for a row of the extra file.
 
 The plan's ``ports`` is two arrays, AC and DC, in the source's own vocabulary (``type2``,
 ``ccs``, ``chademo``, ...); M2 maps them to the registry's connector standards. A value

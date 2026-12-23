@@ -1,0 +1,582 @@
+# Corrections to Open EV Data (frozen in 04/2025), read by the worker's vehicles_import
+# after its own cleaning (Φ4, task A, ADR 0023). Approved by Konstantinos on 24/12/2026.
+#
+# The source gives 426 cars their battery size as DC power, and many of them are a second
+# copy of a car it has right. Each entry is keyed by the source's id (the comment above it
+# is what the source says) and either corrects the row or names the row it duplicates; a
+# duplicate is not imported.
+#
+# Every figure comes from the maker's own page, data sheet or press release, read in the
+# document itself on the day in retrieved. EV Database, Fastned and ABRP are for comparing
+# only, never a source. A figure without a source is not written. An official page that is
+# gone may be cited from web.archive.org, and notes says so. The research, brand by brand,
+# is in docs/research/vehicle-corrections.md.
+#
+# Keys: model, variant (null clears it), release_year, usable_kwh, obc_kw, dc_max_kw,
+# charge_time ({from, to, minutes}, the maker's DC time), source_url, retrieved, notes and
+# dc_curve_basis, where the curve comes from:
+# - official: a chart the maker publishes, listed under charts, for this car or for a
+#   sister model with the same battery and DC maximum;
+# - twin: the curve of the source's row dc_curve_from, which has the same DC maximum;
+# - fitted: an estimate; the peak held up to the SoC where the sum gives charge_time;
+# - scaled: an estimate; the row's own shape under the official peak.
+# Without dc_curve_basis the row keeps its curve, so dc_max_kw has to stay the same.
+# The estimates, and a twin that is one, show as "εκτιμώμενη καμπύλη".
+charts:
+  audi-e-tron-55:
+    source_url: https://press.audi.co.uk/releases/115
+    sha256: "5437245e55fae897434ee4e760c33d2c56092b0a4d63d4e2b3ed43fa8f1091c0"
+    retrieved: 2026-12-24
+    usable_kwh: 86.5
+    dc_max_kw: 150
+    notes: >
+      "Charging performance Audi e-tron 55 quattro", 08/19. The drawn line tops out at
+      150.6 kW; held at the official 150.
+    points:
+      [[5, 141], [10, 144], [15, 145.8], [20, 146.4], [25, 147], [30, 147.6], [35, 148.2],
+       [40, 149.4], [45, 150], [50, 150], [55, 150], [60, 150], [65, 150], [70, 143.4],
+       [75, 138], [80, 110.4], [85, 95.9], [90, 82.1], [95, 66.5], [100, 50.2]]
+  audi-sq8-e-tron:
+    source_url: https://www.audi.ie/en/stories/technology/intelligent-thermal-management-for-fast-charging/
+    sha256: "0ebecebbe14d69b1c3f6738482125f82fe8734239569dfb6b82ccf7b1fc6553d"
+    retrieved: 2026-12-24
+    usable_kwh: 106
+    dc_max_kw: 170
+    notes: >
+      "Charging curve of the Audi SQ8 e-tron". The drawn line tops out at 168.2 kW.
+    points:
+      [[0, 126.6], [5, 131.2], [10, 135], [15, 137.5], [20, 140], [25, 143.1], [30, 149.8],
+       [35, 157.7], [40, 162.8], [45, 163.8], [50, 165.8], [55, 168.2], [60, 162], [65, 151.4],
+       [70, 140.3], [75, 124.3], [80, 105.5], [85, 83], [90, 59.1], [95, 35.4], [100, 11]]
+
+corrections:
+  # --- Audi ---
+  # "e-tron 50" 2019, 65 kWh, 124 kW
+  c6a6bd26-6a8f-4ab7-baf3-6cfa057044e3:
+    model: e-tron 50 quattro
+    variant: null
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://press.audi.co.uk/assets/documents/original/8945-AudiUK00022750Newetron50quattrowill.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Audi gives 71 kWh gross and no net figure, so the source's stays. Audi: "80 per
+      cent capacity in around 30 minutes", without a starting SoC.
+  # "50 / quattro" 2019, 64.7 kWh, 64.7 kW
+  bb860940-5974-40b9-8858-8f06159c2e92:
+    duplicate_of: c6a6bd26-6a8f-4ab7-baf3-6cfa057044e3
+  # "e-tron 50 / 22kW-AC" 2019, 65 kWh, 124 kW
+  059c028d-b2a6-4a8d-947a-158c7537b290:
+    model: e-tron 50 quattro
+    variant: "22 kW AC"
+    dc_max_kw: 120
+    dc_curve_basis: scaled
+    source_url: https://press.audi.co.uk/assets/documents/original/8945-AudiUK00022750Newetron50quattrowill.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Audi gives 71 kWh gross and no net figure, so the source's stays. Audi: "80 per
+      cent capacity in around 30 minutes", without a starting SoC. The 22 kW charger is
+      the source's.
+  # "e-tron 50 quattro" 2021, 64.7 kWh, 120 kW
+  b79ce407-2cd0-4846-96a4-3abb16485e26:
+    model: e-tron 50 quattro
+    variant: null
+    dc_max_kw: 120
+    source_url: https://press.audi.co.uk/assets/documents/original/8945-AudiUK00022750Newetron50quattrowill.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Audi gives 71 kWh gross and no net figure, so the source's stays. Audi: "80 per
+      cent capacity in around 30 minutes", without a starting SoC.
+  # "50 / quattro" 2021, 64.7 kWh, 64.7 kW
+  c488cfd1-98d3-403f-9b07-f352a908a2cb:
+    duplicate_of: b79ce407-2cd0-4846-96a4-3abb16485e26
+  # "sportback 50 / quattro" 2020, 64.7 kWh, 64.7 kW
+  a35202cb-3209-44e9-9974-e306a408dea9:
+    model: e-tron Sportback 50 quattro
+    variant: null
+    dc_max_kw: 120
+    dc_curve_basis: twin
+    dc_curve_from: b79ce407-2cd0-4846-96a4-3abb16485e26
+    source_url: https://press.audi.co.uk/assets/documents/original/8961-AudiUK00027801Electrifieddrivingwitha.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the SUV with the same battery and DC maximum.
+  # "e-tron Sportback 50 quattro" 2021, 64.7 kWh, 150 kW
+  f813b472-d164-41b9-b599-a8347f04adce:
+    model: e-tron Sportback 50 quattro
+    variant: null
+    dc_max_kw: 120
+    dc_curve_basis: twin
+    dc_curve_from: b79ce407-2cd0-4846-96a4-3abb16485e26
+    source_url: https://press.audi.co.uk/assets/documents/original/8961-AudiUK00027801Electrifieddrivingwitha.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the SUV with the same battery and DC maximum.
+  # "sportback 50 / quattro" 2021, 64.7 kWh, 64.7 kW
+  bd0a861a-9eb5-4ff1-8d40-ffd0a479489c:
+    duplicate_of: f813b472-d164-41b9-b599-a8347f04adce
+  # "e-tron 55" 2019, 86.5 kWh, 155 kW
+  a9a177bf-9ce5-4b67-b3ef-51af248b48c2:
+    model: e-tron 55 quattro
+    variant: null
+    usable_kwh: 86.5
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://press.audi.co.uk/releases/115
+    retrieved: 2026-12-24
+  # "55 / quattro" 2019, 86.5 kWh, 86.5 kW
+  b297de72-827b-429f-85ca-dad99e51f12f:
+    duplicate_of: a9a177bf-9ce5-4b67-b3ef-51af248b48c2
+  # "e-tron 55 / quattro" 2019, 86.5 kWh, 86.5 kW
+  db79089d-e87c-4c5b-b231-4530183f6a8a:
+    duplicate_of: a9a177bf-9ce5-4b67-b3ef-51af248b48c2
+  # "e-tron 55 / 22kW-AC" 2019, 86.5 kWh, 155 kW
+  27d7610e-9a77-498a-b1b5-28d4bc92cbf2:
+    model: e-tron 55 quattro
+    variant: "22 kW AC"
+    usable_kwh: 86.5
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://press.audi.co.uk/releases/115
+    retrieved: 2026-12-24
+    notes: >
+      The 22 kW charger is the source's.
+  # "e-tron 55 quattro" 2020, 86.5 kWh, 155 kW
+  99c63b50-d23a-4058-bfd0-ba781fa101fc:
+    model: e-tron 55 quattro
+    variant: null
+    usable_kwh: 86.5
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://press.audi.co.uk/releases/115
+    retrieved: 2026-12-24
+  # "55 / quattro" 2020, 86.5 kWh, 86.5 kW
+  9d12d960-831e-4faa-a3d7-3e5ad71618a6:
+    duplicate_of: 99c63b50-d23a-4058-bfd0-ba781fa101fc
+  # "e-tron Sportback 55 quattro" 2020, 86.5 kWh, 155 kW
+  61ba8028-b272-4e02-97a8-367f8cf89c55:
+    model: e-tron Sportback 55 quattro
+    variant: null
+    usable_kwh: 86.5
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://press.audi.co.uk/assets/documents/original/29906-AudietronSportback55quattroUKTechnicalDataMay2022.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Chart of the e-tron 55 quattro: same battery, DC maximum and time.
+  # "e-tron Sportback 55 / quattro" 2020, 86.5 kWh, 86.5 kW
+  55908d1b-897e-4d3f-bc32-7dc423fdd2ab:
+    duplicate_of: 61ba8028-b272-4e02-97a8-367f8cf89c55
+  # "sportback 55 / quattro" 2020, 86.5 kWh, 86.5 kW
+  81ec5eab-3590-4e4e-9cad-72449183cbfd:
+    duplicate_of: 61ba8028-b272-4e02-97a8-367f8cf89c55
+  # "e-tron S" 2020, 95 kWh, 188 kW
+  cfaf82d8-0255-4e13-8bf7-2711ed619bfb:
+    model: e-tron S
+    variant: null
+    usable_kwh: 86.5
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://press.audi.co.uk/assets/documents/original/8951-AudiUK00025791Dynamicagileandelectric.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Chart of the e-tron 55 quattro: same battery, DC maximum and time. Audi UK gives
+      86 kWh net in 05/2022, release 115 gives 86.5 for the same battery.
+  # "s" 2020, 86.5 kWh, 86.5 kW
+  9b04a7f1-82e6-4d62-8372-e9578524c9a2:
+    duplicate_of: cfaf82d8-0255-4e13-8bf7-2711ed619bfb
+  # "s" 2021, 86.5 kWh, 86.5 kW
+  f55f84e8-7b57-4bf5-ac5a-e7cd1a88e5cb:
+    model: e-tron S
+    variant: null
+    usable_kwh: 86.5
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://press.audi.co.uk/assets/documents/original/29905-AudietronSquattro503PSUKTechnicalDataMay2022pdf.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Chart of the e-tron 55 quattro: same battery, DC maximum and time. Audi UK gives
+      86 kWh net in 05/2022, release 115 gives 86.5 for the same battery.
+  # "e-tron S / Sportback" 2020, 86.5 kWh, 149 kW
+  d5719a82-d898-45b5-a8f7-95cd89c9d886:
+    model: e-tron S Sportback
+    variant: null
+    usable_kwh: 86.5
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://press.audi.co.uk/assets/documents/original/8951-AudiUK00025791Dynamicagileandelectric.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Chart of the e-tron 55 quattro: same battery, DC maximum and time. Audi UK gives
+      86 kWh net in 05/2022, release 115 gives 86.5 for the same battery.
+  # "s sportback" 2020, 86.5 kWh, 86.5 kW
+  82395464-7ec5-4235-88c7-aab31fbebcab:
+    duplicate_of: d5719a82-d898-45b5-a8f7-95cd89c9d886
+  # "s sportback" 2021, 86.5 kWh, 86.5 kW
+  86fde515-edb5-4043-a751-f46d2fda42f0:
+    model: e-tron S Sportback
+    variant: null
+    usable_kwh: 86.5
+    dc_max_kw: 150
+    dc_curve_basis: official
+    chart: audi-e-tron-55
+    charge_time: {from: 5, to: 80, minutes: 30}
+    source_url: https://media.audi.com/is/content/audi/nemo/me/brochures/en/e-tron-s-sportback.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Chart of the e-tron 55 quattro: same battery, DC maximum and time. Audi UK gives
+      86 kWh net in 05/2022, release 115 gives 86.5 for the same battery.
+  # "Q4 e-tron / 35" 2021, 52 kWh, 100 kW
+  0ae12bf4-e82a-622b-f669-2fa7bdf4b2fb:
+    model: Q4 35 e-tron
+    variant: null
+    usable_kwh: 51.5
+    obc_kw: 7.2
+    dc_max_kw: 100
+    source_url: https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/download
+    retrieved: 2026-12-24
+  # "etron 35" 2021, 52 kWh, 52 kW
+  bf30bc91-c95d-43bf-aba8-8a2ad8f48a85:
+    duplicate_of: 0ae12bf4-e82a-622b-f669-2fa7bdf4b2fb
+  # "Q4 Sportback e-tron / 35" 2021, 52 kWh, 100 kW
+  3e99e8b9-dcea-755b-2b49-781757dd3946:
+    model: Q4 Sportback 35 e-tron
+    variant: null
+    usable_kwh: 51.5
+    obc_kw: 7.2
+    dc_max_kw: 100
+    source_url: https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/download
+    retrieved: 2026-12-24
+  # "sportbacketron 35" 2021, 52 kWh, 52 kW
+  1fbd3517-7258-4772-bbec-19e7eecd8d9a:
+    duplicate_of: 3e99e8b9-dcea-755b-2b49-781757dd3946
+  # "Q4 e-tron / 40" 2021, 77 kWh, 125 kW
+  409a3d54-3dec-b5bb-5d6c-2a48749728c3:
+    model: Q4 40 e-tron
+    variant: null
+    usable_kwh: 76.6
+    dc_max_kw: 125
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/download
+    retrieved: 2026-12-24
+  # "etron 40" 2021, 76.6 kWh, 76.6 kW
+  b8011aff-b32d-4427-b0b1-dba3131766d5:
+    duplicate_of: 409a3d54-3dec-b5bb-5d6c-2a48749728c3
+  # "Q4 Sportback e-tron 40" 2021, 76.6 kWh, 143 kW
+  645e2574-40c4-45ca-ba5f-be85d1928e0d:
+    model: Q4 Sportback 40 e-tron
+    variant: null
+    usable_kwh: 76.6
+    dc_max_kw: 125
+    dc_curve_basis: twin
+    dc_curve_from: 409a3d54-3dec-b5bb-5d6c-2a48749728c3
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/download
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the SUV with the same battery and DC maximum.
+  # "sportbacketron 40" 2021, 76.6 kWh, 76.6 kW
+  e92a2805-150c-46cd-b68c-e62552251f9b:
+    duplicate_of: 645e2574-40c4-45ca-ba5f-be85d1928e0d
+  # "etron 45 / quattro" 2021, 76.6 kWh, 76.6 kW
+  231b2a4e-b41d-428d-b416-d46fa583466a:
+    model: Q4 45 e-tron quattro
+    variant: null
+    usable_kwh: 76.6
+    dc_max_kw: 125
+    dc_curve_basis: twin
+    dc_curve_from: 6f9de791-c484-9c22-ba3c-306ace49de76
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/download
+    retrieved: 2026-12-24
+    notes: >
+      The press kit gives 125 kW and 38 minutes for every model with this battery; 135
+      kW came in 2022 (release 14518). Curve of the 50 quattro.
+  # "Q4 e-tron / 50 quattro" 2021, 77 kWh, 125 kW
+  6f9de791-c484-9c22-ba3c-306ace49de76:
+    model: Q4 50 e-tron quattro
+    variant: null
+    usable_kwh: 76.6
+    dc_max_kw: 125
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/download
+    retrieved: 2026-12-24
+  # "etron 50 / quattro" 2021, 76.6 kWh, 76.6 kW
+  775b258d-59dc-40fb-8f44-a3d732cee8f4:
+    duplicate_of: 6f9de791-c484-9c22-ba3c-306ace49de76
+  # "Q4 Sportback e-tron / 50 quattro" 2021, 77 kWh, 125 kW
+  04baeaa4-6bfc-4700-a553-20748aab54be:
+    model: Q4 Sportback 50 e-tron quattro
+    variant: null
+    usable_kwh: 76.6
+    dc_max_kw: 125
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.audi.com/en/electric-suvs-in-the-premium-compact-segment-the-audi-q4-e-tron-and-the-q4-sportback-e-tron-13887/download
+    retrieved: 2026-12-24
+  # "sportbacketron 50 / quattro" 2021, 76.6 kWh, 76.6 kW
+  a2c69407-876c-41b5-96c8-e61020bafb5e:
+    duplicate_of: 04baeaa4-6bfc-4700-a553-20748aab54be
+  # "sportbacketron 45 / quattro" 2022, 76.6 kWh, 76.6 kW
+  cb46e201-11c1-4f9f-b008-52fa76ac97af:
+    model: Q4 Sportback 45 e-tron quattro
+    variant: null
+    usable_kwh: 76.6
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 36}
+    source_url: https://web.archive.org/web/20260213041631/https://www.audi-mediacenter.com/en/press-releases/higher-charging-capacity-and-expanded-online-features-for-the-audi-q4-e-tron-14518
+    retrieved: 2026-12-24
+    notes: >
+      Audi release 14518 of 3/3/2022, gone from audi.com and read in the archived copy
+      of 13/2/2026.
+  # "Q4 e-tron / 45" 2023, 77 kWh, 135 kW
+  103ea134-544e-a2a4-b7e3-ef0d25fa5bb9:
+    model: Q4 45 e-tron
+    variant: null
+    usable_kwh: 77
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://press.audi.co.uk/releases/867
+    retrieved: 2026-12-24
+    notes: >
+      135 kW in the release of the 2023 update; the data sheets of 05/2025 and later
+      give 175.
+  # "etron 45" 2023, 77 kWh, 77 kW
+  5b43a58f-64c0-4c6f-bf84-87c17492447a:
+    duplicate_of: 103ea134-544e-a2a4-b7e3-ef0d25fa5bb9
+  # "Q4 e-tron 45 quattro" 2023, 77 kWh, 150 kW
+  22e9874b-60b1-43a1-b150-2d42181d6c7c:
+    model: Q4 45 e-tron quattro
+    variant: null
+    usable_kwh: 77
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://press.audi.co.uk/releases/867
+    retrieved: 2026-12-24
+  # "etron 45 / quattro" 2023, 77 kWh, 77 kW
+  5409ff78-d91e-4868-8906-4b0c4ee3c81c:
+    duplicate_of: 22e9874b-60b1-43a1-b150-2d42181d6c7c
+  # "Q4 e-tron 55 quattro" 2023, 77 kWh, 175 kW
+  80a8992c-3246-4b00-b49d-e9d9ca153a4a:
+    model: Q4 55 e-tron quattro
+    variant: null
+    usable_kwh: 77
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://press.audi.co.uk/releases/867
+    retrieved: 2026-12-24
+  # "etron 55 / quattro" 2023, 77 kWh, 77 kW
+  5c8679af-fa28-440e-bd5b-389b5eb80847:
+    duplicate_of: 80a8992c-3246-4b00-b49d-e9d9ca153a4a
+  # "Q4 Sportback e-tron 45" 2023, 77 kWh, 150 kW
+  d5d31894-1a64-4c91-8ed0-066cc5744f8b:
+    model: Q4 Sportback 45 e-tron
+    variant: null
+    usable_kwh: 77
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://press.audi.co.uk/releases/867
+    retrieved: 2026-12-24
+    notes: >
+      135 kW in the release of the 2023 update; the data sheets of 05/2025 and later
+      give 175.
+  # "sportbacketron 45" 2023, 77 kWh, 77 kW
+  cf863d9c-4145-4854-80ef-519847813687:
+    duplicate_of: d5d31894-1a64-4c91-8ed0-066cc5744f8b
+  # "Q4 Sportback e-tron 45 quattro" 2023, 77 kWh, 150 kW
+  e767341e-a7dc-44e3-aa0f-4cd134b6d130:
+    model: Q4 Sportback 45 e-tron quattro
+    variant: null
+    usable_kwh: 77
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://press.audi.co.uk/releases/867
+    retrieved: 2026-12-24
+  # "sportbacketron 45 / quattro" 2023, 77 kWh, 77 kW
+  e6243d3c-86b3-475c-8492-30cc3e3fb79c:
+    duplicate_of: e767341e-a7dc-44e3-aa0f-4cd134b6d130
+  # "Q4 Sportback e-tron 55 quattro" 2023, 77 kWh, 175 kW
+  a368aa50-fa4e-4842-b363-8b7a7e13977d:
+    model: Q4 Sportback 55 e-tron quattro
+    variant: null
+    usable_kwh: 77
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://press.audi.co.uk/releases/867
+    retrieved: 2026-12-24
+  # "sportbacketron 55 / quattro" 2023, 77 kWh, 77 kW
+  663ff6d3-318e-4bbb-ab92-65f4cb75d8c7:
+    duplicate_of: a368aa50-fa4e-4842-b363-8b7a7e13977d
+  # "Q8 e-tron / 50 quattro" 2022, 89 kWh, 155 kW
+  e3656381-6eaa-14cb-4e52-b128d46c48ab:
+    model: Q8 50 e-tron
+    variant: null
+    usable_kwh: 89
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.audi.com/en/the-audi-q8-e-tron-until-2025-15069/more-battery-capacity-and-higher-charging-power-battery-15072
+    retrieved: 2026-12-24
+  # "etron 50 / quattro" 2022, 89 kWh, 89 kW
+  79dbb8f4-78f7-4844-aa41-11e448e3a6b7:
+    duplicate_of: e3656381-6eaa-14cb-4e52-b128d46c48ab
+  # "Q8 e-tron Sportback 50 quattro" 2022, 89 kWh, 155 kW
+  396f3574-dfc0-43d6-b322-17fa29b3d8ac:
+    model: Q8 Sportback 50 e-tron
+    variant: null
+    usable_kwh: 89
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.audi.com/en/the-audi-q8-e-tron-until-2025-15069/more-battery-capacity-and-higher-charging-power-battery-15072
+    retrieved: 2026-12-24
+  # "etron sportback 50 / quattro" 2022, 89 kWh, 89 kW
+  21576aad-14d5-42dc-a0ec-8a96005ca574:
+    duplicate_of: 396f3574-dfc0-43d6-b322-17fa29b3d8ac
+  # "Q8 e-tron / 55 quattro" 2022, 106 kWh, 168 kW
+  a29d1b2b-3466-c468-abe2-3978f0afaa6f:
+    model: Q8 55 e-tron
+    variant: null
+    usable_kwh: 106
+    dc_max_kw: 170
+    dc_curve_basis: official
+    chart: audi-sq8-e-tron
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://www.audi.com/en/the-audi-q8-e-tron-until-2025-15069/more-battery-capacity-and-higher-charging-power-battery-15072
+    retrieved: 2026-12-24
+    notes: >
+      Chart of the SQ8 e-tron: same battery, DC maximum and time.
+  # "etron 55 / quattro" 2022, 106 kWh, 106 kW
+  070b1895-3d80-4717-bc4c-23569a82fc4d:
+    duplicate_of: a29d1b2b-3466-c468-abe2-3978f0afaa6f
+  # "Q8 e-tron / Sportback 55 quattro" 2022, 106 kWh, 168 kW
+  f987998c-3ca4-e816-e32f-bc49ac5013da:
+    model: Q8 Sportback 55 e-tron
+    variant: null
+    usable_kwh: 106
+    dc_max_kw: 170
+    dc_curve_basis: official
+    chart: audi-sq8-e-tron
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://www.audi.com/en/the-audi-q8-e-tron-until-2025-15069/more-battery-capacity-and-higher-charging-power-battery-15072
+    retrieved: 2026-12-24
+    notes: >
+      Chart of the SQ8 e-tron: same battery, DC maximum and time.
+  # "etron sportback 55 / quattro" 2022, 106 kWh, 106 kW
+  ce9e5c81-96f9-42ab-a569-859431c47df4:
+    duplicate_of: f987998c-3ca4-e816-e32f-bc49ac5013da
+  # "SQ8 e-tron" 2023, 106 kWh, 168 kW
+  4e07cf56-819a-4c04-a6a4-d26fddefe947:
+    model: SQ8 e-tron
+    variant: null
+    usable_kwh: 106
+    dc_max_kw: 170
+    dc_curve_basis: official
+    chart: audi-sq8-e-tron
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://www.audi.ie/en/stories/technology/intelligent-thermal-management-for-fast-charging/
+    retrieved: 2026-12-24
+  # "etron" 2023, 106 kWh, 106 kW
+  685585ca-e8ca-4c42-81fd-fc0b5996e4a3:
+    duplicate_of: 4e07cf56-819a-4c04-a6a4-d26fddefe947
+  # "SQ8 e-tron Sportback" 2023, 106 kWh, 168 kW
+  6cd3fde1-d17d-410c-9798-d80c88bf193e:
+    model: SQ8 Sportback e-tron
+    variant: null
+    usable_kwh: 106
+    dc_max_kw: 170
+    dc_curve_basis: official
+    chart: audi-sq8-e-tron
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://www.audi.ie/en/stories/technology/intelligent-thermal-management-for-fast-charging/
+    retrieved: 2026-12-24
+  # "etron sportback" 2023, 106 kWh, 106 kW
+  2f6a6d3c-0c7e-44a6-8d8b-c925a270385b:
+    duplicate_of: 6cd3fde1-d17d-410c-9798-d80c88bf193e
+  # "e-tron GT quattro" 2021, 85 kWh, 268 kW
+  c945af76-3df3-4f30-bc19-a3b4b1d83be9:
+    model: e-tron GT quattro
+    variant: null
+    usable_kwh: 84
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://www.audi.com/en/emotive-design-and-revolutionary-technologythe-audi-e-tron-gt-quattro-and-the-audi-rs-e-tron-gt-2021-13655/facts-and-figures-13657
+    retrieved: 2026-12-24
+    notes: >
+      Audi's net figures differ: 84 here, 85.2 (Audi UK, 02/2021), 83.7 (RS data sheet,
+      05/2024).
+  # "gt quattro" 2021, 85 kWh, 85 kW
+  7b1c3e1c-9557-4c97-91a0-36fbf66516ea:
+    duplicate_of: c945af76-3df3-4f30-bc19-a3b4b1d83be9
+  # "GT / quattro" 2021, 85 kWh, 268 kW
+  e07f4154-56dd-ca68-aec2-c5849c3a0cb3:
+    duplicate_of: c945af76-3df3-4f30-bc19-a3b4b1d83be9
+  # "GT / RS" 2021, 85 kWh, 268 kW
+  1bc9503b-a552-0342-80fc-8249b7e8ffd0:
+    model: RS e-tron GT
+    variant: null
+    usable_kwh: 84
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 22.5}
+    source_url: https://www.audi.com/en/emotive-design-and-revolutionary-technologythe-audi-e-tron-gt-quattro-and-the-audi-rs-e-tron-gt-2021-13655/facts-and-figures-13657
+    retrieved: 2026-12-24
+    notes: >
+      Audi's net figures differ: 84 here, 85.2 (Audi UK, 02/2021), 83.7 (RS data sheet,
+      05/2024).
+  # "gt rs" 2021, 85 kWh, 85 kW
+  8423c5ad-2dba-4990-8656-25c15031a8ed:
+    duplicate_of: 1bc9503b-a552-0342-80fc-8249b7e8ffd0
+  # "e-tron GT S" 2024, 97 kWh, 320 kW
+  1cc5ae76-c065-4330-b08a-79c2323afc98:
+    model: S e-tron GT
+    variant: null
+    usable_kwh: 97
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.audi.co.uk/releases/894
+    retrieved: 2026-12-24
+  # "e-tron GT RS" 2024, 97 kWh, 320 kW
+  72539c24-2a60-48be-976e-7b309db2f579:
+    model: RS e-tron GT
+    variant: null
+    usable_kwh: 97
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.audi.co.uk/releases/894
+    retrieved: 2026-12-24
+  # "e-tron GT RS performance" 2024, 97 kWh, 320 kW
+  47a273c3-54de-456f-a2f1-92c246aea3f1:
+    model: RS e-tron GT performance
+    variant: null
+    usable_kwh: 97
+    dc_max_kw: 320
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.audi.co.uk/releases/894
+    retrieved: 2026-12-24

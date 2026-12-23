@@ -1,9 +1,12 @@
 """``import_vehicles`` against the real schema (``make up``, Postgres on :5442), with the
-download mocked (``httpx.MockTransport``) to serve the fixture under its own digest.
+download mocked (``httpx.MockTransport``) to serve the fixture under its own digest. The
+fixture is a sample, so the repo's corrections do not fit it: an empty file stands in, and
+one test runs the whole pinned file with the repo's own two files.
 """
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -14,13 +17,17 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_db.session import driver_connection
-from ilektron_worker.vehicles_import import VehiclesError, import_vehicles
+from ilektron_worker.vehicle_rows import VehiclesError
+from ilektron_worker.vehicles_import import OPEN_EV_DATA_SHA256, import_vehicles
 
 pytestmark = pytest.mark.integration
 
 REPO = Path(__file__).resolve().parents[3]
 FIXTURE = Path(__file__).parent / "fixtures" / "open_ev_data" / "sample.json"
 EXTRA = REPO / "config" / "vehicles_extra.yaml"
+CORRECTIONS = REPO / "config" / "vehicles_corrections.yaml"
+NO_CORRECTIONS = FIXTURE.parent / "no_corrections.yaml"
+PINNED = FIXTURE.parent / "ev-data.json.gz"
 URL = "https://example.invalid/ev-data.json"
 TESLA = "f971d26b-2207-45d1-869b-6721d0b38a9b"
 
@@ -31,10 +38,17 @@ def _client(body: bytes) -> httpx.AsyncClient:
     )
 
 
-async def _import(engine: AsyncEngine, body: bytes, extra: Path = EXTRA) -> Any:
+async def _import(
+    engine: AsyncEngine, body: bytes, extra: Path = EXTRA, corrections: Path = NO_CORRECTIONS
+) -> Any:
     async with _client(body) as client:
         return await import_vehicles(
-            engine, client, extra_path=extra, url=URL, sha256=hashlib.sha256(body).hexdigest()
+            engine,
+            client,
+            extra_path=extra,
+            corrections_path=corrections,
+            url=URL,
+            sha256=hashlib.sha256(body).hexdigest(),
         )
 
 
@@ -111,5 +125,74 @@ async def test_an_extra_row_with_a_catalogue_id_stops_the_import(
 async def test_a_wrong_digest_writes_nothing(engine: AsyncEngine) -> None:
     async with _client(FIXTURE.read_bytes()) as client:
         with pytest.raises(VehiclesError, match="sha256"):
-            await import_vehicles(engine, client, extra_path=EXTRA, url=URL, sha256="0" * 64)
+            await import_vehicles(
+                engine,
+                client,
+                extra_path=EXTRA,
+                corrections_path=NO_CORRECTIONS,
+                url=URL,
+                sha256="0" * 64,
+            )
     assert await _rows(engine) == {}
+
+
+async def test_a_corrected_row_is_written_and_its_copy_is_deleted(
+    engine: AsyncEngine, tmp_path: Path
+) -> None:
+    body = FIXTURE.read_bytes()
+    await _import(engine, body)
+    copy = next(vid for vid, r in (await _rows(engine)).items() if r["brand"] != "Tesla")
+    corrections = tmp_path / "vehicles_corrections.yaml"
+    corrections.write_text(
+        f"corrections:\n  {TESLA}:\n    model: Model Y Launch\n    variant: null\n"
+        "    dc_max_kw: 200\n    dc_curve_basis: fitted\n"
+        "    charge_time: {from: 10, to: 80, minutes: 30}\n"
+        "    source_url: https://maker.example/data.pdf\n    retrieved: 2026-12-24\n"
+        f"  {copy}:\n    duplicate_of: {TESLA}\n",
+        encoding="utf-8",
+    )
+
+    report = await _import(engine, body, corrections=corrections)
+
+    assert report.deleted == 1
+    counts = report.counts()
+    assert counts["imported"] == {"open-ev-data": 23, "extra": 12}
+    assert counts["corrections"]["corrected"] == counts["corrections"]["hidden"] == 1
+    rows = await _rows(engine)
+    assert copy not in rows
+    tesla = rows[TESLA]
+    assert (tesla["model"], tesla["variant"], tesla["dc_max_kw"]) == ("Model Y Launch", None, 200)
+    assert tesla["dc_curve_is_default"] and tesla["dc_curve"][0]["kw"] == 200
+
+
+async def test_a_bad_corrections_file_stops_the_import_before_the_download(
+    engine: AsyncEngine, tmp_path: Path
+) -> None:
+    corrections = tmp_path / "vehicles_corrections.yaml"
+    corrections.write_text("corrections:\n  not-an-id: {}\n", encoding="utf-8")
+
+    def fail(_: httpx.Request) -> httpx.Response:
+        raise AssertionError("downloaded")
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(fail)) as client:
+        with pytest.raises(VehiclesError, match="not a UUID"):
+            await import_vehicles(engine, client, extra_path=EXTRA, corrections_path=corrections)
+
+
+async def test_the_pinned_catalogue_is_written_with_the_repos_own_files(
+    engine: AsyncEngine,
+) -> None:
+    body = gzip.decompress(PINNED.read_bytes())
+    assert hashlib.sha256(body).hexdigest() == OPEN_EV_DATA_SHA256
+
+    report = await _import(engine, body, corrections=CORRECTIONS)
+
+    counts = report.counts()
+    assert counts["imported"]["open-ev-data"] == 1258 - counts["corrections"]["hidden"]
+    rows = await _rows(engine)
+    assert len(rows) == sum(counts["imported"].values())
+    # The fleet's Audi: 77 kWh and 175 kW (Audi UK, release 867), and its other copy gone.
+    audi = [r for r in rows.values() if r["model"] == "Q4 Sportback 55 e-tron quattro"]
+    assert [(r["usable_kwh"], r["dc_max_kw"], r["dc_curve_is_default"]) for r in audi] == [
+        (77, 175, True)
+    ]

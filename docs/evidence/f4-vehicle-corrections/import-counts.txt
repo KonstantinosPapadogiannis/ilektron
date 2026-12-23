@@ -1,0 +1,8 @@
+make vehicles on the development database, counts from the vehicles table.
+"kW = kWh" is dc_max_kw = usable_kwh; "own curve" is a curve not marked an estimate.
+
+                      rows  extra  kW=kWh unmarked  kW=kWh all  estimates  own curve  no curve
+before (Φ4-T1)        1270     12              426         545        395        863        12
+Audi, 24/12/2026      1239     12                0         510       1073        154        12
+
+Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).

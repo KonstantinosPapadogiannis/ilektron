@@ -1,8 +1,8 @@
 # Vehicle corrections: progress
 
 Research behind `config/vehicles_corrections.yaml` (task A of the planner search work).
-**Status on 24/12/2026: the Audi sample is waiting for Konstantinos's OK. Nothing has been
-applied: no corrections file, no importer change, the database is as Φ4-T1 left it.**
+**Status on 24/12/2026: Konstantinos approved the Audi sample and its six proposals. The
+importer applies the file (ADR 0023) and Audi is in it; the other brands follow in groups.**
 
 A "1C" row is one where the source gives `dc_max_kw == usable_kwh` with a curve not marked
 as generic. No Audi document read so far gives such a figure: it looks like the battery
@@ -16,11 +16,22 @@ size copied into the power field.
 - A site that refuses us (403) or a page that is gone (404) is recorded, not worked around.
 - `(u)` marks a value not confirmed by an official document.
 
+Approved on 24/12/2026:
+
+1. A second copy of a car is hidden, and the row that stays is corrected.
+2. Without an official curve, one is worked out from the official kW and time, and marked an
+   estimate.
+3. The source's 291 formula curves get the same mark, in every brand.
+4. An official chart also covers a sister model with the same battery, kW and time, with a
+   note.
+5. An official page that is gone may be cited from web.archive.org, with a note.
+6. The rows with kW = kWh that the source already marks as generic (120) are corrected too.
+
 ## Progress
 
 | Brand | 1C rows | State |
 |---|---|---|
-| Audi | 28 | Researched, sample waiting for the OK. 27 of 28 have an official DC figure |
+| Audi | 28 | Done: 38 rows corrected, 31 copies hidden |
 | Mercedes 49, Tesla 40, Volkswagen 25, Opel / Vauxhall 19, Hyundai 19, Skoda 18, Porsche 18, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 38 brands | 398 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
@@ -42,7 +53,7 @@ size copied into the power field.
 | `86fde515` | 2021 | s sportback | 86.5 | e-tron S Sportback | 86.5 | 150 | 5-80 in ~30 | chart, same battery | none | A7 A8 |
 | `bf30bc91` | 2021 | etron 35 | 52 | Q4 35 e-tron | 51.5 | 100 | not found | twin | `0ae12bf4`, 100 | A9 |
 | `1fbd3517` | 2021 | sportbacketron 35 | 52 | Q4 Sportback 35 e-tron | 51.5 | 100 | not found | twin | `3e99e8b9`, 100 | A9 |
-| `cb46e201` | 2022 | sportbacketron 45 / quattro | 76.6 | Q4 Sportback 45 e-tron quattro | 76.6 | 135 (u) | not found | none yet | none | - |
+| `cb46e201` | 2022 | sportbacketron 45 / quattro | 76.6 | Q4 Sportback 45 e-tron quattro | 76.6 | 135 | 5-80 in 36 | fitted | none | A19 |
 | `5b43a58f` | 2023 | etron 45 | 77 | Q4 45 e-tron | 77 | 135 | 10-80 in ~28 | fitted | `103ea134`, 135 | A10 |
 | `5409ff78` | 2023 | etron 45 / quattro | 77 | Q4 45 e-tron quattro | 77 | 175 | 10-80 in ~28 | fitted | `22e9874b`, 150 | A10 A11 |
 | `5c8679af` | 2023 | etron 55 / quattro | 77 | Q4 55 e-tron quattro | 77 | 175 | 10-80 in ~28 | fitted | `80a8992c`, 175 | A10 A12 |
@@ -85,11 +96,19 @@ Curve column:
    the e-tron 55 (5-80 %), 30.2 against 31 for the SQ8 (10-80 %). The sum in `charging.ts`
    ignores charging losses, which may explain part of it.
 
+### Beyond the 28 rows
+
+The rest of Audi was checked with the same documents:
+
+- the rows that stay were corrected too (19 had a wrong maximum), and so were the 7 with
+  kW = kWh that the source marks as generic;
+- 2021's Q4 45 e-tron quattro (`231b2a4e`) goes from 135 to 125 kW: the launch press kit
+  gives 125 for every model with that battery, and 135 came in March 2022 (A19);
+- the 2024 GTs had the wrong names: `1cc5ae76` is the S e-tron GT, `72539c24` the RS e-tron GT
+  and `47a273c3` the RS e-tron GT performance (97 kWh, 320 kW, 10-80 % in 18 minutes, A20).
+
 ### Not confirmed
 
-- `cb46e201` Q4 Sportback 45 e-tron quattro (2022), 135 kW: Audi release 14518 (3/3/2022)
-  is 404 on audi.com and audi-mediacenter.com. The 135 kW was seen only in a search summary.
-  Audi UK gives 135 kW for the 40 and the 50 quattro with the same battery, not for the 45.
 - e-tron 50: Audi gives 71 kWh. No official net figure found for the source's 64.7.
 - GT: Audi's own net figures differ, 84 (audi.com, 2021), 85.2 (Audi UK, 02/2021) and 83.7
   (RS data sheet, 05/2024). The table uses 84.
@@ -126,27 +145,5 @@ GT = `https://www.audi.com/en/emotive-design-and-revolutionary-technologythe-aud
 | A16 | `https://www.audi.ie/en/stories/technology/intelligent-thermal-management-for-fast-charging/`, with the chart "Charging curve of the Audi SQ8 e-tron" |
 | A17 | GT `facts-and-figures-13657` |
 | A18 | GT `battery-and-thermal-management-13784` |
-
-## Proposed format of `config/vehicles_corrections.yaml`
-
-Keyed by the Open EV Data id. The curve is shortened here; the full 21 points are in
-`docs/evidence/f4-vehicle-corrections/audi-curves.json`.
-
-```yaml
-corrections:
-  a29d1b2b-3466-c468-abe2-3978f0afaa6f:
-    model: Q8 55 e-tron
-    variant: null
-    dc_max_kw: 170                # source: 168
-    dc_curve: [{soc: 0, kw: 126.6}, {soc: 55, kw: 168.2}, {soc: 80, kw: 105.5}, {soc: 100, kw: 11}]
-    dc_curve_basis: official      # official | twin (with dc_curve_from) | fitted
-    charge_time: {from: 10, to: 80, minutes: 31}
-    source_url: https://www.audi.com/en/the-audi-q8-e-tron-until-2025-15069/more-battery-capacity-and-higher-charging-power-battery-15072
-    retrieved: 2026-12-24
-    notes: >
-      Curve from Audi's chart of the SQ8 e-tron, same 106 kWh battery, kW and time
-      (https://www.audi.ie/en/stories/technology/intelligent-thermal-management-for-fast-charging/).
-
-  070b1895-3d80-4717-bc4c-23569a82fc4d:
-    duplicate_of: a29d1b2b-3466-c468-abe2-3978f0afaa6f   # not imported
-```
+| A19 | Release 14518 of 3/3/2022, gone from audi.com: `https://web.archive.org/web/20260213041631/https://www.audi-mediacenter.com/en/press-releases/higher-charging-capacity-and-expanded-online-features-for-the-audi-q4-e-tron-14518` |
+| A20 | `https://press.audi.co.uk/releases/894` |

@@ -931,7 +931,7 @@ export interface components {
             dc_curve: components["schemas"]["CurvePointOut"][] | null;
             /**
              * Dc Curve Is Default
-             * @description True when the curve is the source's generic shape, not the model's own.
+             * @description True when the curve is an estimate: a generic shape, or one worked out from the maker's peak power and charge time.
              */
             dc_curve_is_default: boolean;
             /**

@@ -28,3 +28,4 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 | [0020](0020-english-place-names-in-search.md) | Station search: English names of Greek places | Accepted |
 | [0021](0021-same-origin-no-cors.md) | One origin, no CORS middleware | Accepted |
 | [0022](0022-vehicle-catalogue.md) | The vehicle catalogue: Open EV Data at a pinned commit, and an extra file | Accepted; N7, OBC rule and extra rows approved 23/12/2026 |
+| [0023](0023-vehicle-corrections.md) | Vehicle corrections: the makers' figures over Open EV Data | Accepted; Audi sample and rules approved 24/12/2026 |
