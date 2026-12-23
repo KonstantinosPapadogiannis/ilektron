@@ -1,0 +1,7 @@
+# Φ3-T4: make test-int (integration tests against the running stack: make up)
+# $ make test-int
+uv run pytest -m integration -q
+........................................................................ [ 80%]
+.................                                                        [100%]
+89 passed, 159 deselected in 20.22s
+# exit: 0

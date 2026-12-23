@@ -1,0 +1,17 @@
+# Φ3-T4: the coverage test against a main.py whose networks router has no rate limit
+# (mutation: 'app.include_router(networks_router, dependencies=read)' -> 'app.include_router(networks_router)'; reverted after the run)
+# $ uv run pytest services/api/tests/test_ratelimit_integration.py::test_every_public_operation_is_limited -q --tb=short --show-capture=no -m integration
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_every_public_operation_is_limited ____________________
+services/api/tests/test_ratelimit_integration.py:170: in test_every_public_operation_is_limited
+    assert seen == {operation: (429, [policy]) for operation, policy in POLICY_OF.items()}
+E   AssertionError: assert {'GET /v1/sta...'read']), ...} == {'GET /v1/sta...'read']), ...}
+E
+E     Omitting 11 identical items, use -vv to show
+E     Differing items:
+E     {'GET /v1/networks': (200, [])} != {'GET /v1/networks': (429, ['read'])}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED services/api/tests/test_ratelimit_integration.py::test_every_public_operation_is_limited
+1 failed in 0.17s

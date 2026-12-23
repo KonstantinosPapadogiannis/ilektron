@@ -1,0 +1,82 @@
+# Φ3-T4, live: the running stack (make up) through Caddy, http://127.0.0.1:8740/api
+# Recorded after the client-address fix (client-address.txt), on the code of this task (uvicorn --reload).
+
+## 1. /v1/stations/summary
+# 2026-12-23T10:52:02Z
+# $ curl -sS -D - -o /dev/null http://127.0.0.1:8740/api/v1/stations/summary
+HTTP/1.1 200 OK
+Content-Length: 1878
+Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws://localhost:8740; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Date: Wed, 23 Dec 2026 10:52:01 GMT
+Permissions-Policy: camera=(), microphone=(), geolocation=(self), payment=()
+Referrer-Policy: strict-origin-when-cross-origin
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+# $ docker exec ilektron-redis-1 redis-cli TTL cache:stations:summary
+60
+# $ docker exec ilektron-redis-1 redis-cli GET cache:stations:summary | cut -c1-160
+{"computed_at":"2026-12-23T10:52:02.488801Z","body":{"total_stations":4343,"total_evses":10179,"evses_by_effective_status":{"AVAILABLE":7768,"CHARGING":638,"OUT
+
+## 2. /v1/stations/summary again, seconds later: the same entry, served with its age (RFC 9111 Age)
+# 2026-12-23T10:52:16Z
+# $ curl -sS -D - -o /dev/null http://127.0.0.1:8740/api/v1/stations/summary | grep -i -E '^(HTTP|age|date)'
+HTTP/1.1 200 OK
+Age: 13
+Date: Wed, 23 Dec 2026 10:52:15 GMT
+
+## 3. A burst of reads from 127.0.0.1: GET /v1/sources until the first refusal (READ: 300 a minute)
+# The browser tab on :8740 is the same client (127.0.0.1), so its reads of this minute count too.
+# $ uv run python burst.py   # sequential httpx GETs to http://127.0.0.1:8740/api/v1/sources, stops at the first 429
+# started 10:52:16.355107Z, stopped 10:52:16.715120Z
+# status counts: {200: 299, 429: 1}
+HTTP/1.1 429 Too Many Requests
+retry-after: 44
+content-type: application/problem+json
+date: Wed, 23 Dec 2026 10:52:16 GMT
+via: 1.1 Caddy
+{"type":"about:blank","title":"Too Many Requests","status":429,"code":"rate_limited","detail":"Over 300 requests in 60 s.","instance":"/api/v1/sources"}
+
+## 4. The counters in Redis (db 0): rl:{policy}:{HMAC of the client, 32 hex}:{minute since the epoch}
+# $ docker exec ilektron-redis-1 redis-cli --scan --pattern 'rl:*'   (then GET and TTL of each)
+rl:read:278cf65ae692c6014b2c85b363cc8bd4:29967052  count=1  ttl=46
+rl:read:61f6175158208d40fc6dfa44ee898408:29967051  count=1  ttl=15
+rl:read:a956e0885372a0e5f3f833d8a0c18854:29967052  count=301  ttl=59
+rl:read:278cf65ae692c6014b2c85b363cc8bd4:29967051  count=301  ttl=15
+# minute since the epoch now: 29967052
+# $ docker exec ilektron-redis-1 redis-cli --scan --pattern '*' | grep -c -E '([0-9]{1,3}\.){3}[0-9]{1,3}|::'   (keys that hold an address)
+0
+# Which client each key counts (the ids are HMACs; the times say whose they are):
+#   278cf...:29967051  301  127.0.0.1 in client-address.txt's "after" run (10:51:31), refused at 301
+#   61f61...:29967051    1  127.0.0.2 in that run
+#   278cf...:29967052    1  127.0.0.1, section 1 (10:52:02)
+#   a956e...:29967052  301  127.0.0.1 again: section 2 and the 300 of section 3, so 1 + 299 served
+#                           and the 301st refused, with 44 s left of the minute
+# A key outlives its minute by up to a minute: its TTL is 60 s from its first count.
+# 127.0.0.1 has a new id from section 2 on because the API restarted between sections 1 and 2
+# (section 5): uvicorn --reload picked up this task's last edit of ratelimit.py, a docstring, and
+# with ILEKTRON_RATELIMIT_KEY unset every process draws its own HMAC key, so a restart starts every
+# client's count again (ADR 0015). The summary's cache entry is in Redis and outlived the restart:
+# section 2 was served from it.
+
+## 5. The restart between sections 1 and 2
+# $ docker compose -f infra/compose.yaml logs api --no-log-prefix -t --since 2026-12-23T10:51:55Z --until 2026-12-23T10:52:16.3Z
+2026-12-23T10:52:02.054705117Z INFO:     127.0.0.1:60362 - "GET /api/healthz HTTP/1.1" 200
+2026-12-23T10:52:02.517968882Z WARNING:  WatchFiles detected changes in 'ilektron_api/ratelimit.py'. Reloading...
+2026-12-23T10:52:02.599219120Z INFO:     Shutting down
+2026-12-23T10:52:02.603515750Z INFO:     127.0.0.1:0 - "GET /api/v1/stations/summary HTTP/1.1" 200
+2026-12-23T10:52:02.699639471Z INFO:     Waiting for application shutdown.
+2026-12-23T10:52:02.702790338Z INFO:     Application shutdown complete.
+2026-12-23T10:52:02.702805075Z INFO:     Finished server process [7]
+2026-12-23T10:52:03.399968642Z INFO:     Started server process [43]
+2026-12-23T10:52:03.400015227Z INFO:     Waiting for application startup.
+2026-12-23T10:52:03.438387791Z INFO:     Application startup complete.
+2026-12-23T10:52:12.194456545Z INFO:     127.0.0.1:54306 - "GET /api/healthz HTTP/1.1" 200
+2026-12-23T10:52:16.256568251Z INFO:     127.0.0.1:0 - "GET /api/v1/stations/summary HTTP/1.1" 200
+# Section 1's request (10:52:02.60) was the old process's last, served while it shut down; process 43
+# served section 2 (10:52:16.26) and the burst after it.
+
+## How the client address was made right behind Caddy: client-address.txt

@@ -8,15 +8,18 @@ is about what the API does with rows that are already there.
 from __future__ import annotations
 
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_api.clock import get_now
 from ilektron_api.main import create_app
+from ilektron_api.stations.router import SUMMARY_CACHE
 from ilektron_common.settings import Settings
 from ilektron_common.staleness import ATHENS
 from ilektron_db.session import driver_connection, make_engine
@@ -32,6 +35,8 @@ NIGHT = datetime(2026, 12, 17, 23, 30, tzinfo=ATHENS)
 NOW = DAY
 FRESH = NOW - timedelta(minutes=5)
 STALE = NOW - timedelta(hours=3)
+# A closed port: every connection is refused at once.
+DEAD_REDIS_URL = "redis://127.0.0.1:1/0"
 
 
 @pytest.fixture(scope="session")
@@ -137,9 +142,13 @@ def clock() -> FrozenClock:
     return FrozenClock()
 
 
-@pytest.fixture
-async def client(engine: AsyncEngine, clock: FrozenClock) -> AsyncIterator[AsyncClient]:
-    settings = Settings(env="test", postgres_db=engine.url.database, _env_file=None)  # type: ignore[call-arg]
+@asynccontextmanager
+async def _running_client(
+    engine: AsyncEngine, clock: FrozenClock, redis_url: str
+) -> AsyncIterator[AsyncClient]:
+    settings = Settings(  # type: ignore[call-arg]
+        env="test", postgres_db=engine.url.database, redis_url=redis_url, _env_file=None
+    )
     app = create_app(settings)
     app.dependency_overrides[get_now] = lambda: clock.now
     async with app.router.lifespan_context(app):
@@ -147,6 +156,14 @@ async def client(engine: AsyncEngine, clock: FrozenClock) -> AsyncIterator[Async
         transport = ASGITransport(app=app)
         async with AsyncClient(transport=transport, base_url="http://test") as c:
             yield c
+
+
+@pytest.fixture
+async def client(
+    engine: AsyncEngine, clock: FrozenClock, redis_db: str
+) -> AsyncIterator[AsyncClient]:
+    async with _running_client(engine, clock, redis_db) as c:
+        yield c
 
 
 async def test_fresh_station_shows_real_status(engine: AsyncEngine, client: AsyncClient) -> None:
@@ -239,6 +256,104 @@ async def test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window
     r = await client.get("/v1/stations/summary")
     assert r.status_code == 200
     assert r.json()["evses_by_effective_status"] == expected
+
+
+# ---- the summary's one-minute cache (ADR 0015) ----
+
+
+async def test_summary_is_cached_for_one_minute(
+    engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
+) -> None:
+    await _seed_station(engine, location_id="GR-CACHE-1", operator_last_change_at=FRESH)
+    first = await client.get("/v1/stations/summary")
+    assert first.status_code == 200
+    assert "age" not in first.headers
+    # A Decimal in the body: the cached copy has to come back serialised the same way.
+    assert first.json()["most_powerful"][0]["max_dc_kw"] == "150.0"
+    await _seed_station(engine, location_id="GR-CACHE-2", operator_last_change_at=FRESH)
+
+    clock.now = DAY + timedelta(seconds=59)
+    cached = await client.get("/v1/stations/summary")
+    assert cached.status_code == 200
+    assert cached.headers["age"] == "59"
+    assert cached.content == first.content
+
+    clock.now = DAY + timedelta(seconds=60)
+    recomputed = await client.get("/v1/stations/summary")
+    assert "age" not in recomputed.headers
+    assert recomputed.json()["total_stations"] == 2
+
+
+async def test_cached_summary_follows_the_end_of_the_n1_window_within_a_minute(
+    engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
+) -> None:
+    # Computed 30 s before the window closes at 23:00, the masking may outlive the
+    # window by less than the cache's minute, never by more.
+    computed_at = datetime(2026, 12, 17, 22, 59, 30, tzinfo=ATHENS)
+    clock.now = computed_at
+    await _seed_station(
+        engine,
+        location_id="GR-EDGE-FRESH",
+        operator_last_change_at=computed_at - timedelta(minutes=5),
+    )
+    await _seed_station(
+        engine,
+        location_id="GR-EDGE-QUIET",
+        operator_last_change_at=computed_at - timedelta(hours=3),
+    )
+    masked = {"AVAILABLE": 1, "UNKNOWN": 1}
+    r = await client.get("/v1/stations/summary")
+    assert r.json()["evses_by_effective_status"] == masked
+
+    clock.now = computed_at + timedelta(seconds=59)
+    r = await client.get("/v1/stations/summary")
+    assert r.json()["evses_by_effective_status"] == masked
+
+    clock.now = computed_at + timedelta(seconds=60)
+    r = await client.get("/v1/stations/summary")
+    assert r.json()["evses_by_effective_status"] == {"AVAILABLE": 2}
+
+
+async def test_summary_cached_ahead_of_the_clock_is_recomputed(
+    engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
+) -> None:
+    # A clock stepped back, or a second API process running behind, finds an entry from
+    # its future: how old that entry is cannot be known, and Age cannot be negative.
+    await _seed_station(engine, location_id="GR-CACHE-1", operator_last_change_at=FRESH)
+    await client.get("/v1/stations/summary")
+    await _seed_station(engine, location_id="GR-CACHE-2", operator_last_change_at=FRESH)
+    assert (await client.get("/v1/stations/summary")).headers["age"] == "0"
+
+    clock.now = DAY - timedelta(seconds=1)
+    r = await client.get("/v1/stations/summary")
+    assert "age" not in r.headers
+    assert r.json()["total_stations"] == 2
+
+
+async def test_summary_replaces_an_unreadable_cache_entry(
+    engine: AsyncEngine, client: AsyncClient, clock: FrozenClock, redis_db: str
+) -> None:
+    await _seed_station(engine, location_id="GR-CACHE-1", operator_last_change_at=FRESH)
+    redis = Redis.from_url(redis_db)
+    await redis.set(SUMMARY_CACHE.key, "written by an older release")
+    await redis.aclose()
+
+    r = await client.get("/v1/stations/summary")
+    assert r.status_code == 200
+    assert r.json()["total_stations"] == 1
+
+    clock.now = DAY + timedelta(seconds=1)
+    assert (await client.get("/v1/stations/summary")).headers["age"] == "1"
+
+
+async def test_summary_is_served_while_redis_is_down(
+    engine: AsyncEngine, clock: FrozenClock
+) -> None:
+    await _seed_station(engine, location_id="GR-CACHE-1", operator_last_change_at=FRESH)
+    async with _running_client(engine, clock, DEAD_REDIS_URL) as c:
+        r = await c.get("/v1/stations/summary")
+    assert r.status_code == 200
+    assert r.json()["total_stations"] == 1
 
 
 async def test_station_with_a_brand_shows_its_display_name(

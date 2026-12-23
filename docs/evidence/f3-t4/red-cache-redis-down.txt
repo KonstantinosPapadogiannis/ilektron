@@ -1,0 +1,13 @@
+# Φ3-T4, RED for the cache's Redis outage: SUMMARY_CACHE in place, cache.py without RedisError handling
+# (the limiter already fails open, so the request reaches the cache, which raises)
+# $ uv run pytest services/api/tests/test_stations_integration.py -q --tb=line --show-capture=no -m integration -k summary
+......F                                                                  [100%]
+=================================== FAILURES ===================================
+E   ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 1)
+
+The above exception was the direct cause of the following exception:
+E   redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:1. Connect call failed ('127.0.0.1', 1).
+/home/papadooo/Documents/Ilektron/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1137: redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:1. Connect call failed ('127.0.0.1', 1).
+=========================== short test summary info ============================
+FAILED services/api/tests/test_stations_integration.py::test_summary_is_served_while_redis_is_down
+1 failed, 6 passed, 14 deselected in 1.57s

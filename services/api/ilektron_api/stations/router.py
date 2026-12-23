@@ -15,13 +15,14 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import AsyncIterator, Sequence
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import Row, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ilektron_api.cache import ResponseCache
 from ilektron_api.clock import Now
 from ilektron_api.stations.cursor import (
     InvalidCursor,
@@ -60,6 +61,12 @@ MOST_POWERFUL_LIMIT = 5
 # DC power thresholds for the Drivers section's "fast charger" facts (plan Φ5).
 DC_50KW = 50
 DC_150KW = 150
+
+# The home page's numbers are the same for every visitor, so they are computed at most
+# once a minute (ADR 0015). They count effective_status as of when they were computed:
+# after 07:00 or 23:00, or once an operator goes quiet, the summary can trail N1 by up
+# to that minute. The station endpoints themselves are never cached.
+SUMMARY_CACHE = ResponseCache("cache:stations:summary", SummaryOut, ttl=timedelta(seconds=60))
 
 # OCPI 2.2 Annex connector `standard` values -> the frontend's SocketCode literal.
 # A closed, versioned enum (no new values appear without an OCPI/schema change), so this
@@ -212,8 +219,23 @@ async def list_stations(
 
 @router.get("/summary", response_model=SummaryOut)
 async def stations_summary(
-    session: Annotated[AsyncSession, Depends(get_session)], now: Now
+    request: Request,
+    response: Response,
+    session: Annotated[AsyncSession, Depends(get_session)],
+    now: Now,
 ) -> SummaryOut:
+    redis = request.app.state.redis
+    cached = await SUMMARY_CACHE.get(redis, now)
+    if cached is not None:
+        summary, age = cached
+        response.headers["Age"] = str(age)  # RFC 9111 §5.1
+        return summary
+    summary = await _compute_summary(session, now)
+    await SUMMARY_CACHE.put(redis, summary, now)
+    return summary
+
+
+async def _compute_summary(session: AsyncSession, now: datetime) -> SummaryOut:
     rows = (
         await session.execute(
             text(

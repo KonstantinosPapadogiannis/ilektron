@@ -130,8 +130,10 @@ async def _seed_station(
 
 
 @pytest.fixture
-async def client(engine: AsyncEngine) -> AsyncIterator[AsyncClient]:
-    settings = Settings(env="test", postgres_db=engine.url.database, _env_file=None)  # type: ignore[call-arg]
+async def client(engine: AsyncEngine, redis_db: str) -> AsyncIterator[AsyncClient]:
+    settings = Settings(  # type: ignore[call-arg]
+        env="test", postgres_db=engine.url.database, redis_url=redis_db, _env_file=None
+    )
     app = create_app(settings)
     async with app.router.lifespan_context(app):
         app.state.engine = engine

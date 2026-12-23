@@ -1,0 +1,15 @@
+# Φ3-T4, a limit the limiter cannot apply: a POST whose body does not parse as JSON
+#
+# FastAPI reads and parses a JSON body before it solves the route's dependencies, so a body
+# that does not parse is answered 422 (validation_failed, json_invalid) before RateLimit runs,
+# and never counts. A body that parses counts, valid or not. Such a request costs a failed parse
+# and nothing else (no database, no tariff engine), so this stays as it is; ADR 0015 records it.
+#
+# $ uv run python malformed.py   # through Caddy as 127.0.0.1: 130 POSTs to /api/v1/cost/estimate
+#                                 # with body '{', then one with '{}', reading rl:compute:* after each step
+# 2026-12-23T10:59:51Z, COMPUTE limit 120 a minute
+before: rl:compute:* 0 key(s), counts []
+130 x POST body '{' (does not parse): {422: 130}; last body: {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/cost/estimate","errors":[{"loc":["body",1],"type":
+after:  rl:compute:* 0 key(s), counts []
+1 x POST body '{}' (parses, fails validation): 422
+after:  rl:compute:* 1 key(s), counts ['1']

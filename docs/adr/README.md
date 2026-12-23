@@ -17,4 +17,7 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 | [0009](0009-quota-ceil.md) | Fleet quota rounds up (`ceil`) | Proposed |
 | [0010](0010-mcp-personal-tokens.md) | MCP auth with personal access tokens | Proposed |
 | [0011](0011-shared-db-package.md) | Models and migrations in a shared `packages/py-db` | Accepted |
-| [0012](0012-public-api-schema.md) | Public API schema: pagination, staleness masking, errors | Proposed |
+| [0012](0012-public-api-schema.md) | Public API schema: pagination, staleness masking, errors | Accepted |
+| [0013](0013-tariff-engine-period-splitting.md) | Tariff engine: period splitting and dimension billing | Proposed |
+| [0014](0014-tariff-min-max-price-caps.md) | `min_price`/`max_price` as tariff-level session caps | Implemented in Φ2 |
+| [0015](0015-rate-limits-and-summary-cache.md) | Rate limits and the summary cache in Redis | Proposed |

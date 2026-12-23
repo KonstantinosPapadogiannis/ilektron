@@ -1,0 +1,19 @@
+# Φ3-T4: make test (Python unit tests, then the web's vitest run)
+# $ make test
+uv run pytest -m "not integration" -q
+........................................................................ [ 45%]
+........................................................................ [ 90%]
+...............                                                          [100%]
+159 passed, 89 deselected in 1.07s
+pnpm --dir apps/web test --run
+$ vitest --run
+
+ RUN  v5.1.2 /home/papadooo/Documents/Ilektron/apps/web
+
+
+ Test Files  17 passed (17)
+      Tests  196 passed (196)
+   Start at  12:57:07
+   Duration  4.66s (environment 52%, tests 25%, import 11%, setup 9%, transform 3%, worker 1%)
+
+# exit: 0

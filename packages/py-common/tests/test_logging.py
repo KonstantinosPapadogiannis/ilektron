@@ -31,6 +31,16 @@ def test_configured_secret_never_reaches_the_log() -> None:
     assert "[REDACTED]" in line["msg"]
 
 
+def test_configured_ratelimit_key_never_reaches_the_log() -> None:
+    # No recognisable shape, unlike an Anthropic key: only secret_values() can catch it.
+    settings = Settings(ratelimit_key=SecretStr("plain-words-as-a-rate-limit-key"), _env_file=None)  # type: ignore[call-arg]
+    logger, stream = _capture(settings.secret_values())
+
+    logger.info("hashing clients with %s", settings.ratelimit_key.get_secret_value())  # type: ignore[union-attr]
+
+    assert "plain-words" not in stream.getvalue()
+
+
 def test_key_shapes_are_redacted_even_when_unknown() -> None:
     logger, stream = _capture([])
 

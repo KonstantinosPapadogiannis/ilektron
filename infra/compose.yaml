@@ -65,10 +65,14 @@ services:
       args: { SERVICE: api }
     image: ilektron/api:dev
     working_dir: /app/services/api
+    # Caddy (host network) comes in through the published port, so uvicorn's peer is this
+    # network's gateway, whose X-Forwarded-For the rate limits rely on (ADR 0015). Docker
+    # takes bridge subnets from 172.17-31.0.0/16 and then 192.168.0.0/16 (on the dev
+    # machine 192.168.16.0/20), hence both ranges; the port is reachable from this host only.
     command: >-
       uvicorn ilektron_api.main:app --host 0.0.0.0 --port 8710 --root-path /api
       --reload --reload-dir /app/services/api --reload-dir /app/packages
-      --proxy-headers --forwarded-allow-ips 172.16.0.0/12
+      --proxy-headers --forwarded-allow-ips 172.16.0.0/12,192.168.0.0/16
     ports: ["127.0.0.1:8710:8710"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/healthz', timeout=2)"]

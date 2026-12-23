@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from prometheus_client import make_asgi_app
 from redis.asyncio import Redis
 
@@ -12,11 +12,18 @@ from ilektron_api.errors import install_error_handlers
 from ilektron_api.health import router as health_router
 from ilektron_api.meta.router import router as meta_router
 from ilektron_api.networks.router import router as networks_router
+from ilektron_api.ratelimit import COMPUTE, READ, RateLimit, hmac_key
 from ilektron_api.search.router import router as search_router
 from ilektron_api.stations.router import router as stations_router
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import Settings, get_settings
 from ilektron_db.session import make_engine, make_sessionmaker
+
+# redis-py's from_url waits up to 5 s to connect and 5 s for each reply. Redis runs next
+# to the API and answers in well under a millisecond, so a quarter of a second without an
+# answer means it is down; the rate limits and the summary cache then do without it
+# instead of holding the request back.
+REDIS_TIMEOUT_S = 0.25
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -27,7 +34,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.engine = make_engine(settings)
         app.state.sessionmaker = make_sessionmaker(app.state.engine)
-        app.state.redis = Redis.from_url(settings.redis_url, decode_responses=True)
+        app.state.redis = Redis.from_url(
+            settings.redis_url,
+            decode_responses=True,
+            socket_connect_timeout=REDIS_TIMEOUT_S,
+            socket_timeout=REDIS_TIMEOUT_S,
+        )
+        app.state.ratelimit_key = hmac_key(settings)
         try:
             yield
         finally:
@@ -45,12 +58,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     install_error_handlers(app)
+    # Probes and /metrics stay unlimited; every public /v1 route has exactly one policy.
+    read, compute = [Depends(RateLimit(READ))], [Depends(RateLimit(COMPUTE))]
     app.include_router(health_router)
-    app.include_router(stations_router)
-    app.include_router(cost_router)
-    app.include_router(networks_router)
-    app.include_router(search_router)
-    app.include_router(meta_router)
+    app.include_router(stations_router, dependencies=read)
+    app.include_router(cost_router, dependencies=compute)
+    app.include_router(networks_router, dependencies=read)
+    app.include_router(search_router, dependencies=read)
+    app.include_router(meta_router, dependencies=read)
     app.mount("/metrics", make_asgi_app())
     return app
 

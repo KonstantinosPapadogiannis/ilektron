@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     postgres_password: SecretStr = SecretStr("ilektron_dev")
 
     redis_url: str = "redis://127.0.0.1:6389/0"
+    # HMAC key for the client ids in rate-limit keys (ADR 0015). Unset, each API process
+    # draws its own at start; set it once several processes share one Redis.
+    ratelimit_key: SecretStr | None = None
 
     # brands.yaml, exclusions.yaml, ...: the repo's config/ (mounted at /app/config in compose).
     config_dir: Path = Path("config")
@@ -70,6 +73,7 @@ class Settings(BaseSettings):
             self.anthropic_api_key,
             self.elevenlabs_api_key,
             self.google_client_secret,
+            self.ratelimit_key,
         ]
         return [s.get_secret_value() for s in secrets if s and s.get_secret_value()]
 

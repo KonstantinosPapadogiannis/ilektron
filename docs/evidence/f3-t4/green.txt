@@ -1,0 +1,50 @@
+# Φ3-T4, GREEN: the tests this task added (seen failing in red.txt, red-failopen.txt,
+# red-cache-redis-down.txt and mutation-coverage.txt), now passing. Needs make up (Redis :6389, Postgres).
+# $ uv run pytest -v --tb=short -m 'integration or not integration' \
+#     services/api/tests/test_ratelimit.py \
+#     services/api/tests/test_ratelimit_integration.py \
+#     services/api/tests/test_stations_integration.py::test_summary_is_cached_for_one_minute \
+#     services/api/tests/test_stations_integration.py::test_cached_summary_follows_the_end_of_the_n1_window_within_a_minute \
+#     services/api/tests/test_stations_integration.py::test_summary_cached_ahead_of_the_clock_is_recomputed \
+#     services/api/tests/test_stations_integration.py::test_summary_replaces_an_unreadable_cache_entry \
+#     services/api/tests/test_stations_integration.py::test_summary_is_served_while_redis_is_down \
+#     packages/py-common/tests/test_logging.py::test_configured_ratelimit_key_never_reaches_the_log
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /home/papadooo/Documents/Ilektron/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/papadooo/Documents/Ilektron
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=session, asyncio_default_test_loop_scope=session
+collecting ... collected 27 items
+
+services/api/tests/test_ratelimit.py::test_client_bucket[ipv4] PASSED    [  3%]
+services/api/tests/test_ratelimit.py::test_client_bucket[ipv6] PASSED    [  7%]
+services/api/tests/test_ratelimit.py::test_client_bucket[ipv6-same-64] PASSED [ 11%]
+services/api/tests/test_ratelimit.py::test_client_bucket[ipv4-mapped] PASSED [ 14%]
+services/api/tests/test_ratelimit.py::test_client_bucket[not-an-ip] PASSED [ 18%]
+services/api/tests/test_ratelimit.py::test_client_bucket[no-client] PASSED [ 22%]
+services/api/tests/test_ratelimit.py::test_client_id_is_keyed_and_never_contains_the_address PASSED [ 25%]
+services/api/tests/test_ratelimit.py::test_seconds_left_in_the_window[0-60] PASSED [ 29%]
+services/api/tests/test_ratelimit.py::test_seconds_left_in_the_window[45-15] PASSED [ 33%]
+services/api/tests/test_ratelimit.py::test_seconds_left_in_the_window[45.3-15] PASSED [ 37%]
+services/api/tests/test_ratelimit.py::test_seconds_left_in_the_window[59.9-1] PASSED [ 40%]
+services/api/tests/test_ratelimit.py::test_windows_change_on_the_minute PASSED [ 44%]
+services/api/tests/test_ratelimit.py::test_requests_are_served_when_redis_refuses_connections PASSED [ 48%]
+services/api/tests/test_ratelimit.py::test_a_hung_redis_holds_a_request_back_for_under_a_second[no-reply] PASSED [ 51%]
+services/api/tests/test_ratelimit.py::test_a_hung_redis_holds_a_request_back_for_under_a_second[no-connect] PASSED [ 55%]
+services/api/tests/test_ratelimit_integration.py::test_the_request_over_the_read_limit_is_429_problem_json PASSED [ 59%]
+services/api/tests/test_ratelimit_integration.py::test_the_count_starts_again_in_the_next_minute PASSED [ 62%]
+services/api/tests/test_ratelimit_integration.py::test_each_client_address_counts_separately PASSED [ 66%]
+services/api/tests/test_ratelimit_integration.py::test_reads_do_not_use_up_the_compute_limit PASSED [ 70%]
+services/api/tests/test_ratelimit_integration.py::test_processes_with_the_configured_key_share_one_count PASSED [ 74%]
+services/api/tests/test_ratelimit_integration.py::test_every_public_operation_is_limited PASSED [ 77%]
+services/api/tests/test_stations_integration.py::test_summary_is_cached_for_one_minute PASSED [ 81%]
+services/api/tests/test_stations_integration.py::test_cached_summary_follows_the_end_of_the_n1_window_within_a_minute PASSED [ 85%]
+services/api/tests/test_stations_integration.py::test_summary_cached_ahead_of_the_clock_is_recomputed PASSED [ 88%]
+services/api/tests/test_stations_integration.py::test_summary_replaces_an_unreadable_cache_entry PASSED [ 92%]
+services/api/tests/test_stations_integration.py::test_summary_is_served_while_redis_is_down PASSED [ 96%]
+packages/py-common/tests/test_logging.py::test_configured_ratelimit_key_never_reaches_the_log PASSED [100%]
+
+============================== 27 passed in 3.71s ==============================
+# exit: 0

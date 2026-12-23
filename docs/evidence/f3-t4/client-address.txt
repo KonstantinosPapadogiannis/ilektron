@@ -1,0 +1,40 @@
+# Φ3-T4, found in the live check: behind Caddy every client counted as one
+#
+# Caddy runs on the host network and reaches the API through Docker's published port, so the API's
+# peer is the compose network's gateway. compose.yaml trusted X-Forwarded-For from 172.16.0.0/12 only;
+# on this machine Docker gave ilektron_default 192.168.16.0/20 (it moves on to 192.168.0.0/16 once
+# 172.17-31 are taken), so uvicorn ignored the header and every request had client 192.168.16.1.
+#
+# $ docker network inspect ilektron_default --format '{{range .IPAM.Config}}{{.Subnet}} gw={{.Gateway}}{{end}}'
+192.168.16.0/20 gw=192.168.16.1
+# $ grep -n forwarded-allow-ips infra/compose.yaml
+71:      --proxy-headers --forwarded-allow-ips 172.16.0.0/12
+
+## Before the fix: two clients through Caddy, one count
+# $ uv run python two_clients.py   # reads from 127.0.0.1 until the first 429, then one read from 127.0.0.2
+# 2026-12-23T10:50:44Z
+from 127.0.0.1: 300 x 200, then 429 (Retry-After: 16)
+from 127.0.0.2: 429 (Retry-After: 16)
+# $ docker logs ilektron-api-1 --since 1m 2>&1 | grep 'GET /api/v1/sources' | tail -2   (the peer uvicorn reports)
+INFO:     192.168.16.1:43118 - "GET /api/v1/sources HTTP/1.1" 429
+INFO:     192.168.16.1:43118 - "GET /api/v1/sources HTTP/1.1" 429
+
+## The fix: trust the gateway in either of Docker's default ranges, then recreate the api container
+# $ grep -n forwarded-allow-ips infra/compose.yaml
+75:      --proxy-headers --forwarded-allow-ips 172.16.0.0/12,192.168.0.0/16
+# $ docker compose -f infra/compose.yaml up -d --wait api
+# $ docker inspect ilektron-api-1 --format '{{join .Args " "}}' | grep -o 'forwarded-allow-ips [^ ]*'
+forwarded-allow-ips 172.16.0.0/12,192.168.0.0/16
+
+## After the fix: the same two clients, two counts
+# $ uv run python two_clients.py
+# 2026-12-23T10:51:31Z
+from 127.0.0.1: 300 x 200, then 429 (Retry-After: 28)
+from 127.0.0.2: 200 (Retry-After: None)
+# $ docker logs ilektron-api-1 --since 1m 2>&1 | grep 'GET /api/v1/sources' | tail -2   (the client uvicorn reports)
+INFO:     127.0.0.1:0 - "GET /api/v1/sources HTTP/1.1" 429
+INFO:     127.0.0.2:0 - "GET /api/v1/sources HTTP/1.1" 200
+# $ docker exec ilektron-redis-1 redis-cli --scan --pattern 'rl:*'   (then GET of each)
+rl:read:61f6175158208d40fc6dfa44ee898408:29967051  count=1
+rl:read:21789ebdd669a617e4aafadecc0ea81c:29967050  count=302
+rl:read:278cf65ae692c6014b2c85b363cc8bd4:29967051  count=301

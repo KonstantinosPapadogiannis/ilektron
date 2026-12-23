@@ -1,0 +1,11 @@
+# Φ3-T4: make lint (api-types-check + ruff check + ruff format --check + mypy + web typecheck)
+# $ make lint
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+137 files already formatted
+uv run mypy
+Success: no issues found in 25 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+# exit: 0

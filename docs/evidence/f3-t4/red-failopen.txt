@@ -1,0 +1,35 @@
+# Φ3-T4, second RED: the fail-open tests against the first-cut limiter
+# (ratelimit.py without RedisError handling; main.py's Redis client with redis-py's 5 s from_url timeouts)
+# $ uv run pytest services/api/tests/test_ratelimit.py -q --tb=line --show-capture=no
+............FFF                                                          [100%]
+=================================== FAILURES ===================================
+E   ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 1)
+
+The above exception was the direct cause of the following exception:
+E   redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:1. Connect call failed ('127.0.0.1', 1).
+/home/papadooo/Documents/Ilektron/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1137: redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:1. Connect call failed ('127.0.0.1', 1).
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+E   TimeoutError
+
+During handling of the above exception, another exception occurred:
+E   redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:35147
+/home/papadooo/Documents/Ilektron/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1685: redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:35147
+E   asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+E   TimeoutError
+
+During handling of the above exception, another exception occurred:
+E   redis.exceptions.TimeoutError: Timeout connecting to server
+/home/papadooo/Documents/Ilektron/.venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1120: redis.exceptions.TimeoutError: Timeout connecting to server
+============================= slowest 3 durations ==============================
+5.07s call     services/api/tests/test_ratelimit.py::test_a_hung_redis_holds_a_request_back_for_under_a_second[no-connect]
+5.02s call     services/api/tests/test_ratelimit.py::test_a_hung_redis_holds_a_request_back_for_under_a_second[no-reply]
+0.05s call     services/api/tests/test_ratelimit.py::test_requests_are_served_when_redis_refuses_connections
+=========================== short test summary info ============================
+FAILED services/api/tests/test_ratelimit.py::test_requests_are_served_when_redis_refuses_connections
+FAILED services/api/tests/test_ratelimit.py::test_a_hung_redis_holds_a_request_back_for_under_a_second[no-reply]
+FAILED services/api/tests/test_ratelimit.py::test_a_hung_redis_holds_a_request_back_for_under_a_second[no-connect]
+3 failed, 12 passed in 10.16s

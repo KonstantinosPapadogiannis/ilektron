@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -25,11 +26,14 @@ _STATUS_CODES = {
 }
 
 
-def _respond(problem: Problem, request: Request) -> JSONResponse:
+def _respond(
+    problem: Problem, request: Request, headers: Mapping[str, str] | None = None
+) -> JSONResponse:
     problem.instance = problem.instance or request.url.path
     return JSONResponse(
         problem.model_dump(exclude_none=True),
         status_code=problem.status,
+        headers=headers,
         media_type=PROBLEM_MEDIA_TYPE,
     )
 
@@ -37,7 +41,7 @@ def _respond(problem: Problem, request: Request) -> JSONResponse:
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(ProblemError)
     async def _problem(request: Request, exc: ProblemError) -> JSONResponse:
-        return _respond(exc.problem, request)
+        return _respond(exc.problem, request, exc.headers)
 
     @app.exception_handler(RequestValidationError)
     async def _validation(request: Request, exc: RequestValidationError) -> JSONResponse:
