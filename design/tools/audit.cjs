@@ -6,7 +6,9 @@
 //   keys     every stop of the Tab key from the top: what it is, whether it is on screen, whether it
 //            shows a focus outline and whether something else (e.g. the sticky header) covers it
 //   targets  controls under 24×24 (WCAG 2.2 2.5.8, AA) and under 44×44 (2.5.5, AAA); links inside
-//            running text are exempt and left out
+//            running text are exempt and left out. Each one under 24×24 is also given 2.5.8's spacing
+//            test: a 24 px circle centred on its box must not touch another control's box or another
+//            undersized control's circle; `spaced` says whether it holds and `gap` how close the nearest is
 //   headings, landmarks, images without alt, running animations, horizontal overflow
 // --fixture, --hold and --fail work as in shot-home.cjs; --reduce asks for reduced motion.
 const fs = require('fs');
@@ -98,9 +100,29 @@ const { FIXTURE } = require('./fixture.cjs');
       // A radio or checkbox inside its label is hit through the label.
       const hit = (el.type === 'radio' || el.type === 'checkbox') && el.closest('label') ? el.closest('label') : el;
       const r = hit.getBoundingClientRect();
-      return { el: `${el.tagName.toLowerCase()}${el.type ? `[${el.type}]` : ''} ${text(hit)}`, w: Math.round(r.width), h: Math.round(r.height) };
+      return {
+        el: `${el.tagName.toLowerCase()}${el.type ? `[${el.type}]` : ''} ${text(hit)}`, w: Math.round(r.width), h: Math.round(r.height),
+        box: { x: r.x + window.scrollX, y: r.y + window.scrollY, w: r.width, h: r.height },
+      };
     };
     const sized = controls.map(target).filter((t) => t.w > 0 && t.h > 0);
+    // 2.5.8's spacing exception, measured: how far each undersized target's 24 px circle stays from the
+    // other targets' boxes, and from the other undersized targets' circles. Negative means they touch.
+    const small = (t) => t.w < 24 || t.h < 24;
+    const centre = ({ box }) => ({ x: box.x + box.w / 2, y: box.y + box.h / 2 });
+    const toBox = (c, { box }) => Math.hypot(Math.max(box.x - c.x, 0, c.x - box.x - box.w), Math.max(box.y - c.y, 0, c.y - box.y - box.h));
+    for (const t of sized.filter(small)) {
+      const c = centre(t);
+      let gap = Infinity;
+      let near = null;
+      for (const o of sized) {
+        if (o === t) continue;
+        const d = small(o) ? Math.hypot(c.x - centre(o).x, c.y - centre(o).y) - 24 : toBox(c, o) - 12;
+        if (d < gap) { gap = d; near = o.el; }
+      }
+      Object.assign(t, { spaced: gap >= 0, gap: Math.round(gap * 10) / 10, near });
+    }
+    for (const t of sized) delete t.box;
     const running = document.getAnimations().filter((a) => a.playState === 'running')
       .map((a) => `${a.animationName || a.constructor.name} on ${a.effect?.target?.className || a.effect?.target?.tagName || '?'}`);
     return {

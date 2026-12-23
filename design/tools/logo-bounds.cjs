@@ -1,10 +1,11 @@
-// usage: node design/tools/logo-bounds.cjs [--area=30] [--max-w=56] [--max-h=32] [--keys=opel,ford] > design/mockup-car-logos/bounds.json
+// usage: node design/tools/logo-bounds.cjs [--area=30] [--max-w=56] [--max-h=32] [--keys=opel,ford,citroen=path/to/file.png] > design/mockup-car-logos/bounds.json
 // Measures where each car logo in design/mockup-car-logos/logos.json actually draws on a white page:
 // the box of the pixels that are not white once the file's treatment is applied ("light" and "tint"
 // files are drawn black for this), as a share of the file's own width and height. An opaque icon on
 // a coloured tile measures as the whole tile, which is what the reader sees. Makes without an
 // official file are measured from today's simple-icons file in apps/web/public/logos/cars/, and so are
-// the makes named in --keys, which have a file there but are not in logos.json.
+// the makes named in --keys, which have a file there but are not in logos.json. A key written as
+// key=path measures that file instead (a path from the repo root), e.g. a candidate not yet in public/.
 //
 // It then sizes each logo for the fleet table so the marks carry the same visual weight: a mark of
 // aspect a gets sqrt(area^2 * a) by sqrt(area^2 / a) CSS px, capped at max-w by max-h, and the <img>
@@ -19,7 +20,7 @@ const arg = (name, fallback) => Number((process.argv.find((a) => a.startsWith(`-
 const AREA = arg('area', 30);
 const MAX_W = arg('max-w', 56);
 const MAX_H = arg('max-h', 32);
-const KEYS = ((process.argv.find((a) => a.startsWith('--keys=')) || '').split('=')[1] || '').split(',').filter(Boolean);
+const KEYS = (process.argv.find((a) => a.startsWith('--keys=')) || '--keys=').slice('--keys='.length).split(',').filter(Boolean);
 
 /** The file's own size: width/height attributes, else the viewBox, else the raster's. */
 function intrinsic(file, buf) {
@@ -36,9 +37,9 @@ function intrinsic(file, buf) {
 
 (async () => {
   const listed = JSON.parse(fs.readFileSync(path.join(dir, 'logos.json'), 'utf8')).makes;
-  const makes = [...listed, ...KEYS.map((key) => ({ key, file: null, treatment: 'none' }))];
+  const makes = [...listed, ...KEYS.map((k) => { const [key, at] = k.split('='); return { key, at, file: null, treatment: 'none' }; })];
   const items = makes.map((m) => {
-    const file = m.file ? path.join(dir, 'logos', m.file) : path.join(root, 'apps', 'web', 'public', 'logos', 'cars', `${m.key}.svg`);
+    const file = m.at ? path.join(root, m.at) : m.file ? path.join(dir, 'logos', m.file) : path.join(root, 'apps', 'web', 'public', 'logos', 'cars', `${m.key}.svg`);
     const buf = fs.readFileSync(file);
     const mime = file.endsWith('.png') ? 'image/png' : 'image/svg+xml';
     return { key: m.key, file: path.relative(root, file), black: m.treatment !== 'none', size: intrinsic(file, buf), url: `data:${mime};base64,${buf.toString('base64')}` };
