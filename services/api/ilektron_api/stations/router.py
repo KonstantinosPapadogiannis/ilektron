@@ -37,11 +37,14 @@ from ilektron_api.stations.schemas import (
     GeoFeatureCollection,
     GeoPoint,
     GeoProperties,
+    PowerfulStationOut,
+    SocketCountOut,
     StationHistoryOut,
     StationOut,
     StationPage,
     StationTariffsOut,
     StatusEventOut,
+    SummaryAddressOut,
     SummaryOut,
 )
 from ilektron_api.stations.staleness import effective_status
@@ -52,6 +55,20 @@ router = APIRouter(prefix="/v1/stations", tags=["stations"])
 
 DEFAULT_LIMIT = 25
 MAX_LIMIT = 100
+MOST_POWERFUL_LIMIT = 5
+# DC power thresholds for the Drivers section's "fast charger" facts (plan Φ5).
+DC_50KW = 50
+DC_150KW = 150
+
+# OCPI 2.2 Annex connector `standard` values -> the frontend's SocketCode literal.
+# A closed, versioned enum (no new values appear without an OCPI/schema change), so this
+# is a renaming, not data invented -- `ConnectorOut.standard` elsewhere stays the raw value.
+SOCKET_LABELS: dict[str, str] = {
+    "IEC_62196_T2": "T2",
+    "IEC_62196_T2_COMBO": "T2_COMBO",
+    "CHADEMO": "CHADEMO",
+    "DOMESTIC_F": "DOMESTIC_F",
+}
 
 _STATION_COLUMNS = """
     l.id, l.name, l.address, l.city, l.country,
@@ -222,11 +239,82 @@ async def stations_summary(session: Annotated[AsyncSession, Depends(get_session)
             es = effective_status(row.evse_status, row.operator_last_change_at, now)
             evses_by_effective_status[es.status] = evses_by_effective_status.get(es.status, 0) + 1
 
+    powerful_rows = (
+        await session.execute(
+            text(
+                """
+                SELECT l.id, l.name, b.display_name AS brand, l.city,
+                       MAX(c.kw) AS max_dc_kw
+                FROM locations l
+                LEFT JOIN brands b ON b.id = l.brand_id
+                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
+                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
+                WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
+                      AND c.power_type = 'DC' AND c.kw IS NOT NULL
+                GROUP BY l.id, l.name, b.display_name, l.city
+                ORDER BY max_dc_kw DESC, l.id
+                LIMIT :limit
+                """
+            ),
+            {"limit": MOST_POWERFUL_LIMIT},
+        )
+    ).all()
+
+    dc_threshold_rows = (
+        await session.execute(
+            text(
+                """
+                SELECT
+                    count(DISTINCT l.id) FILTER (WHERE c.kw >= :dc_50) AS dc_50kw_plus,
+                    count(DISTINCT l.id) FILTER (WHERE c.kw >= :dc_150) AS dc_150kw_plus
+                FROM locations l
+                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
+                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
+                WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
+                      AND c.power_type = 'DC' AND c.kw IS NOT NULL
+                """
+            ),
+            {"dc_50": DC_50KW, "dc_150": DC_150KW},
+        )
+    ).one()
+
+    socket_rows = (
+        await session.execute(
+            text(
+                """
+                SELECT c.standard, count(*) AS n
+                FROM locations l
+                JOIN evses e ON e.location_id = l.id AND e.removed_at IS NULL
+                JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
+                WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
+                GROUP BY c.standard
+                """
+            )
+        )
+    ).all()
+    sockets_by_label: dict[str, int] = {}
+    for r in socket_rows:
+        label = SOCKET_LABELS.get(r.standard, r.standard)
+        sockets_by_label[label] = sockets_by_label.get(label, 0) + r.n
+
     return SummaryOut(
         total_stations=len(seen_locations),
         total_evses=len(seen_evses),
         evses_by_effective_status=evses_by_effective_status,
         stations_by_brand=stations_by_brand,
+        most_powerful=[
+            PowerfulStationOut(
+                id=r.id,
+                name=r.name,
+                brand=r.brand,
+                max_dc_kw=r.max_dc_kw,
+                address=SummaryAddressOut(city=r.city),
+            )
+            for r in powerful_rows
+        ],
+        dc_50kw_plus=dc_threshold_rows.dc_50kw_plus,
+        dc_150kw_plus=dc_threshold_rows.dc_150kw_plus,
+        sockets=[SocketCountOut(socket=label, count=n) for label, n in sockets_by_label.items()],
     )
 
 

@@ -55,6 +55,9 @@ async def _seed_station(
     city: str = "Αθήνα",
     evse_status: str = "AVAILABLE",
     brand: tuple[str, str] | None = None,
+    power_type: str = "DC",
+    kw: float | None = 150.0,
+    standard: str = "IEC_62196_T2_COMBO",
 ) -> tuple[int, int]:
     """Returns ``(evse_id, connector_id)``."""
     async with driver_connection(engine) as conn:
@@ -114,11 +117,14 @@ async def _seed_station(
             INSERT INTO connectors (
                 evse_id, ocpi_id, standard, format, power_type, max_voltage, max_amperage, kw,
                 last_updated
-            ) VALUES ($1, '1', 'IEC_62196_T2_COMBO', 'SOCKET', 'DC', 500, 300, 150.0, $2)
+            ) VALUES ($1, '1', $5, 'SOCKET', $3, 500, 300, $4, $2)
             RETURNING id
             """,
             evse_id,
             FRESH,
+            power_type,
+            kw,
+            standard,
         )
         return evse_id, connector_id
 
@@ -158,6 +164,63 @@ async def test_summary_on_an_empty_database_is_all_zeroes(client: AsyncClient) -
     assert body["total_evses"] == 0
     assert body["evses_by_effective_status"] == {}
     assert body["stations_by_brand"] == {}
+    assert body["most_powerful"] == []
+    assert body["dc_50kw_plus"] == 0
+    assert body["dc_150kw_plus"] == 0
+    assert body["sockets"] == []
+
+
+async def test_summary_most_powerful_ranks_dc_stations_by_kw_and_skips_ac_only(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-POW-1", name="Σταθμός 150", kw=150.0)
+    await _seed_station(engine, location_id="GR-POW-2", name="Σταθμός 300", kw=300.0)
+    await _seed_station(engine, location_id="GR-POW-3", name="Σταθμός AC", power_type="AC", kw=22.0)
+    r = await client.get("/v1/stations/summary")
+    assert r.status_code == 200
+    body = r.json()
+    assert [s["id"] for s in body["most_powerful"]] == ["GR-POW-2", "GR-POW-1"]
+    assert body["most_powerful"][0]["max_dc_kw"] == "300.0"
+    assert body["most_powerful"][0]["address"]["city"] == "Αθήνα"
+
+
+async def test_summary_most_powerful_is_capped_at_five(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    for i, kw in enumerate([50.0, 100.0, 150.0, 200.0, 250.0, 300.0]):
+        await _seed_station(engine, location_id=f"GR-POW-CAP-{i}", kw=kw)
+    r = await client.get("/v1/stations/summary")
+    assert r.status_code == 200
+    body = r.json()
+    assert len(body["most_powerful"]) == 5
+    assert body["most_powerful"][0]["max_dc_kw"] == "300.0"
+
+
+async def test_summary_dc_thresholds_count_stations_not_connectors(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-THR-150", kw=150.0)
+    await _seed_station(engine, location_id="GR-THR-50", kw=50.0)
+    await _seed_station(engine, location_id="GR-THR-22", kw=22.0)
+    await _seed_station(engine, location_id="GR-THR-AC", power_type="AC", kw=43.0)
+    r = await client.get("/v1/stations/summary")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["dc_50kw_plus"] == 2
+    assert body["dc_150kw_plus"] == 1
+
+
+async def test_summary_sockets_shortens_the_ocpi_standard_and_counts_connectors(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-SOCK-1", standard="IEC_62196_T2")
+    await _seed_station(engine, location_id="GR-SOCK-2", standard="IEC_62196_T2")
+    await _seed_station(engine, location_id="GR-SOCK-3", standard="IEC_62196_T2_COMBO")
+    await _seed_station(engine, location_id="GR-SOCK-4", standard="CHADEMO")
+    r = await client.get("/v1/stations/summary")
+    assert r.status_code == 200
+    sockets = {s["socket"]: s["count"] for s in r.json()["sockets"]}
+    assert sockets == {"T2": 2, "T2_COMBO": 1, "CHADEMO": 1}
 
 
 # ---- /networks ----

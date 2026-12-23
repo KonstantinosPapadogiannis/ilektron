@@ -70,11 +70,36 @@ class GeoFeatureCollection(BaseModel):
     features: list[GeoFeature]
 
 
+class SummaryAddressOut(BaseModel):
+    city: str | None
+
+
+class PowerfulStationOut(BaseModel):
+    id: str
+    name: str | None
+    brand: str | None
+    max_dc_kw: Decimal
+    address: SummaryAddressOut
+
+
+class SocketCountOut(BaseModel):
+    socket: str
+    count: int
+
+
 class SummaryOut(BaseModel):
     total_stations: int
     total_evses: int
     evses_by_effective_status: dict[str, int]
     stations_by_brand: dict[str, int]
+    most_powerful: list[PowerfulStationOut]
+    # Stations with at least one DC connector at or above the threshold (plan Φ5, Drivers section).
+    dc_150kw_plus: int
+    dc_50kw_plus: int
+    # Connector count per OCPI standard, shortened to the frontend's SocketCode literal
+    # (e.g. "IEC_62196_T2_COMBO" -> "T2_COMBO") via router.SOCKET_LABELS -- a renaming of a
+    # closed OCPI 2.2 enum, not invented data; `ConnectorOut.standard` itself stays raw.
+    sockets: list[SocketCountOut]
 
 
 class ConnectorTariffOut(BaseModel):
