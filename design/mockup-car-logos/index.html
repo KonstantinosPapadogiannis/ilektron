@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car logos: official files</title>
+<link rel="stylesheet" href="../../apps/web/node_modules/@fontsource-variable/geologica/index.css">
+<link rel="stylesheet" href="../../apps/web/node_modules/@fontsource/fira-sans-extra-condensed/900-italic.css">
+<link rel="stylesheet" href="../mockup-approved/styles.css">
+<style>
+  /* The app's name for the self-hosted variable face (apps/web/src/styles/tokens.css). */
+  :root { --text: "Geologica Variable", "Geologica", system-ui, sans-serif; }
+  .sheet { padding: 40px var(--gutter) 56px; max-width: 1240px; }
+  .sheet h1 { font: italic 900 44px/0.95 var(--display); margin: 0 0 12px; }
+  .sheet p { margin: 0 0 6px; color: var(--kerb); font-size: 14px; max-width: 74ch; }
+  table { border-collapse: collapse; width: 100%; margin-top: 28px; font-size: 13px; }
+  thead th { text-align: left; font-weight: 500; color: var(--kerb); padding: 0 12px 10px 0; border-bottom: 2px solid var(--ink); }
+  tbody th { text-align: left; font: 560 15px/1.2 var(--text); padding-right: 12px; }
+  td, tbody th { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .slot { display: block; width: 32px; height: 32px; object-fit: contain; }
+  .col { display: grid; width: 56px; height: 32px; place-items: center; }
+  .col img { display: block; }
+  .file { display: grid; place-items: center; width: 120px; height: 64px; border: 1px solid var(--line); border-radius: 6px; }
+  .file img { max-width: 104px; max-height: 52px; }
+  .file--dark { background: var(--ink); border-color: var(--ink); }
+  .none { color: var(--kerb); }
+  .src { color: var(--kerb); max-width: 260px; overflow-wrap: anywhere; line-height: 1.35; }
+  .src b { color: var(--ink); font-weight: 560; }
+  .src span { font-size: 12px; }
+  .sha { font: 12px/1.3 ui-monospace, monospace; color: var(--kerb); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tint-002C5F" color-interpolation-filters="sRGB"><feFlood flood-color="#002C5F"/><feComposite in2="SourceAlpha" operator="in"/></filter><filter id="tint-0E3A2F" color-interpolation-filters="sRGB"><feFlood flood-color="#0E3A2F"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
+<main class="sheet">
+  <h1>Car logos: official files</h1>
+  <p>One row per make in the fleet table. Fetched 2026-12-23 from each maker's own site; the files are kept as delivered, and a white file is drawn black or in the maker's colour on our white page.</p>
+  <p>A: today's 32 × 32 slot. B: the same visual area for every mark (30 × 30 px, at most 56 × 32), in a 56 px column.</p>
+  <table>
+    <thead><tr><th>Make</th><th>Today</th><th>Official file</th><th>A</th><th>B</th><th>Treatment</th><th>Source</th><th>sha256</th></tr></thead>
+    <tbody>
+<tr>
+    <th scope="row">BMW</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/bmw.svg" alt=""></td>
+    <td><span class="file"><img src="logos/bmw.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/bmw.svg" alt="" style=""></td>
+    <td><span class="col"><img src="logos/bmw.svg" alt="" style="width:30px;height:31px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.bmwgroup.com</b><br><span>BMW_light.svg</span></td>
+    <td class="sha">8cd81000c450</td></tr>
+<tr>
+    <th scope="row">Volkswagen</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/volkswagen.svg" alt=""></td>
+    <td><span class="file"><img src="logos/volkswagen.png" alt=""></span></td>
+    <td><img class="slot" src="logos/volkswagen.png" alt="" style=""></td>
+    <td><span class="col"><img src="logos/volkswagen.png" alt="" style="width:30px;height:30px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.volkswagen.de</b><br><span>apple-touch-icon.png</span></td>
+    <td class="sha">d897ec2534af</td></tr>
+<tr>
+    <th scope="row">Kia</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/kia.svg" alt=""></td>
+    <td><span class="file"><img src="logos/kia.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/kia.svg" alt="" style=""></td>
+    <td><span class="col"><img src="logos/kia.svg" alt="" style="width:56px;height:13px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>worldwide.kia.com</b><br><span>header, saved from the page</span></td>
+    <td class="sha">9aef4f416e60</td></tr>
+<tr>
+    <th scope="row">Hyundai</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/hyundai.svg" alt=""></td>
+    <td><span class="file file--dark"><img src="logos/hyundai.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/hyundai.svg" alt="" style="filter: url(#tint-002C5F);"></td>
+    <td><span class="col"><img src="logos/hyundai.svg" alt="" style="width:42px;height:21.5px;filter: url(#tint-002C5F);"></span></td>
+    <td>white file, drawn #002C5F</td>
+    <td class="src"><b>www.hyundai.com</b><br><span>hyundai-logo.svg</span><br><span>colour from www.hyundai.news</span></td>
+    <td class="sha">9e4c90927a12</td></tr>
+<tr>
+    <th scope="row">Peugeot</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/peugeot.svg" alt=""></td>
+    <td><span class="file"><img src="logos/peugeot.png" alt=""></span></td>
+    <td><img class="slot" src="logos/peugeot.png" alt="" style=""></td>
+    <td><span class="col"><img src="logos/peugeot.png" alt="" style="width:38px;height:38px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.peugeot.com</b><br><span>favicon.png</span></td>
+    <td class="sha">35c22e1f0cbb</td></tr>
+<tr>
+    <th scope="row">MG</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/mg.svg" alt=""></td>
+    <td><span class="file"><img src="logos/mg.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/mg.svg" alt="" style=""></td>
+    <td><span class="col"><img src="logos/mg.svg" alt="" style="width:30px;height:30px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.mgmotor.eu</b><br><span>header, saved from the page</span></td>
+    <td class="sha">29ffb5602bb1</td></tr>
+<tr>
+    <th scope="row">Škoda</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/skoda.svg" alt=""></td>
+    <td><span class="file"><img src="logos/skoda.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/skoda.svg" alt="" style="filter: url(#tint-0E3A2F);"></td>
+    <td><span class="col"><img src="logos/skoda.svg" alt="" style="width:56px;height:7.5px;filter: url(#tint-0E3A2F);"></span></td>
+    <td>uncoloured file, drawn #0E3A2F</td>
+    <td class="src"><b>www.skoda-auto.com</b><br><span>header, saved from the page</span><br><span>colour from www.skoda-auto.com</span></td>
+    <td class="sha">340ccd0aac02</td></tr>
+<tr>
+    <th scope="row">Renault</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/renault.svg" alt=""></td>
+    <td><span class="file"><img src="logos/renault.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/renault.svg" alt="" style=""></td>
+    <td><span class="col"><img src="logos/renault.svg" alt="" style="width:24.5px;height:32px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.renault.gr</b><br><span>header, saved from the page</span></td>
+    <td class="sha">62a4626a9a83</td></tr>
+<tr>
+    <th scope="row">Dacia</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/dacia.svg" alt=""></td>
+    <td><span class="file"><img src="logos/dacia.png" alt=""></span></td>
+    <td><img class="slot" src="logos/dacia.png" alt="" style=""></td>
+    <td><span class="col"><img src="logos/dacia.png" alt="" style="width:30px;height:30px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.dacia.gr</b><br><span>apple-touch-icon.png</span></td>
+    <td class="sha">b570938e998e</td></tr>
+<tr>
+    <th scope="row">Toyota</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/toyota.svg" alt=""></td>
+    <td><span class="file"><img src="logos/toyota.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/toyota.svg" alt="" style=""></td>
+    <td><span class="col"><img src="logos/toyota.svg" alt="" style="width:37.5px;height:37.5px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.toyota.gr</b><br><span>header, saved from the page</span></td>
+    <td class="sha">eba5cdfae057</td></tr>
+<tr>
+    <th scope="row">Jeep</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/jeep.svg" alt=""></td>
+    <td><span class="file file--dark"><img src="logos/jeep.png" alt=""></span></td>
+    <td><img class="slot" src="logos/jeep.png" alt="" style="filter: brightness(0);"></td>
+    <td><span class="col"><img src="logos/jeep.png" alt="" style="width:47.5px;height:19px;filter: brightness(0);"></span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.jeep.gr</b><br><span>logo-jeep.png</span></td>
+    <td class="sha">573d01beb1de</td></tr>
+<tr>
+    <th scope="row">Mercedes-Benz</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/mercedes.svg" alt=""></td>
+    <td><span class="file file--dark"><img src="logos/mercedes.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/mercedes.svg" alt="" style="filter: brightness(0);"></td>
+    <td><span class="col"><img src="logos/mercedes.svg" alt="" style="width:31px;height:30px;filter: brightness(0);"></span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.mercedes-benz.com</b><br><span>mb-star-white.svg</span></td>
+    <td class="sha">be9f132184cf</td></tr>
+<tr>
+    <th scope="row">Audi</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/audi.svg" alt=""></td>
+    <td><span class="file file--dark"><img src="logos/audi.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/audi.svg" alt="" style="filter: brightness(0);"></td>
+    <td><span class="col"><img src="logos/audi.svg" alt="" style="width:51px;height:17.5px;filter: brightness(0);"></span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>static.audi.com</b><br><span>Audi_Rings_wh-RGB-5SRAGCO4.svg</span></td>
+    <td class="sha">0dbd99e78907</td></tr>
+<tr>
+    <th scope="row">MINI</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/mini.svg" alt=""></td>
+    <td><span class="file"><img src="logos/mini.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/mini.svg" alt="" style=""></td>
+    <td><span class="col"><img src="logos/mini.svg" alt="" style="width:45.5px;height:21px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.mini.com</b><br><span>mini-logo.svg</span></td>
+    <td class="sha">ea3462224660</td></tr>
+<tr>
+    <th scope="row">smart</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/smart.svg" alt=""></td>
+    <td><span class="file"><img src="logos/smart.svg" alt=""></span></td>
+    <td><img class="slot" src="logos/smart.svg" alt="" style=""></td>
+    <td><span class="col"><img src="logos/smart.svg" alt="" style="width:38.5px;height:38.5px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>gd-gr.smart.com</b><br><span>favicon-light.svg</span></td>
+    <td class="sha">eb1835bae844</td></tr>
+<tr>
+    <th scope="row">Citroën</th>
+    <td><img class="slot" src="../../apps/web/public/logos/cars/citroen.svg" alt=""></td>
+    <td><span class="file"><img src="logos/citroen.png" alt=""></span></td>
+    <td><img class="slot" src="logos/citroen.png" alt="" style=""></td>
+    <td><span class="col"><img src="logos/citroen.png" alt="" style="width:49px;height:31.5px;"></span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.citroen.gr</b><br><span>logo858x558.PNG</span></td>
+    <td class="sha">4c634f41f608</td></tr>
+<tr>
+      <th scope="row">Tesla</th>
+      <td><img class="slot" src="../../apps/web/public/logos/cars/tesla.svg" alt=""></td>
+      <td colspan="3" class="none">No official file yet. tesla.com answers 403 to automated requests; the simple-icons file stays until an official one is supplied.</td>
+      <td></td><td></td><td></td></tr>
+<tr>
+      <th scope="row">Volvo</th>
+      <td><img class="slot" src="../../apps/web/public/logos/cars/volvo.svg" alt=""></td>
+      <td colspan="3" class="none">No official file yet. volvocars.com answers 403 to automated requests; the simple-icons file stays until an official one is supplied.</td>
+      <td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
