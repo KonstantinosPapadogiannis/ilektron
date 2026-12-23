@@ -1,0 +1,151 @@
+## 0. before and after: the T1 ILIKE on the raw columns against the new match (no limit)
+    q     | t1_ilike | t7_match
+----------+----------+----------
+ irakleio |       34 |      106
+ iraklio  |       22 |      106
+ Mytilini |        9 |       17
+ ηρακλειο |       31 |      106
+ Ηράκλειο |       11 |      106
+ μυτιληνη |        6 |       17
+(6 rows)
+
+
+## 1. Heraklion, every way it is typed: one list (same count, same digest)
+q='Ηράκλειο': 100 results, list digest 24056f4e5113
+q='ηρακλειο': 100 results, list digest 24056f4e5113
+q='irakleio': 100 results, list digest 24056f4e5113
+q='iraklio': 100 results, list digest 24056f4e5113
+q='ΗΡΑΚΛΕΙΟ': 100 results, list digest 24056f4e5113
+q='IRAKLIO': 100 results, list digest 24056f4e5113
+
+## 2. the top 12 of that list: stations whose city is Heraklion, whatever the spelling
+q='iraklio': 100 results, list digest 24056f4e5113
+  GR-7X3-SCHARGEPLUSIHOMESERVICE-L               'Iraklio'                'ChargePlus iHomeService'
+  GR-7X3-SFORDVELMARHERAKLIONCRETE-L             'Iraklio'                'Ford Velmar Heraklion Crete'
+  GR-BLK-S27550f9e-1bb5-4aec-b32b-d6921c238b42   'Ηράκλειο'               'University of Crete Iraklio'
+  GR-BLK-S465ba1dd-d734-8158-93cc-330000669907   'Ηράκλειο'               'Praktiker Iraklio'
+  GR-BLK-S465ba1dd-d734-8158-93cc-330000672473   'Ηράκλειο'               'Sea Side Resort & Spa'
+  GR-BLK-S465ba1dd-d734-8158-93cc-330000733667   'Ηράκλειο'               'Candia Maris'
+  GR-BLK-S465ba1dd-d734-8158-93cc-330000770185   'Ηράκλειο'               'AVIS Iraklio'
+  GR-EMU-S1809084710892315927493235-L            'Iraklio'                'Acrovolt Kritikos Heraklion Leof. Papanastasiou'
+  GR-FRZ-S113528                                 'Iraklio'                'Megaro Handax'
+  GR-HEC-S6783                                   'Irakleio'               'EKO Tsiknakis - Heraklion Crete'
+  GR-HEC-SR008                                   'Iraklio'                'EKO Kalypso R008 - Kalogreza'
+  GR-HEC-SR057                                   'Iraklio'                'BP Kalypso R057 - N. Heraklion'
+
+## 3. Mytilini (plan §10): «Mytilini» and «μυτιληνη» give the same result
+q='Mytilini': 17 results, list digest d7779d231f0f
+q='μυτιληνη': 17 results, list digest d7779d231f0f
+q='Μυτιλήνη': 17 results, list digest d7779d231f0f
+q='mitilini': 17 results, list digest d7779d231f0f
+q='μυτιληνη': 17 results, list digest d7779d231f0f
+  GR-HEC-SR232                                   'Mytilini'               'EKO Kalypso R232 - Mytilini'
+  GR-JLT-S369                                    'Mytilini, Lesvos'       'Super Market Kritikos'
+  GR-NRG-S167                                    'ΜΥΤΙΛΗΝΗ'               'AVIN 4058'
+  GR-NRG-S595                                    'ΜΥΤΙΛΗΝΗ'               'My market - Μυτιλήνη Καλλονή'
+  GR-NRG-S613                                    'ΜΥΤΙΛΗΝΗ'               'Masoutis - Λέσβος Μυτιλήνης - Καλλονής'
+
+## 4. Greeklish the way people type it
+q='Χανιά': 100 results, list digest 0085aaf79860
+q='xania': 100 results, list digest 0085aaf79860
+q='hania': 100 results, list digest 0085aaf79860
+q='chania': 100 results, list digest 0085aaf79860
+q='Θεσσαλονίκη': 100 results, list digest e7d8d47581e0
+q='thessaloniki': 100 results, list digest e7d8d47581e0
+q='thesaloniki': 100 results, list digest e7d8d47581e0
+
+## 5. more than one word: the station with every word first
+q='Lidl Ηράκλειο': 74 results, list digest f0b46c17abf8
+  GR-LDL-S38404433                               'Iraklio'                'Lidl Irakleio'
+  GR-WAV-S230                                    'Iraklio'                'Chargespot - Viologiko Chorio N. Irakleio'
+  GR-BLK-S465ba1dd-d734-8158-93cc-330000770185   'Ηράκλειο'               'AVIS Iraklio'
+q='σκλαβενιτης μυτιληνη': 100 results, list digest 1260fbc6a22d
+  GR-PPC-Scs39926-L                              'Mytilini'               '346 Sklavenitis Mytilini'
+  GR-PPC-Scs36874-L                              'Messini'                '637 Sklavenitis Messini'
+  GR-PPC-Scs40842-L                              'Santorini'              '788 Sklavenitis Emporeio Santorinis'
+
+## 6. the known gap: English exonyms are not folded to the Greek name (ADR 0018)
+q='Heraklion': 37 results, list digest 2b0c9fbd65c1
+  GR-EMU-S1350474518681360172837547-L            'Heraklion'              'Eleonas Country Village'
+  GR-EMU-S4591039238195365736826267-L            'Heraklion'              'TREND TOURISTIC SERVICES SA'
+  GR-FRZ-S157889                                 'Heraklion'              'Sentido Unique Blue'
+q='Athens': 100 results, list digest 4e5667ab92e9
+  GR-BLK-S465ba1dd-d734-8158-93cc-330000703582   'Athens'                 'Qualco'
+  GR-EMU-S1773813084879563322524821-L            'Athens'                 'Holiday Inn Attica Avenue'
+  GR-EMU-S2902538433186594982344188-L            'Athens'                 'Parking Navarinou 3'
+how many stations written with the Greek name each English one misses:
+  english  |  greek   | found | with_greek_name | missed | word_similarity
+-----------+----------+-------+-----------------+--------+-----------------
+ Athens    | Αθήνα    |   137 |             142 |    130 |            0.43
+ Corfu     | Κέρκυρα  |    20 |              43 |     34 |            0.00
+ Heraklion | Ηράκλειο |    37 |              74 |     63 |            0.40
+ Piraeus   | Πειραιάς |    14 |              27 |     24 |            0.38
+ Rhodes    | Ρόδος    |    26 |              83 |     68 |            0.14
+(5 rows)
+
+
+## 7. a caller's wildcards are matched as they are, not as LIKE patterns
+q='%': 0 results, list digest e3b0c44298fc
+q='_': 9 results, list digest f6a6265d53fb
+  GR-NRG-S1175                                   'ΓΡΕΒΕΝΑ'                'Shell Γρεβενά (ΑΦΟΙ ΜΗΤΡΟΠΟΥΛΟΙ)_DO'
+  GR-NRG-S129964                                 'Θεσσαλονίκη'            'AVIN 4211_MAKRAION'
+  GR-NRG-S129975                                 'Χανιά'                  'Shell 239_ERMIS'
+
+## 8. what q may be
+q='   ' -> 422
+no q -> 422
+100 characters -> 200
+101 characters -> 422
+Content-Type: application/problem+json
+validation_failed 422
+
+## 9. time through Caddy, five runs of q=ηρακλειο&limit=25
+200 0.013342s
+200 0.013041s
+200 0.013000s
+200 0.012897s
+200 0.013625s
+
+## 10. the column, the index and the plan the planner picks on its own (4,343 visible rows)
+ visible
+---------
+    4343
+(1 row)
+
+                      id                      |   city   |                  search_text
+----------------------------------------------+----------+------------------------------------------------
+ GR-BLK-S465ba1dd-d734-8158-93cc-330000770185 | Ηράκλειο | avis iraklio leoforos senetaki iraklio
+ GR-LDL-S38404433                             | Iraklio  | lidl iraklio arhiepiskopu makariu 2 iraklio
+ GR-NRG-S1071                                 | ΗΡΑΚΛΕΙΟ | shel 353 leof. knosu 134 iraklio
+ GR-PPC-Scs32672-L                            | Irakleio | kotsovolos iraklio kotsovolos iraklio  iraklio
+(4 rows)
+
+ index_size
+------------
+ 808 kB
+(1 row)
+
+                                                                                                       QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual rows=25 loops=1)
+   ->  Sort (actual rows=25 loops=1)
+         Sort Key: (strict_word_similarity('iraklio'::text, l.search_text)) DESC, (strict_word_similarity('iraklio'::text, search_fold(l.city))) DESC, (word_similarity('iraklio'::text, l.search_text)) DESC, l.id
+         Sort Method: top-N heapsort  Memory: 28kB
+         ->  Bitmap Heap Scan on locations l (actual rows=106 loops=1)
+               Recheck Cond: ((('iraklio'::text <% search_text) AND publish AND (NOT is_test) AND (removed_at IS NULL)) OR ((search_text ~~ '%iraklio%'::text) AND publish AND (NOT is_test) AND (removed_at IS NULL)))
+               Rows Removed by Index Recheck: 5
+               Filter: (('iraklio'::text <% search_text) OR (search_text ~~ '%iraklio%'::text))
+               Heap Blocks: exact=97
+               ->  BitmapOr (actual rows=0 loops=1)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=111 loops=1)
+                           Index Cond: (search_text %> 'iraklio'::text)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=76 loops=1)
+                           Index Cond: (search_text ~~ '%iraklio%'::text)
+ Planning Time: 1.542 ms
+ Execution Time: 3.256 ms
+(16 rows)
+
+ pg_trgm.word_similarity_threshold
+-----------------------------------
+ 0.6
+(1 row)

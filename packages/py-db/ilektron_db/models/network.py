@@ -20,6 +20,7 @@ from geoalchemy2 import Geography, WKBElement
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
+    Computed,
     DateTime,
     ForeignKey,
     Identity,
@@ -92,6 +93,13 @@ class Location(Base):
             "id",
             postgresql_where="publish AND NOT is_test AND removed_at IS NULL",
         ),
+        Index(
+            "ix_locations_search_text",
+            "search_text",
+            postgresql_using="gin",
+            postgresql_ops={"search_text": "gin_trgm_ops"},
+            postgresql_where="publish AND NOT is_test AND removed_at IS NULL",
+        ),
     )
 
     id: Mapped[str] = mapped_column(Text, primary_key=True)
@@ -121,6 +129,14 @@ class Location(Base):
     first_seen_at: Mapped[datetime] = mapped_column(Timestamp, server_default=func.now())
     last_seen_at: Mapped[datetime] = mapped_column(Timestamp, server_default=func.now())
     removed_at: Mapped[datetime | None] = mapped_column(Timestamp)
+    # Written by Postgres from name, address and city through search_fold (migration
+    # 0004, ADR 0018); never set by the collector.
+    search_text: Mapped[str] = mapped_column(
+        Text,
+        Computed(
+            "search_fold(coalesce(name, '') || ' ' || address || ' ' || city)", persisted=True
+        ),
+    )
 
 
 class Evse(Base):

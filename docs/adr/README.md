@@ -23,3 +23,4 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 | [0015](0015-rate-limits-and-summary-cache.md) | Rate limits and the summary cache in Redis | Proposed |
 | [0016](0016-enquiries-consent-and-form-token.md) | Enquiries: consent, honeypot, time token and rate limit | Proposed; consent wording and retention approved 23/12/2026 |
 | [0017](0017-live-status-and-network-detail.md) | Live status for many stations, and the network detail | Proposed |
+| [0018](0018-search-fold-and-trigram-ranking.md) | Station search: one folded key and trigram ranking | Proposed |
