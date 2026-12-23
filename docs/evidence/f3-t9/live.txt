@@ -1,0 +1,56 @@
+## the city, typed in Greek and in English: the same first five
+200 0.064663s  q=Ηράκλειο 5 items
+       GR-7X3-SCHARGEPLUSIHOMESERVICE-L | ChargePlus iHomeService | Iraklio
+       GR-7X3-SFORDVELMARHERAKLIONCRETE-L | Ford Velmar Heraklion Crete | Iraklio
+       GR-BLK-S27550f9e-1bb5-4aec-b32b-d6921c238b42 | University of Crete Iraklio | Ηράκλειο
+       GR-BLK-S465ba1dd-d734-8158-93cc-330000669907 | Praktiker Iraklio | Ηράκλειο
+       GR-BLK-S465ba1dd-d734-8158-93cc-330000672473 | Sea Side Resort & Spa | Ηράκλειο
+200 0.019389s  q=Heraklion    5 items
+       GR-7X3-SCHARGEPLUSIHOMESERVICE-L | ChargePlus iHomeService | Iraklio
+       GR-7X3-SFORDVELMARHERAKLIONCRETE-L | Ford Velmar Heraklion Crete | Iraklio
+       GR-BLK-S27550f9e-1bb5-4aec-b32b-d6921c238b42 | University of Crete Iraklio | Ηράκλειο
+       GR-BLK-S465ba1dd-d734-8158-93cc-330000669907 | Praktiker Iraklio | Ηράκλειο
+       GR-BLK-S465ba1dd-d734-8158-93cc-330000672473 | Sea Side Resort & Spa | Ηράκλειο
+200 0.015430s  q=Herakleion   5 items
+       GR-7X3-SCHARGEPLUSIHOMESERVICE-L | ChargePlus iHomeService | Iraklio
+       GR-7X3-SFORDVELMARHERAKLIONCRETE-L | Ford Velmar Heraklion Crete | Iraklio
+       GR-BLK-S27550f9e-1bb5-4aec-b32b-d6921c238b42 | University of Crete Iraklio | Ηράκλειο
+       GR-BLK-S465ba1dd-d734-8158-93cc-330000669907 | Praktiker Iraklio | Ηράκλειο
+       GR-BLK-S465ba1dd-d734-8158-93cc-330000672473 | Sea Side Resort & Spa | Ηράκλειο
+200 0.026755s  q=Αθήνα   5 items
+       GR-2E4-S0eb5b75743-L | Πλατεία Ελευθερίας | Αθήνα
+       GR-2E4-S1aebf45f8d-L | Σεράφειο #1 | Αθήνα
+       GR-2E4-S2010e9d2f0-L | Ευμολπιδών | Αθήνα
+       GR-2E4-S2592c3071a-L | Ηρακλειδών | Αθήνα
+       GR-2E4-S3fc4a63aa6-L | Σκουφά | Αθήνα
+200 0.024952s  q=Athens       5 items
+       GR-2E4-S0eb5b75743-L | Πλατεία Ελευθερίας | Αθήνα
+       GR-2E4-S1aebf45f8d-L | Σεράφειο #1 | Αθήνα
+       GR-2E4-S2010e9d2f0-L | Ευμολπιδών | Αθήνα
+       GR-2E4-S2592c3071a-L | Ηρακλειδών | Αθήνα
+       GR-2E4-S3fc4a63aa6-L | Σκουφά | Αθήνα
+
+## the start of an English word and a typo
+200 0.028670s  q=athe         3 items
+       GR-2E4-S0eb5b75743-L | Πλατεία Ελευθερίας | Αθήνα
+       GR-2E4-S1aebf45f8d-L | Σεράφειο #1 | Αθήνα
+       GR-2E4-S2010e9d2f0-L | Ευμολπιδών | Αθήνα
+200 0.016418s  q=Heraclion    3 items
+       GR-7X3-SCHARGEPLUSIHOMESERVICE-L | ChargePlus iHomeService | Iraklio
+       GR-7X3-SFORDVELMARHERAKLIONCRETE-L | Ford Velmar Heraklion Crete | Iraklio
+       GR-BLK-S27550f9e-1bb5-4aec-b32b-d6921c238b42 | University of Crete Iraklio | Ηράκλειο
+200 0.010567s  q=Corf         3 items
+       GR-BLK-Se04312bc-50d8-4c20-bfbf-a2a77079f2dc | Praktiker Kerkyra | Κέρκυρα
+       GR-ELE-S20250130123758MY0B4Y | Kazianis Supemarket Sidari | Κεντρική Κέρκυρα και Διαπόντια Νησιά
+       GR-EMU-S2062741741789481943652820-L | STUDIO NIKI | Corfu
+
+## a station whose city the feed wrote in English, found by the Greek name
+  q=Κέρκυρα: 54 items, 4 with city Corfu, e.g. GR-EMU-S2062741741789481943652820-L | STUDIO NIKI
+
+## time per request (median of 15, through Caddy)
+  q=Ηράκλειο 0.018978 s
+  q=Heraklion    0.021534 s
+  q=Αθήνα   0.031530 s
+  q=Athens       0.028963 s
+  q=Μυτιλήνη 0.008061 s
+  q=lidl         0.009803 s

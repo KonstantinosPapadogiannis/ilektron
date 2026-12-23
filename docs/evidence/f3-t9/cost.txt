@@ -1,0 +1,124 @@
+## the column over every location: search_fold (0004) and search_key (0005), 3 runs each
+ count
+-------
+  4411
+(1 row)
+
+Time: 155.578 ms
+ count
+-------
+  4411
+(1 row)
+
+Time: 133.198 ms
+ count
+-------
+  4411
+(1 row)
+
+Time: 133.942 ms
+ count
+-------
+  4411
+(1 row)
+
+Time: 233.484 ms
+ count
+-------
+  4411
+(1 row)
+
+Time: 240.187 ms
+ count
+-------
+  4411
+(1 row)
+
+Time: 238.683 ms
+## how many keys hold a listed English or Greek name (the rest return after one regex test)
+ locations | changed
+-----------+---------
+      4411 |    1135
+(1 row)
+
+Time: 362.340 ms
+## the search, Αθήνα (377 matches): city ranked by search_fold(city) as in 0004, then by search_key(city)
+                                                                                                      QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual rows=25 loops=1)
+   ->  Sort (actual rows=25 loops=1)
+         Sort Key: (strict_word_similarity('athina'::text, l.search_text)) DESC, (strict_word_similarity('athina'::text, search_fold(l.city))) DESC, (word_similarity('athina'::text, l.search_text)) DESC, l.id
+         Sort Method: top-N heapsort  Memory: 28kB
+         ->  Bitmap Heap Scan on locations l (actual rows=377 loops=1)
+               Recheck Cond: ((('athina'::text <% search_text) AND publish AND (NOT is_test) AND (removed_at IS NULL)) OR ((search_text ~~ '%athina%'::text) AND publish AND (NOT is_test) AND (removed_at IS NULL)))
+               Rows Removed by Index Recheck: 1
+               Filter: (('athina'::text <% search_text) OR (search_text ~~ '%athina%'::text))
+               Heap Blocks: exact=203
+               ->  BitmapOr (actual rows=0 loops=1)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=378 loops=1)
+                           Index Cond: (search_text %> 'athina'::text)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=276 loops=1)
+                           Index Cond: (search_text ~~ '%athina%'::text)
+ Planning Time: 1.382 ms
+ Execution Time: 13.429 ms
+(16 rows)
+
+                                                                                                      QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual rows=25 loops=1)
+   ->  Sort (actual rows=25 loops=1)
+         Sort Key: (strict_word_similarity('athina'::text, l.search_text)) DESC, (strict_word_similarity('athina'::text, search_fold(l.city))) DESC, (word_similarity('athina'::text, l.search_text)) DESC, l.id
+         Sort Method: top-N heapsort  Memory: 28kB
+         ->  Bitmap Heap Scan on locations l (actual rows=377 loops=1)
+               Recheck Cond: ((('athina'::text <% search_text) AND publish AND (NOT is_test) AND (removed_at IS NULL)) OR ((search_text ~~ '%athina%'::text) AND publish AND (NOT is_test) AND (removed_at IS NULL)))
+               Rows Removed by Index Recheck: 1
+               Filter: (('athina'::text <% search_text) OR (search_text ~~ '%athina%'::text))
+               Heap Blocks: exact=203
+               ->  BitmapOr (actual rows=0 loops=1)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=378 loops=1)
+                           Index Cond: (search_text %> 'athina'::text)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=276 loops=1)
+                           Index Cond: (search_text ~~ '%athina%'::text)
+ Planning Time: 0.735 ms
+ Execution Time: 13.301 ms
+(16 rows)
+
+                                                                                                      QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual rows=25 loops=1)
+   ->  Sort (actual rows=25 loops=1)
+         Sort Key: (strict_word_similarity('athina'::text, l.search_text)) DESC, (strict_word_similarity('athina'::text, search_key(l.city))) DESC, (word_similarity('athina'::text, l.search_text)) DESC, l.id
+         Sort Method: top-N heapsort  Memory: 28kB
+         ->  Bitmap Heap Scan on locations l (actual rows=377 loops=1)
+               Recheck Cond: ((('athina'::text <% search_text) AND publish AND (NOT is_test) AND (removed_at IS NULL)) OR ((search_text ~~ '%athina%'::text) AND publish AND (NOT is_test) AND (removed_at IS NULL)))
+               Rows Removed by Index Recheck: 1
+               Filter: (('athina'::text <% search_text) OR (search_text ~~ '%athina%'::text))
+               Heap Blocks: exact=203
+               ->  BitmapOr (actual rows=0 loops=1)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=378 loops=1)
+                           Index Cond: (search_text %> 'athina'::text)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=276 loops=1)
+                           Index Cond: (search_text ~~ '%athina%'::text)
+ Planning Time: 0.660 ms
+ Execution Time: 22.126 ms
+(16 rows)
+
+                                                                                                      QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual rows=25 loops=1)
+   ->  Sort (actual rows=25 loops=1)
+         Sort Key: (strict_word_similarity('athina'::text, l.search_text)) DESC, (strict_word_similarity('athina'::text, search_key(l.city))) DESC, (word_similarity('athina'::text, l.search_text)) DESC, l.id
+         Sort Method: top-N heapsort  Memory: 28kB
+         ->  Bitmap Heap Scan on locations l (actual rows=377 loops=1)
+               Recheck Cond: ((('athina'::text <% search_text) AND publish AND (NOT is_test) AND (removed_at IS NULL)) OR ((search_text ~~ '%athina%'::text) AND publish AND (NOT is_test) AND (removed_at IS NULL)))
+               Rows Removed by Index Recheck: 1
+               Filter: (('athina'::text <% search_text) OR (search_text ~~ '%athina%'::text))
+               Heap Blocks: exact=203
+               ->  BitmapOr (actual rows=0 loops=1)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=378 loops=1)
+                           Index Cond: (search_text %> 'athina'::text)
+                     ->  Bitmap Index Scan on ix_locations_search_text (actual rows=276 loops=1)
+                           Index Cond: (search_text ~~ '%athina%'::text)
+ Planning Time: 0.623 ms
+ Execution Time: 23.908 ms
+(16 rows)

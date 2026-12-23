@@ -1,0 +1,13 @@
+# make lint
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+168 files already formatted
+uv run mypy
+Success: no issues found in 26 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+exit: 0
+
+# uv run mypy --strict on the changed modules
+Success: no issues found in 4 source files

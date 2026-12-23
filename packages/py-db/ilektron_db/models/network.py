@@ -129,13 +129,12 @@ class Location(Base):
     first_seen_at: Mapped[datetime] = mapped_column(Timestamp, server_default=func.now())
     last_seen_at: Mapped[datetime] = mapped_column(Timestamp, server_default=func.now())
     removed_at: Mapped[datetime | None] = mapped_column(Timestamp)
-    # Written by Postgres from name, address and city through search_fold (migration
-    # 0004, ADR 0018); never set by the collector.
+    # Written by Postgres from name, address and city through search_key: search_fold
+    # (migration 0004, ADR 0018) with English place names rewritten to the Greek ones
+    # and kept beside them (0005, ADR 0020); never set by the collector.
     search_text: Mapped[str] = mapped_column(
         Text,
-        Computed(
-            "search_fold(coalesce(name, '') || ' ' || address || ' ' || city)", persisted=True
-        ),
+        Computed("search_key(coalesce(name, '') || ' ' || address || ' ' || city)", persisted=True),
     )
 
 

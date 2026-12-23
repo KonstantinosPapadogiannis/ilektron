@@ -16,6 +16,13 @@ LIKE). The order is: how well the best run of whole words matches
 comes before one on Heraklion Avenue, then word_similarity, then the id, so every page
 is stable.
 
+English names are a table, not a fold (migration 0005, ADR 0020): «Heraklion» and
+«iraklio» share no spelling rule. ``search_canon`` rewrites every listed English word in
+``q`` to the Greek name's key, so «Heraklion», «Herakleion» and «Ηράκλειο» are the same
+query; the column was keyed the same way and keeps the English names beside the Greek
+one, which lets «herak» or «heraclion» still reach it. The city rank uses that key too,
+so a city the feed wrote as Athens counts as Αθήνα.
+
 One statement, nothing set per session: the threshold stays the server default.
 """
 
@@ -42,9 +49,8 @@ MAX_Q_LENGTH = 100
 SEARCH_SQL = text(
     r"""
     WITH k AS (
-        SELECT search_fold(:q) AS q,
-               replace(replace(replace(search_fold(:q), '\', '\\'), '%', '\%'), '_', '\_')
-                   AS pattern
+        SELECT q, replace(replace(replace(q, '\', '\\'), '%', '\%'), '_', '\_') AS pattern
+        FROM (SELECT search_canon(search_fold(:q)) AS q) AS folded
     )
     SELECT l.id, l.name, l.address, l.city, b.display_name AS brand,
            ST_Y(l.geom::geometry) AS lat, ST_X(l.geom::geometry) AS lon
@@ -54,7 +60,7 @@ SEARCH_SQL = text(
         AND k.q <> ''
         AND (k.q <% l.search_text OR l.search_text LIKE '%' || k.pattern || '%')
     ORDER BY strict_word_similarity(k.q, l.search_text) DESC,
-             strict_word_similarity(k.q, search_fold(l.city)) DESC,
+             strict_word_similarity(k.q, search_key(l.city)) DESC,
              word_similarity(k.q, l.search_text) DESC,
              l.id
     LIMIT :limit

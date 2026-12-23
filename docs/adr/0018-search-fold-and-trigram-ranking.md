@@ -64,7 +64,8 @@ that comes out empty (only combining accents) matches nothing.
   43, «Piraeus» 24 of 27. The other way round too: two stations give their city as
   «Herakleion», and «iraklio» reaches one of them, only through its address. A small
   alias table on the query side (Heraklion → Iraklio, Athens → Athina, Corfu → Kerkyra,
-  …) would close the gap without touching the column.
+  …) would close the gap without touching the column. ADR 0020 closes it with a table
+  applied to the column too, because the feed writes the English names as well.
 - ξ and χ fold to the same `h`, as do «ks» and «x», because Greeklish writes both
   letters as «x»: «xania» has to find Χανιά and «xanthi» Ξάνθη. Two names that differ
   only in that letter get the same key and rank as equals.

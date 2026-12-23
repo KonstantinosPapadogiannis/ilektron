@@ -1,12 +1,12 @@
 # ruff: noqa: RUF001 -- Greek station names from the feed, not look-alike Latin letters.
-"""``GET /v1/search`` (Φ3-T7, ADR 0018) on real names from the MYFAH feed (``make up``,
-Postgres on :5442, Redis db 15).
+"""``GET /v1/search`` (Φ3-T7, ADR 0018; English names Φ3-T9, ADR 0020) on real names from
+the MYFAH feed (``make up``, Postgres on :5442, Redis db 15).
 
 The rows below are copied unchanged from the registry as it stood on 23/12/2026 (ΜΥΦΑΗ,
 CC BY 4.0), trailing spaces included. The feed writes the same city ΗΡΑΚΛΕΙΟ, Ηράκλειο,
-IRAKLEIO, Irakleio and Iraklio, so a search has to meet all of them whichever way the
-query is typed. Only the fields search reads are seeded, and the seeding helper is this
-file's own, so it stays runnable on its own.
+IRAKLEIO, Irakleio, Iraklio, Heraklion and Herakleion, so a search has to meet all of
+them whichever way the query is typed. Only the fields search reads are seeded, and the
+seeding helper is this file's own, so it stays runnable on its own.
 """
 
 from __future__ import annotations
@@ -50,6 +50,13 @@ HERAKLION: tuple[Row, ...] = (
         "IRAKLEIO",
     ),
 )
+# Heraklion, written only in English: no word of these folds to iraklio.
+HERAKLION_EN: tuple[Row, ...] = (
+    ("GR-HEC-SG806", "BP Kornarakis - Heraklion", "El. Venizelou, Miaouli, Minoos", "Heraklion"),
+    ("GR-HEC-SE068", "SMASH Tennis and Padel", "Leof. 62 Martyron 365", "Herakleion"),
+    ("GR-FRZ-S1811540", "Xanioporta Parking", "Arhepiskopou Makariou 2", "Heraklion"),
+    ("GR-WAV-S26141", "Chargespot - SYN.KA Herakleio", "Leoforos 62 Martiron 146", "Heraklion"),
+)
 # Neo Irakleio in Attica: the whole word is there, so it ranks with the city.
 NEO_IRAKLEIO: Row = ("GR-NRG-S60", "Shell 223", "ΛΕΩΦΟΡΟΣ ΗΡΑΚΛΕΙΟΥ 442", "ΝΕΟ ΗΡΑΚΛΕΙΟ")
 # Near words: the genitive (Hersonissos, in the prefecture), and Ηρακλείτσα near Kavala.
@@ -66,8 +73,35 @@ CHANIA: Row = (
     "Plateia Soudas",
     "Chania",
 )
+# Athens, as the feed writes it in Greek and in English.
+ATHENS_EL: tuple[Row, ...] = (
+    ("GR-2E4-S3fc4a63aa6-L", "Σκουφά", "Σκουφά 13, Αθήνα 106 73, Ελλάδα", "Αθήνα"),
+    ("GR-NRG-S433", "ILISIA HOTEL", "ΑΛΥΟΣ 11", "ΑΘΗΝΑ"),
+)
+ATHENS_EN: tuple[Row, ...] = (
+    ("GR-EMU-S2902538433186594982344188-L", "Parking Navarinou 3", "Navarinou 3", "Athens"),
+    ("GR-FRZ-S162889", "Cityzen Emmanouil Benaki", "Emmanouil Benaki 10", "Athens"),
+)
+# In Patras, on the road to Athens: the word is there, the city is another.
+ATHENS_ROAD: Row = (
+    "GR-WAV-S26176",
+    "Chargespot - Aslanidis Bakery",
+    "Old National Road Athens-Patras",
+    "Patras",
+)
 
-ALL_ROWS = (*HERAKLION, NEO_IRAKLEIO, HERSONISSOS, IRAKLEITSA, *MYTILINI, CHANIA)
+ALL_ROWS = (
+    *HERAKLION,
+    *HERAKLION_EN,
+    NEO_IRAKLEIO,
+    HERSONISSOS,
+    IRAKLEITSA,
+    *MYTILINI,
+    CHANIA,
+    *ATHENS_EL,
+    *ATHENS_EN,
+    ATHENS_ROAD,
+)
 
 
 def _id(row: Row) -> str:
@@ -146,19 +180,35 @@ async def _ids(client: AsyncClient, q: str, limit: int = 100) -> list[str]:
 # ---- the same city however it is typed ----
 
 
-HERAKLION_TYPED = ("Ηράκλειο", "ηρακλειο", "irakleio", "iraklio", "ΗΡΑΚΛΕΙΟ", "Iraklio")
+HERAKLION_TYPED = (
+    "Ηράκλειο",
+    "ηρακλειο",
+    "irakleio",
+    "iraklio",
+    "ΗΡΑΚΛΕΙΟ",
+    "Iraklio",
+    # The English names (ADR 0020).
+    "Heraklion",
+    "HERAKLION",
+    "heraklion",
+    "Herakleion",
+    "Heraklio",
+    "Herakleio",
+    "Iraklion",
+)
 
 
-async def test_heraklion_with_or_without_accents_and_in_greeklish_gives_one_ranked_list(
+async def test_heraklion_however_it_is_typed_gives_one_ranked_list(
     seeded: AsyncEngine, client: AsyncClient
 ) -> None:
     lists = {q: await _ids(client, q) for q in HERAKLION_TYPED}
     first = lists["Ηράκλειο"]
     assert all(ids == first for ids in lists.values()), lists
 
-    # Whole-word matches first, the city's four spellings and Neo Irakleio among them;
-    # then the genitive; then the nearest other word. Mytilini and Chania never show up.
-    whole_word = {_id(r) for r in HERAKLION} | {_id(NEO_IRAKLEIO)}
+    # Whole-word matches first: the city in Greek, Greeklish and English, and Neo
+    # Irakleio; then the genitive; then the nearest other word. Mytilini, Chania and
+    # Athens never show up.
+    whole_word = {_id(r) for r in (*HERAKLION, *HERAKLION_EN)} | {_id(NEO_IRAKLEIO)}
     assert set(first[: len(whole_word)]) == whole_word
     assert first[len(whole_word) :] == [_id(HERSONISSOS), _id(IRAKLEITSA)]
 
@@ -198,6 +248,106 @@ async def test_the_station_with_every_word_comes_first(
 async def test_limit_keeps_the_best_ranked(seeded: AsyncEngine, client: AsyncClient) -> None:
     every = await _ids(client, "Ηράκλειο")
     assert await _ids(client, "Ηράκλειο", limit=3) == every[:3]
+
+
+# ---- English names (ADR 0020) ----
+
+
+ATHENS_TYPED = ("Αθήνα", "ΑΘΗΝΑ", "αθηνα", "Athina", "Athens", "ATHENS", "athens")
+
+
+async def test_athens_in_greek_or_english_finds_the_stations_written_either_way(
+    seeded: AsyncEngine, client: AsyncClient
+) -> None:
+    lists = {q: await _ids(client, q) for q in ATHENS_TYPED}
+    first = lists["Αθήνα"]
+    assert all(ids == first for ids in lists.values()), lists
+    # The city first, whether the feed wrote it Αθήνα, ΑΘΗΝΑ or Athens; then the
+    # station on the road to Athens, which is in Patras.
+    city = {_id(r) for r in (*ATHENS_EL, *ATHENS_EN)}
+    assert set(first[: len(city)]) == city
+    assert first[len(city) :] == [_id(ATHENS_ROAD)]
+
+
+@pytest.mark.parametrize(
+    ("q", "rows"),
+    [
+        # A prefix of the English name, as someone types it: «athe», «herak».
+        ("athe", (*ATHENS_EL, *ATHENS_EN)),
+        ("Herak", (*HERAKLION, *HERAKLION_EN)),
+        # A misspelt English name is near the English word kept beside the Greek one.
+        ("Heraclion", (*HERAKLION, *HERAKLION_EN)),
+        ("Athenes", (*ATHENS_EL, *ATHENS_EN)),
+    ],
+)
+async def test_part_of_an_english_name_or_a_typo_in_it_still_finds_the_city(
+    seeded: AsyncEngine, client: AsyncClient, q: str, rows: tuple[Row, ...]
+) -> None:
+    assert {_id(r) for r in rows} <= set(await _ids(client, q))
+
+
+async def _pairs(engine: AsyncEngine) -> list[tuple[str, str]]:
+    async with driver_connection(engine) as conn:
+        rows = await conn.fetch("SELECT name, alias FROM search_aliases()")
+    return [(r["name"], r["alias"]) for r in rows]
+
+
+async def test_every_listed_english_name_finds_what_its_greek_name_finds(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # Not feed rows: one station per name in the table, its city written in Greek, and
+    # one per English name. Each English name has to find exactly what its Greek name
+    # finds, both stations included.
+    pairs = await _pairs(engine)
+    assert len(pairs) >= 50
+    names = sorted({name for name, _ in pairs})
+    rows = tuple((f"T-EL-{i}", "", "", name) for i, name in enumerate(names)) + tuple(
+        (f"T-EN-{i}", "", "", alias) for i, (_, alias) in enumerate(pairs)
+    )
+    await _seed(engine, rows)
+    for i, (name, alias) in enumerate(pairs):
+        greek, english = await _ids(client, name), await _ids(client, alias)
+        assert english == greek, (alias, name)
+        assert {f"T-EL-{names.index(name)}", f"T-EN-{i}"} <= set(greek), (alias, name)
+
+
+@pytest.mark.parametrize(
+    ("folded", "canonical"),
+    [
+        ("athens", "athina"),
+        ("parkig navarinu 3 athens", "parkig navarinu 3 athina"),
+        # Every whole word, wherever it is, and the text between words as it was.
+        ("athens-patras 103 km", "athina-patra 103 km"),
+        ("(to athens) / corfu, rhodes", "(to athina) / kerkira, rodos"),
+        # Not a part of a word.
+        ("athensville patrasso", "athensville patrasso"),
+        ("crete2", "crete2"),
+        ("", ""),
+    ],
+)
+async def test_search_canon_rewrites_whole_english_words_only(
+    engine: AsyncEngine, folded: str, canonical: str
+) -> None:
+    async with driver_connection(engine) as conn:
+        assert await conn.fetchval("SELECT search_canon($1)", folded) == canonical
+
+
+async def test_the_key_is_the_same_whichever_way_the_feed_writes_the_name(
+    engine: AsyncEngine,
+) -> None:
+    async with driver_connection(engine) as conn:
+        rows = await conn.fetch(
+            "SELECT name, alias, search_key(name) AS by_name, search_key(alias) AS by_alias,"
+            " search_canon(search_fold(alias)) AS q, search_fold(name) AS canon"
+            " FROM search_aliases()"
+        )
+    for r in rows:
+        assert r["by_alias"] == r["by_name"], dict(r)
+        assert r["q"] == r["canon"], dict(r)  # the query side meets the same word
+    # The column keeps the English names after the Greek one, for prefixes and typos.
+    by_name = {r["name"]: r["by_name"] for r in rows}
+    assert by_name["Αθήνα"] == "athina athens"
+    assert by_name["Ηράκλειο"] == "iraklio heraklion heraklio iraklion"
 
 
 async def test_hidden_stations_are_never_found(engine: AsyncEngine, client: AsyncClient) -> None:
@@ -246,18 +396,22 @@ def _index_conds(node: dict[str, Any], index: str) -> list[str]:
     return own + [c for child in node.get("Plans", []) for c in _index_conds(child, index)]
 
 
-async def test_both_halves_of_the_match_can_use_the_trigram_index(seeded: AsyncEngine) -> None:
+@pytest.mark.parametrize("q", ["Ηράκλειο", "Heraklion"])
+async def test_both_halves_of_the_match_can_use_the_trigram_index(
+    seeded: AsyncEngine, q: str
+) -> None:
     # Over a few rows any scan wins on cost, so the planner is left no way out: no
     # sequential scan, and the other partial index on locations dropped for this
     # transaction only. If either half of the WHERE could not be served by the trigram
     # index (as word_similarity(...) >= 0.6 could not), the plan would fall back to a
-    # sequential scan and name no index cond on it.
+    # sequential scan and name no index cond on it. «Heraklion» is rewritten to the same
+    # key before planning, since search_fold and search_canon are both IMMUTABLE.
     async with seeded.connect() as conn:
         await conn.execute(text("SET LOCAL enable_seqscan = off"))
         await conn.execute(text("DROP INDEX ix_locations_visible"))
         plan = (
             await conn.execute(
-                text(f"EXPLAIN (FORMAT JSON) {SEARCH_SQL.text}"), {"q": "Ηράκλειο", "limit": 25}
+                text(f"EXPLAIN (FORMAT JSON) {SEARCH_SQL.text}"), {"q": q, "limit": 25}
             )
         ).scalar_one()
         await conn.rollback()
