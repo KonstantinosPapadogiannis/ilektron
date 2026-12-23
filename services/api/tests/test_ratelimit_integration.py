@@ -44,6 +44,8 @@ POLICY_OF = {
     "GET /v1/sync/status": "read",
     "GET /v1/sources": "read",
     "GET /v1/meta": "read",
+    "GET /v1/enquiries/token": "read",
+    "POST /v1/enquiries": "enquiry",
 }
 
 
@@ -149,8 +151,9 @@ async def test_every_public_operation_is_limited(app: FastAPI) -> None:
         # A request under each policy creates the client's counters for this window...
         assert (await c.get("/v1/sources")).status_code == 200
         assert (await c.post("/v1/cost/estimate", json={})).status_code == 422
+        assert (await c.post("/v1/enquiries", json={})).status_code == 422
         counters = sorted([key async for key in redis.scan_iter("rl:*")])
-        assert len(counters) == 2
+        assert len(counters) == 3
         # ...which are then pushed past every limit (INCRBY keeps their TTL).
         for key in counters:
             await redis.incrby(key, 1_000_000)

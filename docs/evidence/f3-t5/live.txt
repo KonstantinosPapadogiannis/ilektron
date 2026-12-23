@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Cache-Control: no-store
+Content-Length: 141
+Content-Se## 2. at once -> form_too_fast
+HTTP/1.1 422 Unprocessable Entity
+Retry-After: 3
+{"type":"about:blank","title":"Form sent too fast","status":422,"code":"form_too_fast","detail":"Send the form again in 3 s.","instance":"/api/v1/enquiries"}
+## 3. after 4 s -> 204
+HTTP/1.1 204 No Content
+## 4. same token again -> form_token_invalid
+{"type":"about:blank","title":"Invalid form token","status":422,"code":"form_token_invalid","detail":"The token was already used; load the form again.","instance":"/api/v1/enquiries"}
+## 5. honeypot -> 204, not stored
+HTTP/1.1 204 No Content
+## 6. rows in dev db
+ id |   name    |     email     | consent_version  |          received_at          |        retention_until
+----+-----------+---------------+------------------+-------------------------------+-------------------------------
+  1 | Δοκιμή T5 | t5@example.gr | draft-2026-12-17 | 2026-12-23 11:16:19.961106+00 | 2027-12-23 11:16:19.961106+00
+(1 row)
+
+## 7. 429 after 5 in the hour
+422 429 429 429 429
+HTTP/1.1 429 Too Many Requests
+Retry-After: 2616
+{"type":"about:blank","title":"Too Many Requests","status":429,"code":"rate_limited","detail":"Over 5 requests in 3600 s.","instance":"/api/v1/enquiries"}

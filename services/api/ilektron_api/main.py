@@ -8,11 +8,14 @@ from prometheus_client import make_asgi_app
 from redis.asyncio import Redis
 
 from ilektron_api.cost.router import router as cost_router
+from ilektron_api.enquiries.form_token import token_key
+from ilektron_api.enquiries.router import router as enquiries_router
+from ilektron_api.enquiries.router import token_router as enquiry_token_router
 from ilektron_api.errors import install_error_handlers
 from ilektron_api.health import router as health_router
 from ilektron_api.meta.router import router as meta_router
 from ilektron_api.networks.router import router as networks_router
-from ilektron_api.ratelimit import COMPUTE, READ, RateLimit, hmac_key
+from ilektron_api.ratelimit import COMPUTE, ENQUIRY, READ, RateLimit, hmac_key
 from ilektron_api.search.router import router as search_router
 from ilektron_api.stations.router import router as stations_router
 from ilektron_common.logging import configure_logging
@@ -41,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             socket_timeout=REDIS_TIMEOUT_S,
         )
         app.state.ratelimit_key = hmac_key(settings)
+        app.state.form_token_key = token_key(app.state.ratelimit_key)
         try:
             yield
         finally:
@@ -60,12 +64,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
     # Probes and /metrics stay unlimited; every public /v1 route has exactly one policy.
     read, compute = [Depends(RateLimit(READ))], [Depends(RateLimit(COMPUTE))]
+    enquiry = [Depends(RateLimit(ENQUIRY))]
     app.include_router(health_router)
     app.include_router(stations_router, dependencies=read)
     app.include_router(cost_router, dependencies=compute)
     app.include_router(networks_router, dependencies=read)
     app.include_router(search_router, dependencies=read)
     app.include_router(meta_router, dependencies=read)
+    app.include_router(enquiry_token_router, dependencies=read)
+    app.include_router(enquiries_router, dependencies=enquiry)
     app.mount("/metrics", make_asgi_app())
     return app
 

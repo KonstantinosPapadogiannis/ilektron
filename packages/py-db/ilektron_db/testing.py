@@ -19,8 +19,9 @@ from ilektron_common.settings import Settings
 TEST_DATABASE = "ilektron_test"
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
 
-# Every table of migration 0002, children first, for TRUNCATE between tests.
+# Every data table, children first, for TRUNCATE between tests.
 DATA_TABLES = (
+    "contact_messages",
     "status_events",
     "operator_heartbeats",
     "data_quality_issues",

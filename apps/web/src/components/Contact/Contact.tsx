@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 
 import { useLocale } from "@/i18n/useLocale";
 import { ApiError } from "@/lib/api/client";
-import { useSendEnquiry } from "@/lib/api/queries";
-import type { EnquiryRequest, FleetSize } from "@/lib/api/types";
+import { useEnquiryToken, useSendEnquiry } from "@/lib/api/queries";
+import type { EnquiryForm, FleetSize } from "@/lib/api/types";
 import { PRIVACY_NOTE_VERSION, privacyPath } from "@/lib/privacy";
 import forms from "@/styles/forms.module.css";
 
@@ -75,11 +75,12 @@ function validate(data: FormData): Partial<Record<Field, ErrorKey>> {
   return errors;
 }
 
-/** The mockup's enquiry form, with a consent checkbox and a honeypot; writes to POST /enquiries. */
+/** The mockup's enquiry form, with a consent checkbox, a honeypot and a time token; writes to POST /enquiries. */
 export function Contact() {
   const { t } = useTranslation();
   const locale = useLocale();
   const send = useSendEnquiry();
+  useEnquiryToken();
   const [errors, setErrors] = useState<Partial<Record<Field, ErrorKey>>>({});
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [draft] = useState(readDraft);
@@ -103,7 +104,7 @@ export function Contact() {
       form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    const body: EnquiryRequest = {
+    const body: EnquiryForm = {
       name: text(data, "name"),
       company: text(data, "company") || null,
       email: text(data, "email"),
@@ -111,6 +112,7 @@ export function Contact() {
       fleet_size: (data.get("fleet_size") as FleetSize | null) ?? null,
       message: text(data, "message") || null,
       locale,
+      consent: true,
       consent_version: PRIVACY_NOTE_VERSION,
       website: String(data.get("website") ?? ""),
     };

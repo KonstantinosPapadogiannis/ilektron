@@ -1,6 +1,7 @@
 """Every mapped table, imported here so ``Base.metadata`` is complete for Alembic."""
 
 from ilektron_db.base import Base
+from ilektron_db.models.contact import ContactMessage
 from ilektron_db.models.network import (
     Brand,
     Connector,
@@ -19,6 +20,7 @@ __all__ = [
     "Brand",
     "Connector",
     "ConnectorTariff",
+    "ContactMessage",
     "DataQualityIssue",
     "Evse",
     "Location",

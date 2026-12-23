@@ -38,10 +38,13 @@ class Policy:
     window_s: int
 
 
-# Requests per client per minute. READ covers every public GET; COMPUTE the cost
+# Requests per client per window. READ covers every public GET; COMPUTE the cost
 # estimate, which the planner calls again on every change of its inputs.
 READ = Policy("read", limit=300, window_s=60)
 COMPUTE = Policy("compute", limit=120, window_s=60)
+# Enquiries per client per hour: a person sends one, perhaps a correction; more is a
+# script (ADR 0016).
+ENQUIRY = Policy("enquiry", limit=5, window_s=3600)
 
 
 def client_bucket(host: str) -> str:

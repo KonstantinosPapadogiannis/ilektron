@@ -1,5 +1,6 @@
 import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { vi } from "vitest";
 
 import i18n from "@/i18n";
 import { PRIVACY_NOTE_VERSION } from "@/lib/privacy";
@@ -14,6 +15,9 @@ const field = (key: string) => within(section()).getByLabelText(el(key), { exact
 const consent = () => within(section()).getByRole("checkbox");
 const submit = () => within(section()).getByRole("button", { name: el("contact.send") });
 const status = () => section().querySelector<HTMLElement>("form [aria-live]")!;
+const TOKEN = { token: "1766484000.f0", not_before: "2026-12-23T10:00:03Z", expires_at: "2026-12-23T12:00:00Z" };
+/** The POSTs to /enquiries, leaving out the token fetches. */
+const posts = (fetchMock: ReturnType<typeof stubApi>) => fetchMock.mock.calls.filter(([, init]) => init?.method === "POST");
 
 async function fill(user: ReturnType<typeof userEvent.setup>) {
   await user.type(field("contact.name"), "Μαρία Κ.");
@@ -59,11 +63,11 @@ it("ties each error to its field and focuses the first one, without sending", as
   expect(name).not.toHaveAttribute("aria-invalid");
   expect(field("contact.email")).toHaveAccessibleDescription(el("contact.errEmail"));
   expect(field("contact.email")).toHaveFocus();
-  expect(fetchMock).not.toHaveBeenCalled();
+  expect(posts(fetchMock)).toEqual([]);
 });
 
 it("sends the enquiry with the consent version, then replaces the form with a focused note", async () => {
-  const fetchMock = stubApi({ "/enquiries": () => new Response(null, { status: 204 }) });
+  const fetchMock = stubApi({ "/enquiries/token": TOKEN, "/enquiries": () => new Response(null, { status: 204 }) });
   const user = userEvent.setup();
   renderWithProviders(<Contact />);
 
@@ -80,8 +84,8 @@ it("sends the enquiry with the consent version, then replaces the form with a fo
   // What was typed is not kept once it is sent.
   expect(sessionStorage.getItem("ilektron:enquiry-draft")).toBeNull();
 
-  const [, init] = fetchMock.mock.calls[0]!;
-  expect(init?.method).toBe("POST");
+  expect(posts(fetchMock)).toHaveLength(1);
+  const [, init] = posts(fetchMock)[0]!;
   expect(JSON.parse(String(init?.body))).toEqual({
     name: "Μαρία Κ.",
     company: null,
@@ -90,7 +94,9 @@ it("sends the enquiry with the consent version, then replaces the form with a fo
     fleet_size: "11-50",
     message: null,
     locale: "el",
+    consent: true,
     consent_version: PRIVACY_NOTE_VERSION,
+    form_token: TOKEN.token,
     website: "",
   });
 });
@@ -124,7 +130,7 @@ it("starts empty when the kept draft is unreadable", () => {
 });
 
 it("disables the button, keeping its focus, and says it is sending while the request runs", async () => {
-  const fetchMock = stubApi({ "/enquiries": never });
+  const fetchMock = stubApi({ "/enquiries/token": TOKEN, "/enquiries": never });
   const user = userEvent.setup();
   renderWithProviders(<Contact />);
 
@@ -135,14 +141,14 @@ it("disables the button, keeping its focus, and says it is sending while the req
   expect(button).toHaveAttribute("aria-disabled", "true");
   expect(button).toHaveFocus();
   await user.click(button);
-  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(posts(fetchMock)).toHaveLength(1);
   expect(status()).toHaveTextContent(el("contact.sending"));
   expect(section().querySelector("form")).toHaveAttribute("aria-busy", "true");
 });
 
 it("keeps what was typed and announces the failure, so it can be sent again", async () => {
   let reply: Response = problem(500);
-  const fetchMock = stubApi({ "/enquiries": () => reply });
+  const fetchMock = stubApi({ "/enquiries/token": TOKEN, "/enquiries": () => reply });
   const user = userEvent.setup();
   renderWithProviders(<Contact />);
 
@@ -156,11 +162,11 @@ it("keeps what was typed and announces the failure, so it can be sent again", as
   reply = problem(429, "rate_limited");
   await user.click(submit());
   await waitFor(() => expect(status()).toHaveTextContent(el("contact.errRate")));
-  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(posts(fetchMock)).toHaveLength(2);
 });
 
 it("puts an address the API rejects on the email field", async () => {
-  stubApi({ "/enquiries": problem(422, "invalid_email") });
+  stubApi({ "/enquiries/token": TOKEN, "/enquiries": problem(422, "invalid_email") });
   const user = userEvent.setup();
   renderWithProviders(<Contact />);
 
@@ -170,6 +176,48 @@ it("puts an address the API rejects on the email field", async () => {
   await waitFor(() => expect(field("contact.email")).toHaveAccessibleDescription(el("contact.errEmail")));
   expect(field("contact.email")).toHaveFocus();
   expect(status()).toBeEmptyDOMElement();
+});
+
+it("fetches the time token when the form mounts", async () => {
+  const fetchMock = stubApi({ "/enquiries/token": TOKEN });
+  renderWithProviders(<Contact />);
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  expect(String(fetchMock.mock.calls[0]![0])).toBe("/api/v1/enquiries/token");
+});
+
+it("replaces a used or expired token once and sends again after its 3 s", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    let tokens = 0;
+    const replies = [problem(422, "form_token_invalid"), new Response(null, { status: 204 })];
+    const fetchMock = stubApi({
+      "/enquiries/token": () => ({ ...TOKEN, token: `t${++tokens}` }),
+      "/enquiries": () => replies.shift()!,
+    });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    renderWithProviders(<Contact />);
+
+    await fill(user);
+    await user.click(submit());
+    await act(() => vi.advanceTimersByTimeAsync(4_000));
+
+    expect(await within(section()).findByRole("status")).toHaveTextContent(el("contact.sentTitle"));
+    expect(posts(fetchMock).map(([, init]) => JSON.parse(String(init?.body)).form_token)).toEqual(["t1", "t2"]);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("does not resend after any other refusal", async () => {
+  const fetchMock = stubApi({ "/enquiries/token": TOKEN, "/enquiries": problem(422, "consent_required") });
+  const user = userEvent.setup();
+  renderWithProviders(<Contact />);
+
+  await fill(user);
+  await user.click(submit());
+
+  await waitFor(() => expect(status()).toHaveTextContent(el("contact.sendErr")));
+  expect(posts(fetchMock)).toHaveLength(1);
 });
 
 it("links the English privacy note under /en", async () => {

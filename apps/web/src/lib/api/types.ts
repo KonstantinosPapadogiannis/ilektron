@@ -2,7 +2,7 @@
  * The shapes the home page reads. Endpoints the API serves take their types from
  * `schema.d.ts`, which `make api-types` generates from the API's OpenAPI document, so a
  * change on the server breaks the typecheck here instead of the page in the browser.
- * The rest (handover and vehicles, Φ4; enquiries) are still written by hand from the
+ * The rest (handover and vehicles, Φ4) are still written by hand from the
  * approved mockup and move to the generated schema when their endpoints land.
  */
 import type { ChargingProfile } from "@/lib/charging";
@@ -96,19 +96,10 @@ export interface HandoverPlan {
   options: PlanOption[];
 }
 
-export type FleetSize = "1-10" | "11-50" | "51-200" | "200+";
-
-/** The contact form's POST /enquiries body. */
-export interface EnquiryRequest {
-  name: string;
-  company: string | null;
-  email: string;
-  phone: string | null;
-  fleet_size: FleetSize | null;
-  message: string | null;
-  locale: "el" | "en";
-  /** The version of the privacy note the sender agreed to; the API stores it in `consents`. */
-  consent_version: string;
-  /** Honeypot: people leave it empty; the API drops the enquiry silently when it is not. */
-  website: string;
-}
+/** POST /enquiries: the contact form, with the time token from GET /enquiries/token. */
+export type EnquiryRequest = Schemas["EnquiryRequest"];
+/** What the form fills in; the token is added when it is sent. */
+export type EnquiryForm = Omit<EnquiryRequest, "form_token">;
+export type FleetSize = NonNullable<EnquiryRequest["fleet_size"]>;
+/** GET /enquiries/token. */
+export type EnquiryToken = Schemas["EnquiryTokenOut"];

@@ -254,6 +254,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/enquiries/token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Token */
+        get: operations["token_v1_enquiries_token_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create */
+        post: operations["create_v1_enquiries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -377,6 +411,55 @@ export interface components {
              * @default 0
              */
             parking_minutes: number;
+        };
+        /** EnquiryRequest */
+        EnquiryRequest: {
+            /** Name */
+            name: string;
+            /** Company */
+            company?: string | null;
+            /** Email */
+            email: string;
+            /** Phone */
+            phone?: string | null;
+            /** Fleet Size */
+            fleet_size?: ("1-10" | "11-50" | "51-200" | "200+") | null;
+            /** Message */
+            message?: string | null;
+            /**
+             * Locale
+             * @enum {string}
+             */
+            locale: "el" | "en";
+            /** Consent */
+            consent: boolean;
+            /** Consent Version */
+            consent_version: string;
+            /** Form Token */
+            form_token: string;
+            /**
+             * Website
+             * @default
+             */
+            website: string;
+        };
+        /**
+         * EnquiryTokenOut
+         * @description The time token the form sends back with the enquiry.
+         */
+        EnquiryTokenOut: {
+            /** Token */
+            token: string;
+            /**
+             * Not Before
+             * Format: date-time
+             */
+            not_before: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
         };
         /** EvseOut */
         EvseOut: {
@@ -1040,6 +1123,57 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MetaOut"];
+                };
+            };
+        };
+    };
+    token_v1_enquiries_token_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryTokenOut"];
+                };
+            };
+        };
+    };
+    create_v1_enquiries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnquiryRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

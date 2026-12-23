@@ -540,6 +540,61 @@
           }
         }
       }
+    },
+    "/v1/enquiries/token": {
+      "get": {
+        "tags": [
+          "enquiries"
+        ],
+        "summary": "Token",
+        "operationId": "token_v1_enquiries_token_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnquiryTokenOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/enquiries": {
+      "post": {
+        "tags": [
+          "enquiries"
+        ],
+        "summary": "Create",
+        "operationId": "create_v1_enquiries_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnquiryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -842,6 +897,138 @@
           "start_at"
         ],
         "title": "CostEstimateRequest"
+      },
+      "EnquiryRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Email"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "fleet_size": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "1-10",
+                  "11-50",
+                  "51-200",
+                  "200+"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fleet Size"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "el",
+              "en"
+            ],
+            "title": "Locale"
+          },
+          "consent": {
+            "type": "boolean",
+            "title": "Consent"
+          },
+          "consent_version": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Consent Version"
+          },
+          "form_token": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Form Token"
+          },
+          "website": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Website",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "email",
+          "locale",
+          "consent",
+          "consent_version",
+          "form_token"
+        ],
+        "title": "EnquiryRequest"
+      },
+      "EnquiryTokenOut": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "not_before": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Not Before"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "not_before",
+          "expires_at"
+        ],
+        "title": "EnquiryTokenOut",
+        "description": "The time token the form sends back with the enquiry."
       },
       "EvseOut": {
         "properties": {
