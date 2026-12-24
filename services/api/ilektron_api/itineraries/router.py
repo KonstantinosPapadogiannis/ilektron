@@ -63,6 +63,7 @@ from ilektron_api.ranking.schemas import (
     RoadDataOut,
     SourceOut,
 )
+from ilektron_api.weather.service import WeatherService, get_weather
 from ilektron_common.problem import ProblemError
 
 logger = logging.getLogger(__name__)
@@ -164,6 +165,7 @@ async def fit_itinerary(
     osrm: Annotated[RouteRouter, Depends(get_route_router)],
     ranking: Annotated[RankingConfig, Depends(get_ranking_config)],
     config: Annotated[FitConfig, Depends(get_fit_config)],
+    weather: Annotated[WeatherService, Depends(get_weather)],
     now: Now,
 ) -> FitOut:
     soc_min = config.soc_min_pct if body.soc_min is None else body.soc_min
@@ -234,6 +236,11 @@ async def fit_itinerary(
         if "dc_curve_estimated" in answer.assumptions:
             assumptions.append("dc_curve_estimated")
 
+    at_stop = None
+    if stops:
+        first = stops[0]
+        at_stop = await weather.at(first.station.lat, first.station.lon, first.arrive_at, now)
+
     return FitOut(
         vehicle=FitVehicleOut(
             id=row.id,
@@ -282,6 +289,7 @@ async def fit_itinerary(
         assumptions=assumptions,
         losses=losses_out(ranking),
         road_data=RoadDataOut.model_validate(ranking.road_data.model_dump()),
+        weather=at_stop,
     )
 
 

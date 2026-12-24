@@ -1934,6 +1934,17 @@
           },
           "road_data": {
             "$ref": "#/components/schemas/RoadDataOut"
+          },
+          "weather": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WeatherOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "At the first stop when the car gets there (M19 stage 1); null without stops. It changes no figure above."
           }
         },
         "type": "object",
@@ -1958,7 +1969,8 @@
           "excluded",
           "assumptions",
           "losses",
-          "road_data"
+          "road_data",
+          "weather"
         ],
         "title": "FitOut"
       },
@@ -2346,6 +2358,10 @@
             "type": "integer",
             "title": "Range Added Km",
             "description": "The stored energy at the vehicle's average consumption, rounded down."
+          },
+          "weather": {
+            "$ref": "#/components/schemas/WeatherOut",
+            "description": "At the first option's station when the car gets there, or at the origin now when there is none (M19 stage 1). It changes no figure above."
           }
         },
         "type": "object",
@@ -2366,7 +2382,8 @@
           "assumptions",
           "losses",
           "road_data",
-          "range_added_km"
+          "range_added_km",
+          "weather"
         ],
         "title": "HandoverPlanOut",
         "description": "The rank from the point: its options and why, on which assumptions, and how far\nthe charge takes the car."
@@ -4410,6 +4427,131 @@
           "source_url"
         ],
         "title": "VehicleOut"
+      },
+      "WeatherOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable",
+              "beyond_horizon"
+            ],
+            "title": "Status",
+            "description": "unavailable: MET gave no current forecast; beyond_horizon: the charge is past the forecast's reach. Both carry no figures."
+          },
+          "temp_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Temp C",
+            "description": "Air temperature, °C."
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At",
+            "description": "The forecast step used: the closest to the charge."
+          },
+          "forecast_updated_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Forecast Updated At",
+            "description": "When MET issued the forecast."
+          },
+          "band": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "cold",
+                  "mild",
+                  "hot"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Band"
+          },
+          "advice": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advice",
+            "description": "i18n keys, in order."
+          },
+          "limits_status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved"
+            ],
+            "title": "Limits Status",
+            "description": "Whether the band limits are approved yet (config/weather.yaml)."
+          },
+          "source": {
+            "$ref": "#/components/schemas/WeatherSourceOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "temp_c",
+          "at",
+          "forecast_updated_at",
+          "band",
+          "advice",
+          "limits_status",
+          "source"
+        ],
+        "title": "WeatherOut",
+        "description": "The forecast where and when the planner charges. It changes no time or cost."
+      },
+      "WeatherSourceOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution",
+            "description": "Shown next to the temperature (CC BY 4.0)."
+          },
+          "license_url": {
+            "type": "string",
+            "title": "License Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "attribution",
+          "license_url"
+        ],
+        "title": "WeatherSourceOut"
       },
       "WeightsOut": {
         "properties": {

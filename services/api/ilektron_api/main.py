@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import timedelta
 
 import httpx
 from fastapi import Depends, FastAPI
@@ -29,6 +30,10 @@ from ilektron_api.search.router import router as search_router
 from ilektron_api.stations.router import router as stations_router
 from ilektron_api.status.router import router as status_router
 from ilektron_api.vehicles.router import router as vehicles_router
+from ilektron_api.weather.cache import RedisStore, WeatherCache
+from ilektron_api.weather.client import MetClient
+from ilektron_api.weather.config import load_weather_config
+from ilektron_api.weather.service import Forecasts, NoForecasts, WeatherService
 from ilektron_common.logging import configure_logging
 from ilektron_common.settings import Settings, get_settings
 from ilektron_db.session import make_engine, make_sessionmaker
@@ -53,6 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # so a missing or malformed file stops the API at start-up, not at a request.
         app.state.ranking_config = load_ranking_config(settings.config_dir / "ranking.yaml")
         app.state.fit_config = load_fit_config(settings.config_dir / "fit.yaml")
+        weather_config = load_weather_config(settings.config_dir / "weather.yaml")
         app.state.engine = make_engine(settings)
         app.state.sessionmaker = make_sessionmaker(app.state.engine)
         app.state.redis = Redis.from_url(
@@ -67,10 +73,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # and they go to OSRM alone.
         app.state.osrm_client = httpx.AsyncClient(trust_env=False)
         app.state.road_router = OsrmRouter(app.state.osrm_client, settings.osrm_url)
+        # The weather (M19, ADR 0029). Tests never reach MET: env "test" has no forecasts.
+        app.state.met_client = httpx.AsyncClient(trust_env=False)
+        forecasts: Forecasts = NoForecasts()
+        if settings.env != "test":
+            met = MetClient(
+                app.state.met_client,
+                weather_config.source.endpoint,
+                timeout_s=weather_config.timeout_s,
+            )
+            forecasts = WeatherCache(
+                RedisStore(app.state.redis),
+                met,
+                min_interval=timedelta(hours=weather_config.min_interval_hours),
+            )
+        app.state.weather = WeatherService(forecasts, weather_config)
         try:
             yield
         finally:
             await app.state.osrm_client.aclose()
+            await app.state.met_client.aclose()
             await app.state.redis.aclose()
             await app.state.engine.dispose()
 

@@ -28,6 +28,7 @@ from ilektron_api.ranking.router import (
     get_session,
     rank_from,
 )
+from ilektron_api.weather.service import WeatherService, get_weather
 
 router = APIRouter(prefix="/v1/handover", tags=["handover"])
 
@@ -47,6 +48,7 @@ async def plan_handover(
     session: Annotated[AsyncSession, Depends(get_session)],
     roads: Annotated[RoadRouter, Depends(get_road_router)],
     config: Annotated[RankingConfig, Depends(get_ranking_config)],
+    weather: Annotated[WeatherService, Depends(get_weather)],
     now: Now,
 ) -> HandoverPlanOut:
     origin: Place | str
@@ -64,6 +66,11 @@ async def plan_handover(
     )
     ranked = await rank_from(session, roads, config, now, origin, asked)
     answer = ranked.answer
+    if answer.options:
+        first = answer.options[0]
+        at = await weather.at(first.station.lat, first.station.lon, first.arrive_at, now)
+    else:
+        at = await weather.at(answer.origin.lat, answer.origin.lon, now, now)
     return HandoverPlanOut.model_validate(
         {
             **dict(answer),
@@ -74,5 +81,6 @@ async def plan_handover(
                 body.soc_to,
                 ranked.consumption_kwh_100km,
             ),
+            "weather": at,
         }
     )

@@ -31,6 +31,7 @@ from ilektron_api.ranking.schemas import (
     RoadDataOut,
     SourceOut,
 )
+from ilektron_api.weather.schemas import WeatherOut
 
 FitAssumption = Literal[
     "departure_now",  # the drive starts at the request's time
@@ -154,3 +155,7 @@ class FitOut(BaseModel):
     assumptions: list[FitAssumption]
     losses: LossesOut
     road_data: RoadDataOut
+    weather: WeatherOut | None = Field(
+        description="At the first stop when the car gets there (M19 stage 1); null without"
+        " stops. It changes no figure above."
+    )

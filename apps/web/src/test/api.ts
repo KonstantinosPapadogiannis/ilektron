@@ -140,6 +140,16 @@ export function testPlan(over: Partial<HandoverPlan> = {}): HandoverPlan {
     losses: { ac: [], dc: 0, source: { title: "", publisher: "", url: "https://example.org/", published: "2026-01-01" } },
     road_data: { source: "", licence: "", licence_url: "https://example.org/", as_of: "2026-01-01" },
     range_added_km: 0,
+    weather: {
+      status: "unavailable",
+      temp_c: null,
+      at: null,
+      forecast_updated_at: null,
+      band: null,
+      advice: [],
+      limits_status: "pending",
+      source: { name: "MET Norway", attribution: "Data from MET Norway", license_url: "https://api.met.no/doc/License" },
+    },
     ...over,
   };
 }

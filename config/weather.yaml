@@ -1,0 +1,29 @@
+# Weather at the charge (M19, Φ4β stage 1, ADR 0029): the temperature MET Norway forecasts
+# where and when the planner charges, and qualitative advice. Charge time, cost and
+# consumption do not change with it. The API reads this file at start-up; a bad value
+# stops it.
+
+# The bands are a product choice, not a measurement: no maker publishes a charge curve
+# per temperature (plan §6, point 25). Proposed in the plan on 2026-12-24; they are
+# approved together with the badge's mockup (Φ4β-T2), and until then `limits_status`
+# stays `pending`.
+cold_max_c: 5     # at or below: cold
+hot_min_c: 35     # at or above: hot
+limits_status: pending
+
+# MET Norway Locationforecast 2.0, `compact` (plan §1.6, terms checked 2026-12-24).
+source:
+  name: MET Norway
+  endpoint: https://api.met.no/weatherapi/locationforecast/2.0/compact
+  license_url: https://api.met.no/doc/License
+  attribution: Data from MET Norway
+
+# The terms: the same request at most once every 3 hours (forecasts outside Scandinavia
+# change every 6), and the forecast reaches 9 days ahead.
+min_interval_hours: 3
+horizon_days: 9
+# A forecast step serves a time at most this far from it: the steps are hourly for the
+# first days, then 6-hourly, so half of 6 hours keeps every time inside the horizon covered.
+max_step_gap_hours: 3
+# The planner waits this long for MET before it answers without the weather. Our choice.
+timeout_s: 2.0

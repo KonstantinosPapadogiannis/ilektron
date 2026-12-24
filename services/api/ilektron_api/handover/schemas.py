@@ -17,6 +17,7 @@ from ilektron_api.ranking.schemas import (
     OriginOut,
     RankOut,
 )
+from ilektron_api.weather.schemas import WeatherOut
 
 POINT_ID = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 POINT_ID_MAX = 64
@@ -98,4 +99,8 @@ class HandoverPlanOut(RankOut):
     origin: PlanOriginOut
     range_added_km: int = Field(
         description="The stored energy at the vehicle's average consumption, rounded down."
+    )
+    weather: WeatherOut = Field(
+        description="At the first option's station when the car gets there, or at the"
+        " origin now when there is none (M19 stage 1). It changes no figure above."
     )

@@ -1,0 +1,29 @@
+## 2026-12-24T17:53:39Z
+## 1. plan from ath-airport: the first station's forecast is asked of MET
+HTTP 200  0.074238s
+  weather: {"status": "ok", "temp_c": 11.0, "at": "2026-12-24T18:00:00Z", "forecast_updated_at": "2026-12-24T17:14:59Z", "band": "mild", "advice": [], "limits_status": "pending", "source": {"name": "MET Norway", "attribution": "Data from MET Norway", "license_url": "https://api.met.no/doc/License"}}
+  first: ('GR-ZAP-S4', 37.927842, 23.932578, '2026-12-24T18:00:39.092669Z')
+  weather:met:37.93:23.93 ttl=863791
+  weather:met:35.34:25.14 ttl=863954
+  weather:met:lock:35.34:25.14 ttl=10754
+  weather:met:38.66:23.07 ttl=863986
+  weather:met:lock:37.93:23.93 ttl=10591
+  weather:met:lock:38.66:23.07 ttl=10786
+## 2. the same plan again: served from Redis (the entry's checked_at is unchanged)
+  before: checked_at 2026-12-24T17:50:10.114956Z expires 2026-12-24T18:20:13Z last_modified Thu, 24 Dec 2026 17:50:10 GMT
+HTTP 200  0.076882s
+  after:  checked_at 2026-12-24T17:50:10.114956Z
+  same weather: True
+## 3. a fit that needs a stop: the forecast at the first stop when the car gets there
+HTTP 200  0.232130s
+  weather: {"status": "ok", "temp_c": 9.7, "at": "2026-12-24T20:00:00Z", "forecast_updated_at": "2026-12-24T17:14:59Z", "band": "mild", "advice": [], "limits_status": "pending", "source": {"name": "MET Norway", "attribution": "Data from MET Norway", "license_url": "https://api.met.no/doc/License"}}
+  first: ('GR-NRG-S82', 38.6609351, 23.0719626, '2026-12-24T19:35:38.826855Z')
+  weather:met:37.93:23.93 ttl=863791
+  weather:met:35.34:25.14 ttl=863953
+  weather:met:lock:35.34:25.14 ttl=10753
+  weather:met:38.66:23.07 ttl=863985
+  weather:met:lock:37.93:23.93 ttl=10590
+  weather:met:lock:38.66:23.07 ttl=10785
+  fit stop entry checked_at 2026-12-24T17:53:24.770907Z
+## 4. the API's log of this run names no coordinate and no MET URL
+  matching lines: 0

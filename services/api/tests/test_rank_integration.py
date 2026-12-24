@@ -16,7 +16,8 @@ import uuid
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -25,9 +26,12 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_api.clock import get_now
 from ilektron_api.domain.ranking.rank import STAGES, Leg
+from ilektron_api.domain.weather.advice import Forecast, Step
 from ilektron_api.main import create_app
 from ilektron_api.ranking.roads import Place, RoadsUnavailable
 from ilektron_api.ranking.router import get_road_router
+from ilektron_api.weather.config import load_weather_config
+from ilektron_api.weather.service import WeatherService, get_weather
 from ilektron_common.problem import PROBLEM_MEDIA_TYPE
 from ilektron_common.settings import Settings
 from ilektron_common.staleness import ATHENS
@@ -121,6 +125,29 @@ class FakeRoads:
         return {key: self.roads.get(key) for key in stops}
 
 
+CONFIG_DIR = Path(__file__).resolve().parents[3] / "config"
+
+
+@dataclass
+class FakeForecasts:
+    """MET's stand-in behind the cache: one forecast for every place, or none."""
+
+    forecast: Forecast | None = None
+    asked: list[tuple[float, float]] = field(default_factory=list)
+
+    async def get(self, lat: float, lon: float, now: datetime) -> Forecast | None:
+        self.asked.append((lat, lon))
+        return self.forecast
+
+
+class _Forecasts:
+    def __init__(self, fake: FakeForecasts) -> None:
+        self.fake = fake
+
+    async def forecast(self, lat: float, lon: float, now: datetime) -> Forecast | None:
+        return await self.fake.get(lat, lon, now)
+
+
 @dataclass
 class FrozenClock:
     now: datetime = DAY
@@ -173,9 +200,19 @@ def roads() -> FakeRoads:
     return FakeRoads()
 
 
+@pytest.fixture
+def forecasts() -> FakeForecasts:
+    return FakeForecasts()
+
+
 @asynccontextmanager
 async def _running_client(
-    engine: AsyncEngine, clock: FrozenClock, roads: FakeRoads, redis_db: str, root_path: str = ""
+    engine: AsyncEngine,
+    clock: FrozenClock,
+    roads: FakeRoads,
+    redis_db: str,
+    root_path: str = "",
+    forecasts: FakeForecasts | None = None,
 ) -> AsyncIterator[AsyncClient]:
     settings = Settings(  # type: ignore[call-arg]
         env="test", postgres_db=engine.url.database, redis_url=redis_db, _env_file=None
@@ -183,6 +220,10 @@ async def _running_client(
     app = create_app(settings)
     app.dependency_overrides[get_now] = lambda: clock.now
     app.dependency_overrides[get_road_router] = lambda: roads
+    weather = WeatherService(
+        _Forecasts(forecasts or FakeForecasts()), load_weather_config(CONFIG_DIR / "weather.yaml")
+    )
+    app.dependency_overrides[get_weather] = lambda: weather
     async with app.router.lifespan_context(app):
         app.state.engine = engine
         transport = ASGITransport(app=app, root_path=root_path)
@@ -192,9 +233,13 @@ async def _running_client(
 
 @pytest.fixture
 async def client(
-    engine: AsyncEngine, clock: FrozenClock, roads: FakeRoads, redis_db: str
+    engine: AsyncEngine,
+    clock: FrozenClock,
+    roads: FakeRoads,
+    redis_db: str,
+    forecasts: FakeForecasts,
 ) -> AsyncIterator[AsyncClient]:
-    async with _running_client(engine, clock, roads, redis_db) as c:
+    async with _running_client(engine, clock, roads, redis_db, forecasts=forecasts) as c:
         yield c
 
 
@@ -856,6 +901,7 @@ async def test_a_plan_from_coordinates_is_the_rank_from_there(
 
     assert plan.pop("origin") == {"point": None, "lat": ORIGIN_LAT, "lon": ORIGIN_LON}
     assert plan.pop("range_added_km") == 225
+    assert plan.pop("weather")["status"] == "unavailable"
     del rank["origin"]
     assert plan == rank
 
@@ -973,3 +1019,83 @@ async def test_a_plan_request_outside_the_contract_is_a_422_problem(
 
     assert problem["code"] == "validation_failed"
     assert roads.asked == []
+
+
+# --- Weather at the charge (M19 stage 1, ADR 0029) ---------------------------------
+
+
+def _hourly(temp: float) -> Forecast:
+    start = DAY.astimezone(UTC).replace(minute=0)
+    return Forecast(
+        updated_at=start - timedelta(hours=1),
+        steps=tuple(Step(start + timedelta(hours=h), temp + h / 10) for h in range(48)),
+    )
+
+
+async def test_the_plan_gives_the_weather_at_the_first_station_when_the_car_gets_there(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads, forecasts: FakeForecasts
+) -> None:
+    await _point(engine)
+    await _station(engine, "GR-NEAR", POINT_KM_SOUTH + 5, evse(dc(50, flat("10.00"))))
+    roads.roads = {"GR-NEAR": road(95, 6)}  # arrives at 13:35 Athens, 11:35 UTC
+    forecasts.forecast = _hourly(3.0)
+
+    answer = await _plan(client)
+
+    weather = answer["weather"]
+    first = answer["options"][0]
+    assert forecasts.asked == [(first["station"]["lat"], first["station"]["lon"])]
+    assert weather["status"] == "ok"
+    assert weather["at"] == "2026-12-17T12:00:00Z"  # the step closest to 11:35 UTC
+    assert weather["temp_c"] == pytest.approx(3.2)
+    assert weather["forecast_updated_at"] == "2026-12-17T09:00:00Z"
+    assert weather["band"] == "cold"
+    assert weather["advice"] == [
+        "weather.advice.cold.precondition",
+        "weather.advice.cold.cabin",
+        "weather.advice.cold.slower",
+    ]
+    assert weather["limits_status"] == "pending"
+    assert weather["source"] == {
+        "name": "MET Norway",
+        "attribution": "Data from MET Norway",
+        "license_url": "https://api.met.no/doc/License",
+    }
+
+
+async def test_the_weather_changes_nothing_else_in_the_plan(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads, forecasts: FakeForecasts
+) -> None:
+    await _golden(engine, roads)
+    plain = await _plan(client, point=None, lat=ORIGIN_LAT, lon=ORIGIN_LON)
+    forecasts.forecast = _hourly(-5.0)
+    cold = await _plan(client, point=None, lat=ORIGIN_LAT, lon=ORIGIN_LON)
+
+    assert plain.pop("weather")["status"] == "unavailable"
+    assert cold.pop("weather")["band"] == "cold"
+    assert cold == plain
+
+
+async def test_without_a_forecast_the_plan_says_unavailable_and_nothing_more(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _golden(engine, roads)
+    weather = (await _plan(client, point=None, lat=ORIGIN_LAT, lon=ORIGIN_LON))["weather"]
+    assert weather["status"] == "unavailable"
+    assert [weather[k] for k in ("temp_c", "at", "forecast_updated_at", "band")] == [None] * 4
+    assert weather["advice"] == []
+    assert weather["source"]["name"] == "MET Norway"
+
+
+async def test_with_no_option_the_weather_is_at_the_origin_now(
+    engine: AsyncEngine, client: AsyncClient, forecasts: FakeForecasts
+) -> None:
+    await _point(engine)
+    forecasts.forecast = _hourly(20.0)
+
+    answer = await _plan(client)
+
+    assert answer["options"] == []
+    assert forecasts.asked == [(answer["origin"]["lat"], answer["origin"]["lon"])]
+    assert answer["weather"]["at"] == "2026-12-17T10:00:00Z"  # 12:00 Athens
+    assert answer["weather"]["band"] == "mild"

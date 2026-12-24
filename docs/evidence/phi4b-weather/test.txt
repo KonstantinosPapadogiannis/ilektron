@@ -1,0 +1,24 @@
+uv run pytest -m "not integration" -q
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 68%]
+........................................................................ [ 81%]
+........................................................................ [ 95%]
+.........................                                                [100%]
+529 passed, 342 deselected in 4.55s
+pnpm --dir apps/web test --run
+$ vitest --run
+
+ RUN  v5.1.2 /home/papadooo/Documents/Ilektron/apps/web
+
+
+ Test Files  22 passed (22)
+      Tests  276 passed (276)
+   Start at  19:54:31
+   Duration  5.67s (environment 45%, tests 34%, import 9%, setup 8%, transform 4%, worker 1%)
+
+Environment  jsdom was created 22 times · 24.45s total, 45% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments

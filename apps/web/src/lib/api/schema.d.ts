@@ -785,6 +785,8 @@ export interface components {
             assumptions: ("departure_now" | "average_consumption" | "stop_charge_from_soc_min" | "leaves_when_charged" | "reliability_not_priced" | "dc_curve_estimated")[];
             losses: components["schemas"]["LossesOut"];
             road_data: components["schemas"]["RoadDataOut"];
+            /** @description At the first stop when the car gets there (M19 stage 1); null without stops. It changes no figure above. */
+            weather: components["schemas"]["WeatherOut"] | null;
         };
         /**
          * FitRequest
@@ -952,6 +954,8 @@ export interface components {
              * @description The stored energy at the vehicle's average consumption, rounded down.
              */
             range_added_km: number;
+            /** @description At the first option's station when the car gets there, or at the origin now when there is none (M19 stage 1). It changes no figure above. */
+            weather: components["schemas"]["WeatherOut"];
         };
         /** HandoverPointOut */
         HandoverPointOut: {
@@ -1765,6 +1769,59 @@ export interface components {
              * @description The pinned Open EV Data file, or the official brochure of an extra row.
              */
             source_url: string;
+        };
+        /**
+         * WeatherOut
+         * @description The forecast where and when the planner charges. It changes no time or cost.
+         */
+        WeatherOut: {
+            /**
+             * Status
+             * @description unavailable: MET gave no current forecast; beyond_horizon: the charge is past the forecast's reach. Both carry no figures.
+             * @enum {string}
+             */
+            status: "ok" | "unavailable" | "beyond_horizon";
+            /**
+             * Temp C
+             * @description Air temperature, °C.
+             */
+            temp_c: number | null;
+            /**
+             * At
+             * @description The forecast step used: the closest to the charge.
+             */
+            at: string | null;
+            /**
+             * Forecast Updated At
+             * @description When MET issued the forecast.
+             */
+            forecast_updated_at: string | null;
+            /** Band */
+            band: ("cold" | "mild" | "hot") | null;
+            /**
+             * Advice
+             * @description i18n keys, in order.
+             */
+            advice: string[];
+            /**
+             * Limits Status
+             * @description Whether the band limits are approved yet (config/weather.yaml).
+             * @enum {string}
+             */
+            limits_status: "pending" | "approved";
+            source: components["schemas"]["WeatherSourceOut"];
+        };
+        /** WeatherSourceOut */
+        WeatherSourceOut: {
+            /** Name */
+            name: string;
+            /**
+             * Attribution
+             * @description Shown next to the temperature (CC BY 4.0).
+             */
+            attribution: string;
+            /** License Url */
+            license_url: string;
         };
         /** WeightsOut */
         WeightsOut: {

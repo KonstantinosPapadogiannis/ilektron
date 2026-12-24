@@ -141,6 +141,7 @@ const FIXTURE = {
     origin: { point: 'ath-airport', lat: 37.93605, lon: 23.94718 },
     departure_at: new Date().toISOString(),
     soc_from: 20, soc_to: 80, radius_km: 15, energy_kwh: 45, range_added_km: 269, stations_considered: 213,
+    weather: { status: "unavailable", temp_c: null, at: null, forecast_updated_at: null, band: null, advice: [], limits_status: "pending", source: { name: "MET Norway", attribution: "Data from MET Norway", license_url: "https://api.met.no/doc/License" } },
     plans: { ac: null, dc: null },
     weights: { vot_eur_h: '20', detour_eur_km: '0' },
     excluded: { incompatible: 0, out_of_service: 0, restricted: 0, unreachable: 0, closed: 0 },

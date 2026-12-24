@@ -19,11 +19,15 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncEngine
 from test_rank_integration import (  # the stations, vehicles and database of the rank
     CAR,
+    CONFIG_DIR,
     DAY,
     KM_PER_DEGREE_LAT,
     ORIGIN_LAT,
     ORIGIN_LON,
+    FakeForecasts,
     FrozenClock,
+    _Forecasts,
+    _hourly,
     _station,
     clock,
     dc,
@@ -39,6 +43,8 @@ from ilektron_api.domain.ranking.rank import Leg
 from ilektron_api.itineraries.router import get_route_router
 from ilektron_api.main import create_app
 from ilektron_api.ranking.roads import Place, RoadsUnavailable
+from ilektron_api.weather.config import load_weather_config
+from ilektron_api.weather.service import WeatherService, get_weather
 from ilektron_common.problem import PROBLEM_MEDIA_TYPE
 from ilektron_common.settings import Settings
 from ilektron_db.session import driver_connection
@@ -97,8 +103,17 @@ def osrm() -> FakeOsrm:
 
 
 @pytest.fixture
+def forecasts() -> FakeForecasts:
+    return FakeForecasts()
+
+
+@pytest.fixture
 async def client(
-    engine: AsyncEngine, clock: FrozenClock, osrm: FakeOsrm, redis_db: str
+    engine: AsyncEngine,
+    clock: FrozenClock,
+    osrm: FakeOsrm,
+    redis_db: str,
+    forecasts: FakeForecasts,
 ) -> AsyncIterator[AsyncClient]:
     async with driver_connection(engine) as conn:
         await conn.execute(
@@ -113,6 +128,10 @@ async def client(
     app = create_app(settings)
     app.dependency_overrides[get_now] = lambda: clock.now
     app.dependency_overrides[get_route_router] = lambda: osrm
+    weather = WeatherService(
+        _Forecasts(forecasts), load_weather_config(CONFIG_DIR / "weather.yaml")
+    )
+    app.dependency_overrides[get_weather] = lambda: weather
     async with app.router.lifespan_context(app):
         app.state.engine = engine
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
@@ -322,3 +341,32 @@ async def test_bad_requests_are_422(
 async def test_energies_are_exact_decimals(client: AsyncClient) -> None:
     answer = await _fit(client)
     assert Decimal(answer["needed_kwh"]) == Decimal(250) * 17 / 100 * Decimal("1.15")
+
+
+async def test_a_fit_that_fits_has_no_weather_and_asks_for_none(
+    client: AsyncClient, forecasts: FakeForecasts
+) -> None:
+    answer = await _fit(client)
+    assert answer["weather"] is None
+    assert forecasts.asked == []
+
+
+async def test_the_weather_is_at_the_first_stop_when_the_car_gets_there(
+    client: AsyncClient, engine: AsyncEngine, osrm: FakeOsrm, forecasts: FakeForecasts
+) -> None:
+    await _corridor(engine, osrm)
+    plain = await _fit(client, vehicle_id=str(CAR), soc_from=50)
+    forecasts.forecast = _hourly(37.0)
+    forecasts.asked.clear()
+
+    answer = await _fit(client, vehicle_id=str(CAR), soc_from=50)
+
+    first = answer["stops"][0]
+    assert forecasts.asked == [(first["station"]["lat"], first["station"]["lon"])]
+    weather = answer.pop("weather")
+    assert weather["status"] == "ok"
+    assert weather["at"] == "2026-12-17T10:00:00Z"  # B is reached at 12:20 Athens
+    assert weather["band"] == "hot"
+    assert weather["advice"] == ["weather.advice.hot.cabin"]
+    assert plain.pop("weather")["status"] == "unavailable"
+    assert answer == plain  # stage 1 changes no figure
