@@ -46,7 +46,9 @@ from ilektron_worker.vehicle_corrections import (
     CorrectionReport,
     apply_corrections,
     load_corrections,
+    parse_charge_time,
 )
+from ilektron_worker.vehicle_curves import fitted_curve
 from ilektron_worker.vehicle_rows import (
     CONSUMPTION_RANGE,
     OBC_KW_MAX,
@@ -73,7 +75,7 @@ DEFAULT_EXTRA_PATH = Path("config/vehicles_extra.yaml")
 EXTRA_KEYS = frozenset({
     "id", "brand", "model", "variant", "release_year", "usable_kwh", "consumption_kwh_100km",
     "obc_kw", "ac_phases", "ac_ports", "dc_max_kw", "dc_ports", "dc_curve",
-    "dc_curve_is_default", "source_url", "notes",
+    "dc_curve_is_default", "charge_time", "source_url", "notes",
 })  # fmt: skip
 
 AC_PORTS = frozenset({"type1", "type2"})
@@ -266,6 +268,15 @@ def _extra_row(entry: Any, index: int, path: Path) -> VehicleRow:
         curve = parse_curve(entry["dc_curve"], dc_max)
         if curve is None:
             raise VehiclesError(f"{where}: dc_curve is not a valid curve")
+    estimate = bool(entry.get("dc_curve_is_default", False))
+    time = parse_charge_time(entry.get("charge_time"), where)
+    if time is not None:
+        # The maker's time without its curve: the same fitted estimate as a correction.
+        if curve is not None:
+            raise VehiclesError(f"{where}: give dc_curve or charge_time, not both")
+        if dc_max is None:
+            raise VehiclesError(f"{where}: charge_time needs dc_max_kw")
+        curve, estimate = fitted_curve(dc_max, usable, time), True
     year = entry.get("release_year")
     if year is not None and not (isinstance(year, int) and YEAR_RANGE[0] <= year <= YEAR_RANGE[1]):
         raise VehiclesError(f"{where}: release_year out of range")
@@ -284,7 +295,7 @@ def _extra_row(entry: Any, index: int, path: Path) -> VehicleRow:
         dc_max_kw=dc_max,
         dc_ports=dc_ports,
         dc_curve=curve,
-        dc_curve_is_default=bool(entry.get("dc_curve_is_default", False)) and curve is not None,
+        dc_curve_is_default=estimate and curve is not None,
         source="extra",
         source_url=url,
     )

@@ -14,6 +14,7 @@ Renault .. Mitsubishi   1005     12                0         147        781     
 Volvo .. Zeekr           982     12                0         117        761        176        45
 Ford .. Honda            954     12                0          70        722        186        46
 BYD .. MAN               901     12                0          22        672        183        46
+extra file times         901     12                0          22        684        183        34
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
 Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
@@ -69,3 +70,5 @@ e.GO Mobile: no rows corrected, no copies (1 row), marked as an estimate.
 MAN: 1 row corrected, no copies (1 row).
 The 22 kW = kWh rows left are all marked as estimates: 19 Tesla rows (tesla.com refuses us),
 the Partner Tepee Electric of 2017, the Voyah Free and the e.GO e.wave X.
+Extra file: the 12 rows get the maker's DC time and a fitted curve marked as an estimate (no curve 46 -> 34, estimates 672 -> 684).
+Corsa-e and Mokka-e: not added (the Mokka-e of 2021 is already 91b69192; no official consumption of the Corsa-e could be opened).

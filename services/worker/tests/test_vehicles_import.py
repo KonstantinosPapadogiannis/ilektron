@@ -16,6 +16,7 @@ from typing import Any
 import httpx
 import pytest
 
+from ilektron_worker.vehicle_curves import charge_minutes
 from ilektron_worker.vehicle_rows import CurvePoint, VehiclesError
 from ilektron_worker.vehicles_import import (
     OPEN_EV_DATA_SHA256,
@@ -230,6 +231,22 @@ def test_an_empty_extra_file_has_no_rows(tmp_path: Path) -> None:
     assert load_extra_vehicles(_write(tmp_path, "")) == []
 
 
+TIME = "    charge_time: {from: 10, to: 80, minutes: 30}\n"
+
+
+def test_an_extra_row_with_a_charge_time_gets_a_fitted_estimate(tmp_path: Path) -> None:
+    body = GOOD_EXTRA.replace("    brand: Test\n", "    brand: Test\n    dc_max_kw: 100\n" + TIME)
+    (row,) = load_extra_vehicles(_write(tmp_path, body))
+    assert row.dc_curve is not None and row.dc_curve_is_default
+    assert max(p.kw for p in row.dc_curve) == 100
+    assert charge_minutes(row.dc_curve, 50, 10, 80) == pytest.approx(30, abs=0.5)
+
+
+def test_every_repo_extra_row_charges_on_a_marked_estimate() -> None:
+    rows = load_extra_vehicles(REPO / "config" / "vehicles_extra.yaml")
+    assert all(r.dc_curve is not None and r.dc_curve_is_default for r in rows)
+
+
 @pytest.mark.parametrize(
     ("edit", "message"),
     [
@@ -248,6 +265,30 @@ def test_an_empty_extra_file_has_no_rows(tmp_path: Path) -> None:
         (
             ("    brand: Test\n", "    brand: Test\n    dc_curve: [{soc: 10, kw: 50}]\n"),
             "dc_curve",
+        ),
+        (("    brand: Test\n", "    brand: Test\n" + TIME), "charge_time needs dc_max_kw"),
+        (
+            (
+                "    brand: Test\n",
+                "    brand: Test\n    dc_max_kw: 100\n" + TIME.replace("10,", "1.5,"),
+            ),
+            "charge_time needs from",
+        ),
+        (
+            (
+                "    brand: Test\n",
+                "    brand: Test\n    dc_max_kw: 100\n" + TIME.replace("30}", "5}"),
+            ),
+            "more than the 5 given",
+        ),
+        (
+            (
+                "    brand: Test\n",
+                "    brand: Test\n    dc_max_kw: 100\n"
+                + TIME
+                + "    dc_curve: [{soc: 0, kw: 100}, {soc: 100, kw: 20}]\n",
+            ),
+            "dc_curve or charge_time",
         ),
     ],
 )

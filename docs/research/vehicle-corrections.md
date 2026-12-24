@@ -84,8 +84,8 @@ Approved on 24/12/2026:
 | SsangYong | 1 | Done: 1 row corrected, 1 copy hidden |
 | e.GO Mobile | 1 | Not confirmed: no maker's page left; marked as an estimate |
 | MAN | 0 | Done: 1 row corrected |
-| Corsa-e, Mokka-e (pending in the source) | - | Not started |
-| The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
+| Corsa-e, Mokka-e (pending in the source) | - | Not added: the Mokka-e of 2021 is already `91b69192`; no official consumption of the Corsa-e could be opened |
+| The 12 rows of `vehicles_extra.yaml` without a curve | - | Done: all 12 have the maker's DC time and a fitted, marked curve |
 
 ## Audi
 
@@ -578,3 +578,29 @@ pages of `byd.com`, `press.bydauto.be/byd-seal-u`, the Seal U release on `media.
 `gwmora.co.uk`, the Fisker specification sheet, `xpeng.com/nl/p5`, `e-go-mobile.com`. Hidden rows
 that were not kW = kWh copies: BYD `45793ab3`, `1a97f551`, `352427b1`; NIO `49bbef13`,
 `4ca4e2f6`, `236b5856`, `db9d93ce`, `e6ef34ba`; Voyah `4e77364e`.
+
+## Corsa-e, Mokka-e and the extra file
+
+- The source holds both cars as pending, so the importer skips them: Corsa-e `53d07b75` and
+  Mokka-e `ded613d2`, both of 2021 with 46.3 kWh. The Mokka-e of 2021 is already imported as
+  `91b69192`, so adding it would only make a copy.
+- **The Corsa-e is not added.** Opel's releases give 50 kWh, 100 kW and 80 per cent in
+  30 minutes, and the 50 kWh battery has 46.3 kWh usable in Peugeot UK's table. The extra file
+  also needs the WLTP consumption. Opel Austria's summary of March 2020 gives only the range,
+  337 km. The Corsa-e press kit, two more Opel releases and `opel.ie` answered 403 on
+  24/12/2026, and were not tried again. The Corsa Electric of 2023 with the same battery
+  (`b8c4197e`) stays in the catalogue.
+- **The 12 extra rows** now have `charge_time`, and the importer fits their curve to it (ADR
+  0023):
+
+| Rows | Time | Source |
+|---|---|---|
+| BYD Dolphin Surf, both | 10 to 80 per cent, 30 min | BYD Europe's launch release; BYD Spain gives 29 and 31 |
+| BYD Atto 2 45.1 kWh, 65 kW | 30 to 80 per cent, 28 min | BYD Spain |
+| BYD Atto 2 64.8 kWh, 155 kW | 10 to 80 per cent, 25 min | BYD Spain |
+| Leapmotor B10 | 30 to 80 per cent, 19 min | the B10 page of Leapmotor UK |
+| Alfa Romeo Junior Elettrica, both | 20 to 80 per cent, 24 min | the table of the Irish product guide; its text says 27 |
+| Opel Frontera Electric 44 / 54 kWh | 20 to 80 per cent, 26 / 28 min | Opel Ireland's price and specification guide |
+| Toyota Urban Cruiser, all three | 10 to 80 per cent, 45 min | Toyota Belgium's brochure |
+
+**Not confirmed:** the 24 or 27 minutes of the Junior. The table's 24 is used.

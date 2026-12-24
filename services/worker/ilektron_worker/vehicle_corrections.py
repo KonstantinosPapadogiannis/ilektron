@@ -183,7 +183,7 @@ def _chart(name: Any, value: Any, path: Path) -> Chart:
     return Chart(name=str(name), usable_kwh=usable, dc_max_kw=peak, points=points)
 
 
-def _charge_time(value: Any, where: str) -> ChargeTime | None:
+def parse_charge_time(value: Any, where: str) -> ChargeTime | None:
     if value is None:
         return None
     entry = _mapping(value, f"{where}: charge_time")
@@ -233,7 +233,7 @@ def _correction(entry: Mapping[Any, Any], charts: Mapping[str, Chart], where: st
     for owner, key in BASIS_KEYS.items():
         if (basis == owner) != (entry.get(key) is not None):
             raise VehiclesError(f"{where}: {key} goes with dc_curve_basis: {owner}")
-    time = _charge_time(entry.get("charge_time"), where)
+    time = parse_charge_time(entry.get("charge_time"), where)
     if "dc_max_kw" in entry and entry["dc_max_kw"] is None:
         if text_or_none(entry.get("notes")) is None:
             raise VehiclesError(f"{where}: no DC charging needs notes")

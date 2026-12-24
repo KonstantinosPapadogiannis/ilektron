@@ -12,13 +12,15 @@
 #   the EU market, and notes says so.
 # - Where a maker gives one consumption for the whole range and it differs by country,
 #   the higher one.
-# release_year stays empty (the brochures do not give it) and so does dc_curve (none
-# gives a curve; M2 then charges at dc_max_kw).
+# release_year stays empty (the brochures do not give it). No maker gives a curve, so
+# each row has charge_time, the maker's own DC time, and the importer fits an estimated
+# curve to it and dc_max_kw, as it does for a correction (ADR 0023).
 #
 # Keys: id (a fresh UUID, never reused), brand, model, variant, release_year,
 # usable_kwh, consumption_kwh_100km (WLTP combined), obc_kw, ac_phases, ac_ports
 # (type1, type2), dc_max_kw, dc_ports (ccs, chademo, tesla_ccs, tesla_suc), dc_curve
-# ([{soc, kw}]), dc_curve_is_default, source_url, notes.
+# ([{soc, kw}]), dc_curve_is_default, charge_time ({from, to, minutes}, instead of
+# dc_curve), source_url, notes.
 vehicles:
   - id: c2dd87b0-3bba-464b-a2d2-f74b68bd0de7
     brand: BYD
@@ -31,12 +33,15 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 65
     dc_ports: [ccs]
+    charge_time: {from: 10, to: 80, minutes: 30}
     source_url: https://www.byd.com/es-es/coches-electricos/dolphin-surf
     notes: >
       BYD Spain, seen 23/12/2026: 15.5 kWh/100 km (30 kWh battery). Capacity, 65 kW DC
       and 11 kW three-phase AC from BYD Europe's launch release
       (https://www.byd.com/eu/news-list/BYD_brings_fun_future_ready_DOLPHIN_SURF_to_European_customers).
       Ports not named; EU-market standard.
+      Seen 24/12/2026: 10 to 80 per cent in 30 minutes from the launch release; BYD Spain
+      gives 29. The curve is fitted to it and marked as an estimate.
 
   - id: fedca9fa-4742-4115-b813-5a4742d9773a
     brand: BYD
@@ -49,12 +54,15 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 85
     dc_ports: [ccs]
+    charge_time: {from: 10, to: 80, minutes: 30}
     source_url: https://www.byd.com/es-es/coches-electricos/dolphin-surf
     notes: >
       BYD Spain, seen 23/12/2026: 16 kWh/100 km (43.2 kWh battery). Capacity, 85 kW DC
       and 11 kW three-phase AC from BYD Europe's launch release
       (https://www.byd.com/eu/news-list/BYD_brings_fun_future_ready_DOLPHIN_SURF_to_European_customers).
       Ports not named; EU-market standard.
+      Seen 24/12/2026: 10 to 80 per cent in 30 minutes from the launch release; BYD Spain
+      gives 31. The curve is fitted to it and marked as an estimate.
 
   - id: aed33ad7-1f7c-4a0f-9fdd-44d1574ba26d
     brand: BYD
@@ -66,12 +74,15 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 65
     dc_ports: [ccs]
+    charge_time: {from: 30, to: 80, minutes: 28}
     source_url: https://www.byd.com/pl/samochody-elektryczne/atto-2
     notes: >
       BYD Poland, seen 23/12/2026: 17.4 kWh/100 km for the range; BYD Germany and Spain
       give 16, and the higher one is used. Capacity, 65 kW DC and 11 kW AC from BYD
       Spain (https://www.byd.com/es-es/coches-electricos/atto-2); AC phases not given.
       Ports not named; EU-market standard.
+      Seen 24/12/2026: 30 to 80 per cent in 28 minutes from BYD Spain. The curve is fitted
+      to it and marked as an estimate.
 
   - id: 93f3f111-6ccc-4956-a5ee-86fe23aecda1
     brand: BYD
@@ -83,12 +94,15 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 155
     dc_ports: [ccs]
+    charge_time: {from: 10, to: 80, minutes: 25}
     source_url: https://www.byd.com/pl/samochody-elektryczne/atto-2
     notes: >
       BYD Poland, seen 23/12/2026: 17.4 kWh/100 km for the range; BYD Germany and Spain
       give 16, and the higher one is used. Capacity, 155 kW DC and 11 kW AC from BYD
       Spain (https://www.byd.com/es-es/coches-electricos/atto-2); AC phases not given.
       Ports not named; EU-market standard.
+      Seen 24/12/2026: 10 to 80 per cent in 25 minutes from BYD Spain. The curve is fitted
+      to it and marked as an estimate.
 
   - id: a7955678-c6db-4da7-89a8-c680e2516de1
     brand: Leapmotor
@@ -99,11 +113,14 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 168
     dc_ports: [ccs]
+    charge_time: {from: 30, to: 80, minutes: 19}
     source_url: https://www.leapmotor.net/docs/lpmiwebsiteengblibraries/price---spec-guides/stel_12593729_q1_27_leapmotor_spec_sheet_b10_b10_hev_combined_retailer.pdf
     notes: >
       Leapmotor UK spec sheet (Q1 2027): 67.1 kWh, 17.4 kWh/100 km WLTP combined, Type 2
       cables. 168 kW DC from the B10 page (https://www.leapmotor.net/en-gb/models/b10).
       On-board charger not given. DC port not named; EU-market standard.
+      Seen 24/12/2026: 30 to 80 per cent in 19 minutes from the B10 page. The curve is
+      fitted to it and marked as an estimate.
 
   - id: 5f113436-eae4-4e61-bb4c-f361479b1770
     brand: Alfa Romeo
@@ -116,11 +133,14 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 100
     dc_ports: [ccs]
+    charge_time: {from: 20, to: 80, minutes: 24}
     source_url: https://www.alfaromeo.ie/content/dam/alfa/ie/2025/AR_Junior_Product%20Guide%2004.04.2025_LMA.pdf
     notes: >
       Alfa Romeo Ireland product guide, 04/2025: 54 kWh, 15.3 kWh/100 km WLTP mixed,
       100 kW DC, 11 kW on-board charger with a three-phase Mode 3 cable. Ports not named;
       EU-market standard.
+      Seen 24/12/2026: 20 to 80 per cent in 24 minutes from the table of the guide; its
+      text says 27. The curve is fitted to it and marked as an estimate.
 
   - id: 4d9aad66-b433-4895-ad9d-37c774dc3fb1
     brand: Alfa Romeo
@@ -133,11 +153,14 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 100
     dc_ports: [ccs]
+    charge_time: {from: 20, to: 80, minutes: 24}
     source_url: https://www.alfaromeo.ie/content/dam/alfa/ie/2025/AR_Junior_Product%20Guide%2004.04.2025_LMA.pdf
     notes: >
       Alfa Romeo Ireland product guide, 04/2025: 54 kWh, 18.6 kWh/100 km WLTP mixed,
       100 kW DC, 11 kW on-board charger with a three-phase Mode 3 cable. Ports not named;
       EU-market standard.
+      Seen 24/12/2026: 20 to 80 per cent in 24 minutes from the table of the guide; its
+      text says 27. The curve is fitted to it and marked as an estimate.
 
   - id: 9e2eff80-e951-48c2-8d7a-fca913e749dc
     brand: Opel
@@ -150,12 +173,15 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 100
     dc_ports: [ccs]
+    charge_time: {from: 20, to: 80, minutes: 26}
     source_url: https://www.opel.ie/content/dam/opel/ireland/brochure-library/brochures/passenger-cars/NewFronteraPriceSpecGuide.pdf
     notes: >
       Opel Ireland price and specification guide, effective 01/01/2027: 44 kWh,
       18.3 kWh/100 km, 100 kW DC, 11 kW AC. Three-phase on-board charger, Type 2 and
       CCS from the Vauxhall UK guide of 1/10/2025
       (https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/Cars/frontera/Frontera_PSG_MY26_1_October_Library.pdf).
+      Seen 24/12/2026: 20 to 80 per cent in 26 minutes from the guide. The curve is fitted
+      to it and marked as an estimate.
 
   - id: 490c1448-fd0d-432d-91a6-4b2d51507833
     brand: Opel
@@ -168,12 +194,15 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 100
     dc_ports: [ccs]
+    charge_time: {from: 20, to: 80, minutes: 28}
     source_url: https://www.opel.ie/content/dam/opel/ireland/brochure-library/brochures/passenger-cars/NewFronteraPriceSpecGuide.pdf
     notes: >
       Opel Ireland price and specification guide, effective 01/01/2027: 54 kWh,
       16.1 kWh/100 km, 100 kW DC, 11 kW AC. Three-phase on-board charger, Type 2 and
       CCS from the Vauxhall UK guide of 1/10/2025
       (https://www.vauxhall.co.uk/content/dam/vauxhall/Home/PDFs/Cars/frontera/Frontera_PSG_MY26_1_October_Library.pdf).
+      Seen 24/12/2026: 20 to 80 per cent in 28 minutes from the guide. The curve is fitted
+      to it and marked as an estimate.
 
   - id: 47660937-87b2-4a3e-bd25-535e454222b9
     brand: Toyota
@@ -186,11 +215,14 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 53
     dc_ports: [ccs]
+    charge_time: {from: 10, to: 80, minutes: 45}
     source_url: https://fr.toyota.be/content/dam/toyota/nmsc/belgium/local-assets/brochures/2026/Toyota_Urban%20Cruiser_102025_LUX.pdf
     notes: >
       Toyota Luxembourg/Belgium price and specification list, 10/2025: 49/48 kWh
       gross/net, 14.9 kWh/100 km WLTP, 11 kW three-phase on-board charger, 53 kW CCS2.
       AC port not named (a Mode 3 cable); EU-market standard.
+      Seen 24/12/2026: 10 to 80 per cent in 45 minutes from the brochure. The curve is
+      fitted to it and marked as an estimate.
 
   - id: 57fec546-a153-4ac6-8411-2bbccbd1fe8e
     brand: Toyota
@@ -203,11 +235,14 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 67
     dc_ports: [ccs]
+    charge_time: {from: 10, to: 80, minutes: 45}
     source_url: https://fr.toyota.be/content/dam/toyota/nmsc/belgium/local-assets/brochures/2026/Toyota_Urban%20Cruiser_102025_LUX.pdf
     notes: >
       Toyota Luxembourg/Belgium price and specification list, 10/2025: 61/60 kWh
       gross/net, 15.1 kWh/100 km WLTP, 11 kW three-phase on-board charger, 67 kW CCS2.
       AC port not named (a Mode 3 cable); EU-market standard.
+      Seen 24/12/2026: 10 to 80 per cent in 45 minutes from the brochure. The curve is
+      fitted to it and marked as an estimate.
 
   - id: 1b788993-c460-46be-9afa-28d8460e3ffd
     brand: Toyota
@@ -220,8 +255,11 @@ vehicles:
     ac_ports: [type2]
     dc_max_kw: 67
     dc_ports: [ccs]
+    charge_time: {from: 10, to: 80, minutes: 45}
     source_url: https://fr.toyota.be/content/dam/toyota/nmsc/belgium/local-assets/brochures/2026/Toyota_Urban%20Cruiser_102025_LUX.pdf
     notes: >
       Toyota Luxembourg/Belgium price and specification list, 10/2025: 61/60 kWh
       gross/net, 16.6 kWh/100 km WLTP, 11 kW three-phase on-board charger, 67 kW CCS2.
       AC port not named (a Mode 3 cable); EU-market standard.
+      Seen 24/12/2026: 10 to 80 per cent in 45 minutes from the brochure. The curve is
+      fitted to it and marked as an estimate.

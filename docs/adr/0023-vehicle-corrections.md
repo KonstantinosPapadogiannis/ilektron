@@ -47,6 +47,11 @@ required and says what it does list.
 the source's 395 it is set on the fitted and scaled curves, on the 291 formula curves and on
 every row still giving its battery as its power.
 
+**The extra file gets the same fitted curve.** None of its makers publishes a curve, so a row
+there may carry `charge_time` (the maker's own DC time) instead of `dc_curve`, together with
+`dc_max_kw`; the importer fits the curve as above and marks it an estimate. Before, those
+rows had no curve and the planner charged them at their peak all the way.
+
 **Strict loading, as for the extra file.** An unknown id or key, a repeated key, a chart of
 another battery or maximum, a twin with another maximum, a copy of a hidden row or a new DC
 maximum without a basis stops the import before anything is written. Tests apply the repo's
