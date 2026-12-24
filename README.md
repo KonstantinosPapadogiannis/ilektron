@@ -9,10 +9,10 @@ Live EV charging data for all of Greece, and a charging planner for electric ren
 
 A fleet picks a handover point, such as an airport or a port, and a car model. ilektron finds the compatible chargers around that point, works out how many minutes the charge takes with that model's own charging curve, and prices it with the operator's real OCPI tariff. Drivers get the same live data: every station registered in the Greek national charge point registry (ΜΥΦΑΗ), with its power, sockets, status and price.
 
-![Every charging network registered in ΜΥΦΑΗ, with station counts and the most powerful chargers in Greece](docs/screenshots/networks.png)
-<sub>The networks section running locally against the real API on 23 December 2026. Station counts come live from ΜΥΦΑΗ (4,343 stations at the 13:34 update), CC BY 4.0.</sub>
+![The ilektron home page in Greek: the headline (in the site's English «Handover at 14:00 at the airport. Where does it charge first?»), the planner with a handover point, a car model and the battery now and at handover, and a sticker with the live count of 4,345 charging stations from ΜΥΦΑΗ](docs/screenshots/home-fold.jpg)
+<sub>The first screen of the home page, in Greek at 1440 px, running locally on 24 December 2026. The planner asks for a handover point, a car model, the battery now and the target. The sticker counts every station in ΜΥΦΑΗ at that moment (4,345, CC BY 4.0). Photo: Unsplash.</sub>
 
-> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 is under way: the vehicle catalogue, the handover points, the ranking of chargers on OSRM roads and the handover plan are live, so the planner on the home page gives real plans. Route fit comes next. See [Roadmap](#roadmap).
+> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 is done too: the vehicle catalogue, the handover points, the ranking of chargers on OSRM roads, the handover plan behind the planner on the home page, and the route fit (M3) in the API. Φ4β has started: the plan and the fit now carry the forecast at the charge from MET Norway, and the mockup of the badge that shows it is ready for review. See [Roadmap](#roadmap).
 
 ---
 
@@ -33,21 +33,102 @@ A fleet picks a handover point, such as an airport or a port, and a car model. i
 
 ## Screenshots
 
-The UI is bilingual (Greek and English). Unless a caption says otherwise, these were captured from the running stack on 23 December 2026, and every number in them comes from live ΜΥΦΑΗ data.
+The home page from top to bottom, in the order a visitor scrolls it. The shots were taken from the running stack on 24 December 2026 at about 20:55 Athens time. Each one is in Greek at 1440 px unless its caption says otherwise. Nothing is staged:
+- station counts, statuses and power are ΜΥΦΑΗ data from the 20:52 update;
+- the plan is the one the page computes on load;
+- the car figures come from the vehicle catalogue.
+
+The design follows the mockup approved on 16 December 2026. How the shots were made, and how to make them again, is in [`docs/screenshots/README.md`](docs/screenshots/README.md).
+
+### 1. Charging slip
+
+![Charging slip: a yellow summary card for a Tesla Model Y Long Range AWD Launch Series handed over at Athens International Airport, charging 20 → 80 %, 45 kWh, +269 km; six ranked chargers with network logo, distance from the point, connector, power, opening hours and charging minutes; and a map with the six numbered stops](docs/screenshots/home-slip.jpg)
+
+The answer to the planner, worked out when the page loads. In this shot the car is a Tesla Model Y Long Range AWD Launch Series, handed over at Athens International Airport and charged from 20 % to 80 %. That is 45 kWh, or about 269 km of range.
+
+The slip checked 203 stations within 15 km and lists the six that cost least. Each charger's cost is its OCPI price plus the time until the charge is done: the drive on OSRM roads, the wait, and the charge on this model's own curve, with each hour counted as €20. Each row shows:
+- the network;
+- the distance from the point, with a link to directions;
+- the connector and its power;
+- the opening hours;
+- the charging minutes.
+
+The top pick here is a 300 kW CCS2 charger 3.2 km from the point, at 16 minutes. Stations that do not show as free right now, or that publish no price, go to the bottom of the list. The map numbers the same six stops.
+
+### 2. Handover points
+
+![Handover points board under an aerial photo of Piraeus: ten points, including Athens and Thessaloniki airports, the ports of Piraeus and Rafina, Larissa Station, Syntagma and Glyfada, each with split-flap counters of chargers, DC chargers and DC chargers of 50 kW or more within 10 km, and a Plan button](docs/screenshots/home-points.jpg)
+
+The ten points where most pick-ups happen: five airports, the ports of Piraeus and Rafina, Larissa Station, Syntagma and Glyfada. Each point's coordinates come from a named OpenStreetMap element. Next to each point, a split-flap board counts the chargers within 10 km in three columns: all of them, those with DC, and those with DC of 50 kW or more. The Piraeus port row, for example, reads 315, 98 and 58. **Plan** makes the charging plan from that point.
+
+### 3. Fleet models
+
+![Fleet models: the headline «Every model charges differently», a comparison sentence (Tesla Model Y 19 minutes against Dacia Spring Electric 45 minutes on the same 150 kW charger), and a table of twelve models with maker logo, battery, maximum DC power, a DC curve sparkline (dashed where the curve is estimated) and the minutes and range for 20 → 80 % at 150 kW](docs/screenshots/home-fleet.jpg)
+
+The same 20 → 80 % session at a 150 kW charger, worked out for every car in the fleet:
+- a Tesla Model Y takes 19 minutes;
+- a Dacia Spring Electric 45 takes 45 minutes, because it accepts no more than 30 kW.
+
+Each row shows the battery, the maximum DC power, the DC curve and the result. A dashed curve, labelled «estimated curve», was not read off a chart from the maker. It was fitted to the maker's peak power and charging time, or it comes from a formula ([ADR 0023](docs/adr/0023-vehicle-corrections.md)). The list holds the 23 models whose figures were checked against the maker's spec sheet; 12 show until **All models** is pressed.
+
+### 4. Charging networks
+
+![Every network on one map: the largest charging networks in Greece by station count, with official logos and bars (DEI Blue 1,055, nrg 894, Protergia 502, Joltie 428, Blink 307 and more), the 30 smaller networks listed by name, a data stamp «ΜΥΦΑΗ data, last updated 24 December 2026, 20:52, 4,345 stations», and the five most powerful chargers in Greece at 500 kW](docs/screenshots/home-networks.png)
+
+Every network registered in ΜΥΦΑΗ, by number of stations. The twelve largest have a bar each, and the 30 smaller ones are listed by name below. The stamp gives the time of the last ΜΥΦΑΗ update and the national total. On the left are the most powerful chargers in Greece right now, at 500 kW each.
+
+Each logo appears only next to that network's real station data. Its source is recorded in [`LOGOS.md`](LOGOS.md).
+
+### 5. For drivers
+
+![For drivers: the headline «The driver knows where to charge before setting off», two paragraphs about the slip and the one-tap route, three live counts (205 stations with a charger of 150 kW or more, 889 stations with DC from 50 kW, 2,404 CCS2 sockets across the country) and a photo of a driver next to a charging Volkswagen ID.4](docs/screenshots/home-drivers.jpg)
+
+What the driver gets with the keys: the slip, with the station, the socket that fits the car, the distance and the charging minutes. One tap opens the route in the phone's maps. The three counts are live ΜΥΦΑΗ figures for the whole country:
+- 205 stations with a charger of 150 kW or more;
+- 889 stations with DC from 50 kW;
+- 2,404 CCS2 sockets.
+
+### 6. Contact
+
+![Contact form «Tell us about your fleet»: full name, company, email, optional phone, the number of EVs in the fleet as four choices (1–10, 11–50, 51–200, 200+), optional handover points, an unticked consent checkbox that links to the privacy note, and a Send button, next to a photo of a yellow taxi in central Athens](docs/screenshots/home-contact.jpg)
+
+The enquiry form for fleets. The consent checkbox is required and starts unticked, and it states how long the details are kept: 12 months, only to reply. Bots are stopped by a hidden honeypot field and a signed, single-use time token, with no third-party captcha. Each enquiry is stored with its consent version and a deletion date.
+
+### 7. Footer
+
+![Footer on black: the ilektron logo, links grouped as Product, Who it is for and Data, the data credits (ΜΥΦΑΗ CC BY 4.0, Open EV Data MIT, OpenStreetMap ODbL, Protomaps), a note that each charger's status is what its operator reports, and a note that network and maker names and logos belong to their owners](docs/screenshots/home-footer.png)
+
+The data credits that every page carries:
+- ΜΥΦΑΗ, CC BY 4.0, with the operators responsible for their own data;
+- Open EV Data, MIT;
+- OpenStreetMap, ODbL, and Protomaps.
+
+There is also a reminder that a charger's status is what its operator last reported, and a note that the network and maker names and logos belong to their owners and imply no partnership.
+
+### English
 
 | | |
 |---|---|
-| ![Drivers section with live counts of fast chargers and CCS2 sockets](docs/screenshots/drivers.jpg) | ![Contact form with a required consent checkbox](docs/screenshots/contact.jpg) |
-| **For drivers.** Live counts of stations with chargers of 150 kW or more, stations with DC of 50 kW or more, and CCS2 sockets. | **Enquiries.** A required, unticked consent checkbox, a honeypot and a single-use time token. No third-party captcha. |
-| ![English charging slip: six chargers near Athens International Airport for a Tesla Model Y, with the drive, connector and charging minutes of each, and a map](docs/screenshots/slip-en.jpg) | ![Approved design mockup of the planner with sample data](docs/screenshots/planner-mockup.jpg) |
-| **English, live (24 Dec 2026).** The plan from Athens Airport for a Tesla Model Y, 20 → 80 %: the six chargers within 15 km that cost least in money and time, each with its drive from the point, connector and charging minutes. | **Approved design mockup (16 Dec 2026), sample data, not live.** The reference the page is built and compared against. |
+| ![The first screen in English: «Handover at 14:00 at the airport. Where does it charge first?», the planner with Athens International Airport and a Tesla Model Y, and the sticker «4,345 charging stations across Greece, live from MYFAH»](docs/screenshots/en-fold.jpg) | ![The charging slip in English, with the same six chargers near Athens International Airport, «Our pick» on the first, and place names on the map in both Latin and Greek script](docs/screenshots/en-slip.jpg) |
+| **First screen.** Every string comes from the i18n files, and `/en` serves the English page. | **The same plan in English.** Units and numbers follow the language (3.2 km, €20), and the basemap labels places in both scripts. |
 
-<p>
-  <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="300">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-networks.png" alt="Networks table on a phone" width="300">
-</p>
-<sub>On a phone, at 390 px.</sub>
+### On a phone
+
+The same page at 390 px wide (one phone screen each, at 2× pixel density).
+
+| | | |
+|---|---|---|
+| <img src="docs/screenshots/mobile-fold.jpg" alt="Phone: the header with the language switch, the photo with the 4,345 stations sticker, and the headline" width="250"> | <img src="docs/screenshots/mobile-plan.jpg" alt="Phone: the charging slip, with the yellow summary on top and the first ranked charger below it" width="250"> | <img src="docs/screenshots/mobile-map.jpg" alt="Phone: the last ranked charger and the map of the six stops" width="250"> |
+| **First screen.** The photo and sticker move above the headline. | **Slip.** The summary sits above the list. | **Map.** It comes after the list. |
+| <img src="docs/screenshots/mobile-points.jpg" alt="Phone: the handover points board on black, with chargers per point and a Plan button" width="250"> | <img src="docs/screenshots/mobile-fleet.jpg" alt="Phone: fleet rows with maker logo, DC curve and minutes for 20 to 80 percent" width="250"> | <img src="docs/screenshots/mobile-networks.jpg" alt="Phone: the networks section with the data stamp and the top of the network table" width="250"> |
+| **Handover points.** Only the chargers column stays at this width. | **Fleet.** Each row keeps its curve and its minutes. | **Networks.** The stamp comes before the table. |
+
+<details>
+<summary><strong>The whole page in one image</strong> (Greek, 1440 px scaled to 720)</summary>
+
+![The whole ilektron home page from header to footer: hero and planner, charging slip, handover points, fleet models, networks, drivers, contact and footer](docs/screenshots/home-full.jpg)
+
+</details>
 
 ## What works today
 
@@ -74,6 +155,21 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 - A car without DC figures is offered AC only, and the answer says why. No charging power is ever assumed ([ADR 0024](docs/adr/0024-planner-vehicle-search.md)).
 - The slip shows each station's opening hours as groups of days, such as «Mon–Fri 08:00–21:00 · Sat 08:00–20:00» ([ADR 0027](docs/adr/0027-handover-plan.md)).
 
+**Route fit (M3, Φ4)**
+- `POST /v1/itineraries/fit` answers whether a car reaches a destination on its charge. The route comes from OSRM, and the energy is exact decimal arithmetic. The safety margin (15 %) and the lowest state of charge (10 %) are stated assumptions in [`config/fit.yaml`](config/fit.yaml), a request may change them, and the answer repeats the values it used.
+- When the charge falls short, it ranks stops with the handover ranking. Each stop is within 3 km of the road before the car's reach, the width AFIR uses for a station on the road (Regulation (EU) 2023/1804, Art. 2(3)(a)). A stop after which the rest of the route fits comes first ([ADR 0028](docs/adr/0028-itinerary-fit.md)).
+- A route that needs a ferry, such as Piraeus to Heraklion, ends at the port, with a note that the ferry and the drive after it are not counted. The endpoint has no screen yet; that needs an approved mockup.
+
+**Weather at the charge (M19 stage 1, Φ4β)**
+- The plan and the fit carry the forecast air temperature where and when the car charges. In the plan that is the first option at its arrival time; in the fit, the first stop. The source is MET Norway Locationforecast 2.0, credited as «Data from MET Norway».
+- It is qualitative only: a cold or hot band with advice, such as preconditioning the battery before a cold DC charge. No charging time or price changes, because no maker publishes a curve per temperature. The band limits (5 °C and 35 °C) are a product choice awaiting approval, and the answer says so ([ADR 0029](docs/adr/0029-weather-at-the-charge.md)).
+- MET's terms are kept:
+  - the coordinates are rounded to about 1 km;
+  - `Expires` and `If-Modified-Since` are honoured, with a cache in Redis;
+  - a place is asked about at most once every 3 hours.
+
+  When MET does not answer, the weather is marked unavailable and the plan is unchanged.
+
 **Public API v1 (FastAPI)**
 - Stations, most recently updated first, with keyset pagination and an available-now filter. Also: a compact GeoJSON feed for the map with an optional bounding box and an `ETag`, station detail, tariffs, status history, live status for many stations in one call, national and per-network totals, data freshness and sources. The station list also takes a point and a radius (`near`) or a box (`bbox`).
 - Search by station name, address or city, with or without accents, in Greeklish and by the English names of Greek places: Μυτιλήνη, μυτιληνη, Mytilini and Mytilene find the same stations.
@@ -93,6 +189,7 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 flowchart TB
   web["Browser<br/>React 19 · TanStack Query"]
   myfah["ΜΥΦΑΗ<br/>OCPI 2.2 feeds"]
+  met["MET Norway<br/>Locationforecast 2.0"]
   subgraph stack["Docker Compose"]
     caddy["Caddy :8740<br/>web app · /api proxy"]
     worker["worker<br/>conditional GET · staged swap"]
@@ -105,7 +202,8 @@ flowchart TB
   myfah -->|5 min / 1 h| worker --> db
   api --> db
   api --> redis
-  api -->|rank| osrm
+  api -->|rank · route| osrm
+  api -->|forecast, ≤ 1 per place per 3 h| met
 ```
 
 The services and ports, all bound to `127.0.0.1`:
@@ -135,7 +233,8 @@ The services and ports, all bound to `127.0.0.1`:
 
 All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.json` and the interactive docs at `/api/v1/docs`. The web app and the API share one origin behind Caddy, so the API sends no CORS headers and a page of another origin cannot read its responses ([ADR 0021](docs/adr/0021-same-origin-no-cors.md)).
 
-<img src="docs/screenshots/api-docs.png" alt="Interactive OpenAPI documentation served by the API" width="640">
+![The interactive OpenAPI docs at /api/v1/docs, showing the vehicles, handover and itineraries operations](docs/screenshots/api-docs.png)
+<sub>The planner's own operations in the interactive docs (Swagger UI), served by the API itself.</sub>
 
 | Method | Path | What it returns |
 |---|---|---|
@@ -149,7 +248,8 @@ All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.jso
 | POST | `/v1/cost/estimate` | Session cost from the OCPI tariff, line by line |
 | POST | `/v1/stations/rank` | Charging options around a place for one car model, ranked by price, drive, wait and charge time on OSRM roads, with the reason in a sentence ([ADR 0026](docs/adr/0026-station-ranking.md)) |
 | GET | `/v1/handover/points`, `/v1/handover/points/{id}` | Handover points with the chargers around them ([ADR 0025](docs/adr/0025-handover-points.md)) |
-| POST | `/v1/handover/plan` | The ranking from a handover point or the driver's position, with each station's weekly hours and the range the charge adds ([ADR 0027](docs/adr/0027-handover-plan.md)) |
+| POST | `/v1/handover/plan` | The ranking from a handover point or the driver's position, with each station's weekly hours, the range the charge adds, and the weather at the first option ([ADR 0027](docs/adr/0027-handover-plan.md), [ADR 0029](docs/adr/0029-weather-at-the-charge.md)) |
+| POST | `/v1/itineraries/fit` | Whether a car reaches a destination on its charge; if not, ranked stops along a 3 km corridor, with the weather at the first; a route with a ferry ends at the port ([ADR 0028](docs/adr/0028-itinerary-fit.md)) |
 | GET | `/v1/networks` | Every network with its station count |
 | GET | `/v1/networks/{slug}` | One network: EVSEs by live status, DC stations and top DC power, sockets, tariff coverage |
 | GET | `/v1/vehicles?ids=`, `/v1/vehicles?query=` | Up to 100 car models in the order asked (`ids` repeated once per model, the unknown ones listed), or a search by name |
@@ -204,7 +304,7 @@ make test       # Python unit tests and web tests
 make test-int   # integration tests against the running stack (real Postgres and Redis)
 ```
 
-With the handover plan (Φ4-T4) that is 468 Python unit tests, 317 integration tests and 276 web tests, all passing ([evidence](docs/evidence/f4-t4/)).
+With the weather API (Φ4β-T1) that is 529 Python unit tests, 342 integration tests and 276 web tests, all passing ([evidence](docs/evidence/phi4b-weather/)).
 
 - Integration tests run against a separate database (`ilektron_test`) and Redis database 15. A test pins time through an injected clock dependency and never reads the wall clock.
 - A snapshot test of the OpenAPI document catches unintended API changes. `make lint` fails if the generated TypeScript types are stale.
@@ -216,15 +316,16 @@ With the handover plan (Φ4-T4) that is 468 Python unit tests, 317 integration t
 
 ```
 apps/web/            React 19 + Vite front end, i18n, generated API types
-services/api/        FastAPI app: stations, networks, search, cost, enquiries
+services/api/        FastAPI app: stations, networks, search, cost, ranking, handover, fit, weather, enquiries
 services/worker/     ΜΥΦΑΗ collector: OCPI parser, staged swap, retention; vehicle import
 packages/py-common/  Settings, logging, problem+json, staleness rule
 packages/py-db/      Models and Alembic migrations, shared by api and worker
-config/              Reviewed rules: network brands, exclusions, extra vehicle models
+config/              Reviewed rules: network brands, exclusions, extra vehicle models, handover points, ranking, fit and weather settings
 infra/               Compose, Postgres image, Caddy, OSRM and tiles scripts
 design/              Approved mockup, reference shots, Playwright/axe scripts
 docs/adr/            Architecture decision records
 docs/evidence/       Proof for each completed task
+docs/screenshots/    The images in this README, and how they were made
 ```
 
 ## Design decisions
@@ -244,8 +345,12 @@ Every major choice is written down as an [architecture decision record](docs/adr
 - [0021](docs/adr/0021-same-origin-no-cors.md): one origin behind Caddy, so no CORS middleware.
 - [0022](docs/adr/0022-vehicle-catalogue.md): the vehicle catalogue, Open EV Data at a pinned commit plus an extra file of newer models.
 - [0023](docs/adr/0023-vehicle-corrections.md): the makers' own figures over the source's wrong ones, and what counts as an estimated curve.
+- [0024](docs/adr/0024-planner-vehicle-search.md): the planner's model search, and AC only for a car without DC figures.
+- [0025](docs/adr/0025-handover-points.md): the handover points, each one an OpenStreetMap element.
 - [0026](docs/adr/0026-station-ranking.md): one generalized cost for every charging option, on OSRM roads, with no assumed power.
 - [0027](docs/adr/0027-handover-plan.md): the handover plan, each station's week and the live charging slip.
+- [0028](docs/adr/0028-itinerary-fit.md): the route fit, stops in a 3 km AFIR corridor, and a ferry that ends the route at the port.
+- [0029](docs/adr/0029-weather-at-the-charge.md): the forecast at the charge from MET Norway, qualitative only, within MET's terms.
 
 ## Data sources and licences
 
@@ -255,6 +360,7 @@ Every major choice is written down as an [architecture decision record](docs/adr
 | © OpenStreetMap contributors, Protomaps | Basemap and routing graph | ODbL |
 | [Open EV Data](https://github.com/KilowattApp/open-ev-data), at commit `32d7dc5` (catalogue up to 04/2025) | Vehicle specifications and DC charging curves | MIT License with Attribution Requirement, © 2024 Tijs Teulings |
 | The makers' official brochures, spec sheets and press releases | 12 models Open EV Data lacks, and corrections to its rows; each URL is in [`config/vehicles_extra.yaml`](config/vehicles_extra.yaml) or [`config/vehicles_corrections.yaml`](config/vehicles_corrections.yaml) | Specifications cited with their source |
+| [MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation), Locationforecast 2.0 | The forecast temperature at the charge | [CC BY 4.0 and NLOD 2.0](https://api.met.no/doc/License): «Data from MET Norway» |
 | Unsplash | Photography | [Unsplash License](https://unsplash.com/license) |
 
 Network and car-maker logos belong to their owners. Each one appears only next to that network's real station data or that model's real specifications, and does not imply a partnership. Each file's origin is recorded in [`LOGOS.md`](LOGOS.md). The product shows no invented testimonials, statistics or customer logos.
@@ -267,7 +373,8 @@ Network and car-maker logos belong to their owners. Each one appears only next t
 | Φ1 | ΜΥΦΑΗ ingestion, status collector, staleness rule, stations API | Done |
 | Φ2 | OCPI 2.2.1 tariff engine and cost estimate | Done |
 | Φ3 | Public API v1: summary, networks, search, meta, rate limits, enquiries | Done: 16 operations under `/api/v1` plus the health checks, `problem+json` codes, `ETag` and 304, keyset pagination, generated TypeScript types, search with or without accents and in Greeklish or English, consented enquiries, at most one SQL statement per request ([evidence](docs/evidence/f3-close/)). Stations near a point or in a box moved to Φ4 |
-| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | In progress: done are the vehicle catalogue ([evidence](docs/evidence/f4-t1/)), the handover points ([evidence](docs/evidence/f4-t2/)), the ranking on OSRM roads with stations near a point or in a box ([evidence](docs/evidence/f4-t3/)), and the handover plan with the live charging slip ([evidence](docs/evidence/f4-t4/)); route fit next |
+| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | Done: the vehicle catalogue ([evidence](docs/evidence/f4-t1/)), the handover points ([evidence](docs/evidence/f4-t2/)), the ranking on OSRM roads with stations near a point or in a box ([evidence](docs/evidence/f4-t3/)), the handover plan with the live charging slip ([evidence](docs/evidence/f4-t4/)) and the route fit in the API ([evidence](docs/evidence/f4-t5/)) |
+| Φ4β | Weather at the charge (M19), qualitative first | In progress: the forecast from MET Norway in the plan and the fit is done ([evidence](docs/evidence/phi4b-weather/)); the mockup of the weather badge on the slip is ready for review ([`design/mockup-weather/`](design/mockup-weather/)), and the badge is built once it is approved |
 | Φ5 | Public front end: home page (done), map, station page, network pages | Partly done |
 | Φ6 | Accounts with passkeys and Google sign-in | Planned |
 | Φ7 | Cookie consent and legal pages | Planned |
