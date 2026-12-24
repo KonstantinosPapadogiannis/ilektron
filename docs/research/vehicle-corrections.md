@@ -58,7 +58,11 @@ Approved on 24/12/2026:
 | Dacia | 3 | Done: 5 rows corrected, 2 copies hidden |
 | Nissan | 5 | Done: 18 rows corrected, 14 copies hidden |
 | Mitsubishi | 0 | Done: 3 rows corrected, no copies |
-| Volvo 13, Polestar 11, Ford 10, MG 10, the other 21 brands | 106 | Not started |
+| Volvo | 13 | Done: 31 rows corrected, 12 copies hidden |
+| Polestar | 11 | Done: 12 rows corrected, 7 copies hidden |
+| Lotus | 2 | Done: 6 rows corrected, 1 copy hidden |
+| Zeekr | 3 | Done: 8 rows corrected, 3 copies hidden |
+| Ford 10, MG 10, BYD 9, the other 18 brands | 77 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -439,3 +443,36 @@ sheet and the Swiss Zoe price list (410). `nissannews.com` gives only its menus 
 `mitsubishi-motors.com` did not answer. Hidden rows that were not kW = kWh copies: `f86de6eb`,
 `0df343c3`, `fdd890a5`, `5d224876`, `3a5aec49`, `19cbc943`, `46e4f46b`, `30b30afb`, `e47a090c`,
 `5de7571c`, `d7947cd1`, `3b649ae3`, `a3b8ef1d`, `74f2c3a5`, `2644bfd3`, `018ec1b8`.
+
+## Volvo, Polestar, Lotus, Zeekr
+
+- **No official curve.** All four publish a peak or a charger power and a 10 to 80 per cent time.
+  The formula curves of the source are 18 to 45 per cent faster than Volvo's times.
+- **Volvo's names.** Half the rows had no model ("recharge twin motor"). The model was read from the
+  consumption where it is clear: `68b5d90d` (22 kWh/100 km) and `07943307` (22.4) are XC40s,
+  `b3ebf92b`, `ca710efd` and `85355f77` repeat the C40 rows.
+- The EX30 with the small battery takes 134 kW (the source had 148), the others 153 (it had 158 for
+  the Twin Motor). The 82 kWh cars take 200 kW, not 205.
+- The three XC40 rows with rear-wheel drive or 82 kWh move from 2022 to 2023: both came with the
+  model year announced in January 2023.
+- **Measured curves that stay:** the Polestar 2 Long Range of 2021 (33 minutes, the manual says 35).
+  **Measured curves that go:** the XC40 P8 of 2020 (27 minutes from 10 to 80, while Volvo says 40
+  minutes to 80 per cent) and the Eletre S of 2024 (100 kW; Lotus says 350).
+- The Emeya peaks at 402 kW, measured by Lotus. The Zeekr 7X takes up to 480 kW; its time is the
+  one at a 360 kW charger.
+- The Polestar 4 has 11 kW AC as standard; the 22 kW of the source is an option.
+
+**Not confirmed:**
+
+| What | Rows |
+|---|---|
+| Peak of the 69 kWh cars: Volvo names only the charger (130, 150 or 200 kW); 135, 136, 150 and 180 kW are the source's | `1157c375`, `f149d723`, `9c06a428`, `aee1ea2c`, `68b5d90d`, `547c3b9b`, `5aec618c` |
+| Peak of the Polestar 2 Standard Range of 2021: the manual gives 150 kW for the model as a whole | `ed3df6d6` |
+| EX90 Single Motor: nothing published for its battery was found; the row stays as it was, marked as an estimate | `6d511b8a` |
+| 10 to 80 per cent of the ES90 Twin: 22 minutes on the page, 20 in the release | `73c432ec`, `65119b95` |
+| Usable kWh of the Emeya, the Zeekrs and the ES90: the source's | Emeya, Zeekr, ES90 |
+| 10 to 80 per cent of the 7X: the site of today says 10.5 minutes for the 75 kWh and 15 for the 100 kWh car | `399a401a`, `c4f6d361`, `b8840491` |
+
+**Refused or gone:** the specification tables of Volvo's old newsroom now lead to the list of press
+releases; the archived Belgian table is used. The Polestar 2 page of 2023 comes from the archive too.
+One hidden row was not a kW = kWh copy: `a746d26e`, the XC40 P8 of 2020 again.

@@ -6729,3 +6729,673 @@ corrections:
     notes: >
       About 30 minutes to 80 per cent at a 50 kW quick charger; 15 A at 200 V, about 3
       kW, for normal charging. The release gives the whole battery, 16 kWh.
+  # --- Volvo ---
+  # "EX30 / Single Motor" 2023, 49 kWh, 148 kW
+  6c80abb4-36bf-6dd2-167d-6e715d40f763:
+    model: EX30
+    variant: Single Motor
+    dc_max_kw: 134
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volvocars.com/intl/media/press-releases/BC8F32D84FE0A97E/
+    retrieved: 2026-12-24
+    notes: >
+      134 kW is the figure of the release for the standard-range car. It says "a little
+      over 25 minutes"; the Irish specification page gives 26.
+  # "single motor" 2023, 49 kWh, 49 kW
+  663545fc-8649-4ab4-a142-cd680890e076:
+    duplicate_of: 6c80abb4-36bf-6dd2-167d-6e715d40f763
+  # "EX30 / Single Motor ER" 2023, 64 kWh, 153 kW
+  12bf535a-a2fb-55cf-cd1a-4433104a0108:
+    model: EX30
+    variant: Single Motor Extended Range
+    dc_max_kw: 153
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 27}
+    source_url: https://www.volvocars.com/ie/cars/ex30-electric/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      153 kW is the peak in Volvo's releases on the car (the German one names the Long
+      Range).
+  # "single motor er" 2023, 64 kWh, 64 kW
+  df275576-1094-4373-9c17-6e0604ec49b3:
+    duplicate_of: 12bf535a-a2fb-55cf-cd1a-4433104a0108
+  # "EX30 / Single Motor ER Ultra" 2023, 64 kWh, 153 kW
+  8bbe4e30-04cf-4f7b-9952-0e9211c025a2:
+    model: EX30
+    variant: Single Motor Extended Range Ultra
+    dc_max_kw: 153
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 27}
+    source_url: https://www.volvocars.com/ie/cars/ex30-electric/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      153 kW is the peak in Volvo's releases on the car (the German one names the Long
+      Range).
+  # "EX30 Twin Motor Performance" 2023, 64 kWh, 158 kW
+  01c96493-f9ae-4a9f-9bc8-78cf8857e8e6:
+    model: EX30
+    variant: Twin Motor Performance
+    dc_max_kw: 153
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volvocars.com/at/media/press-releases/F5551B06D07A58BF/
+    retrieved: 2026-12-24
+  # "twin motor / performance" 2023, 64 kWh, 64 kW
+  d6e26a88-babb-4ddd-9ac6-8c902f59d65b:
+    duplicate_of: 01c96493-f9ae-4a9f-9bc8-78cf8857e8e6
+  # "EX30 Cross Country" 2025, 64 kWh, 158 kW
+  ccfdee94-3bb5-4d68-97ab-375ac5a3ef77:
+    model: EX30 Cross Country
+    variant: null
+    dc_max_kw: 153
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.volvocars.com/intl/media/press-releases/8D680D9DEBEE2842/
+    retrieved: 2026-12-24
+    notes: >
+      The release gives the time; 153 kW is the peak of the EX30 Twin Motor, which has
+      the same battery.
+  # "XC40 Recharge Single Motor" 2022, 66 kWh, 135 kW
+  1157c375-0bf0-4704-991a-d2699effaf5c:
+    model: XC40 Recharge
+    variant: Single Motor
+    release_year: 2023
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://www.volvocars.com/intl/media/press-releases/BBD0FF7721E384C0/
+    retrieved: 2026-12-24
+    notes: >
+      The rear-wheel-drive car came with model year 2024, announced in January 2023. The
+      release gives about 34 minutes at a 130 kW charger; no peak is published, 135 kW
+      is the figure of the source.
+  # "C40 / Recharge Single Motor" 2023, 67 kWh, 150 kW
+  f149d723-c5c1-6071-ac30-8c20481a0837:
+    model: C40 Recharge
+    variant: Single Motor
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://www.volvocars.com/intl/media/press-releases/BBD0FF7721E384C0/
+    retrieved: 2026-12-24
+    notes: >
+      34 minutes at a charging station of 150 kW in the Austrian release of the same
+      date, at 130 kW in this one.
+  # "recharge single motor" 2022, 66 kWh, 66 kW
+  b3ebf92b-8806-4472-a6fd-5c27a1081438:
+    duplicate_of: f149d723-c5c1-6071-ac30-8c20481a0837
+  # "XC40 Recharge Pure Electric" 2022, 67 kWh, 136 kW
+  9c06a428-1d7e-4707-83ad-4a834429e791:
+    model: XC40 Recharge
+    variant: Single Motor
+    dc_max_kw: 136
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://web.archive.org/web/20230131094200/https://www.media.volvocars.com/be/nl-be/models/xc40-recharge/2023/specifications
+    retrieved: 2026-12-24
+    notes: >
+      The archived specification table gives 32 minutes at a 150 kW charger, 69 kWh
+      nominal and 67 usable. No peak is published; 136 kW is the figure of the source.
+  # "C40 Recharge Pure Electric" 2022, 67 kWh, 136 kW
+  aee1ea2c-c9f0-44fa-9f5f-da7bfcf730ab:
+    model: C40 Recharge
+    variant: Single Motor
+    dc_max_kw: 136
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://web.archive.org/web/20230131094200/https://www.media.volvocars.com/be/nl-be/models/xc40-recharge/2023/specifications
+    retrieved: 2026-12-24
+    notes: >
+      The archived specification table gives 32 minutes at a 150 kW charger, 69 kWh
+      nominal and 67 usable. No peak is published; 136 kW is the figure of the source.
+      The table is that of the XC40, which has the same battery and drive.
+  # "recharge pure electric" 2022, 67 kWh, 67 kW
+  4b24fa58-3b0e-48e0-82c3-002a860ba4cf:
+    duplicate_of: aee1ea2c-c9f0-44fa-9f5f-da7bfcf730ab
+  # "recharge pure electric" 2021, 67 kWh, 67 kW
+  68b5d90d-e44f-4441-b0ae-267a28daa6e5:
+    model: XC40 Recharge
+    variant: Single Motor
+    dc_max_kw: 136
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://web.archive.org/web/20230131094200/https://www.media.volvocars.com/be/nl-be/models/xc40-recharge/2023/specifications
+    retrieved: 2026-12-24
+    notes: >
+      The archived specification table gives 32 minutes at a 150 kW charger, 69 kWh
+      nominal and 67 usable. No peak is published; 136 kW is the figure of the source
+      for the car of 2022. The model name follows from the consumption: 22 kWh/100 km is
+      above every C40.
+  # "EC40 Single Motor" 2024, 67 kWh, 180 kW
+  547c3b9b-34b4-4f24-aab8-0265ea7763cf:
+    model: EC40
+    variant: Single Motor
+    dc_max_kw: 180
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 33}
+    source_url: https://www.volvocars.com/tt/cars/ec40-electric/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      33 minutes at a 200 kW charger. No peak is published; 180 kW is the figure of the
+      source.
+  # "EX40 Single Motor" 2024, 67 kWh, 180 kW
+  5aec618c-8818-49da-8d7e-25ad43647302:
+    model: EX40
+    variant: Single Motor
+    dc_max_kw: 180
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 33}
+    source_url: https://www.volvocars.com/tt/cars/ec40-electric/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      33 minutes at a 200 kW charger, for the EC40 with the same battery. No peak is
+      published; 180 kW is the figure of the source.
+  # "XC40 P8 AWD Recharge" 2020, 75 kWh, 149 kW
+  48f941d9-cfed-4b67-8b0e-1ff33e40f80f:
+    model: XC40 Recharge
+    variant: P8 AWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 40}
+    source_url: https://www.volvocars.com/us/media/press-releases/B98A6F9E9E8D591E/
+    retrieved: 2026-12-24
+    notes: >
+      80 per cent in about 40 minutes at a 150 kW charger. The other row of the car (78
+      kWh, the nominal capacity) has a curve that would need only 27 minutes from 10 to
+      80 per cent.
+  # "p8 awd recharge" 2020, 75 kWh, 75 kW
+  238194ef-0943-4661-823b-83a02014970f:
+    duplicate_of: 48f941d9-cfed-4b67-8b0e-1ff33e40f80f
+  # "XC40 / P8 Recharge" 2020, 78 kWh, 148 kW
+  a746d26e-2a73-4816-a0e4-a40bfb6ba7d7:
+    duplicate_of: 48f941d9-cfed-4b67-8b0e-1ff33e40f80f
+  # "C40 Recharge Twin Pure Electric" 2021, 75 kWh, 149 kW
+  cd63310e-1045-4ff5-a9d3-ae75afdb40ad:
+    model: C40 Recharge
+    variant: Twin Motor
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 40}
+    source_url: https://www.volvocars.com/intl/media/press-releases/8DB475FACA42B595/
+    retrieved: 2026-12-24
+    notes: >
+      The release gives the time; 150 kW is the peak of the XC40 with the same battery.
+  # "recharge twin pure electric" 2021, 75 kWh, 75 kW
+  07943307-23d5-4e6e-98c0-c56778733b74:
+    model: XC40 Recharge
+    variant: Twin Motor
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 40}
+    source_url: https://www.volvocars.com/us/media/press-releases/B98A6F9E9E8D591E/
+    retrieved: 2026-12-24
+    notes: >
+      The model name follows from the consumption: 22.4 kWh/100 km is that of the XC40,
+      the C40 of the same year has 20.8.
+  # "XC40 Recharge Twin Pure Electric" 2022, 75 kWh, 149 kW
+  ed38473a-d731-421c-9ca3-db7fdf4774d1:
+    model: XC40 Recharge
+    variant: Twin Motor
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://web.archive.org/web/20230131094200/https://www.media.volvocars.com/be/nl-be/models/xc40-recharge/2023/specifications
+    retrieved: 2026-12-24
+    notes: >
+      From the archived table for the car with 78 kWh nominal and 75 usable. An earlier
+      Swedish copy says 28 minutes.
+  # "recharge twin pure electric" 2022, 75 kWh, 75 kW
+  09f206e1-8af9-4c59-a345-3ec33936637d:
+    duplicate_of: ed38473a-d731-421c-9ca3-db7fdf4774d1
+  # "C40 / Recharge Single Motor ER" 2023, 78 kWh, 200 kW
+  685aa15b-e3f3-da7c-f230-c3ed16414fee:
+    model: C40 Recharge
+    variant: Single Motor Extended Range
+    usable_kwh: 79
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/intl/media/press-releases/BBD0FF7721E384C0/
+    retrieved: 2026-12-24
+  # "recharge single motor er" 2022, 79 kWh, 79 kW
+  ca710efd-e593-401c-be4a-78512846bdfb:
+    duplicate_of: 685aa15b-e3f3-da7c-f230-c3ed16414fee
+  # "C40 / Recharge Twin Motor" 2023, 78 kWh, 200 kW
+  e2a34ad6-8cc1-5462-d48e-ab0babfd40a6:
+    model: C40 Recharge
+    variant: Twin Motor
+    usable_kwh: 79
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/intl/media/press-releases/BBD0FF7721E384C0/
+    retrieved: 2026-12-24
+  # "recharge twin motor" 2022, 79 kWh, 79 kW
+  85355f77-1b2d-44f8-89a0-eb3e5c8948a7:
+    duplicate_of: e2a34ad6-8cc1-5462-d48e-ab0babfd40a6
+  # "XC40 Recharge Single Motor ER" 2022, 79 kWh, 205 kW
+  11d69b3f-f670-4474-b5f1-4b89868b06c2:
+    model: XC40 Recharge
+    variant: Single Motor Extended Range
+    release_year: 2023
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/intl/media/press-releases/BBD0FF7721E384C0/
+    retrieved: 2026-12-24
+  # "XC40 Recharge Twin Motor" 2022, 79 kWh, 205 kW
+  b52fcc81-16c9-4ca8-b1e9-d78be3801334:
+    model: XC40 Recharge
+    variant: Twin Motor
+    release_year: 2023
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/uk/media/press-releases/CFD8416CD82B2876/
+    retrieved: 2026-12-24
+    notes: >
+      82 kWh nominal and 79 usable came with this model year.
+  # "EC40 Single Motor ER" 2024, 79 kWh, 205 kW
+  e4213868-7c3a-4d95-a3cc-54d82d5bb65c:
+    model: EC40
+    variant: Single Motor Extended Range
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/uk/cars/ec40-electric/specifications/
+    retrieved: 2026-12-24
+  # "EC40 Twin Motor" 2024, 79 kWh, 205 kW
+  bf3fd314-4ae8-4ae0-93fc-ce45493c4019:
+    model: EC40
+    variant: Twin Motor
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/uk/cars/ec40-electric/specifications/
+    retrieved: 2026-12-24
+  # "EC40 Twin Motor Performance" 2024, 79 kWh, 205 kW
+  eee026fe-4a71-4a3f-90ca-2ec0aa980b2f:
+    model: EC40
+    variant: Twin Motor Performance
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/uk/cars/ec40-electric/specifications/
+    retrieved: 2026-12-24
+  # "EX40 Single Motor ER" 2024, 79 kWh, 205 kW
+  0b3da409-7e07-43c4-808c-2f5fc45e152f:
+    model: EX40
+    variant: Single Motor Extended Range
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/uk/cars/ex40-electric/specifications/
+    retrieved: 2026-12-24
+  # "EX40 Twin Motor" 2024, 79 kWh, 205 kW
+  079c0e48-f31d-4466-b4cb-b622b5908fda:
+    model: EX40
+    variant: Twin Motor
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/uk/cars/ex40-electric/specifications/
+    retrieved: 2026-12-24
+  # "EX40 Twin Motor Performance" 2024, 79 kWh, 205 kW
+  68c3e594-d21d-4777-83fe-c13377f05ec5:
+    model: EX40
+    variant: Twin Motor Performance
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.volvocars.com/uk/cars/ex40-electric/specifications/
+    retrieved: 2026-12-24
+  # "EX90 Twin Motor" 2022, 107 kWh, 250 kW
+  b9f0cebb-e900-4e9e-bc85-121134f26701:
+    model: EX90
+    variant: Twin Motor
+    dc_max_kw: 250
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.volvocars.com/tt/cars/ex90-electric/specifications/
+    retrieved: 2026-12-24
+  # "twin motor" 2022, 107 kWh, 107 kW
+  811bf678-3562-405e-9c88-f21565cc6c41:
+    duplicate_of: b9f0cebb-e900-4e9e-bc85-121134f26701
+  # "EX90 Twin Motor Performance" 2022, 107 kWh, 250 kW
+  0264f0d9-61fc-4f0a-96d4-979978c71ad7:
+    model: EX90
+    variant: Twin Motor Performance
+    dc_max_kw: 250
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.volvocars.com/tt/cars/ex90-electric/specifications/
+    retrieved: 2026-12-24
+  # "twin motor / performance" 2022, 107 kWh, 107 kW
+  6ce04892-256b-4549-990c-39e3d68a86d1:
+    duplicate_of: 0264f0d9-61fc-4f0a-96d4-979978c71ad7
+  # "ES90 Single Motor" 2025, 88 kWh, 300 kW
+  bef80595-f231-4bc9-b174-ec7851b41a67:
+    model: ES90
+    variant: Single Motor
+    dc_max_kw: 300
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 22}
+    source_url: https://www.volvocars.com/au/cars/es90-electric/
+    retrieved: 2026-12-24
+  # "ES90 Twin Motor" 2025, 102 kWh, 350 kW
+  73c432ec-a0e5-4d9a-add9-2212ea1d773e:
+    model: ES90
+    variant: Twin Motor
+    dc_max_kw: 350
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 22}
+    source_url: https://www.volvocars.com/uk/cars/es90-electric/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      22 minutes at 350 kW on the specification page; the release of the launch says 20.
+  # "ES90 Twin Motor Performance" 2025, 102 kWh, 350 kW
+  65119b95-d501-4329-b2aa-883e1ccb15c0:
+    model: ES90
+    variant: Twin Motor Performance
+    dc_max_kw: 350
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 22}
+    source_url: https://www.volvocars.com/uk/cars/es90-electric/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      22 minutes at 350 kW on the specification page; the release of the launch says 20.
+  # --- Polestar ---
+  # "long range dual motor" 2021, 75 kWh, 75 kW
+  a8e37f35-a97e-425d-a035-7d8d210fe140:
+    duplicate_of: e04a9d8c-270f-066a-4fa3-e5d9704cfed1
+  # "long range single motor" 2021, 75 kWh, 75 kW
+  d25c2658-5661-41f0-81b6-390871cf2f99:
+    duplicate_of: c9025ab4-1c85-40d8-86ab-ee406de3b716
+  # "standard range single motor" 2021, 61 kWh, 61 kW
+  ed3df6d6-4661-4d2a-8a0a-93edc30372a6:
+    model: "2"
+    variant: Standard Range Single Motor
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/88c8206d7df00acac0a801512bfd5131/
+    retrieved: 2026-12-24
+    notes: >
+      The manual gives up to 150 kW and 35 minutes for the Polestar 2 without telling
+      the batteries apart.
+  # "2 / Standard Range Single Motor" 2022, 67 kWh, 133 kW
+  6b218147-f5a4-2612-9a1a-054556ff6849:
+    model: "2"
+    variant: Standard Range Single Motor
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://web.archive.org/web/20230206182859/https://www.polestar.com/uk/polestar-2/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      From the archived specification page of February 2023.
+  # "standard range single motor" 2022, 67 kWh, 67 kW
+  2ca47345-8bf1-480d-8774-6776e8cbcb9c:
+    duplicate_of: 6b218147-f5a4-2612-9a1a-054556ff6849
+  # "standard range single motor" 2023, 67 kWh, 67 kW
+  877cbe62-0bc9-4c34-aee4-f92221029a94:
+    model: "2"
+    variant: Standard Range Single Motor
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://www.polestar.com/en-ae/polestar-2/specifications/
+    retrieved: 2026-12-24
+  # "long range / performance" 2023, 79 kWh, 79 kW
+  208a824d-d82e-4628-82df-f5f3abda5d16:
+    model: "2"
+    variant: Long Range Dual Motor Performance
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.polestar.com/en-ae/polestar-2/specifications/
+    retrieved: 2026-12-24
+  # "long range dual motor" 2023, 79 kWh, 79 kW
+  257983d9-a122-4c5f-8a42-ad45318d3ad1:
+    model: "2"
+    variant: Long Range Dual Motor
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.polestar.com/en-ae/polestar-2/specifications/
+    retrieved: 2026-12-24
+  # "long range single motor" 2023, 79 kWh, 79 kW
+  e9c6fc83-08aa-4f16-bedf-94b93e4134b6:
+    model: "2"
+    variant: Long Range Single Motor
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.polestar.com/en-ae/polestar-2/specifications/
+    retrieved: 2026-12-24
+  # "2 Long Range Performance" 2024, 79 kWh, 205 kW
+  7aa6113f-863e-4d29-b79e-68a8e83e63e7:
+    model: "2"
+    variant: Long Range Dual Motor Performance
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.polestar.com/en-ae/polestar-2/specifications/
+    retrieved: 2026-12-24
+  # "3 Long Range Dual motor" 2022, 107 kWh, 250 kW
+  abc46582-74f1-4edf-9bd9-4d9b0d17013b:
+    model: "3"
+    variant: Long Range Dual Motor
+    dc_max_kw: 250
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.polestar.com/en-ae/polestar-3/specifications/
+    retrieved: 2026-12-24
+  # "long range dual motor" 2022, 107 kWh, 107 kW
+  1f90a74e-43ef-4da9-b549-f1929fa2a770:
+    duplicate_of: abc46582-74f1-4edf-9bd9-4d9b0d17013b
+  # "3 Long Range Performance" 2022, 107 kWh, 250 kW
+  e5d99af0-35a9-483c-bd3f-49bb87b7c585:
+    model: "3"
+    variant: Long Range Dual Motor Performance
+    dc_max_kw: 250
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.polestar.com/en-ae/polestar-3/specifications/
+    retrieved: 2026-12-24
+  # "long range / performance" 2022, 107 kWh, 107 kW
+  dfca95b7-5b5f-450a-ba82-268a7f97160e:
+    duplicate_of: e5d99af0-35a9-483c-bd3f-49bb87b7c585
+  # "3 Long Range Single motor" 2024, 107 kWh, 250 kW
+  11474075-8844-4649-812f-4ea0cb88188c:
+    model: "3"
+    variant: Long Range Single Motor
+    dc_max_kw: 250
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.polestar.com/en-ae/polestar-3/specifications/
+    retrieved: 2026-12-24
+  # "4 / Long Range Dual Motor" 2024, 94 kWh, 200 kW
+  101f8da3-5caa-eb02-037a-b414a5ac8a45:
+    model: "4"
+    variant: Long Range Dual Motor
+    obc_kw: 11
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.polestar.com/uk/polestar-4-models/polestar-4-coupe/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      11 kW of alternating current is standard; the 22 kW charger is an option.
+  # "long range dual motor" 2024, 94 kWh, 94 kW
+  07376ad5-5180-4806-a70f-7105618db2c6:
+    duplicate_of: 101f8da3-5caa-eb02-037a-b414a5ac8a45
+  # "4 / Long Range Single Motor" 2024, 94 kWh, 200 kW
+  cc996551-2880-c575-dd91-772c12d63536:
+    model: "4"
+    variant: Long Range Single Motor
+    obc_kw: 11
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.polestar.com/uk/polestar-4-models/polestar-4-coupe/specifications/
+    retrieved: 2026-12-24
+    notes: >
+      11 kW of alternating current is standard; the 22 kW charger is an option.
+  # "long range single motor" 2024, 94 kWh, 94 kW
+  612b40e8-9d9d-4e3d-b81f-599b5a1a5c7a:
+    duplicate_of: cc996551-2880-c575-dd91-772c12d63536
+  # --- Lotus ---
+  # "Eletre R" 2023, 112 kWh, 367 kW
+  838cf5a4-7e51-40dd-8af3-cc4ccc661c51:
+    model: Eletre R
+    variant: null
+    usable_kwh: 109
+    obc_kw: 22
+    dc_max_kw: 350
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.lotuscars.com/en/press/models/eletre
+    retrieved: 2026-12-24
+    notes: >
+      The table gives 20 minutes at a 350 kW charger; the American specification page
+      gives 350 kW and 22 kW AC for the car. 112 kWh is the gross capacity.
+  # "r" 2023, 109 kWh, 109 kW
+  4b2a6312-e3c7-4372-b451-070e57aa902e:
+    duplicate_of: 838cf5a4-7e51-40dd-8af3-cc4ccc661c51
+  # "Eletre S" 2023, 109 kWh, 109 kW
+  488446ec-af8d-4bfc-beeb-bc1780dd1e1c:
+    model: Eletre S
+    variant: null
+    dc_max_kw: 350
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.lotuscars.com/en/press/models/eletre
+    retrieved: 2026-12-24
+    notes: >
+      The table gives 20 minutes at a 350 kW charger; the American specification page
+      gives 350 kW and 22 kW AC for the car.
+  # "Eletre / S" 2024, 109 kWh, 100 kW
+  ea9a6477-dc80-839c-d804-0918df4aebca:
+    model: Eletre S
+    variant: null
+    dc_max_kw: 350
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.lotuscars.com/en/press/models/eletre
+    retrieved: 2026-12-24
+    notes: >
+      The table gives 20 minutes at a 350 kW charger; the American specification page
+      gives 350 kW and 22 kW AC for the car.
+  # "Emeya" 2024, 102 kWh, 350 kW
+  514b2b0d-c323-4257-acf8-19ad9d748593:
+    model: Emeya
+    variant: null
+    dc_max_kw: 402
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 14}
+    source_url: https://www.lotuscars.com/en/press/news/emeya-achieves-record-breaking-charging-time
+    retrieved: 2026-12-24
+    notes: >
+      Measured by Lotus at a 400 kW charger: a peak of 402 kW and 331 kW on average.
+  # "Emeya R" 2024, 102 kWh, 350 kW
+  5444bb06-a36e-4514-9348-06b759caea26:
+    model: Emeya R
+    variant: null
+    dc_max_kw: 402
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 14}
+    source_url: https://www.lotuscars.com/en/press/news/emeya-achieves-record-breaking-charging-time
+    retrieved: 2026-12-24
+    notes: >
+      Measured by Lotus at a 400 kW charger: a peak of 402 kW and 331 kW on average.
+  # "Emeya S" 2024, 102 kWh, 350 kW
+  c72b3136-491c-4c8a-b875-644c0c0bf571:
+    model: Emeya S
+    variant: null
+    dc_max_kw: 402
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 14}
+    source_url: https://www.lotuscars.com/en/press/news/emeya-achieves-record-breaking-charging-time
+    retrieved: 2026-12-24
+    notes: >
+      Measured by Lotus at a 400 kW charger: a peak of 402 kW and 331 kW on average.
+  # --- Zeekr ---
+  # "X / Long Range RWD" 2023, 64 kWh, 158 kW
+  2bda1788-0ea1-453b-8fac-7ea7a19a8598:
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.zeekr.eu/models/x
+    retrieved: 2026-12-24
+  # "X / Privilege AWD" 2023, 64 kWh, 158 kW
+  132d0e67-9444-4efa-a639-707bd104247a:
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.zeekr.eu/models/x
+    retrieved: 2026-12-24
+  # "001 / Long Range RWD" 2023, 94 kWh, 200 kW
+  3562e22d-8e61-4d1f-80ab-9026fad425de:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.zeekr.eu/models/001
+    retrieved: 2026-12-24
+  # "long range rwd" 2023, 94 kWh, 94 kW
+  77e4dcbc-4967-4a4a-85ae-c1ad9f12eb34:
+    duplicate_of: 3562e22d-8e61-4d1f-80ab-9026fad425de
+  # "001 / Performance AWD" 2023, 94 kWh, 200 kW
+  94ad6678-5bb0-4096-b639-2d064fa71a68:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.zeekr.eu/models/001
+    retrieved: 2026-12-24
+  # "performance awd" 2023, 94 kWh, 94 kW
+  d021e9ea-e8b0-4c8b-9797-560f8e495768:
+    duplicate_of: 94ad6678-5bb0-4096-b639-2d064fa71a68
+  # "001 / Privilege AWD" 2023, 94 kWh, 200 kW
+  62ca6cbf-ae2f-4311-a539-784cf3aed63e:
+    dc_max_kw: 200
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.zeekr.eu/models/001
+    retrieved: 2026-12-24
+  # "privilege / awd" 2023, 94 kWh, 94 kW
+  467b053b-724a-42a8-9475-49c3d444b7bd:
+    duplicate_of: 62ca6cbf-ae2f-4311-a539-784cf3aed63e
+  # "7X Premium RWD" 2025, 71 kWh, 360 kW
+  399a401a-035a-430f-8dcb-e5b3587970ec:
+    model: "7X"
+    variant: Premium RWD
+    dc_max_kw: 480
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 13}
+    source_url: https://www.zeekrlife.com/global/posts/introducing-the-all-electric-zeekr-7x-in-europe-the-suv-that-intuitively-adapts-t
+    retrieved: 2026-12-24
+    notes: >
+      Up to 480 kW; the time is the one of the release at a 360 kW charger.
+  # "7X Long Range RWD" 2025, 94 kWh, 360 kW
+  c4f6d361-2dc4-4338-ae95-88340fc694d2:
+    model: "7X"
+    variant: Long Range RWD
+    dc_max_kw: 480
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 16}
+    source_url: https://www.zeekrlife.com/global/posts/introducing-the-all-electric-zeekr-7x-in-europe-the-suv-that-intuitively-adapts-t
+    retrieved: 2026-12-24
+    notes: >
+      Up to 480 kW; the time is the one of the release at a 360 kW charger.
+  # "7X Performance AWD" 2025, 94 kWh, 360 kW
+  b8840491-ecfb-41b6-b4b3-bc9af8a0e07e:
+    model: "7X"
+    variant: Performance AWD
+    dc_max_kw: 480
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 16}
+    source_url: https://www.zeekrlife.com/global/posts/introducing-the-all-electric-zeekr-7x-in-europe-the-suv-that-intuitively-adapts-t
+    retrieved: 2026-12-24
+    notes: >
+      Up to 480 kW; the time is the one of the release at a 360 kW charger.
