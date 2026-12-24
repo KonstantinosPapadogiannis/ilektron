@@ -4913,3 +4913,650 @@ corrections:
     charge_time: {from: 20, to: 80, minutes: 29}
     source_url: https://www.maserati.com/us/en/models/grecale/grecale-folgore
     retrieved: 2026-12-24
+  # --- Hyundai ---
+  # "Ioniq" 2016, 28 kWh, 69 kW
+  c576bee8-8066-4174-bc69-5fe9f2e666ee:
+    model: IONIQ Electric
+    variant: "28 kWh"
+    source_url: https://www.hyundai.news/newsroom/dam/de/Pressemappen/Ioniq_Elektro/Ioniq_Elektro_2018_3_Technische_Daten.pdf
+    retrieved: 2026-12-24
+  # "IONIQ / Electric" 2016, 28 kWh, 28 kW
+  8a18fe98-6df5-494d-b2b0-1fda8721461e:
+    duplicate_of: c576bee8-8066-4174-bc69-5fe9f2e666ee
+  # "Ioniq" 2019, 38.3 kWh, 46 kW
+  3038b11b-2dfc-4f9f-b22c-4bfdc08d0c4b:
+    model: IONIQ Electric
+    variant: "38.3 kWh"
+    source_url: https://www.hyundai.news/newsroom/dam/de/Pressemappen/Ioniq_Elektro/12112019_Hyundai_Ioniq_Elektro_2019_3_Technische_Daten.pdf
+    retrieved: 2026-12-24
+  # "electric" 2019, 38.3 kWh, 38.3 kW
+  897abe0e-e57c-4932-a6f6-8c263d944e83:
+    duplicate_of: 3038b11b-2dfc-4f9f-b22c-4bfdc08d0c4b
+  # "Kona / 39 kWh 7,2 kW-AC" 2018, 39.2 kWh, 50 kW
+  6cc437e9-b842-4c1b-9c08-9ca2d46d22a9:
+    model: Kona Electric
+    variant: "39 kWh"
+    dc_max_kw: 55
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 54}
+    source_url: https://configurator.hyundai.ch/Data/AllNewKONAOSEV/Pdf/PriceList/CH/DE/Hyundai_AllNewKONAOSEV_preisliste_de.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai Switzerland gives 55 kW and 54 minutes to 80 % for the 39.2 kWh car.
+  # "Kona Electric 39 / kWh" 2018, 39.2 kWh, 39.2 kW
+  37250d57-293d-4687-8e6e-6e9390f4f4bd:
+    duplicate_of: 6cc437e9-b842-4c1b-9c08-9ca2d46d22a9
+  # "electric / 39kwh" 2019, 39.2 kWh, 39.2 kW
+  b21b2f84-bc69-44f1-b627-5a485eb98cb0:
+    model: Kona Electric
+    variant: "39 kWh"
+    obc_kw: 7.2
+    dc_max_kw: 55
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 54}
+    source_url: https://configurator.hyundai.ch/Data/AllNewKONAOSEV/Pdf/PriceList/CH/DE/Hyundai_AllNewKONAOSEV_preisliste_de.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai Switzerland gives 55 kW and 54 minutes to 80 % for the 39.2 kWh car. The
+      same list gives 7.2 kW AC for the single-phase version, the one sold before 2020.
+  # "Kona / 39 kWh 11 kW-AC" 2020, 39.2 kWh, 50 kW
+  e81564b0-46e3-41f6-b6a6-70370a37f685:
+    model: Kona Electric
+    variant: "39 kWh"
+    dc_max_kw: 55
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 54}
+    source_url: https://configurator.hyundai.ch/Data/AllNewKONAOSEV/Pdf/PriceList/CH/DE/Hyundai_AllNewKONAOSEV_preisliste_de.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai Switzerland gives 55 kW and 54 minutes to 80 % for the 39.2 kWh car.
+  # "Kona Electric 39 kWh" 2021, 39.2 kWh, 44 kW
+  7a8b44ba-f0d4-4b51-930f-074a66e0cbac:
+    dc_max_kw: 55
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 47}
+    source_url: https://configurator.hyundai.ch/Data/NewKONAOSEV/Pdf/PriceList/CH/DE/Hyundai_NewKONAOSEV_preisliste_de.pdf
+    retrieved: 2026-12-24
+  # "electric / 39kwh" 2021, 39.2 kWh, 39.2 kW
+  3ff64b39-5a87-45b4-831e-e879c0376338:
+    duplicate_of: 7a8b44ba-f0d4-4b51-930f-074a66e0cbac
+  # "Kona / 64 kWh 7,2 kW-AC" 2018, 64 kWh, 77 kW
+  8df35b23-dcc6-4590-83c7-5578da4c4809:
+    model: Kona Electric
+    variant: "64 kWh"
+    source_url: https://www.hyundai.news/newsroom/dam/eu/press-kits/20180709_kona_electric/hyundai_kona_electric_technical_specifications.pdf
+    retrieved: 2026-12-24
+  # "Kona Electric 64 / kWh" 2018, 64 kWh, 64 kW
+  6625530e-9505-4e0a-b252-467febc7229c:
+    duplicate_of: 8df35b23-dcc6-4590-83c7-5578da4c4809
+  # "Kona / 64 kWh 11 kW-AC" 2020, 64 kWh, 77 kW
+  c1fd1277-5d77-416b-bb25-84bd21f57963:
+    model: Kona Electric
+    variant: "64 kWh"
+    source_url: https://configurator.hyundai.ch/Data/AllNewKONAOSEV/Pdf/PriceList/CH/DE/Hyundai_AllNewKONAOSEV_preisliste_de.pdf
+    retrieved: 2026-12-24
+  # "electric / 64kwh" 2019, 64 kWh, 64 kW
+  c4895f2a-22c3-4e7f-a6b8-95d9841c75ca:
+    model: Kona Electric
+    variant: "64 kWh"
+    obc_kw: 7.2
+    dc_max_kw: 77
+    dc_curve_basis: twin
+    dc_curve_from: 8df35b23-dcc6-4590-83c7-5578da4c4809
+    charge_time: {from: 0, to: 80, minutes: 54}
+    source_url: https://configurator.hyundai.ch/Data/AllNewKONAOSEV/Pdf/PriceList/CH/DE/Hyundai_AllNewKONAOSEV_preisliste_de.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai Switzerland prints 75 kW; Kia France prints 77 kW for the same 64 kWh
+      battery, which is also the peak of the measured curve taken here.
+  # "Kona Electric 64 kWh" 2021, 64 kWh, 77 kW
+  d405e843-fe80-4de9-ac30-bbaeb2f44e42:
+    dc_max_kw: 77
+    dc_curve_basis: twin
+    dc_curve_from: c1fd1277-5d77-416b-bb25-84bd21f57963
+    charge_time: {from: 10, to: 80, minutes: 47}
+    source_url: https://configurator.hyundai.ch/Data/NewKONAOSEV/Pdf/PriceList/CH/DE/Hyundai_NewKONAOSEV_preisliste_de.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai Switzerland prints 75 kW; Kia France prints 77 kW for the same 64 kWh
+      battery, which is also the peak of the measured curve taken here.
+  # "electric / 64kwh" 2021, 64 kWh, 64 kW
+  c9d84d0f-8873-4274-94f6-ec4b06fc04d5:
+    duplicate_of: d405e843-fe80-4de9-ac30-bbaeb2f44e42
+  # "Kona Electric 48 kWh" 2023, 48.4 kWh, 75 kW
+  21442a76-9bde-4723-b35e-3c6179d20b36:
+    dc_max_kw: 74
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 41}
+    source_url: https://web.archive.org/web/20241213070739/https://www.hyundai.at/media/64927/kona-ev-technische-daten_02_2024.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai Austria removed this data sheet from its site; the archived copy is used.
+  # "electric / 48kwh" 2023, 48.4 kWh, 48.4 kW
+  22a74085-a971-4859-af36-b563d5b41434:
+    duplicate_of: 21442a76-9bde-4723-b35e-3c6179d20b36
+  # "Kona Electric 65 kWh" 2023, 65.4 kWh, 105 kW
+  b9e7c949-6ebd-4dc4-99f1-407805f8bb88:
+    dc_max_kw: 102
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 41}
+    source_url: https://web.archive.org/web/20241213070739/https://www.hyundai.at/media/64927/kona-ev-technische-daten_02_2024.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai Austria removed this data sheet from its site; the archived copy is used.
+  # "electric / 65kwh" 2023, 65.4 kWh, 65.4 kW
+  4424cafd-1bb0-4792-8d1e-c652a1e11b66:
+    duplicate_of: b9e7c949-6ebd-4dc4-99f1-407805f8bb88
+  # "IONIQ 5 / Standard Range 2WD" 2021, 54 kWh, 175 kW
+  e8777629-bb49-7ec7-6f09-d81457023b7c:
+    dc_max_kw: 180
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://configurator.hyundai.ch/Data/All-New%20IONIQ%205/Pdf/PriceList/CH/DE/Hyundai_All-New%20IONIQ%205_preisliste_de.pdf
+    retrieved: 2026-12-24
+  # "5 standard range 2wd" 2021, 54 kWh, 54 kW
+  138615dd-41e0-4b25-9178-a8aa80011549:
+    duplicate_of: e8777629-bb49-7ec7-6f09-d81457023b7c
+  # "5 standard range / awd" 2021, 54 kWh, 54 kW
+  6dd59782-19b5-4ad6-b974-778425f0c0e1:
+    model: IONIQ 5
+    variant: Standard Range AWD
+    dc_max_kw: 180
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://configurator.hyundai.ch/Data/All-New%20IONIQ%205/Pdf/PriceList/CH/DE/Hyundai_All-New%20IONIQ%205_preisliste_de.pdf
+    retrieved: 2026-12-24
+  # "IONIQ 5 / Long Range AWD" 2021, 72.6 kWh, 221 kW
+  5cefadb7-a8e5-1f4d-ff3a-532384c19207:
+    usable_kwh: 70
+    source_url: https://www.hyundai.news/eu/models/electrified/ioniq-5/press-kit/the-new-hyundai-ioniq-5.html
+    retrieved: 2026-12-24
+    notes: >
+      Hyundai publishes only the whole battery, 72.6 kWh; 70 kWh is the usable part in
+      the other rows of the source for the same car.
+  # "5 long range / awd" 2021, 70 kWh, 70 kW
+  95134e29-f10d-4f9f-bc1c-82c521be183d:
+    duplicate_of: 5cefadb7-a8e5-1f4d-ff3a-532384c19207
+  # "5 long range 2wd" 2021, 70 kWh, 70 kW
+  9390ea3e-642d-49e3-969d-2249d1a430e9:
+    model: IONIQ 5
+    variant: Long Range 2WD
+    dc_max_kw: 221
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.hyundai.news/eu/models/electrified/ioniq-5/press-kit/the-new-hyundai-ioniq-5.html
+    retrieved: 2026-12-24
+    notes: >
+      None of the Hyundai documents that could be opened gives the peak of the 72.6 kWh
+      battery. 221 kW is the peak the source measured on the all-wheel-drive car with
+      this battery; the 18 minutes are official.
+  # "5 project 45" 2021, 70 kWh, 70 kW
+  8e7d5173-1bc6-47bf-8467-067ed66a0df3:
+    model: IONIQ 5
+    variant: Project 45
+    dc_max_kw: 221
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.hyundai.news/eu/models/electrified/ioniq-5/press-kit/the-new-hyundai-ioniq-5.html
+    retrieved: 2026-12-24
+    notes: >
+      None of the Hyundai documents that could be opened gives the peak of the 72.6 kWh
+      battery. 221 kW is the peak the source measured on the all-wheel-drive car with
+      this battery; the 18 minutes are official.
+  # "IONIQ 5 / Long Range 2WD" 2021, 74 kWh, 233 kW
+  b58bc94d-d929-ad71-d95b-08b877bf76ba:
+    release_year: 2022
+    dc_max_kw: 220
+    dc_curve_basis: scaled
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://configurator.hyundai.ch/Data/All-New%20IONIQ%205/Pdf/PriceList/CH/DE/Hyundai_All-New%20IONIQ%205_preisliste_de.pdf
+    retrieved: 2026-12-24
+    notes: >
+      74 kWh usable is the 77.4 kWh battery, which replaced the 72.6 kWh one for model
+      year 2022.
+  # "5 long range 2wd" 2022, 74 kWh, 74 kW
+  0a2fcc36-8f1e-4851-993c-91544593f858:
+    duplicate_of: b58bc94d-d929-ad71-d95b-08b877bf76ba
+  # "5 long range / awd" 2022, 74 kWh, 74 kW
+  80cd0ef1-1cb3-4112-908b-4a53fc3b7016:
+    model: IONIQ 5
+    variant: Long Range AWD
+    dc_max_kw: 220
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://configurator.hyundai.ch/Data/All-New%20IONIQ%205/Pdf/PriceList/CH/DE/Hyundai_All-New%20IONIQ%205_preisliste_de.pdf
+    retrieved: 2026-12-24
+  # "5 n" 2023, 80 kWh, 80 kW
+  0ffb84fb-64a0-4037-8060-17a9037bd016:
+    model: IONIQ 5 N
+    variant: null
+    dc_max_kw: 260
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://dmassets.hyundai.com/is/content/hyundaiautoever/hyundai-ioniq-5-n-preislistepdf
+    retrieved: 2026-12-24
+  # "6 long range / awd" 2022, 74 kWh, 74 kW
+  757a6759-bb9f-4fe6-9cc1-6aa90f858b62:
+    model: IONIQ 6
+    variant: Long Range AWD
+    dc_max_kw: 221
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://iser.hyundai.at/media/vhij53ts/hyundai-ioniq-6-technische-daten-202505.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The European press kit says up to 232 kW; the data sheet, which lists each
+      battery, is used.
+  # "6 long range 2wd" 2022, 74 kWh, 74 kW
+  43e5be03-74f8-4686-9437-1d7e04df59fc:
+    model: IONIQ 6
+    variant: Long Range 2WD
+    dc_max_kw: 221
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://iser.hyundai.at/media/vhij53ts/hyundai-ioniq-6-technische-daten-202505.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The European press kit says up to 232 kW; the data sheet, which lists each
+      battery, is used.
+  # "6 standard range 2wd" 2023, 50 kWh, 50 kW
+  4dd44dba-266f-4307-9604-fa6b594c48a2:
+    model: IONIQ 6
+    variant: Standard Range 2WD
+    dc_max_kw: 177
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://iser.hyundai.at/media/vhij53ts/hyundai-ioniq-6-technische-daten-202505.pdf
+    retrieved: 2026-12-24
+  # "INSTER Standard Range" 2024, 39 kWh, 73 kW
+  f6b6f37b-91fd-4caf-84d5-daca24ef4b02:
+    dc_max_kw: 73
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://dmassets.hyundai.com/is/content/hyundaiautoever/INSTER_Brochurepdf
+    retrieved: 2026-12-24
+  # "INSTER Long Range" 2024, 46 kWh, 85 kW
+  ae97d97d-2783-43e0-84fd-e059ec54aac0:
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://dmassets.hyundai.com/is/content/hyundaiautoever/INSTER_Brochurepdf
+    retrieved: 2026-12-24
+  # --- Kia ---
+  # "Soul / 27 kWh" 2014, 27 kWh, 50 kW
+  add28704-7b59-474d-bfa6-2338e54ccaef:
+    model: Soul EV
+    variant: "27 kWh"
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 33}
+    source_url: https://www.kiapressoffice.com/releases/468
+    retrieved: 2026-12-24
+    notes: >
+      50 kW is the figure of the source, the power of the charger behind the 33 minutes.
+      Kia also gives 25 minutes on a 100 kW charger and prints no peak, so the car can
+      take somewhat more.
+  # "Soul EV" 2017, 30 kWh, 50 kW
+  cdeb8e37-6ca5-484e-b5bf-ffb2a1c47c5e:
+    model: Soul EV
+    variant: "30 kWh"
+    obc_kw: 6.6
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 33}
+    source_url: https://press.kia.com/fr/fr/home/press-releases/2017/nouveau_soul_ev_250km.html
+    retrieved: 2026-12-24
+    notes: >
+      50 kW is the figure of the source, the power of the charger behind the 33 minutes.
+      Kia also gives 23 minutes on a 100 kW charger and prints no peak, so the car can
+      take somewhat more.
+  # "Soul / EV" 2017, 30 kWh, 30 kW
+  3aae85e6-17b5-42d6-a0d1-513db7afe74d:
+    duplicate_of: cdeb8e37-6ca5-484e-b5bf-ffb2a1c47c5e
+  # "Soul / 30 kWh" 2014, 30 kWh, 50 kW
+  5e1746c9-56a2-4fb9-8a76-b75c95a037ee:
+    duplicate_of: cdeb8e37-6ca5-484e-b5bf-ffb2a1c47c5e
+  # "e-Niro / 39 kWh" 2018, 39 kWh, 50 kW
+  66cb7bea-24b7-458f-ae3e-11d4a852568b:
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 54}
+    source_url: https://press.kia.com/content/dam/kiapress/FR/Modeles/e-Niro/Nouveau%20Kia%20e-Niro.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Kia France prints 77 kW for both batteries, which does not fit its own 54 minutes
+      for the small one. 50 kW is the figure of the source and what Kia Austria gives
+      for the e-Soul with the same battery.
+  # "39kwh" 2019, 39.2 kWh, 39.2 kW
+  a70e902d-fcab-40b9-bb67-b08263fd9c89:
+    model: e-Niro
+    variant: "39 kWh"
+    obc_kw: 7.2
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 54}
+    source_url: https://press.kia.com/content/dam/kiapress/FR/Modeles/e-Niro/Nouveau%20Kia%20e-Niro.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Kia France prints 77 kW for both batteries, which does not fit its own 54 minutes
+      for the small one. 50 kW is the figure of the source and what Kia Austria gives
+      for the e-Soul with the same battery. The source names only the battery; the
+      consumption is that of the e-Niro.
+  # "e-Niro / 39 kWh 11 kW-AC" 2020, 39 kWh, 50 kW
+  63cd9718-5737-4898-a4f4-e594b28c74c0:
+    model: e-Niro
+    variant: "39 kWh"
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 54}
+    source_url: https://press.kia.com/content/dam/kiapress/FR/Modeles/e-Niro/Nouveau%20Kia%20e-Niro.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Kia France prints 77 kW for both batteries, which does not fit its own 54 minutes
+      for the small one. 50 kW is the figure of the source and what Kia Austria gives
+      for the e-Soul with the same battery.
+  # "39kwh" 2020, 39.2 kWh, 39.2 kW
+  da0361e9-c2bd-4b71-b0f1-680bbf26266b:
+    duplicate_of: 63cd9718-5737-4898-a4f4-e594b28c74c0
+  # "e-Soul / 39 kWh 11 kW-AC" 2019, 39 kWh, 50 kW
+  600a7816-ea65-4e6a-ac91-c5528b379028:
+    model: e-Soul
+    variant: "39 kWh"
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 57}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Brochure/aktuell/Kia-Brochure-eSoul.pdf
+    retrieved: 2026-12-24
+  # "e-Soul 39.2 kWh" 2022, 39.2 kWh, 44 kW
+  7fd32bc7-30a7-4a08-b690-3b2c4b3d9d71:
+    model: e-Soul
+    variant: "39.2 kWh"
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 57}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Brochure/aktuell/Kia-Brochure-eSoul.pdf
+    retrieved: 2026-12-24
+  # "e-Soul / 39.2 kWh" 2022, 39.2 kWh, 44 kW
+  58661a4c-e1f9-4dc2-8d09-3bb42be62554:
+    duplicate_of: 7fd32bc7-30a7-4a08-b690-3b2c4b3d9d71
+  # "39. / 2kwh" 2022, 39.2 kWh, 39.2 kW
+  87fdf805-7ee6-42b9-9db1-d69a05fb5fac:
+    duplicate_of: 7fd32bc7-30a7-4a08-b690-3b2c4b3d9d71
+  # "e-Niro 64 / kWh" 2018, 64 kWh, 64 kW
+  51e5229e-ceaf-4d28-9392-d0566db5deb4:
+    duplicate_of: 0f7eae0b-43be-48f8-b4a0-1a8266fd07a9
+  # "64kwh" 2020, 64 kWh, 64 kW
+  6bf5bf7b-78c1-4247-9282-dc4e8661e2ed:
+    duplicate_of: 68cbedff-8994-4b77-bfb5-6aa22962e3a2
+  # "e-Soul / 64 kWh 11 kW-AC" 2020, 64 kWh, 77 kW
+  87e73c44-93ba-4687-877c-32a3aa940a09:
+    model: e-Soul
+    variant: "64 kWh"
+    dc_max_kw: 77
+    dc_curve_basis: twin
+    dc_curve_from: 3c933da2-1fa1-4094-825a-a181610dbfd0
+    charge_time: {from: 10, to: 80, minutes: 47}
+    source_url: https://www.kia.com/ie/about-kia/experience-kia/technology/electrification/
+    retrieved: 2026-12-24
+  # "64kwh" 2022, 64 kWh, 64 kW
+  fc4c7ba6-f31d-4846-bce2-561b057cdad9:
+    model: e-Soul
+    variant: "64 kWh"
+    dc_max_kw: 77
+    dc_curve_basis: twin
+    dc_curve_from: 3c933da2-1fa1-4094-825a-a181610dbfd0
+    charge_time: {from: 10, to: 80, minutes: 47}
+    source_url: https://www.kia.com/ie/about-kia/experience-kia/technology/electrification/
+    retrieved: 2026-12-24
+    notes: >
+      The source names only the battery; the consumption and the 7.2 kW AC charger are
+      those of the e-Soul.
+  # "Niro EV" 2022, 68.4 kWh, 80 kW
+  bc318a9b-d468-c4f5-17d2-09ad143e453a:
+    usable_kwh: 64.8
+    dc_max_kw: 72
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 43}
+    source_url: https://www.kia.com/ie/about-kia/experience-kia/technology/electrification/
+    retrieved: 2026-12-24
+    notes: >
+      The source has 68.4 kWh, two digits the wrong way round: Kia gives 64.8 kWh.
+  # "ev" 2022, 64.8 kWh, 64.8 kW
+  bc1886a4-b170-4a6b-af0d-8428d0b6ca9e:
+    duplicate_of: bc318a9b-d468-c4f5-17d2-09ad143e453a
+  # "standard range 2wd" 2021, 54 kWh, 54 kW
+  8235146f-8349-46ed-b7a3-dd1b88169426:
+    model: EV6
+    variant: Standard Range 2WD
+    dc_max_kw: 180
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+    retrieved: 2026-12-24
+  # "EV6 / Standard Range 2WD" 2021, 58 kWh, 175 kW
+  9b0481fc-60cf-5975-6eb2-ce03cd7bc5f8:
+    duplicate_of: 8235146f-8349-46ed-b7a3-dd1b88169426
+  # "EV6 / Long Range 2WD" 2021, 77.4 kWh, 250 kW
+  776644a5-1ec8-cb13-92d1-ac9d10c36826:
+    usable_kwh: 74
+    dc_max_kw: 240
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Kia publishes only the whole battery, 77.4 kWh; 74 kWh is the usable part in the
+      other rows of the source for the same battery.
+  # "long range 2wd" 2021, 74 kWh, 74 kW
+  c6bd16f8-ec66-4ae5-8603-531bee73b77a:
+    duplicate_of: 776644a5-1ec8-cb13-92d1-ac9d10c36826
+  # "long range / awd" 2021, 74 kWh, 74 kW
+  eb468782-c1d9-4214-91b1-d92284d2b811:
+    model: EV6
+    variant: Long Range AWD
+    dc_max_kw: 240
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+    retrieved: 2026-12-24
+  # "gt" 2022, 74 kWh, 74 kW
+  3ba53997-2996-49a9-a5b9-2d2ceab595ad:
+    model: EV6 GT
+    variant: null
+    dc_max_kw: 240
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6-gt/25_04/Kia_EV6_GT_MJ25_Pressemappe_04-25.pdf
+    retrieved: 2026-12-24
+  # "EV6 Long Range AWD" 2024, 80 kWh, 263 kW
+  f6af4032-78a1-4394-9f0e-d70d67691255:
+    dc_max_kw: 258
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+    retrieved: 2026-12-24
+  # "EV6 GT" 2025, 80 kWh, 263 kW
+  51f81489-1ec9-4a1f-a0cd-abb0d05b4a30:
+    dc_max_kw: 258
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6-gt/25_04/Kia_EV6_GT_MJ25_Pressemappe_04-25.pdf
+    retrieved: 2026-12-24
+  # "EV9 / 76.1 kWh RWD" 2024, 73 kWh, 210 kW
+  583ea81e-83f7-8f60-4b80-ba128a937ad0:
+    obc_kw: 11
+    dc_max_kw: 210
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf
+    retrieved: 2026-12-24
+  # "EV9 76.1 kWh RWD" 2024, 76.1 kWh, 210 kW
+  9dbb6ca7-be6f-40f7-b5ac-e32763b50446:
+    duplicate_of: 583ea81e-83f7-8f60-4b80-ba128a937ad0
+  # "76. / 1kwh rwd" 2024, 73 kWh, 73 kW
+  1185531d-2415-495e-a15e-12bfd099795e:
+    duplicate_of: 583ea81e-83f7-8f60-4b80-ba128a937ad0
+  # "EV9 / 99.8 kWh RWD" 2023, 96 kWh, 210 kW
+  c4cb4ee0-da24-03fd-41e6-9909394617a5:
+    dc_max_kw: 210
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf
+    retrieved: 2026-12-24
+  # "99. / 8kwh rwd" 2023, 96 kWh, 96 kW
+  11fcc296-3ece-4259-a88a-c57f7ab55653:
+    duplicate_of: c4cb4ee0-da24-03fd-41e6-9909394617a5
+  # "99. / 8kwh awd" 2023, 96 kWh, 96 kW
+  fa527377-4aec-4ddb-8cfd-624cebb50399:
+    model: EV9
+    variant: "99.8 kWh AWD"
+    dc_max_kw: 210
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf
+    retrieved: 2026-12-24
+  # "EV9 99.8 kWh AWD GT-Line" 2023, 96 kWh, 209 kW
+  f7cb07a5-156c-40d6-a4e4-fbe69e803477:
+    model: EV9
+    variant: "99.8 kWh AWD GT-Line"
+    dc_max_kw: 210
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf
+    retrieved: 2026-12-24
+  # "99. / 8kwh awd gt-line" 2023, 96 kWh, 96 kW
+  402a92fd-e578-4cfc-9b1f-1d9067e066e4:
+    duplicate_of: f7cb07a5-156c-40d6-a4e4-fbe69e803477
+  # "EV9 / AWD GT-Line" 2023, 95 kWh, 240 kW
+  dad75b07-de13-5499-0bc1-94ab78021f46:
+    duplicate_of: f7cb07a5-156c-40d6-a4e4-fbe69e803477
+  # "EV3 Long Range" 2024, 78 kWh, 135 kW
+  7a854fa3-b6c3-4b62-b1aa-7e9123930000:
+    dc_max_kw: 128
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf
+    retrieved: 2026-12-24
+  # "EV4 Hatchback Long Range" 2025, 78 kWh, 135 kW
+  e0c30316-9d27-4f93-8416-95d4be30a67d:
+    obc_kw: 11
+    dc_max_kw: 128
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf
+    retrieved: 2026-12-24
+  # "EV4 Sedan Long Range" 2025, 72.8 kWh, 135 kW
+  72028bf3-4620-4a10-b6fe-3a1f9a494c47:
+    usable_kwh: 78
+    dc_max_kw: 128
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The source has 72.8 kWh for the sedan. Kia lists one 81.4 kWh battery for both
+      bodies, so the 78 kWh of the hatchback apply.
+  # "EV4 Hatchback Standard Range" 2025, 55 kWh, 100 kW
+  7ec5e8d4-171c-4493-ad67-8601bb397a20:
+    obc_kw: 11
+    dc_max_kw: 101
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf
+    retrieved: 2026-12-24
+  # "EV4 Sedan Standard Range" 2025, 55 kWh, 100 kW
+  c1b5c426-96e2-410f-a34a-39e74e58677c:
+    obc_kw: 11
+    dc_max_kw: 101
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Preisliste.pdf
+    retrieved: 2026-12-24
+  # --- Genesis ---
+  # "GV60 / Premium" 2022, 74 kWh, 233 kW
+  fe395361-5e09-beea-5ee2-18cc684f5665:
+    dc_max_kw: 233
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.genesis.com/content/dam/genesis-p2/au/assets/models/gv60/GV60/specs/documents/Genesis_GV60_EV_August_2022_v0.1.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Genesis gives the time on a 350 kW charger but no peak for this battery; 233 kW is
+      the figure of the source.
+  # "premium" 2022, 74 kWh, 74 kW
+  1ed45013-35a6-472a-87ab-e05b9c5900f2:
+    duplicate_of: fe395361-5e09-beea-5ee2-18cc684f5665
+  # "GV60 / Sport" 2022, 74 kWh, 233 kW
+  6867ef1d-34a1-1d83-33d1-e7258e52590f:
+    dc_max_kw: 233
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.genesis.com/content/dam/genesis-p2/au/assets/models/gv60/GV60/specs/documents/Genesis_GV60_EV_August_2022_v0.1.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Genesis gives the time on a 350 kW charger but no peak for this battery; 233 kW is
+      the figure of the source.
+  # "sport" 2022, 74 kWh, 74 kW
+  1b09875e-4435-4016-a468-629f0bf64ece:
+    duplicate_of: 6867ef1d-34a1-1d83-33d1-e7258e52590f
+  # "GV60 / Sport Plus" 2022, 74 kWh, 233 kW
+  020da0e0-9d0b-6b20-0937-a306d699aad2:
+    dc_max_kw: 233
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.genesis.com/content/dam/genesis-p2/au/assets/models/gv60/GV60/specs/documents/Genesis_GV60_EV_August_2022_v0.1.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Genesis gives the time on a 350 kW charger but no peak for this battery; 233 kW is
+      the figure of the source.
+  # "sport plus" 2022, 74 kWh, 74 kW
+  a68f8486-1596-47a1-96f6-535d60f031f9:
+    duplicate_of: 020da0e0-9d0b-6b20-0937-a306d699aad2
+  # "electrified sport" 2022, 74 kWh, 74 kW
+  c5ada13b-6d07-4c5f-9ba3-ef8f3bfb3211:
+    model: Electrified GV70
+    variant: Sport
+    dc_max_kw: 233
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.genesisnewsusa.com/assets/documents/original/3802-2023ElectrifiedGV70TechSpecs.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Genesis gives the time on a 350 kW charger but no peak for this battery; 233 kW is
+      the figure of the source.
+  # "GV70 / Electrified Sport" 2023, 74 kWh, 233 kW
+  7bf188fa-855f-858a-6a65-29be38396706:
+    model: Electrified GV70
+    variant: Sport
+    dc_max_kw: 233
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 18}
+    source_url: https://www.genesisnewsusa.com/assets/documents/original/3802-2023ElectrifiedGV70TechSpecs.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Genesis gives the time on a 350 kW charger but no peak for this battery; 233 kW is
+      the figure of the source.
+  # "electrified luxury" 2022, 82.5 kWh, 82.5 kW
+  74206247-dbfb-43ff-b358-000bec03379a:
+    model: Electrified G80
+    variant: Luxury
+    dc_max_kw: 230
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 22}
+    source_url: https://www.genesisnewsusa.com/releases/genesis-reveals-electrified-g80-us-pricing-expands-ev-sales-to-four-more-states
+    retrieved: 2026-12-24
+    notes: >
+      Genesis gives the time on a 350 kW charger but no peak for this battery; 230 kW is
+      the figure of the source.
+  # "G80 / Electrified Luxury" 2023, 82.5 kWh, 230 kW
+  2435a5f0-6bb1-a16c-e503-8452c808bb6a:
+    model: Electrified G80
+    variant: Luxury
+    dc_max_kw: 230
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 22}
+    source_url: https://www.genesisnewsusa.com/releases/genesis-reveals-electrified-g80-us-pricing-expands-ev-sales-to-four-more-states
+    retrieved: 2026-12-24
+    notes: >
+      Genesis gives the time on a 350 kW charger but no peak for this battery; 230 kW is
+      the figure of the source.

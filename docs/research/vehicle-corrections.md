@@ -49,7 +49,10 @@ Approved on 24/12/2026:
 | Jeep | 2 | Done: 2 rows corrected, 3 copies hidden |
 | DS | 1 | Done: 7 rows corrected, 2 copies hidden |
 | Maserati | 1 | Done: 3 rows corrected, 1 copy hidden |
-| Hyundai 19, Kia 16, BMW 14, Volvo 13, Polestar 11, Renault 11, the other 27 brands | 184 | Not started |
+| Hyundai | 19 | Done: 25 rows corrected, 11 copies hidden |
+| Kia | 16 | Done: 25 rows corrected, 15 copies hidden |
+| Genesis | 5 | Done: 7 rows corrected, 3 copies hidden |
+| BMW 14, Volvo 13, Polestar 11, Renault 11, Ford 10, MG 10, the other 24 brands | 144 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -331,3 +334,36 @@ all of them: Tesla's own pages, opened and saved by a person.
 
 Two hidden rows were not kW = kWh copies: the E-3008 `b3cc5188` and the Avenger `28b17ead` repeat a
 row that stays.
+
+## Hyundai, Kia, Genesis
+
+- **"350 kW" in their papers is the charger, not the car.** The car's own peak appears only in some
+  price lists and data sheets, mostly Swiss, Austrian, German and Irish ones.
+- **The source is often a little high.** IONIQ 5 with 77.4 kWh: 220 kW, not 233. Kona 65: 102, not 105.
+  EV6: 240, not 250, and 258, not 263, after the 2024 facelift. EV3 and EV4: 128 and 101 kW, not 135
+  and 100. The EV9 GT-Line takes 210 kW, not 240. The Niro EV takes 72 kW, not 80.
+- **Measured curves that stay:** both IONIQ Electric, the 64 kWh Kona, e-Niro and e-Soul, and the
+  IONIQ 5 with 72.6 kWh. Their times are within 10 per cent of the makers'.
+- The Niro EV had 68.4 kWh in the source: Kia gives 64.8. The EV4 sedan had 72.8 kWh: Kia lists the
+  same 81.4 kWh battery as in the hatchback, so it takes the hatchback's 78.
+- Two cars had the size of the whole battery as usable: the EV6 `776644a5` (77.4, now 74) and the
+  IONIQ 5 `5cefadb7` (72.6, now 70). The usable figure is the source's, from its other rows of the
+  same battery; Hyundai and Kia publish only the whole one.
+- The 77.4 kWh IONIQ 5 `b58bc94d` belongs to model year 2022, not 2021.
+- Names: the version "7,2 kW-AC" is gone, because the AC power has its own field.
+
+**Not confirmed:**
+
+| What | Rows |
+|---|---|
+| Peak of the 72.6 kWh IONIQ 5 (221 kW is measured by the source; 18 minutes are official) | `5cefadb7`, `9390ea3e`, `8e7d5173` |
+| Peak of every Genesis with 77.4 or 87.2 kWh (233 and 230 kW are the source's; the times are official) | all seven |
+| Peak of the Soul EV: 50 kW is the charger's; Kia's 25 and 23 minutes at 100 kW point higher | `add28704`, `cdeb8e37` |
+| Peak of the 39 kWh e-Niro: 50 kW here, 77 in Kia France's sheet, which its own 54 minutes contradict | `66cb7bea`, `a70e902d`, `63cd9718` |
+| Peak of the 64 kWh Kona: 75 kW in Hyundai Switzerland's lists, 77 measured and in Kia France's sheet | four rows |
+| Peak of the 38.3 kWh IONIQ Electric: 46 kW measured, 70 in Hyundai Switzerland's list, which its own 54 minutes contradict | `3038b11b` |
+| IONIQ 6: 221 kW in the data sheet, "up to 232" in the press kit | `757a6759`, `43e5be03` |
+| That "39kwh" and "64kwh" without a model are the e-Niro and the e-Soul (from the consumption) | `a70e902d`, `fc4c7ba6` |
+
+**Refused or gone:** the German IONIQ 5 price list of May 2021 is blocked by the firewall of
+hyundai.news. Hyundai Austria's Kona sheet is gone from its site; the archived copy is used.
