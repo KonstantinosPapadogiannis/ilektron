@@ -6,8 +6,9 @@ same unless a test notes otherwise):
 - mod_tariffs, TariffDimensionType: ``TIME`` and ``PARKING_TIME`` are "defined in
   hours, step_size multiplier: 1 second"; ``ENERGY`` is "defined in kWh, step_size
   multiplier: 1 Wh". A ``TIME`` price is therefore per hour, never per minute.
-- mod_tariffs, PriceComponent.step_size, and the simple tariff examples
-  (tariff_1, tariff_2, tariff_10, tariff_13).
+- mod_tariffs, PriceComponent.step_size, and the tariff examples: the simple ones
+  (tariff_1, tariff_2, tariff_13), the start fee and parking fee (tariff_9,
+  tariff_10), and the minimum and maximum prices (tariff_12, tariff_6).
 - mod_tariffs, "Example Tariff" for step_size (tariff_14), bugfixes text.
 - mod_cdrs, "step_size": the time-of-use examples.
 
@@ -22,6 +23,8 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 from zoneinfo import ZoneInfo
+
+import pytest
 
 from ilektron_api.domain.tariffs.engine import estimate_session_cost
 from ilektron_api.domain.tariffs.model import SessionEstimate, SessionInput
@@ -120,7 +123,84 @@ def test_tariff_2_one_ninety_per_hour_billed_in_5_minute_blocks() -> None:
         tariff, SessionInput(kwh=Decimal("20"), minutes=150, start_at=_at(12, 0))
     )
     assert result.net == Decimal("4.75")
+    assert result.vat == Decimal("0.25")
     assert result.total == Decimal("5.00")
+
+
+def _energy_tariff(
+    *,
+    start_fee: bool = False,
+    min_price: dict[str, str] | None = None,
+    max_price: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    """The spec's EUR 0.25 per kWh examples: 10 % VAT, billed per 1 Wh, and a start fee
+    of EUR 0.50 at 20 % VAT when asked for."""
+    components = [_component("ENERGY", "0.25", vat="10", step_size=1)]
+    if start_fee:
+        components.insert(0, _component("FLAT", "0.50", vat="20"))
+    tariff = _tariff([_element(*components)])
+    if min_price is not None:
+        tariff["min_price"] = min_price
+    if max_price is not None:
+        tariff["max_price"] = max_price
+    return tariff
+
+
+def test_simple_tariff_twenty_five_cents_per_kwh() -> None:
+    # "This tariff will result in costs of EUR 5.00 (excl. VAT) or EUR 5.50 (incl.
+    # VAT) when 20 kWh are charged."
+    result = estimate_session_cost(
+        _energy_tariff(), SessionInput(kwh=Decimal("20"), minutes=60, start_at=_at(12, 0))
+    )
+    assert result.net == Decimal("5.00")
+    assert result.total == Decimal("5.50")
+
+
+def test_tariff_9_start_fee_and_energy() -> None:
+    # "This tariff will result in total cost of EUR 5.50 (excl. VAT) or EUR 6.10
+    # (incl. VAT) when 20 kWh are charged."
+    result = estimate_session_cost(
+        _energy_tariff(start_fee=True),
+        SessionInput(kwh=Decimal("20"), minutes=60, start_at=_at(12, 0)),
+    )
+    assert result.net == Decimal("5.50")
+    assert result.total == Decimal("6.10")
+
+
+@pytest.mark.parametrize(
+    ("kwh", "net", "total", "capped"),
+    [("20", "5.00", "5.50", False), ("1.5", "0.50", "0.55", True)],
+)
+def test_tariff_12_minimum_price(kwh: str, net: str, total: str, capped: bool) -> None:
+    # Minimum price EUR 0.50 (excl. VAT), EUR 0.55 (incl. VAT): "costs of EUR 5.00
+    # (excl. VAT) or EUR 5.50 (incl. VAT) when 20 kWh are charged. But if less than
+    # 2 kWh is charged, EUR 0.50 (excl. VAT) or EUR 0.55 (incl. VAT) will be billed."
+    tariff = _energy_tariff(min_price={"excl_vat": "0.50", "incl_vat": "0.55"})
+    result = estimate_session_cost(
+        tariff, SessionInput(kwh=Decimal(kwh), minutes=60, start_at=_at(12, 0))
+    )
+    assert result.net == Decimal(net)
+    assert result.total == Decimal(total)
+    assert result.price_capped is capped
+
+
+@pytest.mark.parametrize(
+    ("kwh", "net", "total", "capped"),
+    [("50", "10.00", "11.00", True), ("30", "8.00", "8.85", False)],
+)
+def test_tariff_6_maximum_price(kwh: str, net: str, total: str, capped: bool) -> None:
+    # Maximum price EUR 10 (excl. VAT), EUR 11 (incl. VAT), with the start fee: "For a
+    # charging session where 50 kWh are charged, this tariff will result in costs of
+    # EUR 10.00 (excl. VAT) or EUR 11.00 (incl. VAT) due to the price limit. If only
+    # 30 kWh were charged, the costs would be EUR 8.00 (excl. VAT) and EUR 8.85 (incl.
+    # VAT)."
+    tariff = _energy_tariff(start_fee=True, max_price={"excl_vat": "10.00", "incl_vat": "11.00"})
+    result = estimate_session_cost(
+        tariff, SessionInput(kwh=Decimal(kwh), minutes=60, start_at=_at(12, 0))
+    )
+    assert result.net == Decimal(net)
+    assert result.total == Decimal(total)
+    assert result.price_capped is capped
 
 
 def test_tariff_13_charging_and_parking_time_per_hour() -> None:
@@ -262,6 +342,8 @@ def test_cdr_step_rounds_only_the_parking_total_when_both_are_used() -> None:
         SessionInput(kwh=Decimal("5"), minutes=21, start_at=_at(12, 0), parking_minutes=16),
     )
     assert _line(result, "TIME") == Decimal("0.35")
+    assert _line(result, "PARKING_TIME") == Decimal("0.67")
+    assert result.net == Decimal("1.02")
     assert result.total == Decimal("1.02")
 
 
@@ -337,7 +419,8 @@ def test_parking_is_priced_from_the_moment_charging_ends() -> None:
 def test_live_tariff_8_charges_time_per_hour() -> None:
     # Not a spec example: tariff 8 of the live registry as ingested on 2026-12-24,
     # the one that showed the unit bug (a 60-minute session came out at 153.65 EUR).
-    # FLAT 1.0100 + 60 minutes at 2.5440 EUR/h = 3.554, no VAT declared.
+    # FLAT 1.0100 + 60 minutes at 2.5440 EUR/h = 3.554, no VAT declared; in cents,
+    # TIME 2.54 and FLAT 1.01 (ADR 0030).
     tariff = _tariff(
         [
             _element(
@@ -349,6 +432,7 @@ def test_live_tariff_8_charges_time_per_hour() -> None:
     result = estimate_session_cost(
         tariff, SessionInput(kwh=Decimal("10"), minutes=60, start_at=_at(12, 0))
     )
-    assert _line(result, "TIME") == Decimal("2.544")
+    assert _line(result, "TIME") == Decimal("2.54")
+    assert result.net == Decimal("3.55")
     assert result.total == Decimal("3.55")
     assert result.vat_declared is False

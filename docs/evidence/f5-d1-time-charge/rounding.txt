@@ -1,0 +1,24 @@
+# Decision 1 of Φ5, rounding to the cent: the working tree against 5457ad6
+
+## 1. Half-cent ties: each engine's total against the exact amount rounded half up
+
+case A, TIME and PARKING_TIME per hour: 5350 ties
+  5457ad6 (before): 0 totals off by a cent
+  working tree: 0 totals off by a cent
+
+case B, ENERGY split over an odd number of minutes: 1804 ties
+  5457ad6 (before): 114 totals off by a cent
+    7.5 kWh in 63 min from 16:32, ENERGY 0.56 then 0.05: engine 2.07, exact rounded 2.08
+    15.3 kWh in 51 min from 16:30, ENERGY 0.05 then 0.65: engine 4.54, exact rounded 4.55
+    13.3 kWh in 57 min from 16:32, ENERGY 0.57 then 0.81: engine 9.20, exact rounded 9.21
+  working tree: 0 totals off by a cent
+
+## 2. The working tree against an independent exact derivation, 30000 cases
+  30000 cases (5434 with a cap that binds, 26486 with VAT above zero):
+  0 mismatches
+
+## 3. Time per estimate (2,000 runs each; depends on the machine)
+  energy only, 5457ad6 (before): 132.3 µs per estimate
+  energy only, working tree: 174.3 µs per estimate
+  two periods, 5457ad6 (before): 367.7 µs per estimate
+  two periods, working tree: 438.4 µs per estimate

@@ -1,8 +1,8 @@
 # 0008. OCPI `step_size` rounding
 
 Status: Accepted. Implemented in Φ2. Amended 25/12/2026: one step for TIME and
-PARKING_TIME together, and parking priced from the end of charging. See also ADR 0013
-(period splitting within a dimension).
+PARKING_TIME together, parking priced from the end of charging, and amounts in cents
+(ADR 0030). See also ADR 0013 (period splitting within a dimension).
 
 ## Context
 OCPI 2.2.1 says billing is rounded up to `step_size` but is ambiguous when several
@@ -16,7 +16,7 @@ component.
 ## Decision
 Per dimension, round the session total up to the `step_size` of the last element
 that was active for that dimension (Wh for ENERGY, seconds for TIME and PARKING).
-Money stays `Decimal`; ROUND_HALF_UP to 2 decimals only on the final amount.
+Amounts stay exact until the engine returns them, in cents (ADR 0030).
 
 - TIME and PARKING_TIME share the session's one time step. When a PARKING_TIME
   component prices any of the parking, the step rounds the parking total alone, with
