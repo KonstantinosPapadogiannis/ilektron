@@ -5,11 +5,13 @@ restrictions hold wins. A session that crosses a time-of-use boundary (e.g. a ch
 rate after 23:00) splits into periods at that boundary: the session's minutes are cut
 at every minute a different element becomes active for ENERGY, energy is spread
 linearly across those minutes (unless a power profile is given, not modeled here), and
-each period is priced at its own element before the pieces are summed. ``step_size``
-then rounds that dimension's *session total* up, using the step of the element active
-at the session's end (ADR 0008) -- rounding is a once-per-dimension billing step, not
-a per-period one. VAT is per component; the final amount alone is ``ROUND_HALF_UP`` to
-2 decimals (money stays ``Decimal`` until then).
+each period is priced at its own element before the pieces are summed. TIME and
+PARKING_TIME prices are per hour (ADR 0013), and parking starts when charging ends.
+``step_size`` then rounds a dimension's *session total* up, using the step of the
+element active at the session's end (ADR 0008) -- once for ENERGY and once for TIME
+and PARKING_TIME together, so when priced parking follows charging only the parking
+total is rounded; never per period. VAT is per component; the final amount alone is
+``ROUND_HALF_UP`` to 2 decimals (money stays ``Decimal`` until then).
 """
 
 from __future__ import annotations
@@ -89,10 +91,13 @@ def _price_time_like_dimension(
     component_type: str,
     start_at: datetime,
     total_minutes: int,
+    *,
+    round_to_step: bool = True,
 ) -> ComponentAmount | None:
     """Price ``TIME`` or ``PARKING_TIME``. OCPI defines both as "defined in hours,
     step_size multiplier: 1 second" (TariffDimensionType), so a price is per hour and
-    the step rounds whole seconds (ADR 0013)."""
+    the step rounds whole seconds (ADR 0013). ``round_to_step=False`` bills the time
+    as it is, for charging followed by priced parking (ADR 0008)."""
     periods = _split_into_periods(elements, component_type, start_at, total_minutes)
     if not periods:
         return None
@@ -102,9 +107,11 @@ def _price_time_like_dimension(
     vat_rate = normalize_vat(billing_component.get("vat"))
 
     raw_seconds = sum((p.minutes for p in periods), Decimal("0")) * _SECONDS_PER_MINUTE
-    billed_seconds = _round_dimension_total(
-        raw_seconds, billing_component.get("step_size"), Decimal("1")
-    )
+    billed_seconds = raw_seconds
+    if round_to_step:
+        billed_seconds = _round_dimension_total(
+            raw_seconds, billing_component.get("step_size"), Decimal("1")
+        )
     extra_seconds = billed_seconds - raw_seconds
 
     # Sum price x seconds and divide by 3600 once, so a run of periods adds no
@@ -222,19 +229,31 @@ def estimate_session_cost(tariff: dict[str, Any], session: SessionInput) -> Sess
     if energy_amount is not None:
         breakdown.append(energy_amount)
 
+    # Parking starts when charging ends, and its elements are read at that time.
+    parking_amount = None
+    if session.parking_minutes > 0:
+        parking_amount = _price_time_like_dimension(
+            elements,
+            "PARKING_TIME",
+            session.start_at + timedelta(minutes=session.minutes),
+            session.parking_minutes,
+        )
+
     if session.minutes > 0:
+        # OCPI applies step_size "once for PARKING_TIME and TIME combined": when priced
+        # parking follows, the step rounds the parking total alone (ADR 0008).
         time_amount = _price_time_like_dimension(
-            elements, "TIME", session.start_at, session.minutes
+            elements,
+            "TIME",
+            session.start_at,
+            session.minutes,
+            round_to_step=parking_amount is None,
         )
         if time_amount is not None:
             breakdown.append(time_amount)
 
-    if session.parking_minutes > 0:
-        parking_amount = _price_time_like_dimension(
-            elements, "PARKING_TIME", session.start_at, session.parking_minutes
-        )
-        if parking_amount is not None:
-            breakdown.append(parking_amount)
+    if parking_amount is not None:
+        breakdown.append(parking_amount)
 
     flat_element = _active_element(elements, "FLAT", session.start_at.timetz())
     if flat_element is not None:

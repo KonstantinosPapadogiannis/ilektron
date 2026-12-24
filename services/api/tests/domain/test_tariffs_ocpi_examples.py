@@ -220,6 +220,120 @@ def test_cdr_energy_time_of_use_rounds_the_energy_total_once() -> None:
     assert result.total == Decimal("1.18")
 
 
+def test_cdr_charging_time_is_not_rounded_when_parking_follows() -> None:
+    # mod_cdrs step_size: "step_size for both charging (TIME) and parking is 5 minutes.
+    # After 21 minutes of charging, the EV is full but remains connected for 7 more
+    # minutes. The cost of charging will be calculated based on 21 minutes (not 25).
+    # The cost of parking will be calculated based on 10 minutes." The spec gives no
+    # prices; at 1.20 EUR/h for both: 0.42 (not 0.50) and 0.20.
+    tariff = _tariff(
+        [
+            _element(
+                _component("TIME", "1.20", step_size=300),
+                _component("PARKING_TIME", "1.20", step_size=300),
+            )
+        ]
+    )
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(kwh=Decimal("5"), minutes=21, start_at=_at(12, 0), parking_minutes=7),
+    )
+    assert _line(result, "TIME") == Decimal("0.42")
+    assert _line(result, "PARKING_TIME") == Decimal("0.20")
+
+
+def test_cdr_step_rounds_only_the_parking_total_when_both_are_used() -> None:
+    # mod_cdrs step_size: "Time spent charging costs EUR 1.00 per hour and time spent
+    # parking (not charging) costs EUR 2.00 per hour. Both Price Components have a
+    # step_size of 10 minutes. If a driver charges 21 minutes, and keeps his EV
+    # connected while it is full for another 16 minutes, then the step_size rounds the
+    # parking duration up to 20 minutes ... Note that the charging duration is not
+    # rounded up." Derived euros: 21/60 x 1.00 + 20/60 x 2.00 = 0.35 + 0.666... = 1.02.
+    tariff = _tariff(
+        [
+            _element(
+                _component("TIME", "1.00", step_size=600),
+                _component("PARKING_TIME", "2.00", step_size=600),
+            )
+        ]
+    )
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(kwh=Decimal("5"), minutes=21, start_at=_at(12, 0), parking_minutes=16),
+    )
+    assert _line(result, "TIME") == Decimal("0.35")
+    assert result.total == Decimal("1.02")
+
+
+def test_charging_time_keeps_its_step_when_parking_is_not_priced() -> None:
+    # tariff_1 has only a TIME component: "the driver will not be billed for time they
+    # are not charging". With no PARKING_TIME period to take the session's one step,
+    # the step still rounds the charging total: 21 minutes at step 300 bill 25.
+    tariff = _tariff([_element(_component("TIME", "1.20", step_size=300))])
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(kwh=Decimal("5"), minutes=21, start_at=_at(12, 0), parking_minutes=7),
+    )
+    assert _line(result, "TIME") == Decimal("0.50")
+    assert [c.type for c in result.breakdown] == ["TIME"]
+
+
+def test_tariff_14_example_1_rounds_the_parking_and_not_the_charging() -> None:
+    # bugfixes text: "plugs in at 16:55 and charges for 10 minutes ... stay plugged in
+    # for 2 more minutes ... The parking time of 2 minutes is rounded to 15 minutes
+    # according to the step size of the last parking time period. As a result, the
+    # session costs EUR 0.55": 5 minutes at 1.20/h, 0.10, and 5 at 2.40/h, 0.20, of
+    # charging; 15 minutes at 1.00/h, 0.25, of parking. (The original 2.2.1 text
+    # rounded the whole 12 minutes instead and printed 0.383.)
+    result = estimate_session_cost(
+        _tariff_14(),
+        SessionInput(kwh=Decimal("2"), minutes=10, start_at=_at(16, 55), parking_minutes=2),
+    )
+    assert _line(result, "TIME") == Decimal("0.30")
+    assert _line(result, "PARKING_TIME") == Decimal("0.25")
+    assert result.total == Decimal("0.55")
+
+
+def test_tariff_14_parking_that_turns_free_at_20_00() -> None:
+    # bugfixes text, "switching to Free-of-Charge Tariff Element": "plugs in at 19:40
+    # and charges for 12 minutes ... stay plugged in for 20 more minutes ... The total
+    # of billable parking time for the session is 8 minutes. This is rounded up to 15
+    # minutes ... The extra 7 minutes are then added to ... the one from 19:52 to
+    # 20:00. So the user is billed EUR 0.25 for 15 minutes of parking and that makes a
+    # total session fee of EUR 0.73", with 12 minutes of charging at 2.40/h, 0.48.
+    # (The original 2.2.1 text printed 0.78; 2.3.0 prints a table that does not add up.)
+    result = estimate_session_cost(
+        _tariff_14(),
+        SessionInput(kwh=Decimal("3"), minutes=12, start_at=_at(19, 40), parking_minutes=20),
+    )
+    assert _line(result, "TIME") == Decimal("0.48")
+    assert _line(result, "PARKING_TIME") == Decimal("0.25")
+    assert result.total == Decimal("0.73")
+
+
+def test_parking_is_priced_from_the_moment_charging_ends() -> None:
+    # Not a spec example: parking is free until 18:00 and 6.00 EUR/h after it.
+    # Charging 17:30-18:00, then parked 18:00-18:30: 3.00 EUR. Priced from the plug-in
+    # time instead, the parking would fall in the free half hour.
+    tariff = _tariff(
+        [
+            _element(
+                _component("PARKING_TIME", "0", step_size=60), start_time="00:00", end_time="18:00"
+            ),
+            _element(
+                _component("PARKING_TIME", "6.00", step_size=60),
+                start_time="18:00",
+                end_time="00:00",
+            ),
+        ]
+    )
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(kwh=Decimal("5"), minutes=30, start_at=_at(17, 30), parking_minutes=30),
+    )
+    assert _line(result, "PARKING_TIME") == Decimal("3.00")
+
+
 def test_live_tariff_8_charges_time_per_hour() -> None:
     # Not a spec example: tariff 8 of the live registry as ingested on 2026-12-24,
     # the one that showed the unit bug (a 60-minute session came out at 153.65 EUR).
