@@ -5560,3 +5560,463 @@ corrections:
     notes: >
       Genesis gives the time on a 350 kW charger but no peak for this battery; 230 kW is
       the figure of the source.
+  # --- BMW ---
+  # "i3 / 94 Ah" 2013, 27.2 kWh, 50 kW
+  0ec3f440-136c-49f1-8917-c629a27146c7:
+    model: i3
+    variant: "94 Ah"
+    release_year: 2016
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 39}
+    source_url: https://newsroom.bmwgroup.com/global/download/30d3de04-b17d-4ee1-8429-c32f344c39d8/20260722114044432-105.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The 94 Ah battery arrived in the summer of 2016; the source files this row under
+      2013.
+  # "i3 94 / Ah" 2016, 27.2 kWh, 47 kW
+  01c7b5f8-263d-48c1-8a70-db1a6272246b:
+    duplicate_of: 0ec3f440-136c-49f1-8917-c629a27146c7
+  # "i3 94 / Ah" 2017, 27.2 kWh, 27.2 kW
+  72572e52-fd8e-4017-affc-bdb933b7ddeb:
+    model: i3
+    variant: "94 Ah"
+    obc_kw: 11
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 39}
+    source_url: https://newsroom.bmwgroup.com/global/download/30d3de04-b17d-4ee1-8429-c32f344c39d8/20260722114044432-105.pdf
+    retrieved: 2026-12-24
+  # "i3S / 94 Ah" 2019, 27.2 kWh, 49 kW
+  262ae184-9095-41ca-aaa0-9db46869f362:
+    model: i3s
+    variant: "94 Ah"
+    release_year: 2017
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 39}
+    source_url: https://newsroom.bmwgroup.com/global/download/30d3de04-b17d-4ee1-8429-c32f344c39d8/20260722114044432-105.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The i3s arrived in November 2017 with this battery; the sheet of November 2018
+      lists only the 120 Ah one, so the year 2019 of the source is not right.
+  # "i3s 94 / Ah" 2017, 27.2 kWh, 27.2 kW
+  e2ac7ccd-b521-4a26-a952-b981876e2a6e:
+    duplicate_of: 262ae184-9095-41ca-aaa0-9db46869f362
+  # "i3S / 94 Ah REX" 2019, 27.2 kWh, 49 kW
+  823d8294-a3b3-40ab-a140-fa1e11e44c4e:
+    model: i3s
+    variant: "94 Ah REX"
+    release_year: 2017
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 39}
+    source_url: https://newsroom.bmwgroup.com/global/download/30d3de04-b17d-4ee1-8429-c32f344c39d8/20260722114044432-105.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The i3s arrived in November 2017 with this battery; the sheet of November 2018
+      lists only the 120 Ah one, so the year 2019 of the source is not right.
+  # "120 ah" 2018, 37.9 kWh, 37.9 kW
+  5347361e-df01-4e53-8ddf-e715d38255a6:
+    model: i3
+    variant: "120 Ah"
+    obc_kw: 11
+    dc_max_kw: 50
+    dc_curve_basis: twin
+    dc_curve_from: e59115ea-4d72-094c-2941-1494f8005ae2
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://newsroom.bmwgroup.com/global/download/c4fc2b64-cabd-4734-b3a5-f9646c239c58/20260722124114462-842.pdf
+    retrieved: 2026-12-24
+  # "i3S / 120 Ah" 2019, 37.9 kWh, 49 kW
+  2390340c-4405-4ca8-b0a5-1565dc842d5a:
+    model: i3s
+    variant: "120 Ah"
+    source_url: https://newsroom.bmwgroup.com/global/download/c4fc2b64-cabd-4734-b3a5-f9646c239c58/20260722124114462-842.pdf
+    retrieved: 2026-12-24
+  # "i3S / 120 Ah" 2020, 37.9 kWh, 50 kW
+  aceb9326-181f-cc73-0467-4c63ee47c0fb:
+    model: i3s
+    variant: "120 Ah"
+    dc_max_kw: 50
+    dc_curve_basis: twin
+    dc_curve_from: e59115ea-4d72-094c-2941-1494f8005ae2
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://newsroom.bmwgroup.com/global/download/c4fc2b64-cabd-4734-b3a5-f9646c239c58/20260722124114462-842.pdf
+    retrieved: 2026-12-24
+  # "iX1 / xDrive30" 2022, 64.7 kWh, 130 kW
+  edb4f12d-c8aa-3cb2-6c95-bb48c9f40d4f:
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://newsroom.bmwgroup.com/global/download/f0e7649e-a313-493f-817d-b196d5d56a6b/20260723065835897-368.pdf
+    retrieved: 2026-12-24
+  # "xdrive30" 2022, 64.7 kWh, 64.7 kW
+  fc1cc847-a941-41ff-9429-d37ced446848:
+    duplicate_of: edb4f12d-c8aa-3cb2-6c95-bb48c9f40d4f
+  # "iX1 eDrive20" 2023, 64.7 kWh, 128 kW
+  365ecacc-014b-4aa5-b93c-012182778916:
+    model: iX1
+    variant: eDrive20
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://newsroom.bmwgroup.com/global/download/9fa0daca-d866-4d51-98c6-9403d22a466d/20260723081724272-757.pdf
+    retrieved: 2026-12-24
+  # "edrive20" 2023, 64.7 kWh, 64.7 kW
+  9885b268-a64e-4ce5-8264-36ab91501356:
+    duplicate_of: 365ecacc-014b-4aa5-b93c-012182778916
+  # "iX2 xDrive30" 2023, 64.7 kWh, 128 kW
+  c6e173f3-4b0b-418c-a2f6-d80f7b8917d7:
+    model: iX2
+    variant: xDrive30
+    usable_kwh: 64.8
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://newsroom.bmwgroup.com/global/download/da9a9cf7-6d6d-451f-aec8-50b67a780fc8/20260723081703995-959.pdf
+    retrieved: 2026-12-24
+  # "xdrive30" 2023, 64.7 kWh, 64.7 kW
+  a8a6f174-ce77-4f3d-b904-b4607086c6db:
+    duplicate_of: c6e173f3-4b0b-418c-a2f6-d80f7b8917d7
+  # "iX2 eDrive20" 2024, 64.7 kWh, 128 kW
+  3e4af0ab-6489-487c-a08c-1b37ce8ee84c:
+    model: iX2
+    variant: eDrive20
+    usable_kwh: 64.8
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://newsroom.bmwgroup.com/emea/download/dee9e0d0-1865-4f23-876c-6be73526584b/20260831105442813-121.pdf
+    retrieved: 2026-12-24
+  # "edrive20" 2024, 64.7 kWh, 64.7 kW
+  1001a576-5a22-4434-91b5-8ae7b44a8f6f:
+    duplicate_of: 3e4af0ab-6489-487c-a08c-1b37ce8ee84c
+  # "i4 / eDrive35" 2022, 67 kWh, 180 kW
+  f11e225b-57d9-4872-1026-cef1a0b4af92:
+    dc_max_kw: 180
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://newsroom.bmwgroup.com/global/the-new-bmw-i4-edrive35-can-be-ordered-in-canada-now
+    retrieved: 2026-12-24
+    notes: >
+      The release gives 66 kWh as a preliminary figure; the sheet of July 2024 gives
+      67.1 kWh, so the 67 kWh of the source stays.
+  # "edrive35" 2022, 67 kWh, 67 kW
+  9eef1637-1bad-4531-a77a-a5ea40358bdd:
+    duplicate_of: f11e225b-57d9-4872-1026-cef1a0b4af92
+  # "i4 / eDrive40" 2021, 80.7 kWh, 207 kW
+  6d89611f-5622-f983-8949-fc6dedaf4b1a:
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://newsroom.bmwgroup.com/apac/en-in/electrifying-the-bmw-i4
+    retrieved: 2026-12-24
+    notes: >
+      The sheet of June 2021 says 210 kW, reached only at the start of the charge; the
+      later BMW papers for the same car say 205 kW.
+  # "edrive40" 2021, 80.7 kWh, 80.7 kW
+  727220d3-8aaf-4ca2-ac12-b0198cd1f615:
+    duplicate_of: 6d89611f-5622-f983-8949-fc6dedaf4b1a
+  # "m50" 2021, 80.7 kWh, 80.7 kW
+  fbae9c10-0b19-450c-9ce1-1482acc11b77:
+    model: i4
+    variant: M50
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://newsroom.bmwgroup.com/apac/en-in/electrifying-the-bmw-i4
+    retrieved: 2026-12-24
+    notes: >
+      The sheet of June 2021 says 210 kW, reached only at the start of the charge; the
+      later BMW papers for the same car say 205 kW.
+  # "i4 / M50" 2024, 81.3 kWh, 207 kW
+  0bdb5819-8e84-4e98-bf40-a636d7ce4541:
+    model: i4
+    variant: M50 xDrive
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/6aa899ba-94b0-4c1a-8a49-d4c294213245/20260723090139515-422.pdf
+    retrieved: 2026-12-24
+  # "i4 / xDrive40" 2024, 81.3 kWh, 207 kW
+  98de05be-46af-4bfb-86b2-bafe00b54e79:
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/6aa899ba-94b0-4c1a-8a49-d4c294213245/20260723090139515-422.pdf
+    retrieved: 2026-12-24
+  # "iX / xDrive 40" 2021, 71 kWh, 148 kW
+  582da553-f32d-4675-bb60-44f3ad06cdad:
+    model: iX
+    variant: xDrive40
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://newsroom.bmwgroup.com/emea/the-first-ever-bmw-ix_20260824081300920/
+    retrieved: 2026-12-24
+  # "xdrive40" 2021, 71 kWh, 71 kW
+  e1dc2f23-6e26-45c7-b1cf-1b7d7417ff06:
+    duplicate_of: 582da553-f32d-4675-bb60-44f3ad06cdad
+  # "iX / xDrive 50" 2021, 105.2 kWh, 195 kW
+  a1842597-2134-484a-98c8-8ddf13b27536:
+    model: iX
+    variant: xDrive50
+    dc_max_kw: 195
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://newsroom.bmwgroup.com/emea/the-first-ever-bmw-ix_20260824081300920/
+    retrieved: 2026-12-24
+    notes: >
+      The release says 195 kW; the specification sheet attached to it says 200 kW.
+  # "xdrive50" 2021, 105.2 kWh, 105.2 kW
+  7a31c926-e922-4dbe-bc20-ae4049432eb7:
+    duplicate_of: a1842597-2134-484a-98c8-8ddf13b27536
+  # "iX / M60" 2022, 105.2 kWh, 195 kW
+  5076b1d4-9b07-4f36-8050-64668d5b3634:
+    obc_kw: 11
+    dc_max_kw: 195
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://newsroom.bmwgroup.com/americas/the-2023-bmw-ix-m60---the-best-of-three-worlds-i-x-and-m
+    retrieved: 2026-12-24
+    notes: >
+      The American sheet says 195 kW; the Dutch release of January 2022 says up to 200
+      kW. Both give 35 minutes and 11 kW AC.
+  # "m60" 2022, 105.2 kWh, 105.2 kW
+  474b9b54-e9f3-4f3a-8451-201bf8d4470a:
+    duplicate_of: 5076b1d4-9b07-4f36-8050-64668d5b3634
+  # "iX xDrive45" 2025, 94.8 kWh, 175 kW
+  aa16f915-7fee-4683-9d5a-9f7c18ffcf40:
+    model: iX
+    variant: xDrive45
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://newsroom.bmwgroup.com/global/download/ebc73c1f-2f84-489b-aefc-2eb8553a88f9/20260723103724703-566.pdf
+    retrieved: 2026-12-24
+  # "iX xDrive60" 2025, 109.1 kWh, 195 kW
+  6b5ef66f-099d-4b2d-8854-c584bfcaa255:
+    model: iX
+    variant: xDrive60
+    dc_max_kw: 195
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://newsroom.bmwgroup.com/global/download/ebc73c1f-2f84-489b-aefc-2eb8553a88f9/20260723103724703-566.pdf
+    retrieved: 2026-12-24
+  # "iX M70 xDrive" 2025, 108.9 kWh, 195 kW
+  08ac3b4b-cd57-485c-aa5d-8455ae8c5b38:
+    model: iX
+    variant: M70 xDrive
+    obc_kw: 22
+    dc_max_kw: 195
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://newsroom.bmwgroup.com/global/download/ebc73c1f-2f84-489b-aefc-2eb8553a88f9/20260723103724703-566.pdf
+    retrieved: 2026-12-24
+  # "iX3 / 286 ch" 2020, 73.8 kWh, 150 kW
+  555c0b5b-ba1e-741a-27e0-dee32087e2a2:
+    model: iX3
+    variant: null
+    usable_kwh: 74
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 34}
+    source_url: https://newsroom.bmwgroup.com/global/download/848a86f9-d696-444d-a771-49ffa9faa978/20260722141059209-65.pdf
+    retrieved: 2026-12-24
+  # "i5 / eDrive40 Sedan" 2023, 81.2 kWh, 206 kW
+  bb3b6b53-da51-45c9-a4c4-e557d432daf5:
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/7d0d8217-971a-4dca-8f16-7cda13d9199c/20260723065903773-162.pdf
+    retrieved: 2026-12-24
+  # "edrive40 sedan" 2023, 81.2 kWh, 81.2 kW
+  58b94748-abe3-4447-a67c-60e087817e23:
+    duplicate_of: bb3b6b53-da51-45c9-a4c4-e557d432daf5
+  # "i5 / M60 xDrive Sedan" 2023, 81.2 kWh, 206 kW
+  6d9fbcce-c1dd-4768-bdb5-8bf2d33c7cff:
+    obc_kw: 22
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/7d0d8217-971a-4dca-8f16-7cda13d9199c/20260723065903773-162.pdf
+    retrieved: 2026-12-24
+  # "m60 xdrive sedan" 2023, 81.2 kWh, 81.2 kW
+  6cfe71f4-5ea2-4734-9f60-1555ac0d326e:
+    duplicate_of: 6d9fbcce-c1dd-4768-bdb5-8bf2d33c7cff
+  # "i5 / M60 xDrive Touring" 2024, 81.2 kWh, 206 kW
+  874fde81-5e0c-40b7-ae8e-b718c02d1cb3:
+    obc_kw: 22
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/emea/download/3057f41c-a64a-4e64-b740-a0bbad56ecec/20260907090027986-401.pdf
+    retrieved: 2026-12-24
+  # "i5 / eDrive40 Touring" 2024, 81.2 kWh, 206 kW
+  93c552f1-ed23-463a-85b8-5503a2208ea2:
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/emea/download/3057f41c-a64a-4e64-b740-a0bbad56ecec/20260907090027986-401.pdf
+    retrieved: 2026-12-24
+  # "i5 / xDrive40 Sedan" 2024, 81.2 kWh, 206 kW
+  344c6f18-a465-4e7e-ae9c-351fb4bfaa24:
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/784f468c-e122-4d78-97ff-a8a05e8b8a18/20260723090036266-49.pdf
+    retrieved: 2026-12-24
+  # "xdrive40 sedan" 2024, 81.2 kWh, 81.2 kW
+  7c97c5ec-9bea-4e55-83be-93afbe8f0b53:
+    duplicate_of: 344c6f18-a465-4e7e-ae9c-351fb4bfaa24
+  # "i5 xDrive40 Touring" 2025, 81.2 kWh, 206 kW
+  61859eed-97dd-4910-adad-62f2ab711cfd:
+    model: i5
+    variant: xDrive40 Touring
+    obc_kw: 11
+    dc_max_kw: 205
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/784f468c-e122-4d78-97ff-a8a05e8b8a18/20260723090036266-49.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The sheet is that of the xDrive40 saloon; every i5 sheet, the Touring included,
+      gives the same battery, power and time.
+  # "i7 / xDrive60" 2022, 101.7 kWh, 195 kW
+  100a6579-45ee-f20f-2d50-8149f0f873a3:
+    dc_max_kw: 195
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://newsroom.bmwgroup.com/global/download/62ceb675-13e6-428d-b858-3bb534723d8e/20260722141059981-279.pdf
+    retrieved: 2026-12-24
+  # "xdrive60" 2022, 101.7 kWh, 101.7 kW
+  62ced2ab-7803-4c87-b220-0ad161fcafe9:
+    duplicate_of: 100a6579-45ee-f20f-2d50-8149f0f873a3
+  # "i7 / eDrive50" 2023, 101.7 kWh, 200 kW
+  c6713f60-d47a-4ab9-b4bb-8b40266589c3:
+    dc_max_kw: 195
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://web.archive.org/web/20250117165549/https://www.bmw.de/de/neufahrzeuge/bmw-i/i7/bmw-i7-technische-daten.html
+    retrieved: 2026-12-24
+    notes: >
+      BMW Germany moved this page; the archived copy is used.
+  # "edrive50" 2023, 101.7 kWh, 101.7 kW
+  32662a64-30dc-4385-9a95-e876a5d65472:
+    duplicate_of: c6713f60-d47a-4ab9-b4bb-8b40266589c3
+  # "i7 / M70 xDrive" 2023, 101.7 kWh, 200 kW
+  22d71a66-235b-4638-9438-20b857c4c037:
+    dc_max_kw: 195
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34}
+    source_url: https://newsroom.bmwgroup.com/emea/download/4186602e-b975-4f28-a0c8-2f073d2cb8be/20260903131246125-932.pdf
+    retrieved: 2026-12-24
+  # "m70 xdrive" 2023, 101.7 kWh, 101.7 kW
+  417963b5-ba9d-4bd1-87bd-d7bb377c33e5:
+    duplicate_of: 22d71a66-235b-4638-9438-20b857c4c037
+  # --- Mini ---
+  # "Cooper SE" 2020, 28.9 kWh, 50 kW
+  d8c11860-a582-4784-9e58-d29e94a67fc2:
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://web.archive.org/web/20260715075920/https://www.press.bmwgroup.com/global/article/detail/T0298292EN/the-new-mini-cooper-se
+    retrieved: 2026-12-24
+    notes: >
+      The release left the BMW press site; the archived copy is used. It gives the whole
+      battery, 32.6 kWh; 28.9 kWh is the usable part in the other rows of the source for
+      the same car.
+  # "se" 2020, 28.9 kWh, 28.9 kW
+  e49041a3-e2d3-45d4-bb7d-5d952bd8f7b2:
+    duplicate_of: d8c11860-a582-4784-9e58-d29e94a67fc2
+  # "se" 2021, 28.9 kWh, 28.9 kW
+  cfaef60d-3f89-4415-a243-7d0c1f3d8975:
+    model: Cooper SE
+    variant: null
+    obc_kw: 11
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://web.archive.org/web/20260715075920/https://www.press.bmwgroup.com/global/article/detail/T0298292EN/the-new-mini-cooper-se
+    retrieved: 2026-12-24
+    notes: >
+      The release left the BMW press site; the archived copy is used. It gives the whole
+      battery, 32.6 kWh; 28.9 kWh is the usable part in the other rows of the source for
+      the same car.
+  # "Cooper SE Convertible" 2023, 32.6 kWh, 49 kW
+  ed659e92-1167-48bc-9216-e7af77662ee5:
+    usable_kwh: 28.9
+    source_url: https://web.archive.org/web/20260715075920/https://www.press.bmwgroup.com/global/article/detail/T0298292EN/the-new-mini-cooper-se
+    retrieved: 2026-12-24
+    notes: >
+      The release left the BMW press site; the archived copy is used. It gives the whole
+      battery, 32.6 kWh; 28.9 kWh is the usable part in the other rows of the source for
+      the same car. The convertible has the battery of the hatch.
+  # "se convertible" 2023, 28.9 kWh, 28.9 kW
+  2bbee053-47b9-469f-9105-e0032cbdc2ea:
+    duplicate_of: ed659e92-1167-48bc-9216-e7af77662ee5
+  # "Cooper E" 2023, 36.6 kWh, 36.6 kW
+  0b755450-ceea-4370-99de-30ea8e1bef20:
+    model: Cooper
+    variant: E
+    dc_max_kw: 75
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://newsroom.bmwgroup.com/global/download/a9322fba-bff0-4915-ba6d-d33cb4e5e939/20260723103815119-512.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The sheet gives 75 kW as the peak; its line on the charging time names 95 kW, the
+      figure of the Cooper SE.
+  # "Cooper / E" 2024, 36.6 kWh, 70 kW
+  3a50ddc0-c42d-4bf2-9bdb-48db144a5bcb:
+    dc_max_kw: 75
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://newsroom.bmwgroup.com/global/download/a9322fba-bff0-4915-ba6d-d33cb4e5e939/20260723103815119-512.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The sheet gives 75 kW as the peak; its line on the charging time names 95 kW, the
+      figure of the Cooper SE.
+  # "Cooper SE" 2023, 49.2 kWh, 49.2 kW
+  3c71fe88-1c2d-4ccf-a2a8-c99f6c53e207:
+    model: Cooper
+    variant: SE
+    dc_max_kw: 95
+    dc_curve_basis: twin
+    dc_curve_from: 91a05bbc-978f-4e36-9d36-5e59bee46c8d
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/5dfdf780-d2d2-406a-b630-1a634993fec3/20260723103815401-390.pdf
+    retrieved: 2026-12-24
+  # "Cooper / JCW" 2024, 49.2 kWh, 95 kW
+  8e3fd711-8e1e-4518-a9f4-5dab84aa6668:
+    model: John Cooper Works Electric
+    variant: null
+    dc_max_kw: 95
+    dc_curve_basis: twin
+    dc_curve_from: 91a05bbc-978f-4e36-9d36-5e59bee46c8d
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://newsroom.bmwgroup.com/global/download/1a70a901-a2d8-46d0-b19d-350681decfee/20260723103815307-202.pdf
+    retrieved: 2026-12-24
+  # "Aceman / JCW" 2024, 49.2 kWh, 95 kW
+  0eafc7e9-bbdd-4893-860b-b8f3b8388133:
+    model: John Cooper Works Aceman
+    variant: null
+    dc_max_kw: 95
+    dc_curve_basis: twin
+    dc_curve_from: d5ccb7f8-797d-4450-b4ad-f74e8d6eba7d
+    charge_time: {from: 10, to: 80, minutes: 31}
+    source_url: https://newsroom.bmwgroup.com/global/download/7d832d43-aba2-4bd4-ad68-cbc8a83f0512/20260723103830995-691.pdf
+    retrieved: 2026-12-24
+  # "Countryman / E" 2024, 64.6 kWh, 128 kW
+  1b30c350-78e2-4414-821f-4797d917508c:
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.mini.ie/content/dam/MINI/marketDSM_IE/mini_ie/brochures/MINI_Countryman_Performance_and_Technical_Data.pdf.asset.1719487419397.pdf
+    retrieved: 2026-12-24
+  # "Countryman E" 2024, 64.6 kWh, 64.6 kW
+  ba47b777-a9b7-4fc5-8e0f-5ea84a47121b:
+    duplicate_of: 1b30c350-78e2-4414-821f-4797d917508c
+  # "se all4" 2024, 64.6 kWh, 64.6 kW
+  9e09fe3e-f22f-4e01-bfac-682911c25d28:
+    duplicate_of: 47b3546c-5bae-444a-bd7a-5a0739520f4a

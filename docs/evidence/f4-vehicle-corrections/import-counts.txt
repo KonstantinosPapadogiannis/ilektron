@@ -9,6 +9,7 @@ VW group, Porsche     1153     12                0         358        998       
 Tesla                 1136     12                0         319        981        123        32
 Stellantis            1094     12                0         243        884        177        33
 Hyundai, Kia, Genesis 1065     12                0         201        852        180        33
+BMW, Mini               1044     12                0         175        830        181        33
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
 Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
@@ -30,3 +31,5 @@ Maserati: 3 rows corrected, 1 copy deleted (4 -> 3 rows).
 Hyundai: 25 rows corrected, 11 copies deleted (36 -> 25 rows).
 Kia: 25 rows corrected, 15 copies deleted (43 -> 28 rows).
 Genesis: 7 rows corrected, 3 copies deleted (10 -> 7 rows).
+BMW: 32 rows corrected, 17 copies deleted (51 -> 34 rows).
+Mini: 9 rows corrected, 4 copies deleted (17 -> 13 rows).

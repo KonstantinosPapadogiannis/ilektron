@@ -52,7 +52,9 @@ Approved on 24/12/2026:
 | Hyundai | 19 | Done: 25 rows corrected, 11 copies hidden |
 | Kia | 16 | Done: 25 rows corrected, 15 copies hidden |
 | Genesis | 5 | Done: 7 rows corrected, 3 copies hidden |
-| BMW 14, Volvo 13, Polestar 11, Renault 11, Ford 10, MG 10, the other 24 brands | 144 | Not started |
+| BMW | 14 | Done: 32 rows corrected, 17 copies hidden |
+| Mini | 5 | Done: 9 rows corrected, 4 copies hidden |
+| Volvo 13, Polestar 11, Renault 11, Ford 10, MG 10, the other 23 brands | 125 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -367,3 +369,34 @@ row that stays.
 
 **Refused or gone:** the German IONIQ 5 price list of May 2021 is blocked by the firewall of
 hyundai.news. Hyundai Austria's Kona sheet is gone from its site; the archived copy is used.
+
+## BMW, Mini
+
+- **BMW publishes everything we need.** Its specification sheets give the net battery, the DC peak and
+  the time. BMW moved its press site to `newsroom.bmwgroup.com`; the old `press.bmwgroup.com`
+  addresses of older cars lead to its front page.
+- **The source is a little high** for the i4 (207 kW, now 205), the i5 (206, now 205) and two i7 (200,
+  now 195), and a little low for the X1 and X2 family (128, now 130).
+- **Its formula curves are too fast.** For the i4, the i5 and the i7 they reach 80 per cent 20 to 50
+  per cent sooner than BMW says, so these cars now have an estimate that keeps to BMW's time.
+- **Curves of the source that stay:** the i3 60 Ah and 120 Ah, the i3s 120 Ah of 2019, the MINI Cooper
+  SE and Aceman SE of 2024, the Countryman SE ALL4 and the Cooper SE Convertible.
+- Years: the i3 94 Ah belongs to 2016, not 2013. The i3s 94 Ah belongs to 2017, not 2019.
+- AC power: the i5 M60 and the iX M70 take 22 kW as standard; the iX M60 takes 11, not 22. The i5
+  xDrive40 Touring had 136 kW AC in the source.
+- The Cooper SE Convertible had the size of the whole battery, 32.6 kWh, as usable; it is now 28.9.
+- "JCW" is written out, as MINI does: John Cooper Works Electric, John Cooper Works Aceman.
+
+**Not confirmed:**
+
+| What | Rows |
+|---|---|
+| Peak of the i3 60 Ah: the sheet names only a 50 kW charger and "under 30 minutes"; 47 kW is the source's | `e67dc450` |
+| Peak of the i4 of 2021: 210 kW "initially" in the first sheet, 205 in the later papers (used here) | `6d89611f`, `fbae9c10` |
+| Peak of the iX xDrive50 and M60 of 2021 and 2022: 195 kW here, 200 in some BMW papers | `a1842597`, `5076b1d4` |
+| Usable kWh of the i4 eDrive35: 67 is the source's, between BMW's 66.0 and 67.1 | `f11e225b` |
+| Usable kWh of the first Cooper SE: 28.9 is the source's; the release gives only the whole battery | `d8c11860`, `cfaef60d`, `ed659e92` |
+| Peak of the Aceman E: 70 kW in the sheet, 75 in the release | `be22705a` |
+
+**Refused or gone:** the i7 page of BMW Germany and the first Cooper SE release; archived copies are
+used. One hidden row was not a kW = kWh copy: `01c7b5f8`, the i3 94 Ah again.
