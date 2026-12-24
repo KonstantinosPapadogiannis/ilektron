@@ -5,7 +5,7 @@ import i18n from "@/i18n";
 import type { HandoverPlan, HandoverPoint, PlanOption, PlanStation, Vehicle } from "@/lib/api/types";
 import { COMPARE, DEFAULT_VEHICLE } from "@/lib/fleet";
 import { GEO_OPTION } from "@/lib/planner";
-import { never, problem, stubApi, testVehicle, vehicleList } from "@/test/api";
+import { never, problem, stubApi, testPoint, testVehicle, vehicleList } from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
 
 import { Home } from "./Home";
@@ -14,15 +14,15 @@ const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...option
 
 // Test data shaped like the reference board; not live values.
 const POINTS: HandoverPoint[] = [
-  {
+  testPoint({
     id: "ath-airport",
     name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»",
     name_en: "Athens International Airport",
     stations: 116,
     dc_stations: 28,
     dc_50kw_plus: 17,
-  },
-  { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null, stations: 333, dc_stations: 97, dc_50kw_plus: 54 },
+  }),
+  testPoint({ id: "pir-port", name: "Λιμάνι Πειραιά", stations: 333, dc_stations: 97, dc_50kw_plus: 54 }),
 ];
 
 // Test data, not live values: the planner's default and the model the fleet section compares it with.

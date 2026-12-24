@@ -1,0 +1,54 @@
+## 1. the board as the web asks for it: radius_km=10 (BOARD_RADIUS_KM), cache emptied first
+  200 application/json 0.054831s; Age header:
+  10 points, keys: id, name, name_en, kind, lat, lon, source, stations, dc_stations, dc_50kw_plus
+  id            kind           lat       lon stations   dc dc50+  name | name_en | source
+  ath-airport   airport   37.93605  23.94718      111   30    18  Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος» | Athens International Airport | https://www.openstreetmap.org/way/327797564
+  piraeus-port  port      37.94814  23.64343      315   98    58  Λιμάνι Πειραιά | Port of Piraeus | https://www.openstreetmap.org/node/5369377228
+  rafina-port   port      38.02249  24.00962       50   12     5  Λιμάνι Ραφήνας | Port of Rafina | https://www.openstreetmap.org/node/13120982188
+  larissis      rail      37.99228  23.72072      567  170   102  Σταθμός Λαρίσης | Larissa Station | https://www.openstreetmap.org/node/251083102
+  syntagma      city       37.9755  23.73567      553  168   108  Σύνταγμα | Syntagma | https://www.openstreetmap.org/node/5374534510
+  glyfada       city       37.8616  23.75459      210   63    45  Γλυφάδα | Glyfada | https://www.openstreetmap.org/node/360320329
+  skg-airport   airport   40.52371  22.97655      113   36    23  Αεροδρόμιο Θεσσαλονίκης «Μακεδονία» | Thessaloniki Airport | https://www.openstreetmap.org/node/11830387385
+  her-airport   airport   35.33707  25.17396       81   23    17  Αεροδρόμιο Ηρακλείου | Heraklion Airport | https://www.openstreetmap.org/way/6121472
+  cha-airport   airport   35.53969  24.14044       23    6     3  Αεροδρόμιο Χανίων | Chania Airport | https://www.openstreetmap.org/way/234278033
+  rho-airport   airport   36.40259  28.09103       23    7     5  Αεροδρόμιο Ρόδου | Rhodes Airport | https://www.openstreetmap.org/way/64502243
+
+## 2. the same request again: from the cache, with its Age, same body
+  200; Age header: Age: 2; same body: yes
+
+## 3. one point, against its row in the list, at the board's and the planner's radii
+  /handover/points/ath-airport?radius_km=10 200; equals the list's row: True; stations 111, DC 30, DC 50 kW+ 18
+  /handover/points/ath-airport?radius_km=15 200; equals the list's row: True; stations 203, DC 52, DC 50 kW+ 36
+  /handover/points/ath-airport?radius_km=40 200; equals the list's row: True; stations 1068, DC 299, DC 50 kW+ 199
+
+## 4. refusals
+  /handover/points/kos-airport 404 application/problem+json
+    code: not_found | title: Handover point not found | instance: /v1/handover/points/kos-airport
+  /handover/points/ATH 422 code: validation_failed
+  /handover/points/ath_airport 422 code: validation_failed
+  /handover/points?radius_km=0 422 code: validation_failed
+  /handover/points?radius_km=51 422 code: validation_failed
+  /handover/points?radius_km=2.5 422 code: validation_failed
+
+## 5. the OpenAPI document served through Caddy, against the committed one
+  servers=[{"url": "/api"}]; identical apart from servers: True
+    GET   /api/v1/handover/points
+    GET   /api/v1/handover/points/{point_id}
+
+## 6. OSRM (make routing): a route and a table between handover points, from the API's positions
+ilektron-osrm-1 Up 34 minutes (healthy) 127.0.0.1:8714->5000/tcp
+  route syntagma -> ath-airport: Ok, 35.1 km, 33.1 min
+  table of the 6 Attica points: Ok; minutes, row = from:
+                ath-airp piraeus- rafina-p larissis syntagma  glyfada
+  ath-airport        0.0     46.0     25.8     38.1     36.9     36.8
+  piraeus-port      44.3      0.0     50.0     14.9     13.5     22.5
+  rafina-port       32.0     47.7      0.0     39.8     38.2     47.9
+  larissis          36.0     14.0     41.7      0.0      4.9     22.4
+  syntagma          33.1     13.1     38.4      5.0      0.0     18.8
+  glyfada           34.1     22.0     48.7     23.2     18.2      0.0
+  farthest snap from a point to the road graph: 82 m
+
+## 7. time per request (median of 15, through Caddy)
+  /handover/points, computed:   0.030261 s
+  /handover/points, cached:     0.002882 s
+  /handover/points/ath-airport: 0.006664 s

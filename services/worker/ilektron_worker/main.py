@@ -5,7 +5,9 @@ only). Jobs are registered by ``register_jobs``: the heartbeat, the MYFAH sync j
 Φ1-T3 — dynamic every 5 minutes (N2), static on startup and then hourly (ADR 0006) — and
 the daily ``status_events`` partition maintenance of Φ1-T4 (decision 12). The vehicle
 catalogue (Φ4-T1, ADR 0022) is imported once on startup, after both feeds; its source is
-frozen, so it has no interval job, and a failure leaves the rows as they were. Each job has
+frozen, so it has no interval job, and a failure leaves the rows as they were. The handover
+points (Φ4-T2, ADR 0025) are loaded from ``config/handover_points.yaml`` first of all, the
+same way: once, and never fatal. Each job has
 ``max_instances=1``, so a slow run is skipped rather than overlapped (the swap's own
 advisory lock would also serialize the sync jobs, but skipping avoids a backlog of
 waiting GETs); ``coalesce=True`` collapses any missed firings into one.
@@ -32,6 +34,7 @@ from ilektron_worker.brands import BrandRule, load_brand_rules
 from ilektron_worker.collector.retention import ensure_partitions
 from ilektron_worker.collector.sync import sync_feed
 from ilektron_worker.exclusions import load_test_location_ids
+from ilektron_worker.handover_points import load_handover_points, write_handover_points
 from ilektron_worker.ocpi.parse import FeedKind
 from ilektron_worker.vehicles_import import import_vehicles
 
@@ -58,6 +61,17 @@ async def _run_sync(
         "sync run",
         extra={"feed": feed, "outcome": result.outcome, "run_id": result.run_id},
     )
+
+
+async def _run_handover_points(engine: AsyncEngine, config_dir: Path) -> None:
+    try:
+        rows = load_handover_points(config_dir / "handover_points.yaml")
+        deleted = await write_handover_points(engine, rows)
+    except Exception:
+        # Never fatal: the board keeps the points it had and the worker carries on.
+        log.exception("handover points load failed")
+        return
+    log.info("handover points", extra={"written": len(rows), "deleted": deleted})
 
 
 async def _run_vehicles_import(
@@ -147,7 +161,9 @@ async def main() -> None:
     _heartbeat()
     # Both feeds once before the scheduler starts (ADR 0006: static on startup; dynamic
     # gets the same courtesy so there is live data immediately rather than after 5 min).
-    # The interval jobs then fire for the first time one full period after this.
+    # The interval jobs then fire for the first time one full period after this. The
+    # handover points go first: a local file, written in milliseconds.
+    await _run_handover_points(engine, settings.config_dir)
     await _run_sync(engine, client, "static", test_location_ids, brand_rules)
     await _run_sync(engine, client, "dynamic", test_location_ids, brand_rules)
     await _run_vehicles_import(engine, client, settings.config_dir)

@@ -1,0 +1,207 @@
+$ make -s handover-points-check ARGS="--radius 3000"   # exit 0
+Extract: greece-latest.osm.pbf, replicated to 2026-12-15T21:21:14Z
+File: handover_points.yaml, 10 points
+
+ath-airport: ok
+  source  way/327797564, closed way of 102 nodes; centroid inside
+  element 37.9360539, 23.9471769
+  file    37.93605, 23.94718 (0.5 m from the element)
+  tags    name=Κύριος Αεροσταθμός name:en=Main Terminal aeroway=terminal building=transportation
+  near    car_rental: 9 within 3000 m, 52 to 2888 m
+             0 m  aeroway=terminal «Κύριος Αεροσταθμός» way/327797564
+            95 m  building=train_station way/32491055
+           232 m  railway=station «Αεροδρόμιο» node/361456404
+           260 m  building=train_station way/307880012
+           625 m  aeroway=terminal way/327742459
+          1407 m  aeroway=terminal «General Aviation Terminal» way/118620567
+piraeus-port: ok
+  source  node/5369377228, node
+  element 37.9481439, 23.6434303
+  file    37.94814, 23.64343 (0.4 m from the element)
+  tags    name=Πειραιάς name:en=Piraeus railway=station wikidata=Q2712145
+  near    car_rental: 10 within 3000 m, 321 to 2223 m
+             0 m  railway=station «Πειραιάς» node/5369377228
+             2 m  building=train_station «ΣΤΑΣΥ» way/203806207
+            12 m  building=train_station «ΣΤΑΣΥ» way/203806198
+            21 m  building=train_station «Πειραιάς» way/393031770
+            99 m  railway=station «Πειραιάς» node/2397979323
+           113 m  railway=station «Πειραιάς» node/6245569445
+           114 m  building=train_station «Πειραιάς» way/203723546
+           127 m  building=train_station way/203723548
+           170 m  amenity=ferry_terminal ref=Ε6 node/576711620
+           171 m  amenity=ferry_terminal ref=E6 node/3526751608
+           190 m  amenity=ferry_terminal ref=E6 node/575362770
+           206 m  amenity=ferry_terminal ref=E5 node/3524841032
+           263 m  amenity=ferry_terminal ref=E4 node/3526751611
+           355 m  amenity=ferry_terminal ref=E8 node/575373060
+           374 m  amenity=ferry_terminal ref=E6 node/13094747043
+           384 m  amenity=ferry_terminal ref=Ε8 node/4915240312
+           394 m  amenity=ferry_terminal ref=E8 node/13015701692
+           454 m  amenity=ferry_terminal ref=Ε8 node/3526751581
+           482 m  amenity=ferry_terminal «E7» ref=Ε7 node/2137079359
+           490 m  amenity=ferry_terminal ref=E3 node/3524841031
+           502 m  amenity=ferry_terminal «E7» ref=Ε7 node/412531782
+           523 m  amenity=ferry_terminal ref=Ε8 node/3526751536
+           530 m  amenity=ferry_terminal «E7» ref=Ε7 node/2137079343
+           549 m  amenity=ferry_terminal «Πειραιάς Πορθμείο» ref=E3 node/575362772
+           585 m  amenity=ferry_terminal «E7» ref=Ε7 node/803947558
+           594 m  amenity=ferry_terminal node/11272824537
+           598 m  amenity=ferry_terminal ref=E9 node/3975096536
+           609 m  amenity=ferry_terminal ref=E9 node/3526751510
+           611 m  amenity=ferry_terminal ref=E9 node/3524678660
+           654 m  amenity=ferry_terminal ref=E9 node/576402595
+           670 m  building=train_station way/156427592
+           687 m  railway=station «Δημοτικό Θέατρο» node/2724167854
+           722 m  amenity=ferry_terminal «Αναχώρηση Μινωικών Γραμμών Κρήτης» ref=E2 node/575364896
+          1100 m  amenity=ferry_terminal ref=E2 node/1681098033
+          1176 m  amenity=ferry_terminal ref=E2 node/1681098034
+          1228 m  railway=halt «Λεύκα» node/2146096817
+          1309 m  railway=station «Μανιάτικα» node/2397979321
+          1326 m  amenity=ferry_terminal node/10979285245
+          1374 m  amenity=ferry_terminal ref=E1 node/576711654
+          1724 m  amenity=ferry_terminal ref=E1 node/3583582954
+          1738 m  amenity=ferry_terminal «Πειραιάς» ref=E1 node/668895582
+          1767 m  amenity=ferry_terminal ref=E1 node/2136411849
+          1868 m  amenity=ferry_terminal node/11272877491
+          1896 m  building=train_station «Φάληρο» way/215881282
+          1902 m  amenity=ferry_terminal node/8482256987
+          1934 m  amenity=ferry_terminal node/11272877490
+          1945 m  railway=station «Φάληρο» node/9664750374
+          1969 m  amenity=ferry_terminal node/11272877489
+          1988 m  railway=station «Νίκαια» node/7690300219
+          2703 m  railway=station «Ρέντης» node/2148259149
+          2976 m  amenity=ferry_terminal «Λάντζες Ρούσσης» node/11186522012
+rafina-port: ok
+  source  node/13120982188, node
+  element 38.0224863, 24.0096212
+  file    38.02249, 24.00962 (0.4 m from the element)
+  tags    name=Ραφήνα name:en=Rafina amenity=ferry_terminal wikidata=Q25166595
+  near    car_rental: 1 within 3000 m, 331 to 331 m
+             0 m  amenity=ferry_terminal «Ραφήνα» node/13120982188
+            81 m  amenity=ferry_terminal «Ραφήνα» node/13121076018
+            82 m  amenity=ferry_terminal «Ραφήνα» node/13121076017
+           126 m  amenity=ferry_terminal «Ραφήνα» node/13121076026
+           136 m  amenity=ferry_terminal «Ραφήνα» node/13121076027
+           150 m  amenity=ferry_terminal «Ραφήνα» node/13121076028
+           170 m  amenity=ferry_terminal «Ραφήνα» node/13121076029
+           198 m  amenity=ferry_terminal «Ραφήνα» node/13121076030
+           216 m  amenity=ferry_terminal «Ραφήνα» node/13121076031
+           235 m  amenity=ferry_terminal «Ραφήνα» node/13121076032
+           253 m  amenity=ferry_terminal «Ραφήνα» node/13121076006
+           272 m  amenity=ferry_terminal «Ραφήνα» node/13121076005
+           290 m  amenity=ferry_terminal «Ραφήνα» node/13121076004
+           315 m  amenity=ferry_terminal «Ραφήνα» node/13121076003
+larissis: ok
+  source  node/251083102, node
+  element 37.9922822, 23.7207199
+  file    37.99228, 23.72072 (0.2 m from the element)
+  tags    name=Σταθμός Λαρίσης railway=station wikidata=Q3096936
+  near    car_rental: 44 within 3000 m, 507 to 2999 m
+             0 m  railway=station «Σταθμός Λαρίσης» node/251083102
+             5 m  building=train_station «Σιδηροδρομικός Σταθμός Αθηνών» way/49274334
+            46 m  railway=station «Αθήνα» way/609979867
+           281 m  building=train_station «Σταθμός Πελοποννήσου» way/304669036
+           717 m  railway=station «Μεταξουργείο» node/251083112
+           774 m  building=train_station way/82572006
+           815 m  building=train_station way/292998816
+           827 m  railway=station «Αττική» node/1956875655
+           841 m  railway=station «Βικτώρια» node/251082983
+          1109 m  railway=station «Ομόνοια» node/5374594466
+          1289 m  railway=station «Σεπόλια» node/626786830
+          1709 m  railway=station «Πανεπιστήμιο» node/250920014
+          1725 m  railway=station «Θησείο» node/2284727248
+          1731 m  railway=station «Κεραμεικός» node/850935197
+          1746 m  railway=station «Άγιος Νικόλαος» node/2973313515
+          1833 m  building=train_station way/784609434
+          1850 m  railway=station «Μοναστηράκι» node/9666216537
+          2280 m  railway=station «Σύνταγμα» node/5374534510
+          2292 m  building=train_station «Καλωδιοκίνητος Σιδηρόδρομος Λυκαβηττού - Σταθμός Κατάβασης» way/64737553
+          2292 m  railway=station «Κάτω Πατήσια» node/957182474
+          2299 m  railway=station «Άγιος Γεώργιος» node/9661391021
+          2397 m  railway=station «Άγιος Αντώνιος» node/638707500
+          2427 m  building=train_station «Καλωδιοκίνητος Σιδηρόδρομος Λυκαβηττού - Σταθμός Ανάβασης» way/421626322
+          2438 m  railway=station «Αριστίππου» node/9661391020
+          2449 m  railway=station «Ελαιώνας» node/638386566
+          2541 m  railway=station «Ρουφ» node/987485685
+          2716 m  railway=station «Ακρόπολη» node/1957144319
+          2851 m  railway=station «Πετράλωνα» node/2278849833
+          2893 m  building=train_station way/218656682
+          2928 m  railway=station «Ευαγγελισμός» node/250702355
+syntagma: ok
+  source  node/5374534510, node
+  element 37.9754953, 23.7356676
+  file    37.9755, 23.73567 (0.6 m from the element)
+  tags    name=Σύνταγμα name:en=Syntagma railway=station wikidata=Q3511631
+  near    car_rental: 43 within 3000 m, 413 to 2762 m
+             1 m  railway=station «Σύνταγμα» node/5374534510
+           588 m  railway=station «Πανεπιστήμιο» node/250920014
+           868 m  building=train_station way/784609434
+           883 m  railway=station «Μοναστηράκι» node/9666216537
+           894 m  building=train_station «Καλωδιοκίνητος Σιδηρόδρομος Λυκαβηττού - Σταθμός Ανάβασης» way/421626322
+           905 m  railway=station «Αριστίππου» node/9661391020
+           914 m  railway=station «Ακρόπολη» node/1957144319
+           998 m  building=train_station «Καλωδιοκίνητος Σιδηρόδρομος Λυκαβηττού - Σταθμός Κατάβασης» way/64737553
+          1005 m  railway=station «Ευαγγελισμός» node/250702355
+          1009 m  railway=station «Άγιος Γεώργιος» node/9661391021
+          1171 m  railway=station «Ομόνοια» node/5374594466
+          1352 m  railway=station «Θησείο» node/2284727248
+          1437 m  railway=station «Συγγρού-Φιξ» node/1957144329
+          1570 m  railway=station «Μέγαρο Μουσικής» node/250702349
+          1701 m  railway=station «Μεταξουργείο» node/251083112
+          2011 m  railway=station «Βικτώρια» node/251082983
+          2083 m  railway=station «Νέος Κόσμος» node/1957144325
+          2106 m  building=train_station «Σταθμός Πελοποννήσου» way/304669036
+          2122 m  railway=station «Άγιος Ιωάννης» node/1957144317
+          2196 m  railway=station «Κεραμεικός» node/850935197
+          2228 m  building=train_station «Σιδηροδρομικός Σταθμός Αθηνών» way/49274334
+          2247 m  railway=station «Αθήνα» way/609979867
+          2280 m  railway=station «Σταθμός Λαρίσης» node/251083102
+          2326 m  railway=station «Αμπελόκηποι» node/1958901557
+          2466 m  railway=station «Πετράλωνα» node/2278849833
+          2487 m  building=train_station way/218656682
+          2787 m  railway=station «Ρουφ» node/987485685
+          2854 m  building=train_station way/82572006
+          2862 m  building=train_station way/292998816
+          2888 m  railway=station «Δάφνη» node/2482323248
+          2898 m  railway=station «Αττική» node/1956875655
+glyfada: ok
+  source  node/360320329, node
+  element 37.8615966, 23.7545902
+  file    37.8616, 23.75459 (0.4 m from the element)
+  tags    name=Γλυφάδα name:en=Glyfada place=suburb wikidata=Q922959
+  near    car_rental: 5 within 3000 m, 235 to 2293 m
+skg-airport: ok
+  source  node/11830387385, node
+  element 40.5237089, 22.9765490
+  file    40.52371, 22.97655 (0.1 m from the element)
+  tags    name=T1 aeroway=terminal
+  near    car_rental: 40 within 3000 m, 25 to 2916 m
+             0 m  aeroway=terminal «T1» node/11830387385
+           251 m  aeroway=terminal «T2» node/11830387384
+           334 m  aeroway=terminal «Σταθμός Γενικής Αεροπορίας (GAT)» way/19205682
+her-airport: ok
+  source  way/6121472, closed way of 62 nodes; centroid inside
+  element 35.3370677, 25.1739567
+  file    35.33707, 25.17396 (0.4 m from the element)
+  tags    aeroway=terminal building=transportation
+  near    car_rental: 48 within 3000 m, 93 to 2720 m
+             0 m  aeroway=terminal way/6121472
+          2750 m  amenity=ferry_terminal «Ηράκλειο» node/1187907064
+          2828 m  amenity=ferry_terminal «Heraklion» node/1187906551
+          2931 m  amenity=ferry_terminal «Heraklion» node/1187906885
+cha-airport: ok
+  source  way/234278033, closed way of 50 nodes; centroid inside
+  element 35.5396927, 24.1404410
+  file    35.53969, 24.14044 (0.3 m from the element)
+  tags    aeroway=terminal building=transportation
+  near    car_rental: 25 within 3000 m, 48 to 2864 m
+             0 m  aeroway=terminal way/234278033
+rho-airport: ok
+  source  way/64502243, closed way of 78 nodes; centroid inside
+  element 36.4025900, 28.0910256
+  file    36.40259, 28.09103 (0.4 m from the element)
+  tags    aeroway=terminal building=transportation
+  near    car_rental: 12 within 3000 m, 79 to 1786 m
+             0 m  aeroway=terminal way/64502243
+
+10 of 10 points match their elements.

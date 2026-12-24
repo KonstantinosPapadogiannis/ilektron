@@ -322,6 +322,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/handover/points": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Points */
+        get: operations["list_points_v1_handover_points_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/handover/points/{point_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Point */
+        get: operations["get_point_v1_handover_points__point_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/enquiries/token": {
         parameters: {
             query?: never;
@@ -617,6 +651,50 @@ export interface components {
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** HandoverPointOut */
+        HandoverPointOut: {
+            /**
+             * Id
+             * @description The point's slug, e.g. ath-airport.
+             */
+            id: string;
+            /**
+             * Name
+             * @description Greek name.
+             */
+            name: string;
+            /** Name En */
+            name_en: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "airport" | "port" | "rail" | "city";
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
+            /**
+             * Source
+             * @description The OpenStreetMap element the coordinate is taken from (© OpenStreetMap contributors, ODbL).
+             */
+            source: string;
+            /**
+             * Stations
+             * @description Charging stations within radius_km of the point: visible locations with a live EVSE.
+             */
+            stations: number;
+            /**
+             * Dc Stations
+             * @description Of those, the ones with a live DC connector.
+             */
+            dc_stations: number;
+            /**
+             * Dc 50Kw Plus
+             * @description Of those, the ones whose strongest DC connector is 50 kW or more. A connector whose power the registry does not give is not counted here.
+             */
+            dc_50kw_plus: number;
         };
         /** Health */
         Health: {
@@ -1445,6 +1523,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VehicleOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_points_v1_handover_points_get: {
+        parameters: {
+            query?: {
+                /** @description Count the stations within this many kilometres of each point. */
+                radius_km?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoverPointOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_point_v1_handover_points__point_id__get: {
+        parameters: {
+            query?: {
+                /** @description Count the stations within this many kilometres of each point. */
+                radius_km?: number;
+            };
+            header?: never;
+            path: {
+                /** @description The slug. */
+                point_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoverPointOut"];
                 };
             };
             /** @description Validation Error */

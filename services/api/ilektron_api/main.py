@@ -12,6 +12,7 @@ from ilektron_api.enquiries.form_token import token_key
 from ilektron_api.enquiries.router import router as enquiries_router
 from ilektron_api.enquiries.router import token_router as enquiry_token_router
 from ilektron_api.errors import install_error_handlers
+from ilektron_api.handover.router import router as handover_router
 from ilektron_api.health import router as health_router
 from ilektron_api.meta.router import router as meta_router
 from ilektron_api.networks.router import router as networks_router
@@ -75,6 +76,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(search_router, dependencies=read)
     app.include_router(meta_router, dependencies=read)
     app.include_router(vehicles_router, dependencies=read)
+    app.include_router(handover_router, dependencies=read)
     app.include_router(enquiry_token_router, dependencies=read)
     app.include_router(enquiries_router, dependencies=enquiry)
     app.mount("/metrics", make_asgi_app())

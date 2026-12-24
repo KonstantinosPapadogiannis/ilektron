@@ -1,0 +1,116 @@
+uv run --no-project --with osmium==4.4.0 --with pyyaml==6.0.3 python -I infra/scripts/handover_points_osm.py --compare docs/evidence/f4-t2/old-points.json
+Extract: greece-latest.osm.pbf, replicated to 2026-12-15T21:21:14Z
+File: handover_points.yaml, 10 points
+
+ath-airport: ok
+  source  way/327797564, closed way of 102 nodes; centroid inside
+  element 37.9360539, 23.9471769
+  file    37.93605, 23.94718 (0.5 m from the element)
+  tags    name=Κύριος Αεροσταθμός name:en=Main Terminal aeroway=terminal building=transportation
+  near    car_rental: 3 within 300 m, 52 to 60 m
+             0 m  aeroway=terminal «Κύριος Αεροσταθμός» way/327797564
+            95 m  building=train_station way/32491055
+           232 m  railway=station «Αεροδρόμιο» node/361456404
+           260 m  building=train_station way/307880012
+  compare 37.9364, 23.9445: 238 m away; car_rental: 3 within 300 m, 197 to 210 m of it
+piraeus-port: ok
+  source  node/5369377228, node
+  element 37.9481439, 23.6434303
+  file    37.94814, 23.64343 (0.4 m from the element)
+  tags    name=Πειραιάς name:en=Piraeus railway=station wikidata=Q2712145
+  near    no car_rental within 300 m
+             0 m  railway=station «Πειραιάς» node/5369377228
+             2 m  building=train_station «ΣΤΑΣΥ» way/203806207
+            12 m  building=train_station «ΣΤΑΣΥ» way/203806198
+            21 m  building=train_station «Πειραιάς» way/393031770
+            99 m  railway=station «Πειραιάς» node/2397979323
+           113 m  railway=station «Πειραιάς» node/6245569445
+           114 m  building=train_station «Πειραιάς» way/203723546
+           127 m  building=train_station way/203723548
+           170 m  amenity=ferry_terminal ref=Ε6 node/576711620
+           171 m  amenity=ferry_terminal ref=E6 node/3526751608
+           190 m  amenity=ferry_terminal ref=E6 node/575362770
+           206 m  amenity=ferry_terminal ref=E5 node/3524841032
+           263 m  amenity=ferry_terminal ref=E4 node/3526751611
+  compare 37.9416, 23.644: 729 m away; car_rental: 1 within 300 m, 79 to 79 m of it
+rafina-port: ok
+  source  node/13120982188, node
+  element 38.0224863, 24.0096212
+  file    38.02249, 24.00962 (0.4 m from the element)
+  tags    name=Ραφήνα name:en=Rafina amenity=ferry_terminal wikidata=Q25166595
+  near    no car_rental within 300 m
+             0 m  amenity=ferry_terminal «Ραφήνα» node/13120982188
+            81 m  amenity=ferry_terminal «Ραφήνα» node/13121076018
+            82 m  amenity=ferry_terminal «Ραφήνα» node/13121076017
+           126 m  amenity=ferry_terminal «Ραφήνα» node/13121076026
+           136 m  amenity=ferry_terminal «Ραφήνα» node/13121076027
+           150 m  amenity=ferry_terminal «Ραφήνα» node/13121076028
+           170 m  amenity=ferry_terminal «Ραφήνα» node/13121076029
+           198 m  amenity=ferry_terminal «Ραφήνα» node/13121076030
+           216 m  amenity=ferry_terminal «Ραφήνα» node/13121076031
+           235 m  amenity=ferry_terminal «Ραφήνα» node/13121076032
+           253 m  amenity=ferry_terminal «Ραφήνα» node/13121076006
+           272 m  amenity=ferry_terminal «Ραφήνα» node/13121076005
+           290 m  amenity=ferry_terminal «Ραφήνα» node/13121076004
+  compare 38.0215, 24.009: 123 m away; car_rental: 1 within 300 m, 208 to 208 m of it
+larissis: ok
+  source  node/251083102, node
+  element 37.9922822, 23.7207199
+  file    37.99228, 23.72072 (0.2 m from the element)
+  tags    name=Σταθμός Λαρίσης railway=station wikidata=Q3096936
+  near    no car_rental within 300 m
+             0 m  railway=station «Σταθμός Λαρίσης» node/251083102
+             5 m  building=train_station «Σιδηροδρομικός Σταθμός Αθηνών» way/49274334
+            46 m  railway=station «Αθήνα» way/609979867
+           281 m  building=train_station «Σταθμός Πελοποννήσου» way/304669036
+  compare 37.992, 23.721: 40 m away; no car_rental within 300 m of it
+syntagma: ok
+  source  node/5374534510, node
+  element 37.9754953, 23.7356676
+  file    37.9755, 23.73567 (0.6 m from the element)
+  tags    name=Σύνταγμα name:en=Syntagma railway=station wikidata=Q3511631
+  near    no car_rental within 300 m
+             1 m  railway=station «Σύνταγμα» node/5374534510
+  compare 37.9755, 23.7348: 76 m away; no car_rental within 300 m of it
+glyfada: ok
+  source  node/360320329, node
+  element 37.8615966, 23.7545902
+  file    37.8616, 23.75459 (0.4 m from the element)
+  tags    name=Γλυφάδα name:en=Glyfada place=suburb wikidata=Q922959
+  near    car_rental: 1 within 300 m, 235 to 235 m
+  compare 37.865, 23.7535: 390 m away; no car_rental within 300 m of it
+skg-airport: ok
+  source  node/11830387385, node
+  element 40.5237089, 22.9765490
+  file    40.52371, 22.97655 (0.1 m from the element)
+  tags    name=T1 aeroway=terminal
+  near    car_rental: 8 within 300 m, 25 to 246 m
+             0 m  aeroway=terminal «T1» node/11830387385
+           251 m  aeroway=terminal «T2» node/11830387384
+  compare 40.5197, 22.9709: 653 m away; no car_rental within 300 m of it
+her-airport: ok
+  source  way/6121472, closed way of 62 nodes; centroid inside
+  element 35.3370677, 25.1739567
+  file    35.33707, 25.17396 (0.4 m from the element)
+  tags    aeroway=terminal building=transportation
+  near    car_rental: 32 within 300 m, 93 to 258 m
+             0 m  aeroway=terminal way/6121472
+  compare 35.3397, 25.1803: 645 m away; no car_rental within 300 m of it
+cha-airport: ok
+  source  way/234278033, closed way of 50 nodes; centroid inside
+  element 35.5396927, 24.1404410
+  file    35.53969, 24.14044 (0.3 m from the element)
+  tags    aeroway=terminal building=transportation
+  near    car_rental: 6 within 300 m, 48 to 171 m
+             0 m  aeroway=terminal way/234278033
+  compare 35.5317, 24.1497: 1221 m away; no car_rental within 300 m of it
+rho-airport: ok
+  source  way/64502243, closed way of 78 nodes; centroid inside
+  element 36.4025900, 28.0910256
+  file    36.40259, 28.09103 (0.4 m from the element)
+  tags    aeroway=terminal building=transportation
+  near    car_rental: 4 within 300 m, 79 to 161 m
+             0 m  aeroway=terminal way/64502243
+  compare 36.4054, 28.0862: 533 m away; no car_rental within 300 m of it
+
+10 of 10 points match their elements.

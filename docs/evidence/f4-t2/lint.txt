@@ -1,0 +1,15 @@
+$ make lint   (api-types-check runs first and prints nothing when schema.d.ts is current)
+All checks passed!
+212 files already formatted
+Success: no issues found in 29 source files
+$ tsc --noEmit
+exit 0
+
+$ uv run mypy --strict services/api/ilektron_api/handover services/worker/ilektron_worker/handover_points.py packages/py-db/ilektron_db/models/handover.py
+Success: no issues found in 5 source files
+exit 0
+
+$ uv run ruff check infra/scripts/handover_points_osm.py && uv run ruff format --check infra/scripts/handover_points_osm.py
+All checks passed!
+1 file already formatted
+exit 0

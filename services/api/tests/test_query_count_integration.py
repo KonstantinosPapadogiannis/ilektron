@@ -47,6 +47,7 @@ UNKNOWN = "GR-QC-NONE"
 NETWORK = ("qc-net", "Δίκτυο δοκιμής")
 VEHICLE = "00000000-0000-4000-8000-00000000000a"
 NO_VEHICLE = "00000000-0000-4000-8000-00000000000b"
+POINT = "her-airport"  # near both stations
 
 
 @dataclass(frozen=True)
@@ -134,6 +135,18 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
             Probe(f"/v1/vehicles/{NO_VEHICLE}", 404, 1),
             Probe("/v1/vehicles/not-a-uuid", 422, 0),
         ],
+        # The list is cached for a minute per radius, as the summary is.
+        "GET /v1/handover/points": [
+            Probe("/v1/handover/points", 200, 1),
+            Probe("/v1/handover/points", 200, 0),
+            Probe("/v1/handover/points", 200, 1, params={"radius_km": 20}),
+            Probe("/v1/handover/points", 422, 0, params={"radius_km": 0}),
+        ],
+        "GET /v1/handover/points/{point_id}": [
+            Probe(f"/v1/handover/points/{POINT}", 200, 1),
+            Probe("/v1/handover/points/kos-airport", 404, 1),
+            Probe("/v1/handover/points/KOS", 422, 0),
+        ],
         "GET /v1/sync/status": [Probe("/v1/sync/status", 200, 1)],
         "GET /v1/sources": [Probe("/v1/sources", 200, 0)],
         "GET /v1/meta": [Probe("/v1/meta", 200, 1)],
@@ -180,8 +193,16 @@ async def engine(migrated_db: Settings) -> AsyncIterator[AsyncEngine]:
 
 async def _seed(engine: AsyncEngine) -> int:
     """Both stations, their EVSEs and connectors, two tariffs on STATION's DC connector,
-    four status events, a run of each feed and one vehicle. Returns that connector's id."""
+    four status events, a run of each feed, one vehicle and one handover point. Returns
+    that connector's id."""
     async with driver_connection(engine) as conn:
+        await conn.execute(
+            "INSERT INTO handover_points (slug, position, name_el, name_en, kind, geom, source)"
+            " VALUES ($1, 0, 'Αεροδρόμιο Ηρακλείου', 'Heraklion Airport', 'airport',"
+            " ST_SetSRID(ST_MakePoint(25.17396, 35.33707), 4326)::geography,"
+            " 'https://www.openstreetmap.org/way/6121472')",
+            POINT,
+        )
         await conn.execute(
             "INSERT INTO vehicles (id, brand, model, usable_kwh, consumption_kwh_100km,"
             " source, source_url) VALUES ($1, 'Test', 'Car', 50, 16, 'extra', 'https://example.org')",

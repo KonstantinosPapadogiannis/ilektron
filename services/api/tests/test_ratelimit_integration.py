@@ -45,6 +45,8 @@ POLICY_OF = {
     "GET /v1/search": "read",
     "GET /v1/vehicles": "read",
     "GET /v1/vehicles/{vehicle_id}": "read",
+    "GET /v1/handover/points": "read",
+    "GET /v1/handover/points/{point_id}": "read",
     "GET /v1/sync/status": "read",
     "GET /v1/sources": "read",
     "GET /v1/meta": "read",

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 
 import i18n from "@/i18n";
 import type { HandoverPoint } from "@/lib/api/types";
-import { never, problem, stubApi } from "@/test/api";
+import { never, problem, stubApi, testPoint } from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
 
 import { PointsBoard } from "./PointsBoard";
@@ -12,15 +12,15 @@ const el = (key: string, options?: object) => i18n.t(key, { lng: "el", ...option
 
 // Test data shaped like the reference board; not live values. The four-digit count checks the number format.
 const POINTS: HandoverPoint[] = [
-  {
+  testPoint({
     id: "ath-airport",
     name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»",
     name_en: "Athens International Airport",
     stations: 116,
     dc_stations: 28,
     dc_50kw_plus: 17,
-  },
-  { id: "pir-port", name: "Λιμάνι Πειραιά", name_en: null, stations: 1204, dc_stations: 97, dc_50kw_plus: 5 },
+  }),
+  testPoint({ id: "pir-port", name: "Λιμάνι Πειραιά", stations: 1204, dc_stations: 97, dc_50kw_plus: 5 }),
 ];
 
 const ATH_TILES = [

@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 
 import { API_BASE } from "@/lib/api/client";
-import type { Vehicle, VehicleList } from "@/lib/api/types";
+import type { HandoverPoint, Vehicle, VehicleList } from "@/lib/api/types";
 
 /** A status code alone answers with the API's problem+json; anything else is served as a 200 JSON body. */
 export type Reply = number | Response | object;
@@ -64,3 +64,21 @@ export function testVehicle(over: Pick<Vehicle, "id" | "brand" | "model"> & Part
 
 /** GET /vehicles' body: the models given, none missing. */
 export const vehicleList = (items: Vehicle[]): VehicleList => ({ items, missing: [] });
+
+/**
+ * Test data, not a real point: the fields a test leaves out get neutral values. The English
+ * name is the Greek one unless given, which is what the page shows when the two are the same.
+ */
+export function testPoint(over: Pick<HandoverPoint, "id" | "name"> & Partial<HandoverPoint>): HandoverPoint {
+  return {
+    name_en: over.name,
+    kind: "city",
+    lat: 0,
+    lon: 0,
+    source: "https://www.openstreetmap.org/",
+    stations: 0,
+    dc_stations: 0,
+    dc_50kw_plus: 0,
+    ...over,
+  };
+}

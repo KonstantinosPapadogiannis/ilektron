@@ -2,6 +2,7 @@
 
 from ilektron_db.base import Base
 from ilektron_db.models.contact import ContactMessage
+from ilektron_db.models.handover import HandoverPoint
 from ilektron_db.models.network import (
     Brand,
     Connector,
@@ -24,6 +25,7 @@ __all__ = [
     "ContactMessage",
     "DataQualityIssue",
     "Evse",
+    "HandoverPoint",
     "Location",
     "Operator",
     "OperatorHeartbeat",

@@ -1,0 +1,15 @@
+{
+  "source": "ev-charging-station-monitor, branch redesign, commit c349b19, backend/app/services/public_data.py lines 243-254 (HANDOVER_POINTS, no source given)",
+  "points": {
+    "ath-airport": [37.9364, 23.9445],
+    "piraeus-port": [37.9416, 23.6440],
+    "rafina-port": [38.0215, 24.0090],
+    "larissis": [37.9920, 23.7210],
+    "syntagma": [37.9755, 23.7348],
+    "glyfada": [37.8650, 23.7535],
+    "skg-airport": [40.5197, 22.9709],
+    "her-airport": [35.3397, 25.1803],
+    "cha-airport": [35.5317, 24.1497],
+    "rho-airport": [36.4054, 28.0862]
+  }
+}

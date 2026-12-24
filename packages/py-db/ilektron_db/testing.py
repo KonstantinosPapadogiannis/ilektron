@@ -35,6 +35,7 @@ DATA_TABLES = (
     "operators",
     "sync_runs",
     "vehicles",
+    "handover_points",
 )
 
 

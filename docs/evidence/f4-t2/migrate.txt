@@ -1,0 +1,5 @@
+$ make migrate
+docker compose -f infra/compose.yaml exec -T api alembic -c /app/packages/py-db/alembic.ini upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 0007 -> 0008, Handover points: where a car is handed over (plan §2.3 gap 11, Φ4-T2, ADR 0025).

@@ -1,0 +1,29 @@
+# Worker restart after `make migrate` (0007 -> 0008): the startup step loads
+# config/handover_points.yaml before the first static sync.
+$ docker compose -f infra/compose.yaml restart worker; docker compose -f infra/compose.yaml logs worker
+worker-1  | {"ts": "2026-12-24T12:12:45.035+00:00", "level": "info", "logger": "ilektron_worker", "msg": "worker stopped"}
+worker-1  | {"ts": "2026-12-24T12:12:46.362+00:00", "level": "info", "logger": "apscheduler.scheduler", "msg": "Adding job tentatively -- it will be properly scheduled when the scheduler starts"}
+worker-1  | {"ts": "2026-12-24T12:12:46.362+00:00", "level": "info", "logger": "apscheduler.scheduler", "msg": "Adding job tentatively -- it will be properly scheduled when the scheduler starts"}
+worker-1  | {"ts": "2026-12-24T12:12:46.363+00:00", "level": "info", "logger": "apscheduler.scheduler", "msg": "Adding job tentatively -- it will be properly scheduled when the scheduler starts"}
+worker-1  | {"ts": "2026-12-24T12:12:46.363+00:00", "level": "info", "logger": "apscheduler.scheduler", "msg": "Adding job tentatively -- it will be properly scheduled when the scheduler starts"}
+worker-1  | {"ts": "2026-12-24T12:12:46.393+00:00", "level": "info", "logger": "ilektron_worker", "msg": "handover points", "written": 10, "deleted": 0}
+worker-1  | {"ts": "2026-12-24T12:12:46.681+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET https://electrokinisi.yme.gov.gr/public/static_files/GR.IDRO.static.data.latest.json.zip \"HTTP/1.1 304 Not Modified\""}
+worker-1  | {"ts": "2026-12-24T12:12:46.687+00:00", "level": "info", "logger": "ilektron_worker", "msg": "sync run", "feed": "static", "outcome": "not_modified", "run_id": 696}
+worker-1  | {"ts": "2026-12-24T12:12:46.747+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET https://electrokinisi.yme.gov.gr/public/static_files/GR.IDRO.dynamic.data.latest.json.zip \"HTTP/1.1 304 Not Modified\""}
+worker-1  | {"ts": "2026-12-24T12:12:46.751+00:00", "level": "info", "logger": "ilektron_worker", "msg": "sync run", "feed": "dynamic", "outcome": "not_modified", "run_id": 697}
+worker-1  | {"ts": "2026-12-24T12:12:47.925+00:00", "level": "info", "logger": "httpx", "msg": "HTTP Request: GET https://raw.githubusercontent.com/KilowattApp/open-ev-data/32d7dc59e7b8b7391572ca1e132a1517be9a3b5e/data/ev-data.json \"HTTP/1.1 200 OK\""}
+
+$ psql: the table as the worker wrote it
+ position |     slug     |  kind   |   lat    |   lon    |                     source
+----------+--------------+---------+----------+----------+------------------------------------------------
+        0 | ath-airport  | airport | 37.93605 | 23.94718 | https://www.openstreetmap.org/way/327797564
+        1 | piraeus-port | port    | 37.94814 | 23.64343 | https://www.openstreetmap.org/node/5369377228
+        2 | rafina-port  | port    | 38.02249 | 24.00962 | https://www.openstreetmap.org/node/13120982188
+        3 | larissis     | rail    | 37.99228 | 23.72072 | https://www.openstreetmap.org/node/251083102
+        4 | syntagma     | city    | 37.97550 | 23.73567 | https://www.openstreetmap.org/node/5374534510
+        5 | glyfada      | city    | 37.86160 | 23.75459 | https://www.openstreetmap.org/node/360320329
+        6 | skg-airport  | airport | 40.52371 | 22.97655 | https://www.openstreetmap.org/node/11830387385
+        7 | her-airport  | airport | 35.33707 | 25.17396 | https://www.openstreetmap.org/way/6121472
+        8 | cha-airport  | airport | 35.53969 | 24.14044 | https://www.openstreetmap.org/way/234278033
+        9 | rho-airport  | airport | 36.40259 | 28.09103 | https://www.openstreetmap.org/way/64502243
+(10 rows)

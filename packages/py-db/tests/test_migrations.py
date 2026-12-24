@@ -14,6 +14,7 @@ TABLES = {
     "operators", "brands", "locations", "evses", "connectors", "tariffs",
     "tariff_price_components", "connector_tariffs", "sync_runs", "status_events",
     "operator_heartbeats", "data_quality_issues", "contact_messages", "vehicles",
+    "handover_points",
 }  # fmt: skip
 
 

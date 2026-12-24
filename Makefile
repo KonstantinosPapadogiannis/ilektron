@@ -6,7 +6,7 @@ COMPOSE := docker compose -f infra/compose.yaml
 UV := uv
 WEB := pnpm --dir apps/web
 
-.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing tiles sync-once vehicles api-types api-types-check
+.PHONY: help dev up down logs ps migrate test test-int lint fmt typecheck ports-check web web-build routing tiles sync-once vehicles handover-points handover-points-check api-types api-types-check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -41,6 +41,12 @@ sync-once: ## One conditional-GET pass of both MYFAH feeds against the running s
 
 vehicles: ## Import Open EV Data (pinned, with config/vehicles_corrections.yaml) and config/vehicles_extra.yaml; ARGS=--details lists what was left out
 	$(UV) run python -m ilektron_worker.vehicles_import $(ARGS)
+
+handover-points: ## Load config/handover_points.yaml into the database (the worker also does on startup)
+	$(UV) run python -m ilektron_worker.handover_points $(ARGS)
+
+handover-points-check: ## Check config/handover_points.yaml against the OSM extract in data/osrm; ARGS="--compare FILE"
+	$(UV) run --no-project --with osmium==4.4.0 --with pyyaml==6.0.3 python -I infra/scripts/handover_points_osm.py $(ARGS)
 
 dev: up migrate ## Stack + migrations + Vite on :5273
 	$(WEB) dev

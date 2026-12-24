@@ -2,8 +2,8 @@
  * The shapes the home page reads. Endpoints the API serves take their types from
  * `schema.d.ts`, which `make api-types` generates from the API's OpenAPI document, so a
  * change on the server breaks the typecheck here instead of the page in the browser.
- * The rest (handover, Φ4) are still written by hand from the approved mockup and move
- * to the generated schema when their endpoints land.
+ * The rest (the handover plan, Φ4) are still written by hand from the approved mockup and
+ * move to the generated schema when their endpoints land.
  */
 import type { components } from "./schema";
 
@@ -18,20 +18,11 @@ export type Network = Schemas["NetworkOut"];
 /** GET /meta: the latest sync run per feed and the data sources with their licences. */
 export type Meta = Schemas["MetaOut"];
 
-/** GET /handover/points?radius_km= */
-export interface HandoverPoint {
-  /** Slug, e.g. "ath-airport". */
-  id: string;
-  /** Greek name. */
-  name: string;
-  name_en?: string | null;
-  /** Charging stations within radius_km of the point. */
-  stations: number;
-  /** Of those, the ones with a DC connector. */
-  dc_stations: number;
-  /** Of those, the ones with a DC connector of 50 kW or more. */
-  dc_50kw_plus: number;
-}
+/**
+ * GET /handover/points?radius_km=: a point from config/handover_points.yaml, its
+ * OpenStreetMap source, and the stations, DC stations and DC 50 kW+ stations within the radius.
+ */
+export type HandoverPoint = Schemas["HandoverPointOut"];
 
 /** One model: Open EV Data's UUID, its specs and curve, and where they come from. */
 export type Vehicle = Schemas["VehicleOut"];

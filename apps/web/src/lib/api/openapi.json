@@ -767,6 +767,117 @@
         }
       }
     },
+    "/v1/handover/points": {
+      "get": {
+        "tags": [
+          "handover"
+        ],
+        "summary": "List Points",
+        "operationId": "list_points_v1_handover_points_get",
+        "parameters": [
+          {
+            "name": "radius_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Count the stations within this many kilometres of each point.",
+              "default": 10,
+              "title": "Radius Km"
+            },
+            "description": "Count the stations within this many kilometres of each point."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HandoverPointOut"
+                  },
+                  "title": "Response List Points V1 Handover Points Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/handover/points/{point_id}": {
+      "get": {
+        "tags": [
+          "handover"
+        ],
+        "summary": "Get Point",
+        "operationId": "get_point_v1_handover_points__point_id__get",
+        "parameters": [
+          {
+            "name": "point_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "description": "The slug.",
+              "title": "Point Id"
+            },
+            "description": "The slug."
+          },
+          {
+            "name": "radius_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Count the stations within this many kilometres of each point.",
+              "default": 10,
+              "title": "Radius Km"
+            },
+            "description": "Count the stations within this many kilometres of each point."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HandoverPointOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/enquiries/token": {
       "get": {
         "tags": [
@@ -1465,6 +1576,76 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HandoverPointOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The point's slug, e.g. ath-airport."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Greek name."
+          },
+          "name_en": {
+            "type": "string",
+            "title": "Name En"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "airport",
+              "port",
+              "rail",
+              "city"
+            ],
+            "title": "Kind"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "The OpenStreetMap element the coordinate is taken from (© OpenStreetMap contributors, ODbL)."
+          },
+          "stations": {
+            "type": "integer",
+            "title": "Stations",
+            "description": "Charging stations within radius_km of the point: visible locations with a live EVSE."
+          },
+          "dc_stations": {
+            "type": "integer",
+            "title": "Dc Stations",
+            "description": "Of those, the ones with a live DC connector."
+          },
+          "dc_50kw_plus": {
+            "type": "integer",
+            "title": "Dc 50Kw Plus",
+            "description": "Of those, the ones whose strongest DC connector is 50 kW or more. A connector whose power the registry does not give is not counted here."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "name_en",
+          "kind",
+          "lat",
+          "lon",
+          "source",
+          "stations",
+          "dc_stations",
+          "dc_50kw_plus"
+        ],
+        "title": "HandoverPointOut"
       },
       "Health": {
         "properties": {

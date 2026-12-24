@@ -1,0 +1,117 @@
+# Handover points: places where a fleet hands a car over (plan §2.3 handover_points, gap 11
+# of §1.3; Φ4-T2, ADR 0025). The worker reads this file at start-up into handover_points,
+# and the API counts the stations around each point from there (GET /v1/handover/points).
+#
+# Every coordinate is an OpenStreetMap element's (© OpenStreetMap contributors, ODbL), read
+# from data/osrm/greece-latest.osm.pbf, Geofabrik's extract of 2026-12-15T21:21:14Z, which
+# is also the road graph's source. For a node it is the node's own position. For a terminal
+# mapped only as a building outline it is the outline's centroid (PostGIS ST_Centroid),
+# checked to fall inside the building. Rounded to 5 decimals (about 1 m).
+# infra/scripts/handover_points_osm.py reads the extract again and checks every row against
+# its element: run it after adding or moving a point.
+#
+# An airport's point is its passenger terminal. The old repo used the aerodrome reference
+# point, without a source; at Chania that is 1.2 km from the terminal. The nearest car-rental
+# desk in OSM (amenity=car_rental) is 25-93 m from each terminal point below; within 300 m of
+# the old airport points there are desks only at Athens (docs/evidence/f4-t2/osm-check.txt).
+#
+# Keys: slug (the API's id; never reused for another place), name_el, name_en, kind
+# (airport, port, rail, city), lat, lon, source (the element on openstreetmap.org), notes.
+# The API lists the points in this order.
+points:
+  - slug: ath-airport
+    name_el: Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»
+    name_en: Athens International Airport
+    kind: airport
+    lat: 37.93605
+    lon: 23.94718
+    source: https://www.openstreetmap.org/way/327797564
+    notes: Centroid of the main terminal, aeroway=terminal «Κύριος Αεροσταθμός» (Main Terminal).
+
+  - slug: piraeus-port
+    name_el: Λιμάνι Πειραιά
+    name_en: Port of Piraeus
+    kind: port
+    lat: 37.94814
+    lon: 23.64343
+    source: https://www.openstreetmap.org/node/5369377228
+    notes: >
+      The metro station «Πειραιάς» (railway=station, wikidata Q2712145). OSM has no single
+      node for the port; this one is 170-263 m from the ferry terminals of gates E4-E6 and
+      1.4-1.8 km from those of gate E1.
+
+  - slug: rafina-port
+    name_el: Λιμάνι Ραφήνας
+    name_en: Port of Rafina
+    kind: port
+    lat: 38.02249
+    lon: 24.00962
+    source: https://www.openstreetmap.org/node/13120982188
+    notes: The ferry terminal «Ραφήνα» (amenity=ferry_terminal, wikidata Q25166595).
+
+  - slug: larissis
+    name_el: Σταθμός Λαρίσης
+    name_en: Larissa Station
+    kind: rail
+    lat: 37.99228
+    lon: 23.72072
+    source: https://www.openstreetmap.org/node/251083102
+    notes: >
+      The metro station «Σταθμός Λαρίσης» (railway=station, wikidata Q3096936), 5 m from the
+      outline of the railway station's building «Σιδηροδρομικός Σταθμός Αθηνών» (way 49274334).
+
+  - slug: syntagma
+    name_el: Σύνταγμα
+    name_en: Syntagma
+    kind: city
+    lat: 37.9755
+    lon: 23.73567
+    source: https://www.openstreetmap.org/node/5374534510
+    notes: The metro station «Σύνταγμα» (railway=station, wikidata Q3511631).
+
+  - slug: glyfada
+    name_el: Γλυφάδα
+    name_en: Glyfada
+    kind: city
+    lat: 37.8616
+    lon: 23.75459
+    source: https://www.openstreetmap.org/node/360320329
+    notes: The place node «Γλυφάδα» (place=suburb, wikidata Q922959).
+
+  - slug: skg-airport
+    name_el: Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»
+    name_en: Thessaloniki Airport
+    kind: airport
+    lat: 40.52371
+    lon: 22.97655
+    source: https://www.openstreetmap.org/node/11830387385
+    notes: >
+      The terminal node «T1» (aeroway=terminal); 8 car-rental desks within 300 m, the nearest
+      25 m away.
+
+  - slug: her-airport
+    name_el: Αεροδρόμιο Ηρακλείου
+    name_en: Heraklion Airport
+    kind: airport
+    lat: 35.33707
+    lon: 25.17396
+    source: https://www.openstreetmap.org/way/6121472
+    notes: Centroid of the terminal outline (aeroway=terminal).
+
+  - slug: cha-airport
+    name_el: Αεροδρόμιο Χανίων
+    name_en: Chania Airport
+    kind: airport
+    lat: 35.53969
+    lon: 24.14044
+    source: https://www.openstreetmap.org/way/234278033
+    notes: Centroid of the terminal outline (aeroway=terminal).
+
+  - slug: rho-airport
+    name_el: Αεροδρόμιο Ρόδου
+    name_en: Rhodes Airport
+    kind: airport
+    lat: 36.40259
+    lon: 28.09103
+    source: https://www.openstreetmap.org/way/64502243
+    notes: Centroid of the terminal outline (aeroway=terminal).

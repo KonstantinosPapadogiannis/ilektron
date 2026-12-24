@@ -29,11 +29,11 @@ it("parseSoc reads an empty field as NaN, not 0", () => {
   expect(parseSoc("abc")).toBeNaN();
 });
 
-it("pointName falls back to Greek when there is no English name", () => {
+it("pointName falls back to Greek when the English name is empty", () => {
   const airport = { id: "ath-airport", name: "Αεροδρόμιο Αθηνών", name_en: "Athens Airport" };
   expect(pointName(airport, "el")).toBe("Αεροδρόμιο Αθηνών");
   expect(pointName(airport, "en")).toBe("Athens Airport");
-  expect(pointName({ ...airport, name_en: null }, "en")).toBe("Αεροδρόμιο Αθηνών");
+  expect(pointName({ ...airport, name_en: "" }, "en")).toBe("Αεροδρόμιο Αθηνών");
 });
 
 it.each([

@@ -57,7 +57,7 @@ export function SlipMap({ plan, search, originLabel, active, onActive }: SlipMap
   const [failed, setFailed] = useState(false);
   const pins = useRef<HTMLElement[]>([]);
   const onActiveRef = useRef(onActive);
-  /** Handover points have no coordinates in /handover/points; a plan's origin tells us where one is. */
+  /** Where each handover point is, as the plans from it gave it. */
   const origins = useRef(new Map<string, LonLat>());
 
   useEffect(() => {

@@ -1,0 +1,86 @@
+        indexname         |                                                                         indexdef
+--------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ ix_locations_geom        | CREATE INDEX ix_locations_geom ON public.locations USING gist (geom)
+ ix_locations_operator_id | CREATE INDEX ix_locations_operator_id ON public.locations USING btree (operator_id)
+ ix_locations_search_text | CREATE INDEX ix_locations_search_text ON public.locations USING gin (search_text gin_trgm_ops) WHERE (publish AND (NOT is_test) AND (removed_at IS NULL))
+ ix_locations_visible     | CREATE INDEX ix_locations_visible ON public.locations USING btree (id) WHERE (publish AND (NOT is_test) AND (removed_at IS NULL))
+ pk_handover_points       | CREATE UNIQUE INDEX pk_handover_points ON public.handover_points USING btree (slug)
+ pk_locations             | CREATE UNIQUE INDEX pk_locations ON public.locations USING btree (id)
+(6 rows)
+
+                                                                               QUERY PLAN
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual rows=10 loops=1)
+   Sort Key: p."position"
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=31449
+   ->  Nested Loop (actual rows=10 loops=1)
+         Buffers: shared hit=31446
+         ->  Seq Scan on handover_points p (actual rows=10 loops=1)
+               Buffers: shared hit=1
+         ->  Aggregate (actual rows=1 loops=10)
+               Buffers: shared hit=31445
+               ->  GroupAggregate (actual rows=205 loops=10)
+                     Group Key: l.id
+                     Buffers: shared hit=31445
+                     ->  Sort (actual rows=635 loops=10)
+                           Sort Key: l.id
+                           Sort Method: quicksort  Memory: 27kB
+                           Buffers: shared hit=31445
+                           ->  Nested Loop Left Join (actual rows=635 loops=10)
+                                 Buffers: shared hit=31442
+                                 ->  Nested Loop (actual rows=615 loops=10)
+                                       Buffers: shared hit=12988
+                                       ->  Index Scan using ix_locations_geom on locations l (actual rows=205 loops=10)
+                                             Index Cond: (geom && _st_expand(p.geom, '10000'::double precision))
+                                             Filter: (publish AND (NOT is_test) AND (removed_at IS NULL) AND st_dwithin(geom, p.geom, '10000'::double precision, true))
+                                             Rows Removed by Filter: 82
+                                             Buffers: shared hit=2837
+                                       ->  Bitmap Heap Scan on evses e (actual rows=3 loops=2046)
+                                             Recheck Cond: (location_id = l.id)
+                                             Filter: (removed_at IS NULL)
+                                             Heap Blocks: exact=6056
+                                             Buffers: shared hit=10151
+                                             ->  Bitmap Index Scan on uq_evses_location_uid (actual rows=3 loops=2046)
+                                                   Index Cond: (location_id = l.id)
+                                                   Buffers: shared hit=4095
+                                 ->  Index Scan using uq_connectors_evse_ocpi_id on connectors c (actual rows=1 loops=6148)
+                                       Index Cond: (evse_id = e.id)
+                                       Filter: (removed_at IS NULL)
+                                       Buffers: shared hit=18454
+ Planning:
+   Buffers: shared hit=527
+ Planning Time: 16.425 ms
+ Execution Time: 35.475 ms
+(42 rows)
+
+ points | stations
+--------+----------
+     10 |     2046
+(1 row)
+
+Time: 26.315 ms
+ points | stations
+--------+----------
+     10 |     2046
+(1 row)
+
+Time: 23.742 ms
+ points | stations
+--------+----------
+     10 |     2046
+(1 row)
+
+Time: 23.622 ms
+ points | stations
+--------+----------
+     10 |     2046
+(1 row)
+
+Time: 23.282 ms
+ points | stations
+--------+----------
+     10 |     2046
+(1 row)
+
+Time: 22.618 ms
