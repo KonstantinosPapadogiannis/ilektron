@@ -12,7 +12,7 @@ A fleet picks a handover point, such as an airport or a port, and a car model. i
 ![Every charging network registered in ΜΥΦΑΗ, with station counts and the most powerful chargers in Greece](docs/screenshots/networks.png)
 <sub>The networks section running locally against the real API on 23 December 2026. Station counts come live from ΜΥΦΑΗ (4,343 stations at the 13:34 update), CC BY 4.0.</sub>
 
-> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 has begun: the vehicle catalogue is live, and the home page's fleet section reads it. The planner's other endpoints (handover points, ranking) come next, so until then the planner shows its designed error state. See [Roadmap](#roadmap).
+> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 is under way: the vehicle catalogue, the handover points and the ranking of chargers on OSRM roads are live. The planner's own endpoint, the handover plan, comes next (Φ4-T4); until then a plan ends in the slip's designed error state. See [Roadmap](#roadmap).
 
 ---
 
@@ -40,7 +40,7 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 | ![Drivers section with live counts of fast chargers and CCS2 sockets](docs/screenshots/drivers.jpg) | ![Contact form with a required consent checkbox](docs/screenshots/contact.jpg) |
 | **For drivers.** Live counts of stations with chargers of 150 kW or more, stations with DC of 50 kW or more, and CCS2 sockets. | **Enquiries.** A required, unticked consent checkbox, a honeypot and a single-use time token. No third-party captcha. |
 | ![English home page with the planner in its error state](docs/screenshots/home-en.jpg) | ![Approved design mockup of the planner with sample data](docs/screenshots/planner-mockup.jpg) |
-| **English, live.** The planner's handover points land in Φ4-T2, so today it shows its error state, with a retry. | **Approved design mockup (16 Dec 2026), sample data, not live.** This is how the planner looks once Φ4 lands. |
+| **English, live, before Φ4-T2.** The planner without its handover points, in its error state, with a retry. | **Approved design mockup (16 Dec 2026), sample data, not live.** This is how the planner looks once Φ4 lands. |
 
 <p>
   <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="300">
@@ -99,7 +99,7 @@ flowchart TB
   myfah -->|5 min / 1 h| worker --> db
   api --> db
   api --> redis
-  api -. Φ4 .-> osrm
+  api -->|rank| osrm
 ```
 
 The services and ports, all bound to `127.0.0.1`:
@@ -133,7 +133,7 @@ All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.jso
 
 | Method | Path | What it returns |
 |---|---|---|
-| GET | `/v1/stations` | Stations, most recently updated first, with an available-now filter and keyset pagination (near a point or in a box: Φ4) |
+| GET | `/v1/stations` | Stations, most recently updated first, with an available-now filter and keyset pagination, near a point (`near=lon,lat`, `radius_km`) or in a box (`bbox`) |
 | GET | `/v1/stations/geo` | Compact GeoJSON for the map, with an optional `bbox` and an `ETag` |
 | GET | `/v1/stations/summary` | National totals (cached for 60 s) |
 | GET | `/v1/stations/{id}` | One station, its EVSEs and connectors, with staleness masking |
@@ -141,6 +141,8 @@ All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.jso
 | GET | `/v1/stations/{id}/history` | Its status changes over time |
 | GET | `/v1/status?ids=` | Live status of up to 100 stations, `ids` repeated once per station, with `ETag` |
 | POST | `/v1/cost/estimate` | Session cost from the OCPI tariff, line by line |
+| POST | `/v1/stations/rank` | Charging options around a place for one car model, ranked by price, drive, wait and charge time on OSRM roads, with the reason in a sentence ([ADR 0026](docs/adr/0026-station-ranking.md)) |
+| GET | `/v1/handover/points`, `/v1/handover/points/{id}` | Handover points with the chargers around them ([ADR 0025](docs/adr/0025-handover-points.md)) |
 | GET | `/v1/networks` | Every network with its station count |
 | GET | `/v1/networks/{slug}` | One network: EVSEs by live status, DC stations and top DC power, sockets, tariff coverage |
 | GET | `/v1/vehicles?ids=`, `/v1/vehicles?query=` | Up to 100 car models in the order asked (`ids` repeated once per model, the unknown ones listed), or a search by name |
@@ -256,7 +258,7 @@ Network and car-maker logos belong to their owners. Each one appears only next t
 | Φ1 | ΜΥΦΑΗ ingestion, status collector, staleness rule, stations API | Done |
 | Φ2 | OCPI 2.2.1 tariff engine and cost estimate | Done |
 | Φ3 | Public API v1: summary, networks, search, meta, rate limits, enquiries | Done: 16 operations under `/api/v1` plus the health checks, `problem+json` codes, `ETag` and 304, keyset pagination, generated TypeScript types, search with or without accents and in Greeklish or English, consented enquiries, at most one SQL statement per request ([evidence](docs/evidence/f3-close/)). Stations near a point or in a box moved to Φ4 |
-| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | In progress: the vehicle catalogue is done ([evidence](docs/evidence/f4-t1/)); handover points and OSRM next |
+| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | In progress: done are the vehicle catalogue ([evidence](docs/evidence/f4-t1/)), the handover points ([evidence](docs/evidence/f4-t2/)), and the ranking on OSRM roads with stations near a point or in a box ([evidence](docs/evidence/f4-t3/)); the handover plan next |
 | Φ5 | Public front end: home page (done), map, station page, network pages | Partly done |
 | Φ6 | Accounts with passkeys and Google sign-in | Planned |
 | Φ7 | Cookie consent and legal pages | Planned |

@@ -477,3 +477,130 @@ async def test_list_paginates_with_cursor(engine: AsyncEngine, client: AsyncClie
     first_ids = {item["id"] for item in first_body["items"]}
     second_ids = {item["id"] for item in second_body["items"]}
     assert first_ids.isdisjoint(second_ids)
+
+
+async def _move(engine: AsyncEngine, location_id: str, lon: float, lat: float) -> None:
+    async with driver_connection(engine) as conn:
+        await conn.execute(
+            "UPDATE locations SET geom = ST_SetSRID(ST_MakePoint($2, $3), 4326)::geography"
+            " WHERE id = $1",
+            location_id,
+            lon,
+            lat,
+        )
+
+
+# The seed point, and a point 12,300 m east of it (PostGIS, on the spheroid).
+SEED = "23.73,37.98"
+EAST_12KM = (23.87, 37.98)
+
+
+async def test_list_near_keeps_the_stations_within_ten_km_by_default(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-NEAR-HERE", operator_last_change_at=FRESH)
+    await _seed_station(engine, location_id="GR-NEAR-EAST", operator_last_change_at=FRESH)
+    await _move(engine, "GR-NEAR-EAST", *EAST_12KM)
+
+    r = await client.get("/v1/stations", params={"near": SEED})
+    assert r.status_code == 200
+    assert [s["id"] for s in r.json()["items"]] == ["GR-NEAR-HERE"]
+
+
+async def test_list_near_takes_a_radius(engine: AsyncEngine, client: AsyncClient) -> None:
+    await _seed_station(engine, location_id="GR-NEAR-HERE", operator_last_change_at=FRESH)
+    await _seed_station(engine, location_id="GR-NEAR-EAST", operator_last_change_at=FRESH)
+    await _seed_station(engine, location_id="GR-NEAR-FAR", operator_last_change_at=FRESH)
+    await _move(engine, "GR-NEAR-EAST", *EAST_12KM)
+    await _move(engine, "GR-NEAR-FAR", 21.0, 39.0)
+
+    r = await client.get("/v1/stations", params={"near": SEED, "radius_km": 15})
+    assert r.status_code == 200
+    assert {s["id"] for s in r.json()["items"]} == {"GR-NEAR-HERE", "GR-NEAR-EAST"}
+
+
+async def test_list_near_pages_with_the_cursor(engine: AsyncEngine, client: AsyncClient) -> None:
+    # Same last_updated everywhere, so the order is by id, descending: the far stations
+    # sit between the near ones and a filter applied after paging would show.
+    for i in range(1, 6):
+        await _seed_station(engine, location_id=f"GR-NP-{i}", operator_last_change_at=FRESH)
+    await _move(engine, "GR-NP-2", 21.0, 39.0)
+    await _move(engine, "GR-NP-4", 21.0, 39.0)
+
+    first = await client.get("/v1/stations", params={"near": SEED, "limit": 2})
+    assert first.status_code == 200
+    first_body = first.json()
+    assert [s["id"] for s in first_body["items"]] == ["GR-NP-5", "GR-NP-3"]
+    assert first_body["next_cursor"] is not None
+
+    second = await client.get(
+        "/v1/stations",
+        params={"near": SEED, "limit": 2, "cursor": first_body["next_cursor"]},
+    )
+    assert second.status_code == 200
+    second_body = second.json()
+    assert [s["id"] for s in second_body["items"]] == ["GR-NP-1"]
+    assert second_body["next_cursor"] is None
+
+
+async def test_list_bbox_keeps_the_stations_inside_it(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _seed_station(engine, location_id="GR-BOX-IN", operator_last_change_at=FRESH)
+    await _seed_station(engine, location_id="GR-BOX-OUT", operator_last_change_at=FRESH)
+    await _move(engine, "GR-BOX-OUT", 21.0, 39.0)
+
+    r = await client.get("/v1/stations", params={"bbox": "23.5,37.8,24.0,38.1"})
+    assert r.status_code == 200
+    assert [s["id"] for s in r.json()["items"]] == ["GR-BOX-IN"]
+
+
+async def test_list_rejects_a_malformed_bbox(client: AsyncClient) -> None:
+    r = await client.get("/v1/stations", params={"bbox": "24.0,37.8,23.5,38.1"})
+    assert r.status_code == 400
+    assert r.json()["code"] == "invalid_bbox"
+
+
+@pytest.mark.parametrize(
+    "near",
+    [
+        "23.73",  # one number
+        "23.73,37.98,0",  # three
+        "a,b",
+        "",
+        "nan,37.98",
+        "23.73,inf",
+        "37.98,23.73",  # lat,lon: the longitude falls outside Greece
+        "23.73,43.0",  # north of Greece
+        "18.9,37.98",  # west of it
+    ],
+)
+async def test_list_rejects_a_near_that_is_not_lon_lat_in_greece(
+    client: AsyncClient, near: str
+) -> None:
+    r = await client.get("/v1/stations", params={"near": near})
+    assert r.status_code == 400
+    body = r.json()
+    assert body["code"] == "invalid_near"
+    assert body["instance"] == "/v1/stations"
+
+
+async def test_list_takes_near_or_bbox_not_both(client: AsyncClient) -> None:
+    r = await client.get("/v1/stations", params={"near": SEED, "bbox": "23.5,37.8,24.0,38.1"})
+    assert r.status_code == 400
+    assert r.json()["code"] == "near_and_bbox"
+
+
+async def test_list_refuses_a_radius_without_near(client: AsyncClient) -> None:
+    r = await client.get("/v1/stations", params={"radius_km": 15})
+    assert r.status_code == 400
+    assert r.json()["code"] == "radius_without_near"
+
+
+@pytest.mark.parametrize("radius_km", ["0", "51", "2.5"])
+async def test_list_radius_is_a_whole_number_of_km_up_to_fifty(
+    client: AsyncClient, radius_km: str
+) -> None:
+    r = await client.get("/v1/stations", params={"near": SEED, "radius_km": radius_km})
+    assert r.status_code == 422
+    assert r.json()["code"] == "validation_failed"

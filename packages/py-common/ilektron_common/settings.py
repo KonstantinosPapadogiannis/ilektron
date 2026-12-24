@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     # brands.yaml, exclusions.yaml, ...: the repo's config/ (mounted at /app/config in compose).
     config_dir: Path = Path("config")
 
+    # OSRM's HTTP API, the roads of the ranking (ADR 0026): compose publishes it on this
+    # port (profile routing); the api container reaches it as http://osrm:5000.
+    osrm_url: str = "http://127.0.0.1:8714"
+
     # Inside containers the host is 0.0.0.0; compose publishes it on 127.0.0.1 only.
     worker_metrics_host: str = "127.0.0.1"
     worker_metrics_port: int = 8713

@@ -109,6 +109,65 @@
               ],
               "title": "Cursor"
             }
+          },
+          {
+            "name": "near",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "lon,lat inside Greece: only the stations within radius_km of it.",
+              "examples": [
+                "23.7275,37.9838"
+              ],
+              "title": "Near"
+            },
+            "description": "lon,lat inside Greece: only the stations within radius_km of it."
+          },
+          {
+            "name": "radius_km",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 50,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Kilometres from near; 10 when left out.",
+              "title": "Radius Km"
+            },
+            "description": "Kilometres from near; 10 when left out."
+          },
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "min_lon,min_lat,max_lon,max_lat: only the stations inside it.",
+              "title": "Bbox"
+            },
+            "description": "min_lon,min_lat,max_lon,max_lat: only the stations inside it."
           }
         ],
         "responses": {
@@ -434,6 +493,47 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CostEstimateOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stations/rank": {
+      "post": {
+        "tags": [
+          "stations"
+        ],
+        "summary": "Rank Stations",
+        "operationId": "rank_stations_v1_stations_rank_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RankRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankOut"
                 }
               }
             }
@@ -936,6 +1036,36 @@
   },
   "components": {
     "schemas": {
+      "ChargeOut": {
+        "properties": {
+          "minutes": {
+            "type": "integer",
+            "title": "Minutes"
+          },
+          "kw": {
+            "type": "number",
+            "title": "Kw",
+            "description": "The session's average power at the plug."
+          },
+          "kwh_billed": {
+            "type": "number",
+            "title": "Kwh Billed",
+            "description": "What the connector meters: stored / (1 - loss)."
+          },
+          "loss": {
+            "type": "number",
+            "title": "Loss"
+          }
+        },
+        "type": "object",
+        "required": [
+          "minutes",
+          "kw",
+          "kwh_billed",
+          "loss"
+        ],
+        "title": "ChargeOut"
+      },
       "ComponentAmountOut": {
         "properties": {
           "type": {
@@ -1254,6 +1384,24 @@
         ],
         "title": "CurvePointOut"
       },
+      "DriveOut": {
+        "properties": {
+          "minutes": {
+            "type": "integer",
+            "title": "Minutes"
+          },
+          "metres": {
+            "type": "integer",
+            "title": "Metres"
+          }
+        },
+        "type": "object",
+        "required": [
+          "minutes",
+          "metres"
+        ],
+        "title": "DriveOut"
+      },
       "EnquiryRequest": {
         "properties": {
           "name": {
@@ -1456,6 +1604,91 @@
           "last_updated"
         ],
         "title": "EvseStatusOut"
+      },
+      "ExcludedOut": {
+        "properties": {
+          "incompatible": {
+            "type": "integer",
+            "title": "Incompatible"
+          },
+          "out_of_service": {
+            "type": "integer",
+            "title": "Out Of Service"
+          },
+          "restricted": {
+            "type": "integer",
+            "title": "Restricted"
+          },
+          "unreachable": {
+            "type": "integer",
+            "title": "Unreachable"
+          },
+          "closed": {
+            "type": "integer",
+            "title": "Closed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "incompatible",
+          "out_of_service",
+          "restricted",
+          "unreachable",
+          "closed"
+        ],
+        "title": "ExcludedOut",
+        "description": "Stations within the radius left out, each counted once, at the furthest stage one\nof its connectors reached: no connector the car can use, none in service, none open\nto the driver, no road to it, closed while it would charge."
+      },
+      "ExplanationOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "costs_more_saves_time",
+              "cheaper_and_faster",
+              "cheaper_same_time",
+              "same_cost_faster",
+              "cheaper_but_slower",
+              "tie"
+            ],
+            "title": "Kind"
+          },
+          "extra_cost_eur": {
+            "type": "string",
+            "title": "Extra Cost Eur"
+          },
+          "minutes_saved": {
+            "type": "integer",
+            "title": "Minutes Saved"
+          },
+          "vot_eur_h": {
+            "type": "string",
+            "title": "Vot Eur H"
+          },
+          "time_value_eur": {
+            "type": "string",
+            "title": "Time Value Eur"
+          },
+          "gain_eur": {
+            "type": "string",
+            "title": "Gain Eur"
+          },
+          "text": {
+            "$ref": "#/components/schemas/LocalizedText"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "extra_cost_eur",
+          "minutes_saved",
+          "vot_eur_h",
+          "time_value_eur",
+          "gain_eur",
+          "text"
+        ],
+        "title": "ExplanationOut",
+        "description": "Why the first option beats the second, from a template."
       },
       "GeoFeature": {
         "properties": {
@@ -1661,6 +1894,68 @@
         ],
         "title": "Health"
       },
+      "LocalizedText": {
+        "properties": {
+          "el": {
+            "type": "string",
+            "title": "El"
+          },
+          "en": {
+            "type": "string",
+            "title": "En"
+          }
+        },
+        "type": "object",
+        "required": [
+          "el",
+          "en"
+        ],
+        "title": "LocalizedText"
+      },
+      "LossBandOut": {
+        "properties": {
+          "from_kw": {
+            "type": "number",
+            "title": "From Kw"
+          },
+          "fraction": {
+            "type": "number",
+            "title": "Fraction"
+          }
+        },
+        "type": "object",
+        "required": [
+          "from_kw",
+          "fraction"
+        ],
+        "title": "LossBandOut"
+      },
+      "LossesOut": {
+        "properties": {
+          "ac": {
+            "items": {
+              "$ref": "#/components/schemas/LossBandOut"
+            },
+            "type": "array",
+            "title": "Ac",
+            "description": "The AC loss from each power up to the next."
+          },
+          "dc": {
+            "type": "number",
+            "title": "Dc"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ilektron_api__ranking__schemas__SourceOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ac",
+          "dc",
+          "source"
+        ],
+        "title": "LossesOut"
+      },
       "MetaOut": {
         "properties": {
           "api_version": {
@@ -1793,6 +2088,69 @@
         ],
         "title": "NetworkOut"
       },
+      "OriginOut": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "title": "OriginOut"
+      },
+      "PlansOut": {
+        "properties": {
+          "ac": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "no_port",
+                  "no_obc",
+                  "no_phases",
+                  "no_curve"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ac"
+          },
+          "dc": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "no_port",
+                  "no_obc",
+                  "no_phases",
+                  "no_curve"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ac",
+          "dc"
+        ],
+        "title": "PlansOut",
+        "description": "Why the vehicle has no AC or no DC plan; null where it has one (ADR 0024)."
+      },
       "PowerfulStationOut": {
         "properties": {
           "id": {
@@ -1839,6 +2197,553 @@
         ],
         "title": "PowerfulStationOut"
       },
+      "PriceOut": {
+        "properties": {
+          "low": {
+            "type": "string",
+            "title": "Low"
+          },
+          "high": {
+            "type": "string",
+            "title": "High"
+          },
+          "currency": {
+            "type": "string",
+            "const": "EUR",
+            "title": "Currency"
+          },
+          "tariffs": {
+            "type": "integer",
+            "title": "Tariffs"
+          },
+          "vat_declared": {
+            "type": "boolean",
+            "title": "Vat Declared",
+            "description": "Every tariff declares its VAT."
+          }
+        },
+        "type": "object",
+        "required": [
+          "low",
+          "high",
+          "currency",
+          "tariffs",
+          "vat_declared"
+        ],
+        "title": "PriceOut",
+        "description": "The session's total with VAT under each current tariff of the connector."
+      },
+      "RankConnectorOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "evse_id": {
+            "type": "integer",
+            "title": "Evse Id"
+          },
+          "socket": {
+            "type": "string",
+            "title": "Socket",
+            "description": "The label /stations/summary uses, e.g. T2_COMBO."
+          },
+          "standard": {
+            "type": "string",
+            "title": "Standard"
+          },
+          "current": {
+            "type": "string",
+            "enum": [
+              "AC",
+              "DC"
+            ],
+            "title": "Current"
+          },
+          "kw": {
+            "type": "number",
+            "title": "Kw",
+            "description": "The connector's rating."
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "The EVSE's effective status (N1)."
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "evse_id",
+          "socket",
+          "standard",
+          "current",
+          "kw",
+          "status",
+          "stale"
+        ],
+        "title": "RankConnectorOut"
+      },
+      "RankOptionOut": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "station": {
+            "$ref": "#/components/schemas/RankStationOut"
+          },
+          "connector": {
+            "$ref": "#/components/schemas/RankConnectorOut"
+          },
+          "drive": {
+            "$ref": "#/components/schemas/DriveOut"
+          },
+          "wait_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wait Minutes",
+            "description": "0 when AVAILABLE; otherwise unknown."
+          },
+          "charge": {
+            "$ref": "#/components/schemas/ChargeOut"
+          },
+          "minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes",
+            "description": "Drive, wait and charge; unknown with the wait."
+          },
+          "arrive_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Arrive At"
+          },
+          "opening": {
+            "type": "string",
+            "enum": [
+              "open",
+              "unknown"
+            ],
+            "title": "Opening"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Unknown without a current tariff in euros."
+          },
+          "money_eur": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Money Eur",
+            "description": "The dearest total plus the per-km cost."
+          },
+          "cost_eur": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Eur",
+            "description": "The generalized cost C; unknown with the wait or the price."
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "station",
+          "connector",
+          "drive",
+          "wait_minutes",
+          "charge",
+          "minutes",
+          "arrive_at",
+          "opening",
+          "price",
+          "money_eur",
+          "cost_eur"
+        ],
+        "title": "RankOptionOut"
+      },
+      "RankOut": {
+        "properties": {
+          "vehicle": {
+            "$ref": "#/components/schemas/RankVehicleOut"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OriginOut"
+          },
+          "departure_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departure At"
+          },
+          "soc_from": {
+            "type": "integer",
+            "title": "Soc From"
+          },
+          "soc_to": {
+            "type": "integer",
+            "title": "Soc To"
+          },
+          "radius_km": {
+            "type": "integer",
+            "title": "Radius Km"
+          },
+          "energy_kwh": {
+            "type": "number",
+            "title": "Energy Kwh",
+            "description": "The energy the battery stores."
+          },
+          "plans": {
+            "$ref": "#/components/schemas/PlansOut"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/WeightsOut"
+          },
+          "stations_considered": {
+            "type": "integer",
+            "title": "Stations Considered"
+          },
+          "excluded": {
+            "$ref": "#/components/schemas/ExcludedOut"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/RankOptionOut"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExplanationOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the first two options have known prices and minutes."
+          },
+          "assumptions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "departure_now",
+                "soc_from_at_plug_in",
+                "leaves_when_charged",
+                "reliability_not_priced",
+                "dc_curve_estimated"
+              ]
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "losses": {
+            "$ref": "#/components/schemas/LossesOut"
+          },
+          "road_data": {
+            "$ref": "#/components/schemas/RoadDataOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vehicle",
+          "origin",
+          "departure_at",
+          "soc_from",
+          "soc_to",
+          "radius_km",
+          "energy_kwh",
+          "plans",
+          "weights",
+          "stations_considered",
+          "excluded",
+          "options",
+          "explanation",
+          "assumptions",
+          "losses",
+          "road_data"
+        ],
+        "title": "RankOut"
+      },
+      "RankRequest": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Vehicle Id"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": 42.0,
+            "minimum": 34.0,
+            "title": "Lat",
+            "description": "The origin, WGS84."
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 19.0,
+            "title": "Lon",
+            "description": "The origin, WGS84."
+          },
+          "soc_from": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Soc From",
+            "description": "State of charge at plug-in, % of usable."
+          },
+          "soc_to": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Soc To",
+            "description": "State of charge to charge to."
+          },
+          "radius_km": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Radius Km",
+            "description": "Stations within this distance.",
+            "default": 15
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Options to return.",
+            "default": 6
+          },
+          "sockets": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "T2",
+                    "T2_COMBO",
+                    "CHADEMO"
+                  ]
+                },
+                "type": "array",
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sockets",
+            "description": "Only these sockets; every socket when left out."
+          },
+          "public_only": {
+            "type": "boolean",
+            "title": "Public Only",
+            "description": "Leave out connectors for customers only or for disabled drivers.",
+            "default": true
+          },
+          "weights": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RankWeights"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "vehicle_id",
+          "lat",
+          "lon",
+          "soc_from",
+          "soc_to"
+        ],
+        "title": "RankRequest"
+      },
+      "RankStationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "city": {
+            "type": "string",
+            "title": "City"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "address",
+          "city",
+          "lat",
+          "lon"
+        ],
+        "title": "RankStationOut"
+      },
+      "RankVehicleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant"
+          },
+          "usable_kwh": {
+            "type": "number",
+            "title": "Usable Kwh"
+          },
+          "dc_curve_is_default": {
+            "type": "boolean",
+            "title": "Dc Curve Is Default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "brand",
+          "model",
+          "variant",
+          "usable_kwh",
+          "dc_curve_is_default"
+        ],
+        "title": "RankVehicleOut"
+      },
+      "RankWeights": {
+        "properties": {
+          "vot_eur_h": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 500.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vot Eur H",
+            "description": "Value of time, €/hour."
+          },
+          "detour_eur_km": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detour Eur Km",
+            "description": "Cost of each kilometre driven to the station, €/km."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RankWeights",
+        "description": "Either weight left out is the one ``config/ranking.yaml`` sets."
+      },
       "Readiness": {
         "properties": {
           "status": {
@@ -1867,6 +2772,35 @@
           "checks"
         ],
         "title": "Readiness"
+      },
+      "RoadDataOut": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "licence": {
+            "type": "string",
+            "title": "Licence"
+          },
+          "licence_url": {
+            "type": "string",
+            "title": "Licence Url"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "licence",
+          "licence_url",
+          "as_of"
+        ],
+        "title": "RoadDataOut"
       },
       "SearchResultOut": {
         "properties": {
@@ -1959,39 +2893,11 @@
         ],
         "title": "SocketCountOut"
       },
-      "SourceOut": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "license": {
-            "type": "string",
-            "title": "License"
-          },
-          "url": {
-            "type": "string",
-            "title": "Url"
-          },
-          "attribution": {
-            "type": "string",
-            "title": "Attribution"
-          }
-        },
-        "type": "object",
-        "required": [
-          "name",
-          "license",
-          "url",
-          "attribution"
-        ],
-        "title": "SourceOut"
-      },
       "SourcesOut": {
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/SourceOut"
+              "$ref": "#/components/schemas/ilektron_api__meta__schemas__SourceOut"
             },
             "type": "array",
             "title": "Items"
@@ -2595,6 +3501,81 @@
           "source_url"
         ],
         "title": "VehicleOut"
+      },
+      "WeightsOut": {
+        "properties": {
+          "vot_eur_h": {
+            "type": "string",
+            "title": "Vot Eur H"
+          },
+          "detour_eur_km": {
+            "type": "string",
+            "title": "Detour Eur Km"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vot_eur_h",
+          "detour_eur_km"
+        ],
+        "title": "WeightsOut"
+      },
+      "ilektron_api__meta__schemas__SourceOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "attribution": {
+            "type": "string",
+            "title": "Attribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "license",
+          "url",
+          "attribution"
+        ],
+        "title": "SourceOut"
+      },
+      "ilektron_api__ranking__schemas__SourceOut": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "publisher": {
+            "type": "string",
+            "title": "Publisher"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "published": {
+            "type": "string",
+            "format": "date",
+            "title": "Published"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "publisher",
+          "url",
+          "published"
+        ],
+        "title": "SourceOut"
       }
     }
   }

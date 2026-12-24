@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import httpx
 from fastapi import Depends, FastAPI
 from prometheus_client import make_asgi_app
 from redis.asyncio import Redis
@@ -16,6 +18,9 @@ from ilektron_api.handover.router import router as handover_router
 from ilektron_api.health import router as health_router
 from ilektron_api.meta.router import router as meta_router
 from ilektron_api.networks.router import router as networks_router
+from ilektron_api.ranking.config import load_ranking_config
+from ilektron_api.ranking.roads import OsrmRouter
+from ilektron_api.ranking.router import router as rank_router
 from ilektron_api.ratelimit import COMPUTE, ENQUIRY, READ, RateLimit, hmac_key
 from ilektron_api.search.router import router as search_router
 from ilektron_api.stations.router import router as stations_router
@@ -35,9 +40,15 @@ REDIS_TIMEOUT_S = 0.25
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(settings.log_level, settings.secret_values())
+    # httpx logs each request's URL at INFO, and the road tables' URLs carry the driver's
+    # origin, a personal datum (brief/legal.md): only its warnings are kept.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        # Read before anything is opened: the ranking cannot run without its assumptions,
+        # so a missing or malformed file stops the API at start-up, not at a request.
+        app.state.ranking_config = load_ranking_config(settings.config_dir / "ranking.yaml")
         app.state.engine = make_engine(settings)
         app.state.sessionmaker = make_sessionmaker(app.state.engine)
         app.state.redis = Redis.from_url(
@@ -48,9 +59,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         app.state.ratelimit_key = hmac_key(settings)
         app.state.form_token_key = token_key(app.state.ratelimit_key)
+        # No proxy from the environment: the road tables' URLs carry the driver's origin,
+        # and they go to OSRM alone.
+        app.state.osrm_client = httpx.AsyncClient(trust_env=False)
+        app.state.road_router = OsrmRouter(app.state.osrm_client, settings.osrm_url)
         try:
             yield
         finally:
+            await app.state.osrm_client.aclose()
             await app.state.redis.aclose()
             await app.state.engine.dispose()
 
@@ -72,6 +88,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(stations_router, dependencies=read)
     app.include_router(status_router, dependencies=read)
     app.include_router(cost_router, dependencies=compute)
+    app.include_router(rank_router, dependencies=compute)
     app.include_router(networks_router, dependencies=read)
     app.include_router(search_router, dependencies=read)
     app.include_router(meta_router, dependencies=read)

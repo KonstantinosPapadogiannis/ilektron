@@ -1,0 +1,82 @@
+# Φ4-T3 live checks, 2026-12-24T14:17:46Z, through Caddy :8740/api (dev DB, OSRM v26.6.1)
+
+## 1. Rank: IONIQ 5 from Syntagma (OSM node 5374534510), 20 -> 80 %, defaults
+HTTP 200  0.227822s  5399 bytes
+  vehicle: Hyundai IONIQ 5 Long Range AWD | dc_curve_is_default False
+  origin: {'lat': 37.9755, 'lon': 23.73567} | soc 20 -> 80 | energy_kwh 42.0 | radius_km 15
+  plans: {'ac': None, 'dc': None} | weights: {'vot_eur_h': '20', 'detour_eur_km': '0'}
+  stations_considered: 791 | excluded: {'incompatible': 5, 'out_of_service': 25, 'restricted': 1, 'unreachable': 0, 'closed': 20}
+  assumptions: ['departure_now', 'soc_from_at_plug_in', 'leaves_when_charged', 'reliability_not_priced']
+  road_data: {'source': '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', 'licence': 'ODbL 1.0', 'licence_url': 'https://opendatacommons.org/licenses/odbl/1-0/', 'as_of': '2026-12-15T21:21:14Z'}
+  #1 BP Albetrol - Athina (Athens) | T2_COMBO DC 120.0 kW AVAILABLE | drive 5 min 2550 m | wait 0 | charge 24 min at 118.6 kW, 46.667 kWh billed, loss 0.1 | price 26.13-26.13 EUR | C 35.80 | opening open
+  #2 BP Kalypso R106 - Katehaki (Athens) | T2_COMBO DC 120.0 kW AVAILABLE | drive 6 min 4145 m | wait 0 | charge 24 min at 118.6 kW, 46.667 kWh billed, loss 0.1 | price 26.13-26.13 EUR | C 36.13 | opening open
+  #3 BP Kalypso R131 - Ilioupoli (Ilioupoli) | T2_COMBO DC 120.0 kW AVAILABLE | drive 8 min 4775 m | wait 0 | charge 24 min at 118.6 kW, 46.667 kWh billed, loss 0.1 | price 26.13-26.13 EUR | C 36.80 | opening open
+  #4 BP K.Sidiropoulos - Tavros (Tavros Attikis) | T2_COMBO DC 120.0 kW AVAILABLE | drive 9 min 5113 m | wait 0 | charge 24 min at 118.6 kW, 46.667 kWh billed, loss 0.1 | price 26.13-26.13 EUR | C 37.13 | opening open
+  #5 EKO Giatra - Ritsou - Peristeri (Peristeri) | T2_COMBO DC 120.0 kW AVAILABLE | drive 9 min 5683 m | wait 0 | charge 24 min at 118.6 kW, 46.667 kWh billed, loss 0.1 | price 26.13-26.13 EUR | C 37.13 | opening open
+  #6 BP Kalypso R066 - Chalandri (Chalandri) | T2_COMBO DC 120.0 kW AVAILABLE | drive 9 min 6545 m | wait 0 | charge 24 min at 118.6 kW, 46.667 kWh billed, loss 0.1 | price 26.13-26.13 EUR | C 37.13 | opening open
+  explanation: {'el': 'Ο σταθμός «BP Albetrol - Athina» κοστίζει το ίδιο και γλιτώνει 1 λεπτό.', 'en': 'BP Albetrol - Athina costs the same and saves 1 minute.'}
+
+## 2. Rank: the same, five times, for the time it takes
+HTTP 200  0.225384s  5399 bytes
+HTTP 200  0.218080s  5399 bytes
+HTTP 200  0.307932s  5399 bytes
+HTTP 200  0.235715s  5399 bytes
+HTTP 200  0.224282s  5399 bytes
+
+## 3. Rank: Mercedes B 250 e (no DC figures) from Heraklion Airport (OSM way 6121472)
+HTTP 200  0.033738s  5506 bytes
+  vehicle: Mercedes B 250 e None | dc_curve_is_default False
+  origin: {'lat': 35.33707, 'lon': 25.17396} | soc 10 -> 90 | energy_kwh 22.4 | radius_km 15
+  plans: {'ac': None, 'dc': 'no_port'} | weights: {'vot_eur_h': '20', 'detour_eur_km': '0'}
+  stations_considered: 91 | excluded: {'incompatible': 12, 'out_of_service': 6, 'restricted': 0, 'unreachable': 0, 'closed': 0}
+  assumptions: ['departure_now', 'soc_from_at_plug_in', 'leaves_when_charged', 'reliability_not_priced']
+  road_data: {'source': '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', 'licence': 'ODbL 1.0', 'licence_url': 'https://opendatacommons.org/licenses/odbl/1-0/', 'as_of': '2026-12-15T21:21:14Z'}
+  #1 METRO Cash & Carry - Ηράκλειο (ΝΕΑ ΑΛΙΚΑΡΝΑΣΣΟΣ) | T2 AC 22.0 kW AVAILABLE | drive 2 min 956 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed, loss 0.07 | price 11.13-11.13 EUR | C 55.80 | opening open
+  #2 Chargespot - Best Hellenic (N. Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 2 min 1109 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed, loss 0.07 | price 11.23-11.23 EUR | C 55.90 | opening open
+  #3 Acrovolt Kritikos Heraklion Leof. Papanastasiou (Iraklio) | T2 AC 11.0 kW AVAILABLE | drive 7 min 5374 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed, loss 0.07 | price 9.64-9.64 EUR | C 55.97 | opening open
+  #4 G474 AB Alikarnassos (Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 4 min 1862 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed, loss 0.07 | price 10.84-10.84 EUR | C 56.17 | opening open
+  #5 Top Parks Irakleio (Nea Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 4 min 2066 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed, loss 0.07 | price 10.84-10.84 EUR | C 56.17 | opening open
+  #6 277 Sklavenitis Alikarnassos (Nea Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 5 min 2164 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed, loss 0.07 | price 10.84-10.84 EUR | C 56.51 | opening open
+  explanation: {'el': 'Ο σταθμός «METRO Cash & Carry - Ηράκλειο» κοστίζει 0,10 € λιγότερο, στον ίδιο χρόνο.', 'en': 'METRO Cash & Carry - Ηράκλειο costs €0.10 less, in the same time.'}
+
+## 4. Rank: a VOT of 0 and 0.30 EUR per km of detour, only CCS, limit 3
+HTTP 200  0.126066s  3555 bytes
+  vehicle: Hyundai IONIQ 5 Long Range AWD | dc_curve_is_default False
+  origin: {'lat': 37.9755, 'lon': 23.73567} | soc 20 -> 80 | energy_kwh 42.0 | radius_km 15
+  plans: {'ac': None, 'dc': None} | weights: {'vot_eur_h': '0', 'detour_eur_km': '0.30'}
+  stations_considered: 791 | excluded: {'incompatible': 554, 'out_of_service': 9, 'restricted': 0, 'unreachable': 0, 'closed': 3}
+  assumptions: ['departure_now', 'soc_from_at_plug_in', 'leaves_when_charged', 'reliability_not_priced']
+  road_data: {'source': '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', 'licence': 'ODbL 1.0', 'licence_url': 'https://opendatacommons.org/licenses/odbl/1-0/', 'as_of': '2026-12-15T21:21:14Z'}
+  #1 St George Lycabettus Lifestyle Hotel (Athens) | T2_COMBO DC 30.0 kW AVAILABLE | drive 5 min 1899 m | wait 0 | charge 94 min at 30.0 kW, 46.667 kWh billed, loss 0.1 | price 23.33-23.33 EUR | C 23.90 | opening open
+  #2 Chargespot - Divani Caravel (Kesariani) | T2_COMBO DC 25.0 kW AVAILABLE | drive 3 min 1712 m | wait 0 | charge 112 min at 25.0 kW, 46.667 kWh billed, loss 0.1 | price 24.24-24.24 EUR | C 24.75 | opening open
+  #3 Chargespot - Stegi Idrimatos Onassi (Athina) | T2_COMBO DC 25.0 kW AVAILABLE | drive 6 min 3173 m | wait 0 | charge 112 min at 25.0 kW, 46.667 kWh billed, loss 0.1 | price 24.24-24.24 EUR | C 25.19 | opening open
+  explanation: {'el': 'Ο σταθμός «St George Lycabettus Lifestyle Hotel» κοστίζει 0,85 € λιγότερο και γλιτώνει 16 λεπτά.', 'en': 'St George Lycabettus Lifestyle Hotel costs €0.85 less and saves 16 minutes.'}
+
+## 5. Rank errors
+  {"vehicle_id":"00000000-0000-4000-8000-000000000000","lat":37.9755,"lon":23.73567,"soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Vehicle not found","status":404,"code":"vehicle_not_found","instance":"/api/v1/stations/rank"} [HTTP 404]
+  {"vehicle_id":"5cefadb7-a8e5-1f4d-ff3a-532384c19207","lat":23.73567,"lon":37.9755,"soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/stations/rank","errors":[{"loc":["body","lat"],"type":"greater_than_equal","msg":"Input should be greater than or equal to 34"},{"loc":["body","lon"],"type":"less_than_equal","msg":"Input should be less than or equal to 30"}]} [HTTP 422]
+  {"vehicle_id":"5cefadb7-a8e5-1f4d-ff3a-532384c19207","lat":37.9755,"lon":23.73567,"soc_from":80,"soc_to":20}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/stations/rank","errors":[{"loc":["body"],"type":"value_error","msg":"Value error, soc_to must be above soc_from"}]} [HTTP 422]
+
+## 6. GET /v1/stations near Syntagma, 2 km, 3 per page: ids (PostGIS ST_DWithin)
+  HTTP 200  0.007502s
+  items: ['GR-PPC-Scs32749-L', 'GR-LDL-S38405099', 'GR-PPC-Scs33801-L'] | next_cursor: True
+
+## 7. GET /v1/stations errors
+  ?near=37.9755,23.73567 -> {"type":"about:blank","title":"Invalid near","status":400,"code":"invalid_near","detail":"near is lon,lat inside Greece (lon 19 to 30, lat 34 to 42); got '37.9755,23.73567'","instance":"/api/v1/stations"} [HTTP 400]
+  ?near=23.73567,37.9755&bbox=23.7,37.9,23.8,38.0 -> {"type":"about:blank","title":"Send near or bbox, not both","status":400,"code":"near_and_bbox","instance":"/api/v1/stations"} [HTTP 400]
+  ?radius_km=5 -> {"type":"about:blank","title":"radius_km needs near","status":400,"code":"radius_without_near","detail":"radius_km is the distance from near; send near with it.","instance":"/api/v1/stations"} [HTTP 400]
+  ?near=23.73567,37.9755&radius_km=60 -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/stations","errors":[{"loc":["query","radius_km"],"type":"less_than_equal","msg":"Input should be less than or equal to 50"}]} [HTTP 422]
+  ?bbox=23.8,37.9,23.7,38.0 -> {"type":"about:blank","title":"Invalid bbox","status":400,"code":"invalid_bbox","detail":"got '23.8,37.9,23.7,38.0'","instance":"/api/v1/stations"} [HTTP 400]
+
+## 8. Rank while OSRM is stopped (docker compose stop osrm), then started again
+   Container ilektron-osrm-1 Stopping
+   Container ilektron-osrm-1 Stopped
+  -> {"type":"about:blank","title":"Road routing is unavailable","status":503,"code":"routing_unavailable","detail":"The roads to the stations could not be had; try again shortly.","instance":"/api/v1/stations/rank"} [HTTP 503  0.098554s]
+  api log: "msg": "ranking without roads: 1 of 8 tables failed, 7 cancelled: no answer (ConnectError)"
+   Container ilektron-osrm-1 Starting
+   Container ilektron-osrm-1 Started
+  osrm: healthy
+  -> after: HTTP 200  0.233795s

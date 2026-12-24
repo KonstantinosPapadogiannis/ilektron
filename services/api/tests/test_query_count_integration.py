@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 import uuid
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -28,8 +28,11 @@ from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_api.clock import get_now
+from ilektron_api.domain.ranking.rank import Leg
 from ilektron_api.enquiries import form_token
 from ilektron_api.main import create_app
+from ilektron_api.ranking.roads import Place, RoadsUnavailable
+from ilektron_api.ranking.router import get_road_router
 from ilektron_api.stations.cursor import encode_cursor, encode_history_cursor
 from ilektron_common.settings import Settings
 from ilektron_db.session import driver_connection, make_engine
@@ -48,6 +51,18 @@ NETWORK = ("qc-net", "Δίκτυο δοκιμής")
 VEHICLE = "00000000-0000-4000-8000-00000000000a"
 NO_VEHICLE = "00000000-0000-4000-8000-00000000000b"
 POINT = "her-airport"  # near both stations
+NEAR = "25.17396,35.33707"  # the point, as lon,lat
+ROADS_DOWN_AT = Place(lat=35.34, lon=25.14)  # 1 km from both stations
+
+
+class Roads:
+    """OSRM's stand-in: 10 minutes and 8 km to every station, from anywhere but
+    ROADS_DOWN_AT, where it is down."""
+
+    async def legs(self, origin: Place, stops: Mapping[str, Place]) -> dict[str, Leg | None]:
+        if origin == ROADS_DOWN_AT:
+            raise RoadsUnavailable("1 of 1 tables failed")
+        return {key: Leg(seconds=600, metres=8000) for key in stops}
 
 
 @dataclass(frozen=True)
@@ -64,6 +79,7 @@ class Probe:
 def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
     station = f"/v1/stations/{STATION}"
     unknown = f"/v1/stations/{UNKNOWN}"
+    rank = {"vehicle_id": VEHICLE, "lat": 35.33707, "lon": 25.17396, "soc_from": 20, "soc_to": 80}
     return {
         "GET /healthz": [Probe("/healthz", 200, 0)],
         "GET /readyz": [Probe("/readyz", 200, 1)],
@@ -77,6 +93,12 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
                 params={"limit": 1, "cursor": encode_cursor(NOW, STATION)},  # page two: OTHER
             ),
             Probe("/v1/stations", 400, 0, params={"cursor": "not-a-cursor"}),
+            Probe("/v1/stations", 200, 1, params={"near": NEAR}),
+            Probe("/v1/stations", 200, 1, params={"near": NEAR, "radius_km": 2}),
+            Probe("/v1/stations", 200, 1, params={"bbox": "25.0,35.2,25.3,35.4"}),
+            Probe("/v1/stations", 400, 0, params={"near": "35.33707,25.17396"}),  # lat,lon
+            Probe("/v1/stations", 400, 0, params={"near": NEAR, "bbox": "25.0,35.2,25.3,35.4"}),
+            Probe("/v1/stations", 400, 0, params={"radius_km": 2}),
         ],
         # Computed on the first request, then served from Redis for a minute.
         "GET /v1/stations/summary": [
@@ -84,6 +106,19 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
             Probe("/v1/stations/summary", 200, 0),
         ],
         "GET /v1/stations/geo": [Probe("/v1/stations/geo", 200, 1)],
+        # One statement for the vehicle, the stations, their connectors and tariffs;
+        # the roads come from OSRM (Roads here), after the session is closed.
+        "POST /v1/stations/rank": [
+            Probe("/v1/stations/rank", 200, 1, json=rank),
+            Probe("/v1/stations/rank", 404, 1, json={**rank, "vehicle_id": NO_VEHICLE}),
+            Probe(
+                "/v1/stations/rank",
+                503,
+                1,
+                json={**rank, "lat": ROADS_DOWN_AT.lat, "lon": ROADS_DOWN_AT.lon},
+            ),
+            Probe("/v1/stations/rank", 422, 0, json={**rank, "soc_to": 10}),
+        ],
         "GET /v1/stations/{station_id}": [Probe(station, 200, 1), Probe(unknown, 404, 1)],
         "GET /v1/stations/{station_id}/tariffs": [
             Probe(f"{station}/tariffs", 200, 1),
@@ -204,8 +239,9 @@ async def _seed(engine: AsyncEngine) -> int:
             POINT,
         )
         await conn.execute(
-            "INSERT INTO vehicles (id, brand, model, usable_kwh, consumption_kwh_100km,"
-            " source, source_url) VALUES ($1, 'Test', 'Car', 50, 16, 'extra', 'https://example.org')",
+            "INSERT INTO vehicles (id, brand, model, usable_kwh, consumption_kwh_100km, obc_kw,"
+            " ac_phases, ac_ports, source, source_url) VALUES ($1, 'Test', 'Car', 50, 16, 11, 3,"
+            " '{type2}', 'extra', 'https://example.org')",
             uuid.UUID(VEHICLE),
         )
         brand_id = await conn.fetchval(
@@ -316,6 +352,7 @@ async def _seed(engine: AsyncEngine) -> int:
 async def app(migrated_db: Settings, engine: AsyncEngine, redis_db: str) -> AsyncIterator[FastAPI]:
     application = create_app(migrated_db.model_copy(update={"redis_url": redis_db}))
     application.dependency_overrides[get_now] = lambda: NOW
+    application.dependency_overrides[get_road_router] = Roads
     async with application.router.lifespan_context(application):
         yield application
 

@@ -35,6 +35,7 @@ POLICY_OF = {
     "GET /v1/stations": "read",
     "GET /v1/stations/summary": "read",
     "GET /v1/stations/geo": "read",
+    "POST /v1/stations/rank": "compute",
     "GET /v1/stations/{station_id}": "read",
     "GET /v1/stations/{station_id}/tariffs": "read",
     "GET /v1/stations/{station_id}/history": "read",

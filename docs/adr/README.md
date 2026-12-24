@@ -31,3 +31,4 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 | [0023](0023-vehicle-corrections.md) | Vehicle corrections: the makers' figures over Open EV Data | Accepted; Audi sample and rules approved 24/12/2026 |
 | [0024](0024-planner-vehicle-search.md) | The planner's vehicle search: the whole catalogue in one field | Accepted; search mockup and no-DC copy approved 24/12/2026 |
 | [0025](0025-handover-points.md) | Handover points: OpenStreetMap elements in a file, counted in one query | Accepted |
+| [0026](0026-station-ranking.md) | Station ranking (M2): a generalized cost on OSRM roads, and near on the station list | Accepted; explanation wording other than the brief's sentence pending approval |

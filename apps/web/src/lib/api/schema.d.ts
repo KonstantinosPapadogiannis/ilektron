@@ -186,6 +186,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/stations/rank": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rank Stations */
+        post: operations["rank_stations_v1_stations_rank_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/networks": {
         parameters: {
             query?: never;
@@ -394,6 +411,23 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ChargeOut */
+        ChargeOut: {
+            /** Minutes */
+            minutes: number;
+            /**
+             * Kw
+             * @description The session's average power at the plug.
+             */
+            kw: number;
+            /**
+             * Kwh Billed
+             * @description What the connector meters: stored / (1 - loss).
+             */
+            kwh_billed: number;
+            /** Loss */
+            loss: number;
+        };
         /** ComponentAmountOut */
         ComponentAmountOut: {
             /** Type */
@@ -524,6 +558,13 @@ export interface components {
             /** Kw */
             kw: number;
         };
+        /** DriveOut */
+        DriveOut: {
+            /** Minutes */
+            minutes: number;
+            /** Metres */
+            metres: number;
+        };
         /** EnquiryRequest */
         EnquiryRequest: {
             /** Name */
@@ -604,6 +645,46 @@ export interface components {
              * Format: date-time
              */
             last_updated: string;
+        };
+        /**
+         * ExcludedOut
+         * @description Stations within the radius left out, each counted once, at the furthest stage one
+         *     of its connectors reached: no connector the car can use, none in service, none open
+         *     to the driver, no road to it, closed while it would charge.
+         */
+        ExcludedOut: {
+            /** Incompatible */
+            incompatible: number;
+            /** Out Of Service */
+            out_of_service: number;
+            /** Restricted */
+            restricted: number;
+            /** Unreachable */
+            unreachable: number;
+            /** Closed */
+            closed: number;
+        };
+        /**
+         * ExplanationOut
+         * @description Why the first option beats the second, from a template.
+         */
+        ExplanationOut: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "costs_more_saves_time" | "cheaper_and_faster" | "cheaper_same_time" | "same_cost_faster" | "cheaper_but_slower" | "tie";
+            /** Extra Cost Eur */
+            extra_cost_eur: string;
+            /** Minutes Saved */
+            minutes_saved: number;
+            /** Vot Eur H */
+            vot_eur_h: string;
+            /** Time Value Eur */
+            time_value_eur: string;
+            /** Gain Eur */
+            gain_eur: string;
+            text: components["schemas"]["LocalizedText"];
         };
         /** GeoFeature */
         GeoFeature: {
@@ -704,6 +785,31 @@ export interface components {
              */
             status: "ok";
         };
+        /** LocalizedText */
+        LocalizedText: {
+            /** El */
+            el: string;
+            /** En */
+            en: string;
+        };
+        /** LossBandOut */
+        LossBandOut: {
+            /** From Kw */
+            from_kw: number;
+            /** Fraction */
+            fraction: number;
+        };
+        /** LossesOut */
+        LossesOut: {
+            /**
+             * Ac
+             * @description The AC loss from each power up to the next.
+             */
+            ac: components["schemas"]["LossBandOut"][];
+            /** Dc */
+            dc: number;
+            source: components["schemas"]["ilektron_api__ranking__schemas__SourceOut"];
+        };
         /** MetaOut */
         MetaOut: {
             /** Api Version */
@@ -754,6 +860,23 @@ export interface components {
             /** Station Count */
             station_count: number;
         };
+        /** OriginOut */
+        OriginOut: {
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
+        };
+        /**
+         * PlansOut
+         * @description Why the vehicle has no AC or no DC plan; null where it has one (ADR 0024).
+         */
+        PlansOut: {
+            /** Ac */
+            ac: ("no_port" | "no_obc" | "no_phases" | "no_curve") | null;
+            /** Dc */
+            dc: ("no_port" | "no_obc" | "no_phases" | "no_curve") | null;
+        };
         /** PowerfulStationOut */
         PowerfulStationOut: {
             /** Id */
@@ -766,6 +889,237 @@ export interface components {
             max_dc_kw: string;
             address: components["schemas"]["SummaryAddressOut"];
         };
+        /**
+         * PriceOut
+         * @description The session's total with VAT under each current tariff of the connector.
+         */
+        PriceOut: {
+            /** Low */
+            low: string;
+            /** High */
+            high: string;
+            /**
+             * Currency
+             * @constant
+             */
+            currency: "EUR";
+            /** Tariffs */
+            tariffs: number;
+            /**
+             * Vat Declared
+             * @description Every tariff declares its VAT.
+             */
+            vat_declared: boolean;
+        };
+        /** RankConnectorOut */
+        RankConnectorOut: {
+            /** Id */
+            id: number;
+            /** Evse Id */
+            evse_id: number;
+            /**
+             * Socket
+             * @description The label /stations/summary uses, e.g. T2_COMBO.
+             */
+            socket: string;
+            /** Standard */
+            standard: string;
+            /**
+             * Current
+             * @enum {string}
+             */
+            current: "AC" | "DC";
+            /**
+             * Kw
+             * @description The connector's rating.
+             */
+            kw: number;
+            /**
+             * Status
+             * @description The EVSE's effective status (N1).
+             */
+            status: string;
+            /** Stale */
+            stale: boolean;
+        };
+        /** RankOptionOut */
+        RankOptionOut: {
+            /** Rank */
+            rank: number;
+            station: components["schemas"]["RankStationOut"];
+            connector: components["schemas"]["RankConnectorOut"];
+            drive: components["schemas"]["DriveOut"];
+            /**
+             * Wait Minutes
+             * @description 0 when AVAILABLE; otherwise unknown.
+             */
+            wait_minutes: number | null;
+            charge: components["schemas"]["ChargeOut"];
+            /**
+             * Minutes
+             * @description Drive, wait and charge; unknown with the wait.
+             */
+            minutes: number | null;
+            /**
+             * Arrive At
+             * Format: date-time
+             */
+            arrive_at: string;
+            /**
+             * Opening
+             * @enum {string}
+             */
+            opening: "open" | "unknown";
+            /** @description Unknown without a current tariff in euros. */
+            price: components["schemas"]["PriceOut"] | null;
+            /**
+             * Money Eur
+             * @description The dearest total plus the per-km cost.
+             */
+            money_eur: string | null;
+            /**
+             * Cost Eur
+             * @description The generalized cost C; unknown with the wait or the price.
+             */
+            cost_eur: string | null;
+        };
+        /** RankOut */
+        RankOut: {
+            vehicle: components["schemas"]["RankVehicleOut"];
+            origin: components["schemas"]["OriginOut"];
+            /**
+             * Departure At
+             * Format: date-time
+             */
+            departure_at: string;
+            /** Soc From */
+            soc_from: number;
+            /** Soc To */
+            soc_to: number;
+            /** Radius Km */
+            radius_km: number;
+            /**
+             * Energy Kwh
+             * @description The energy the battery stores.
+             */
+            energy_kwh: number;
+            plans: components["schemas"]["PlansOut"];
+            weights: components["schemas"]["WeightsOut"];
+            /** Stations Considered */
+            stations_considered: number;
+            excluded: components["schemas"]["ExcludedOut"];
+            /** Options */
+            options: components["schemas"]["RankOptionOut"][];
+            /** @description When the first two options have known prices and minutes. */
+            explanation: components["schemas"]["ExplanationOut"] | null;
+            /** Assumptions */
+            assumptions: ("departure_now" | "soc_from_at_plug_in" | "leaves_when_charged" | "reliability_not_priced" | "dc_curve_estimated")[];
+            losses: components["schemas"]["LossesOut"];
+            road_data: components["schemas"]["RoadDataOut"];
+        };
+        /** RankRequest */
+        RankRequest: {
+            /**
+             * Vehicle Id
+             * Format: uuid
+             */
+            vehicle_id: string;
+            /**
+             * Lat
+             * @description The origin, WGS84.
+             */
+            lat: number;
+            /**
+             * Lon
+             * @description The origin, WGS84.
+             */
+            lon: number;
+            /**
+             * Soc From
+             * @description State of charge at plug-in, % of usable.
+             */
+            soc_from: number;
+            /**
+             * Soc To
+             * @description State of charge to charge to.
+             */
+            soc_to: number;
+            /**
+             * Radius Km
+             * @description Stations within this distance.
+             * @default 15
+             */
+            radius_km: number;
+            /**
+             * Limit
+             * @description Options to return.
+             * @default 6
+             */
+            limit: number;
+            /**
+             * Sockets
+             * @description Only these sockets; every socket when left out.
+             */
+            sockets?: ("T2" | "T2_COMBO" | "CHADEMO")[] | null;
+            /**
+             * Public Only
+             * @description Leave out connectors for customers only or for disabled drivers.
+             * @default true
+             */
+            public_only: boolean;
+            weights?: components["schemas"]["RankWeights"] | null;
+        };
+        /** RankStationOut */
+        RankStationOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string | null;
+            /** Brand */
+            brand: string | null;
+            /** Address */
+            address: string;
+            /** City */
+            city: string;
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
+        };
+        /** RankVehicleOut */
+        RankVehicleOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Brand */
+            brand: string;
+            /** Model */
+            model: string;
+            /** Variant */
+            variant: string | null;
+            /** Usable Kwh */
+            usable_kwh: number;
+            /** Dc Curve Is Default */
+            dc_curve_is_default: boolean;
+        };
+        /**
+         * RankWeights
+         * @description Either weight left out is the one ``config/ranking.yaml`` sets.
+         */
+        RankWeights: {
+            /**
+             * Vot Eur H
+             * @description Value of time, €/hour.
+             */
+            vot_eur_h?: number | string | null;
+            /**
+             * Detour Eur Km
+             * @description Cost of each kilometre driven to the station, €/km.
+             */
+            detour_eur_km?: number | string | null;
+        };
         /** Readiness */
         Readiness: {
             /**
@@ -777,6 +1131,20 @@ export interface components {
             checks: {
                 [key: string]: "ok" | "fail";
             };
+        };
+        /** RoadDataOut */
+        RoadDataOut: {
+            /** Source */
+            source: string;
+            /** Licence */
+            licence: string;
+            /** Licence Url */
+            licence_url: string;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
         };
         /** SearchResultOut */
         SearchResultOut: {
@@ -807,21 +1175,10 @@ export interface components {
             /** Count */
             count: number;
         };
-        /** SourceOut */
-        SourceOut: {
-            /** Name */
-            name: string;
-            /** License */
-            license: string;
-            /** Url */
-            url: string;
-            /** Attribution */
-            attribution: string;
-        };
         /** SourcesOut */
         SourcesOut: {
             /** Items */
-            items: components["schemas"]["SourceOut"][];
+            items: components["schemas"]["ilektron_api__meta__schemas__SourceOut"][];
         };
         /** StationHistoryOut */
         StationHistoryOut: {
@@ -1023,6 +1380,38 @@ export interface components {
              */
             source_url: string;
         };
+        /** WeightsOut */
+        WeightsOut: {
+            /** Vot Eur H */
+            vot_eur_h: string;
+            /** Detour Eur Km */
+            detour_eur_km: string;
+        };
+        /** SourceOut */
+        ilektron_api__meta__schemas__SourceOut: {
+            /** Name */
+            name: string;
+            /** License */
+            license: string;
+            /** Url */
+            url: string;
+            /** Attribution */
+            attribution: string;
+        };
+        /** SourceOut */
+        ilektron_api__ranking__schemas__SourceOut: {
+            /** Title */
+            title: string;
+            /** Publisher */
+            publisher: string;
+            /** Url */
+            url: string;
+            /**
+             * Published
+             * Format: date
+             */
+            published: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -1087,6 +1476,12 @@ export interface operations {
                 status?: "available" | null;
                 limit?: number;
                 cursor?: string | null;
+                /** @description lon,lat inside Greece: only the stations within radius_km of it. */
+                near?: string | null;
+                /** @description Kilometres from near; 10 when left out. */
+                radius_km?: number | null;
+                /** @description min_lon,min_lat,max_lon,max_lat: only the stations inside it. */
+                bbox?: string | null;
             };
             header?: never;
             path?: never;
@@ -1313,6 +1708,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CostEstimateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rank_stations_v1_stations_rank_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RankRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RankOut"];
                 };
             };
             /** @description Validation Error */

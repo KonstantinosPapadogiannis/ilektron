@@ -1,0 +1,47 @@
+# Ranking (M2, features.md §M2, ADR 0026): what POST /v1/stations/rank assumes when it
+# prices a charging option. The API reads this file at start-up; a bad value stops it.
+
+# losses: the share of the energy drawn at the connector that does not reach the battery.
+# The connector meters, and the tariff bills, the energy stored over (1 - loss); the
+# battery takes the plug's power times (1 - loss). Each figure is the upper end of the
+# range ADAC measured, so charging times and bills err high rather than low.
+losses:
+  source:
+    title: Ladeverluste beim Elektroauto
+    publisher: ADAC
+    url: https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/ladeverluste-elektroauto-studie/
+    published: "2026-08-06"
+  # AC, by the session's power at the connector: a band holds from its from_kw up to the
+  # next band's, and below 4.1 kW the lowest measurement (2.3 kW) applies.
+  ac:
+    - from_kw: 0
+      fraction: 0.242
+      note: Measured at 2.3 kW, a household socket (12.7-24.2 %).
+    - from_kw: 4.1
+      fraction: 0.128
+      note: Measured at 4.1 kW (8.0-12.8 %).
+    - from_kw: 11
+      fraction: 0.070
+      note: Measured at 11 kW (5.1-7.0 %); at 22 kW one car was tested, 6.7 %.
+  dc:
+    fraction: 0.10
+    note: >
+      In the car at 0 °C without preconditioning (6-10 %; 1-4 % at 23 °C preconditioned).
+      The charger's own conversion loss, about 3 %, is taken to be before the meter and
+      is not billed.
+
+# weights: what a minute and a kilometre are worth in the generalized cost
+# C = price + vot_eur_h × (drive + wait + charge minutes) / 60 + detour_eur_km × drive km.
+# These are the defaults; a request may set its own. 20 €/h is the brief's example.
+weights:
+  vot_eur_h: 20
+  detour_eur_km: 0
+
+# road_data: the road graph OSRM routes on (make routing). The date is the extract's
+# replication timestamp, since infra/osrm/prepare.sh builds without --data_version: edit
+# it whenever make routing runs on a newer extract.
+road_data:
+  source: © OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf
+  licence: ODbL 1.0
+  licence_url: https://opendatacommons.org/licenses/odbl/1-0/
+  as_of: "2026-12-15T21:21:14Z"

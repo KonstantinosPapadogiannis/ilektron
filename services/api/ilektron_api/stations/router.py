@@ -1,9 +1,13 @@
 """``GET /api/v1/stations`` and ``/stations/{id}`` (ADR 0012).
 
-Every EVSE's ``effective_status`` is computed here, in one place, from its operator's
-``operator_heartbeats`` row -- the N1 rule's only consumer on the read path. Nothing
-downstream (the "available now" filter, the frontend, later MCP tools) is allowed to
-read the raw ``status`` instead.
+Every EVSE's ``effective_status`` comes from ``staleness.effective_status`` and its
+operator's ``operator_heartbeats`` row, here and in the rank (``ranking/router.py``) --
+the N1 rule's one implementation on the read path. Nothing downstream (the "available
+now" filter, the frontend, later MCP tools) is allowed to read the raw ``status``
+instead.
+
+The list takes a place as ``near=lon,lat`` with ``radius_km``, or as ``bbox``; either
+only narrows the list, whose order and cursor stay those of the whole list.
 
 ``GET /stations/geo`` (plan 2.4, pulled forward from its listed Φ3 slot into Φ1-T6) is
 the map's one request: a compact GeoJSON FeatureCollection over the same ``locations``,
@@ -21,6 +25,7 @@ from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy import Row, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ilektron_api.bounds import MAX_LAT, MAX_LON, MIN_LAT, MIN_LON
 from ilektron_api.cache import ResponseCache
 from ilektron_api.clock import Now
 from ilektron_api.etag import etag_of, none_match
@@ -57,6 +62,8 @@ router = APIRouter(prefix="/v1/stations", tags=["stations"])
 
 DEFAULT_LIMIT = 25
 MAX_LIMIT = 100
+NEAR_RADIUS_KM = 10
+MAX_NEAR_RADIUS_KM = 50
 MOST_POWERFUL_LIMIT = 5
 # DC power thresholds for the Drivers section's "fast charger" facts (plan Φ5).
 DC_50KW = 50
@@ -95,6 +102,12 @@ _STATION_JOINS = """
     LEFT JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
     WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
 """
+
+_BBOX_CLAUSE = " AND l.geom && ST_MakeEnvelope(:min_lon, :min_lat, :max_lon, :max_lat, 4326)"
+_NEAR_CLAUSE = (
+    " AND ST_DWithin(l.geom,"
+    " ST_SetSRID(ST_MakePoint(:near_lon, :near_lat), 4326)::geography, :radius_m)"
+)
 
 
 async def get_session(request: Request) -> AsyncIterator[AsyncSession]:
@@ -155,17 +168,51 @@ async def list_stations(
     status: Literal["available"] | None = None,
     limit: int = Query(DEFAULT_LIMIT, ge=1, le=MAX_LIMIT),
     cursor: str | None = None,
+    near: str | None = Query(
+        None,
+        description="lon,lat inside Greece: only the stations within radius_km of it.",
+        examples=["23.7275,37.9838"],
+    ),
+    radius_km: int | None = Query(
+        None,
+        ge=1,
+        le=MAX_NEAR_RADIUS_KM,
+        description=f"Kilometres from near; {NEAR_RADIUS_KM} when left out.",
+    ),
+    bbox: str | None = Query(
+        None,
+        description="min_lon,min_lat,max_lon,max_lat: only the stations inside it.",
+    ),
 ) -> StationPage:
+    if near is not None and bbox is not None:
+        raise ProblemError(400, "near_and_bbox", "Send near or bbox, not both")
+    if radius_km is not None and near is None:
+        raise ProblemError(
+            400,
+            "radius_without_near",
+            "radius_km needs near",
+            detail="radius_km is the distance from near; send near with it.",
+        )
     params: dict[str, Any] = {}
-    where_extra = ""
+    clauses: list[str] = []
+    if near is not None:
+        near_lon, near_lat = _parse_near(near)
+        clauses.append(_NEAR_CLAUSE)
+        radius = NEAR_RADIUS_KM if radius_km is None else radius_km
+        params.update(near_lon=near_lon, near_lat=near_lat, radius_m=1000 * radius)
+    if bbox is not None:
+        min_lon, min_lat, max_lon, max_lat = _parse_bbox(bbox)
+        clauses.append(_BBOX_CLAUSE)
+        params.update(min_lon=min_lon, min_lat=min_lat, max_lon=max_lon, max_lat=max_lat)
     if cursor is not None:
         try:
             cursor_last_updated, cursor_id = decode_cursor(cursor)
         except InvalidCursor as exc:
             raise ProblemError(400, "invalid_cursor", "Invalid cursor") from exc
-        where_extra = " AND (l.last_updated, l.id) < (:cursor_last_updated, :cursor_id)"
+        clauses.append(" AND (l.last_updated, l.id) < (:cursor_last_updated, :cursor_id)")
         params["cursor_last_updated"] = cursor_last_updated
         params["cursor_id"] = cursor_id
+    where_extra = "".join(clauses)
 
     # One statement: `ids` takes one location more than the page holds, to know whether
     # a next page exists, and the select returns every EVSE/connector row of the page.
@@ -188,7 +235,7 @@ async def list_stations(
                 {_STATION_JOINS}
                 AND l.id IN (SELECT id FROM page)
                 ORDER BY l.last_updated DESC, l.id DESC, e.id, c.id
-                """  # noqa: S608 (where_extra is the fixed cursor clause above, never a value)
+                """  # noqa: S608 (where_extra joins the fixed clauses above; values are bound)
             ),
             {**params, "limit": limit, "fetch_limit": limit + 1},
         )
@@ -370,6 +417,32 @@ def _parse_bbox(bbox: str) -> tuple[float, float, float, float]:
     return min_lon, min_lat, max_lon, max_lat
 
 
+def _invalid_near(near: str) -> ProblemError:
+    return ProblemError(
+        400,
+        "invalid_near",
+        "Invalid near",
+        detail=(
+            f"near is lon,lat inside Greece (lon {MIN_LON:g} to {MAX_LON:g},"
+            f" lat {MIN_LAT:g} to {MAX_LAT:g}); got {near!r}"
+        ),
+    )
+
+
+def _parse_near(near: str) -> tuple[float, float]:
+    parts = near.split(",")
+    if len(parts) != 2:
+        raise _invalid_near(near)
+    try:
+        lon, lat = (float(p) for p in parts)
+    except ValueError as exc:
+        raise _invalid_near(near) from exc
+    # NaN fails every comparison and infinity the bounds, so neither gets through.
+    if not (MIN_LON <= lon <= MAX_LON and MIN_LAT <= lat <= MAX_LAT):
+        raise _invalid_near(near)
+    return lon, lat
+
+
 @router.get("/geo", response_model=GeoFeatureCollection)
 async def list_stations_geo(
     session: Annotated[AsyncSession, Depends(get_session)],
@@ -381,7 +454,7 @@ async def list_stations_geo(
     params: dict[str, Any] = {}
     if bbox is not None:
         min_lon, min_lat, max_lon, max_lat = _parse_bbox(bbox)
-        where_extra = " AND l.geom && ST_MakeEnvelope(:min_lon, :min_lat, :max_lon, :max_lat, 4326)"
+        where_extra = _BBOX_CLAUSE
         params.update(min_lon=min_lon, min_lat=min_lat, max_lon=max_lon, max_lat=max_lat)
 
     rows = (

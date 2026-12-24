@@ -74,6 +74,11 @@ services:
       --reload --reload-dir /app/services/api --reload-dir /app/packages
       --proxy-headers --forwarded-allow-ips 172.16.0.0/12,192.168.0.0/16
     ports: ["127.0.0.1:8710:8710"]
+    environment:
+      <<: *python-env
+      # The rank's roads (ADR 0026). OSRM runs under the profile routing (make routing);
+      # while it is down the rank answers 503 and the rest of the API is unaffected.
+      ILEKTRON_OSRM_URL: http://osrm:5000
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8710/healthz', timeout=2)"]
       interval: 10s

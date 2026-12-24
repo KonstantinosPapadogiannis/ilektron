@@ -308,6 +308,7 @@ dependencies = [
     { name = "ilektron-db" },
     { name = "pgvector" },
     { name = "prometheus-client" },
+    { name = "pyyaml" },
     { name = "redis" },
     { name = "uvicorn", extra = ["standard"] },
 ]
@@ -320,6 +321,7 @@ requires-dist = [
     { name = "ilektron-db", editable = "packages/py-db" },
     { name = "pgvector", specifier = ">=0.3.6" },
     { name = "prometheus-client", specifier = ">=0.21" },
+    { name = "pyyaml", specifier = ">=6.0" },
     { name = "redis", specifier = ">=5.2" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.34" },
 ]
