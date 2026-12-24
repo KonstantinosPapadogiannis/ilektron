@@ -1,0 +1,1055 @@
+{
+ "abarth": {
+  "url": "https://www.abarth.gr/",
+  "finalUrl": "https://www.abarth.gr/",
+  "status": 200,
+  "title": "Abarth - Επίσημη σελίδα Abarth Greece",
+  "denied": false,
+  "counts": {
+   "Abarth": 28,
+   "ABARTH": 14
+  }
+ },
+ "abarth-com": {
+  "url": "https://www.abarth.com/",
+  "finalUrl": "https://www.abarth.com/",
+  "status": 200,
+  "title": "Abarth Cars Official Site",
+  "denied": false,
+  "counts": {
+   "Abarth": 29
+  }
+ },
+ "alfa": {
+  "url": "https://www.alfaromeo.gr/",
+  "finalUrl": "https://www.alfaromeo.gr/",
+  "status": 200,
+  "title": "Ανακαλύψτε όλα τα μοντέλα Alfa Romeo | Παρουσίαση, Διαμορφωτής, Τιμές | Alfa Romeo GR",
+  "denied": false,
+  "counts": {
+   "Alfa Romeo": 13,
+   "ALFA ROMEO": 9
+  }
+ },
+ "alfa-com": {
+  "url": "https://www.alfaromeo.com/",
+  "finalUrl": "https://www.alfaromeo.com/",
+  "status": 200,
+  "title": "Alfa Romeo Official Website | SUVs & Crossover | Alfa Romeo",
+  "denied": false,
+  "counts": {
+   "Alfa Romeo": 8
+  }
+ },
+ "alpine": {
+  "url": "https://www.alpinecars.com/",
+  "finalUrl": "https://www.alpinecars.com/",
+  "status": 200,
+  "title": "Official Home of Alpine Cars & Racing",
+  "denied": false,
+  "counts": {
+   "Alpine": 1,
+   "ALPINE": 1
+  }
+ },
+ "audi": {
+  "url": "https://www.audi.gr/",
+  "finalUrl": "https://www.audi.gr/el/",
+  "status": 200,
+  "title": "Audi - Ζήστε την εξέλιξη | Γκάμα Αυτοκινήτων | Audi.gr",
+  "denied": false,
+  "counts": {
+   "Audi": 12,
+   "AUDI": 0
+  }
+ },
+ "bmw": {
+  "url": "https://www.bmw.gr/",
+  "finalUrl": "https://www.bmw.gr/el/index.html",
+  "status": 200,
+  "title": "BMW Hellas",
+  "denied": false,
+  "counts": {
+   "BMW": 126
+  }
+ },
+ "byd": {
+  "url": "https://www.byd.com/eu",
+  "finalUrl": "https://www.byd.com/eu",
+  "status": 200,
+  "title": "Electric Cars, Sedans and SUVs I BYD Europe",
+  "denied": false,
+  "counts": {
+   "BYD": 10,
+   "Byd": 0
+  }
+ },
+ "cadillac": {
+  "url": "https://www.cadillac.com/",
+  "finalUrl": "https://www.cadillac.com/",
+  "status": 200,
+  "title": "Cadillac Luxury Vehicles | Sedans, SUVs, & Electric",
+  "denied": false,
+  "counts": {
+   "Cadillac": 21,
+   "CADILLAC": 10
+  }
+ },
+ "chevrolet": {
+  "url": "https://www.chevrolet.com/",
+  "finalUrl": "https://www.chevrolet.com/",
+  "status": 200,
+  "title": "Chevrolet Cars, Trucks, SUVs, Crossovers and Vans",
+  "denied": false,
+  "counts": {
+   "Chevrolet": 8,
+   "CHEVROLET": 0
+  }
+ },
+ "citroen": {
+  "url": "https://www.citroen.com/",
+  "finalUrl": "https://www.citroen.com/en",
+  "status": 200,
+  "title": "Home",
+  "denied": false,
+  "counts": {
+   "Citroën": 3,
+   "Citroen": 0,
+   "CITROËN": 0,
+   "CITROEN": 0
+  }
+ },
+ "cupra": {
+  "url": "https://www.cupraofficial.com/",
+  "finalUrl": "https://www.cupra.com/en/",
+  "status": 200,
+  "title": "A New Generation of E-Hybrid and Electric Cars | CUPRA",
+  "denied": false,
+  "counts": {
+   "CUPRA": 73,
+   "Cupra": 6
+  }
+ },
+ "dacia": {
+  "url": "https://www.dacia.gr/",
+  "finalUrl": "https://www.dacia.gr/",
+  "status": 200,
+  "title": "Επιβατικά και επαγγελματικά αυτοκίνητα | Dacia Greece",
+  "denied": false,
+  "counts": {
+   "Dacia": 7,
+   "DACIA": 6
+  }
+ },
+ "dacia-com": {
+  "url": "https://www.dacia.com/",
+  "finalUrl": "https://www.renaultgroup.com/nos-marques/",
+  "status": 200,
+  "title": "Nos marques – Gamme internationale et mobilité durable- Renault Group",
+  "denied": false,
+  "counts": {
+   "Dacia": 3
+  }
+ },
+ "dongfeng": {
+  "url": "https://www.dongfeng-global.com/",
+  "finalUrl": "https://www.dongfeng-global.com/",
+  "status": 200,
+  "title": "Dongfeng Motor (DFM) – Global Official Website | Motor, EVs & Trucks",
+  "denied": false,
+  "counts": {
+   "Dongfeng": 2,
+   "DONGFENG": 0,
+   "DongFeng": 0
+  }
+ },
+ "ds": {
+  "url": "https://www.dsautomobiles.com/",
+  "finalUrl": "https://www.dsautomobiles.com/fr/",
+  "status": 200,
+  "title": "DS Automobiles : Voitures haut de gamme françaises",
+  "denied": false,
+  "counts": {
+   "DS": 13,
+   "DS Automobiles": 4,
+   "DS AUTOMOBILES": 1
+  }
+ },
+ "ds-gr": {
+  "url": "https://www.dsautomobiles.gr/",
+  "finalUrl": "https://www.dsautomobiles.gr/",
+  "status": 200,
+  "title": "DS Automobiles: κορυφαία αυτοκίνητα",
+  "denied": false,
+  "counts": {
+   "DS": 30
+  }
+ },
+ "e.go": {
+  "url": "https://www.e-go-mobile.com/",
+  "finalUrl": "https://www.e-go-mobile.com/",
+  "status": 200,
+  "title": "",
+  "denied": false,
+  "counts": {
+   "e.GO": 0,
+   "e.GO Mobile": 0,
+   "E.GO": 0
+  }
+ },
+ "ego-de": {
+  "url": "https://e-go-mobile.com/de/",
+  "finalUrl": "https://u-soccer.com/",
+  "status": 200,
+  "title": "แทงบอลออนไลน์ UFABET เว็บแทงบอลที่ดีที่สุด ให้ข้อมูลครบก่อนเกม",
+  "denied": false,
+  "counts": {
+   "e.GO": 0
+  }
+ },
+ "elaris": {
+  "url": "https://www.elaris.eu/",
+  "finalUrl": "https://www.elaris.eu/",
+  "status": 200,
+  "title": "Elaris",
+  "denied": false,
+  "counts": {
+   "Elaris": 2,
+   "ELARIS": 5
+  }
+ },
+ "fiat": {
+  "url": "https://www.fiat.gr/",
+  "finalUrl": "https://www.fiat.gr/",
+  "status": 200,
+  "title": "Fiat | Μοντέλα, Χαρακτηριστικά, Πακέτα, Τιμές",
+  "denied": false,
+  "counts": {
+   "Fiat": 11,
+   "FIAT": 7
+  }
+ },
+ "fiat-com": {
+  "url": "https://www.fiat.com/",
+  "finalUrl": "https://www.fiat.com/",
+  "status": 200,
+  "title": "Fiat - Official Website",
+  "denied": false,
+  "counts": {
+   "Fiat": 29,
+   "FIAT": 11
+  }
+ },
+ "fiat-it": {
+  "url": "https://www.fiat.it/",
+  "finalUrl": "https://www.fiat.it/",
+  "status": 200,
+  "title": "Auto Fiat: modelli, offerte e servizi | Fiat IT",
+  "denied": false,
+  "counts": {
+   "Fiat": 79,
+   "FIAT": 96
+  }
+ },
+ "fisker": {
+  "url": "https://www.fiskerinc.com/",
+  "finalUrl": "https://www.fiskerinc.com/",
+  "status": 200,
+  "title": "Under Maintenance",
+  "denied": false,
+  "counts": {
+   "Fisker": 1,
+   "FISKER": 1
+  }
+ },
+ "ford": {
+  "url": "https://www.ford.gr/",
+  "finalUrl": "https://www.ford.gr/",
+  "status": 200,
+  "title": "H Επίσημη Ιστοσελίδα της Ford Ελλάς | Ford GR",
+  "denied": false,
+  "counts": {
+   "Ford": 127,
+   "FORD": 0
+  }
+ },
+ "genesis": {
+  "url": "https://www.genesis.com/worldwide/en",
+  "finalUrl": "https://www.genesis.com/worldwide/en",
+  "status": 200,
+  "title": "Official Genesis Worldwide | Luxury Sedans, SUVs & EVs",
+  "denied": false,
+  "counts": {
+   "Genesis": 18,
+   "GENESIS": 0
+  }
+ },
+ "gwm": {
+  "url": "https://www.gwm-global.com/",
+  "finalUrl": "https://www.gwm-global.com/",
+  "status": 200,
+  "title": "GWM Group",
+  "denied": false,
+  "counts": {
+   "GWM": 8,
+   "Gwm": 0,
+   "Great Wall": 2
+  }
+ },
+ "honda": {
+  "url": "https://www.honda.gr/",
+  "finalUrl": "https://www.honda.gr/",
+  "status": 200,
+  "title": "HONDA The Power of Dreams - Honda",
+  "denied": false,
+  "counts": {
+   "Honda": 0,
+   "HONDA": 0
+  }
+ },
+ "honda-eu": {
+  "url": "https://www.honda.de/cars.html",
+  "finalUrl": "https://www.honda.de/cars.html",
+  "status": 200,
+  "title": "Alle Honda Autos online entdecken | Neuwagen | Honda DE",
+  "denied": false,
+  "counts": {
+   "Honda": 61
+  }
+ },
+ "honda-global": {
+  "url": "https://global.honda/en/",
+  "finalUrl": "https://global.honda/en/",
+  "status": 200,
+  "title": "Honda Motor Co.,Ltd.｜Honda Global Corporate Website",
+  "denied": false,
+  "counts": {
+   "Honda": 24,
+   "HONDA": 2
+  }
+ },
+ "hongqi": {
+  "url": "https://www.hongqi-auto.com/",
+  "finalUrl": "https://www.hongqi-auto.com/",
+  "status": 200,
+  "title": "HONGQI AUTO OFFICIAL WEBSITE",
+  "denied": false,
+  "counts": {
+   "Hongqi": 12,
+   "HONGQI": 4
+  }
+ },
+ "hongqi-en": {
+  "url": "https://www.hongqi-auto.com/en/",
+  "finalUrl": "https://www.hongqi-auto.com/en/",
+  "status": 404,
+  "title": "404 Not Found",
+  "denied": false,
+  "counts": {
+   "Hongqi": 0,
+   "HONGQI": 0
+  }
+ },
+ "hongqi-global": {
+  "url": "https://www.hongqi-global.com/",
+  "finalUrl": null,
+  "status": null,
+  "title": null,
+  "denied": null,
+  "counts": null
+ },
+ "hyundai": {
+  "url": "https://www.hyundai.gr/",
+  "finalUrl": "https://www.hyundai.gr/",
+  "status": 200,
+  "title": "Hyundai ΕΛΛΑΣ ΑΒΕΕ",
+  "denied": false,
+  "counts": {
+   "Hyundai": 57,
+   "HYUNDAI": 0
+  }
+ },
+ "jaguar": {
+  "url": "https://www.jaguar.com/",
+  "finalUrl": "https://www.jaguar.com/el-gr/index.html?akam_redirect=true",
+  "status": 200,
+  "title": "Jaguar Ελλάδα. Copy Nothing.",
+  "denied": false,
+  "counts": {
+   "Jaguar": 29,
+   "JAGUAR": 2
+  }
+ },
+ "jeep": {
+  "url": "https://www.jeep.gr/",
+  "finalUrl": "https://www.jeep.gr/",
+  "status": 200,
+  "title": "Jeep® Greece | SUV & 4x4 μοντέλα",
+  "denied": false,
+  "counts": {
+   "Jeep": 8,
+   "JEEP": 8
+  }
+ },
+ "kgm": {
+  "url": "https://en.kg-mobility.com/",
+  "finalUrl": "https://en.kg-mobility.com/",
+  "status": 200,
+  "title": "KGM - Enjoy with Confidence I KGM Official Site",
+  "denied": false,
+  "counts": {
+   "KGM": 4,
+   "KG Mobility": 0,
+   "SsangYong": 0
+  }
+ },
+ "kia": {
+  "url": "https://www.kia.com/gr/",
+  "finalUrl": "https://www.kia.com/gr/",
+  "status": 200,
+  "title": "Καλώς ήλθατε | Kia Hellas",
+  "denied": false,
+  "counts": {
+   "Kia": 47,
+   "KIA": 10
+  }
+ },
+ "lancia": {
+  "url": "https://www.lancia.com/",
+  "finalUrl": "https://www.lancia.com/",
+  "status": 200,
+  "title": "Lancia: the classy city car - official site | Lancia COM",
+  "denied": false,
+  "counts": {
+   "Lancia": 23,
+   "LANCIA": 5
+  }
+ },
+ "lancia-it": {
+  "url": "https://www.lancia.it/",
+  "finalUrl": "https://www.lancia.it/",
+  "status": 200,
+  "title": "Lancia | L’eleganza dell’auto italiana | Lancia IT",
+  "denied": false,
+  "counts": {
+   "Lancia": 40
+  }
+ },
+ "leapmotor": {
+  "url": "https://www.leapmotor.net/",
+  "finalUrl": "https://www.leapmotor.net/",
+  "status": 200,
+  "title": "Electric Cars, SUVs & Smart EV Technology | Leapmotor",
+  "denied": false,
+  "counts": {
+   "Leapmotor": 6,
+   "LEAPMOTOR": 0
+  }
+ },
+ "lexus": {
+  "url": "https://www.lexus.gr/",
+  "finalUrl": "https://www.lexus.gr/",
+  "status": 200,
+  "title": "Lexus Ελλάς | Πολυτελή Electrified Αυτοκίνητα",
+  "denied": false,
+  "counts": {
+   "Lexus": 8,
+   "LEXUS": 0
+  }
+ },
+ "lotus": {
+  "url": "https://www.lotuscars.com/",
+  "finalUrl": "https://www.lotuscars.com/en-GR",
+  "status": 200,
+  "title": "Lotus Cars Official Website | Lotus Cars",
+  "denied": false,
+  "counts": {
+   "Lotus": 6,
+   "LOTUS": 8
+  }
+ },
+ "lucid": {
+  "url": "https://lucidmotors.com/",
+  "finalUrl": "https://lucidmotors.com/",
+  "status": 200,
+  "title": "Home | Lucid Motors",
+  "denied": false,
+  "counts": {
+   "Lucid": 84,
+   "LUCID": 0
+  }
+ },
+ "man": {
+  "url": "https://www.man.eu/",
+  "finalUrl": "https://www.man.eu/gr/el/homepage.html",
+  "status": 200,
+  "title": "Φορτηγά, λεωφορεία, μικρά φορτηγά και υπηρεσίες MAN | MAN",
+  "denied": false,
+  "counts": {
+   "MAN": 74,
+   "Man": 0
+  }
+ },
+ "man-truck": {
+  "url": "https://www.man.eu/de/de/lkw/uebersicht.html",
+  "finalUrl": "https://www.man.eu/de/de/lkw/uebersicht.html",
+  "status": 404,
+  "title": "Error 404 | MAN",
+  "denied": false,
+  "counts": {
+   "MAN": 39
+  }
+ },
+ "maserati": {
+  "url": "https://www.maserati.com/",
+  "finalUrl": "https://www.maserati.com/global/en",
+  "status": 200,
+  "title": "Official International Website | Maserati",
+  "denied": false,
+  "counts": {
+   "Maserati": 29,
+   "MASERATI": 5
+  }
+ },
+ "maxus": {
+  "url": "https://en.saicmaxus.com/",
+  "finalUrl": "https://en.saicmaxus.com/index.shtml",
+  "status": 200,
+  "title": "SAIC MAXUS Global | Electric Vans, Pickups, MPVs & SUVs",
+  "denied": false,
+  "counts": {
+   "MAXUS": 60,
+   "Maxus": 2
+  }
+ },
+ "maxus-eu": {
+  "url": "https://www.maxus.eu/",
+  "finalUrl": "https://maxus.eu/en-gb",
+  "status": 200,
+  "title": "maxus.eu is for sale",
+  "denied": false,
+  "counts": {
+   "MAXUS": 0,
+   "Maxus": 0
+  }
+ },
+ "mazda": {
+  "url": "https://www.mazda.gr/",
+  "finalUrl": "https://www.mazda.gr/home",
+  "status": 200,
+  "title": "Home | Mazda Greece",
+  "denied": false,
+  "counts": {
+   "Mazda": 26,
+   "MAZDA": 17
+  }
+ },
+ "mazda-com": {
+  "url": "https://www.mazda.com/en/",
+  "finalUrl": "https://www.mazda.com/en/",
+  "status": 200,
+  "title": "MAZDA MOTOR CORPORATION GLOBAL WEBSITE",
+  "denied": false,
+  "counts": {
+   "Mazda": 7,
+   "MAZDA": 15
+  }
+ },
+ "mazda-eu": {
+  "url": "https://www.mazda.de/",
+  "finalUrl": "https://www.mazda.de/",
+  "status": 200,
+  "title": "Willkommen | Mazda Deutschland",
+  "denied": false,
+  "counts": {
+   "Mazda": 38
+  }
+ },
+ "mercedes": {
+  "url": "https://www.mercedes-benz.gr/",
+  "finalUrl": "https://www.mercedes-benz.gr/",
+  "status": 200,
+  "title": "Αρχική σελίδα | Mercedes-Benz",
+  "denied": false,
+  "counts": {
+   "Mercedes-Benz": 33,
+   "Mercedes": 60,
+   "MERCEDES-BENZ": 0
+  }
+ },
+ "mg": {
+  "url": "https://www.mgmotor.eu/",
+  "finalUrl": "https://www.mgmotor.eu/",
+  "status": 200,
+  "title": "MG Electric & Hybrid Cars | MG Motor Europe",
+  "denied": false,
+  "counts": {
+   "MG": 8
+  }
+ },
+ "mini": {
+  "url": "https://www.mini.gr/",
+  "finalUrl": "https://www.mini.gr/",
+  "status": 200,
+  "title": "ΚΔΒΜ Επιμορφωτική Θεσσαλίας - Επιδοτούμενα Προγράμματα 2026 - Προγράμματα Voucher 2026 - Καρδίτσα",
+  "denied": false,
+  "counts": {
+   "MINI": 0,
+   "Mini": 0
+  }
+ },
+ "mitsubishi": {
+  "url": "https://www.mitsubishi-motors.com/",
+  "finalUrl": "https://www.mitsubishi-motors.com/jp/",
+  "status": 200,
+  "title": "企業情報サイト | 三菱自動車",
+  "denied": false,
+  "counts": {
+   "Mitsubishi": 1,
+   "MITSUBISHI": 2
+  }
+ },
+ "nio": {
+  "url": "https://www.nio.com/",
+  "finalUrl": "https://www.nio.com/",
+  "status": 200,
+  "title": "NIO - Home",
+  "denied": false,
+  "counts": {
+   "NIO": 7,
+   "Nio": 0
+  }
+ },
+ "nissan": {
+  "url": "https://www.nissan.gr/",
+  "finalUrl": "https://www.nissan.gr/",
+  "status": 200,
+  "title": "Nissan | Νικ. Ι. Θεοχαράκης Α.Ε.",
+  "denied": false,
+  "counts": {
+   "Nissan": 20,
+   "NISSAN": 29
+  }
+ },
+ "nissan-com": {
+  "url": "https://www.nissan-global.com/EN/",
+  "finalUrl": "https://www.nissan-global.com/EN/",
+  "status": 200,
+  "title": "Nissan Motor Corporation Global Website",
+  "denied": false,
+  "counts": {
+   "Nissan": 29,
+   "NISSAN": 0
+  }
+ },
+ "omoda": {
+  "url": "https://www.omodajaecoo.gr/",
+  "finalUrl": "https://www.omodajaecoo.gr/",
+  "status": 200,
+  "title": "Omoda & Jaecoo Ελλάδας - Omoda & Jaecoo",
+  "denied": false,
+  "counts": {
+   "OMODA": 39,
+   "Omoda": 3
+  }
+ },
+ "omoda-com": {
+  "url": "https://www.omodaauto.com/",
+  "finalUrl": "https://www.omodaauto.com/",
+  "status": 200,
+  "title": "omodaauto.com for sale | Spaceship.com",
+  "denied": false,
+  "counts": {
+   "OMODA": 0,
+   "Omoda": 0
+  }
+ },
+ "omoda-eu": {
+  "url": "https://www.omodajaecoo.com/",
+  "finalUrl": "https://www.omodajaecoo.com/global/",
+  "status": 200,
+  "title": "OMODA&JAECOO INTERNATIONAL WEB",
+  "denied": false,
+  "counts": {
+   "OMODA": 5
+  }
+ },
+ "opel": {
+  "url": "https://www.opel.gr/",
+  "finalUrl": "https://www.opel.gr/",
+  "status": 200,
+  "title": "Opel Ελλάδας | Νέα αυτοκίνητα | Οχήματα | Προσφορές",
+  "denied": false,
+  "counts": {
+   "Opel": 35,
+   "OPEL": 2,
+   "Vauxhall": 0
+  }
+ },
+ "opel-com": {
+  "url": "https://www.opel.com/",
+  "finalUrl": "https://www.opel.com/",
+  "status": 200,
+  "title": "Opel international - Product & Company Information, News, Experience, Excitement",
+  "denied": false,
+  "counts": {
+   "Opel": 9,
+   "OPEL": 0
+  }
+ },
+ "opel-de": {
+  "url": "https://www.opel.de/",
+  "finalUrl": "https://www.opel.de/",
+  "status": 200,
+  "title": "Opel Modelle | Elektro, Hybrid, SUVs & Nutzfahrzeuge | Opel DE",
+  "denied": false,
+  "counts": {
+   "Opel": 55,
+   "OPEL": 0
+  }
+ },
+ "ora": {
+  "url": "https://www.gwm-global.com/ora.html",
+  "finalUrl": "https://www.gwm-global.com/error/error.html?referrer=https%3A%2F%2Fwww.gwm-global.com%2Fora.html",
+  "status": 200,
+  "title": "Error-GWM",
+  "denied": false,
+  "counts": {
+   "ORA": 0,
+   "Ora": 0
+  }
+ },
+ "ora-eu": {
+  "url": "https://www.gwm.eu/",
+  "finalUrl": null,
+  "status": null,
+  "title": null,
+  "denied": null,
+  "counts": null
+ },
+ "peugeot": {
+  "url": "https://www.peugeot.gr/",
+  "finalUrl": "https://www.peugeot.gr/",
+  "status": 200,
+  "title": "Peugeot Greece",
+  "denied": false,
+  "counts": {
+   "Peugeot": 15,
+   "PEUGEOT": 14
+  }
+ },
+ "polestar": {
+  "url": "https://www.polestar.com/gr/",
+  "finalUrl": "https://www.polestar.com/gr/",
+  "status": 404,
+  "title": "Pure progressive performance | Polestar",
+  "denied": false,
+  "counts": {
+   "Polestar": 5,
+   "POLESTAR": 0
+  }
+ },
+ "polestar-com": {
+  "url": "https://www.polestar.com/global/",
+  "finalUrl": "https://www.polestar.com/global/",
+  "status": 200,
+  "title": "Polestar – Electric cars | Polestar",
+  "denied": false,
+  "counts": {
+   "Polestar": 16
+  }
+ },
+ "polestar-media": {
+  "url": "https://media.polestar.com/",
+  "finalUrl": "https://media.polestar.com/",
+  "status": 200,
+  "title": "Polestar Global Media Newsroom",
+  "denied": false,
+  "counts": {
+   "Polestar": 15
+  }
+ },
+ "porsche": {
+  "url": "https://www.porsche.com/international/",
+  "finalUrl": "https://www.porsche.com/international/",
+  "status": 200,
+  "title": "Porsche | Official Website",
+  "denied": false,
+  "counts": {
+   "Porsche": 1
+  }
+ },
+ "porsche-nr": {
+  "url": "https://newsroom.porsche.com/en.html",
+  "finalUrl": "https://newsroom.porsche.com/en.html",
+  "status": 200,
+  "title": "Porsche Newsroom – The Media Portal by Porsche - Porsche Newsroom",
+  "denied": false,
+  "counts": {
+   "Porsche": 120
+  }
+ },
+ "renault": {
+  "url": "https://www.renault.gr/",
+  "finalUrl": "https://www.renault.gr/",
+  "status": 200,
+  "title": "Επίσημη ιστοσελίδα | Renault Greece",
+  "denied": false,
+  "counts": {
+   "Renault": 24,
+   "RENAULT": 2
+  }
+ },
+ "seat": {
+  "url": "https://www.seat.com/",
+  "finalUrl": "https://www.seat.com/",
+  "status": 200,
+  "title": "Discover Our Range of New and Used Cars | SEAT",
+  "denied": false,
+  "counts": {
+   "SEAT": 35,
+   "Seat": 0
+  }
+ },
+ "skoda": {
+  "url": "https://www.skoda.gr/",
+  "finalUrl": "https://www.skoda.gr/",
+  "status": 200,
+  "title": "Skoda Greece - Αξιοπιστία και Καινοτομία | Skoda.gr",
+  "denied": false,
+  "counts": {
+   "Škoda": 2,
+   "Skoda": 23,
+   "ŠKODA": 0
+  }
+ },
+ "skywell": {
+  "url": "https://skywell-uk.com/",
+  "finalUrl": "https://skywell-uk.com/",
+  "status": 200,
+  "title": "Skywell UK",
+  "denied": false,
+  "counts": {
+   "Skywell": 18,
+   "SKYWELL": 0
+  }
+ },
+ "skywell-eu": {
+  "url": "https://www.skywell-europe.com/",
+  "finalUrl": "https://skywell-europe.com/",
+  "status": 200,
+  "title": "Home - Skywell Europe",
+  "denied": false,
+  "counts": {
+   "Skywell": 5,
+   "SKYWELL": 0
+  }
+ },
+ "smart": {
+  "url": "https://www.smart.com/gr/el/",
+  "finalUrl": "https://gd-gr.smart.com/el/my-account/",
+  "status": 200,
+  "title": "My Account",
+  "denied": false,
+  "counts": {
+   "smart": 0,
+   "Smart": 0,
+   "SMART": 0
+  }
+ },
+ "sono": {
+  "url": "https://sonomotors.com/",
+  "finalUrl": "https://sono-solar.com/",
+  "status": 200,
+  "title": "Home - Sono Solar",
+  "denied": false,
+  "counts": {
+   "Sono": 6,
+   "SONO": 0,
+   "Sono Motors": 1
+  }
+ },
+ "ssangyong": {
+  "url": "https://www.kg-mobility.com/",
+  "finalUrl": "https://www.kg-mobility.com/",
+  "status": 200,
+  "title": "KGM - Enjoy with Confidence I KGM 공식 사이트",
+  "denied": false,
+  "counts": {
+   "SsangYong": 0,
+   "SSANGYONG": 0,
+   "KGM": 1
+  }
+ },
+ "subaru": {
+  "url": "https://www.subaru.co.jp/en/",
+  "finalUrl": "https://www.subaru.co.jp/en/",
+  "status": 200,
+  "title": "Subaru Corporation",
+  "denied": false,
+  "counts": {
+   "Subaru": 20,
+   "SUBARU": 27
+  }
+ },
+ "subaru-de": {
+  "url": "https://www.subaru.de/",
+  "finalUrl": "https://www.subaru.de/",
+  "status": 200,
+  "title": "Subaru Deutschland | Allrad SUV für Abenteuer ohne Ausreden",
+  "denied": false,
+  "counts": {
+   "Subaru": 115,
+   "SUBARU": 5
+  }
+ },
+ "subaru-gr": {
+  "url": "https://www.subaru.gr/",
+  "finalUrl": "https://www.subaru.gr/",
+  "status": 200,
+  "title": "SUBARU",
+  "denied": false,
+  "counts": {
+   "Subaru": 6,
+   "SUBARU": 13
+  }
+ },
+ "subaru-it": {
+  "url": "https://www.subaru.it/",
+  "finalUrl": "https://www.subaru.it/",
+  "status": 200,
+  "title": "Subaru Italia: veicoli 4x4 per ogni avventura",
+  "denied": false,
+  "counts": {
+   "Subaru": 25,
+   "SUBARU": 2
+  }
+ },
+ "subaru-media": {
+  "url": "https://www.media.subaru-global.com/",
+  "finalUrl": null,
+  "status": null,
+  "title": null,
+  "denied": null,
+  "counts": null
+ },
+ "tesla": {
+  "url": "https://www.tesla.com/el_gr",
+  "finalUrl": "https://www.tesla.com/el_gr",
+  "status": 200,
+  "title": "Access Denied",
+  "denied": true,
+  "counts": {
+   "Tesla": 0,
+   "TESLA": 0
+  }
+ },
+ "tesla-com": {
+  "url": "https://www.tesla.com/",
+  "finalUrl": "https://www.tesla.com/",
+  "status": 200,
+  "title": "Access Denied",
+  "denied": true,
+  "counts": {
+   "Tesla": 0
+  }
+ },
+ "toyota": {
+  "url": "https://www.toyota.gr/",
+  "finalUrl": "https://www.toyota.gr/",
+  "status": 200,
+  "title": "Toyota Ελλάς | Πωλήσεις - Τιμές Νέων Αυτοκινήτων",
+  "denied": false,
+  "counts": {
+   "Toyota": 170,
+   "TOYOTA": 0
+  }
+ },
+ "vinfast": {
+  "url": "https://vinfastauto.eu/",
+  "finalUrl": "https://vinfastauto.eu/",
+  "status": 200,
+  "title": "VinFast",
+  "denied": false,
+  "counts": {
+   "VinFast": 12,
+   "VINFAST": 6,
+   "Vinfast": 0
+  }
+ },
+ "vinfast-com": {
+  "url": "https://vinfastauto.com/vn_en",
+  "finalUrl": "https://vinfastauto.com/vn_en",
+  "status": 200,
+  "title": "VinFast Vietnam | Electric Cars & E-Scooters",
+  "denied": false,
+  "counts": {
+   "VinFast": 26
+  }
+ },
+ "volkswagen": {
+  "url": "https://www.volkswagen.gr/",
+  "finalUrl": "https://www.volkswagen.gr/el.html",
+  "status": 200,
+  "title": "Volkswagen: Αγορά Αυτοκινήτου & Υπηρεσίες | Volkswagen.gr",
+  "denied": false,
+  "counts": {
+   "Volkswagen": 23,
+   "VOLKSWAGEN": 0,
+   "VW": 0
+  }
+ },
+ "volvo": {
+  "url": "https://www.volvocars.com/gr/",
+  "finalUrl": "https://www.volvocars.com/gr/",
+  "status": 200,
+  "title": "Greece | Volvo Cars",
+  "denied": false,
+  "counts": {
+   "Volvo": 13,
+   "VOLVO": 0
+  }
+ },
+ "voyah": {
+  "url": "https://www.voyah-global.com/",
+  "finalUrl": "https://www.voyah-global.com/",
+  "status": 200,
+  "title": "VOYAH HOMEPAGE",
+  "denied": false,
+  "counts": {
+   "VOYAH": 2,
+   "Voyah": 0
+  }
+ },
+ "voyah-eu": {
+  "url": "https://www.voyah.eu/",
+  "finalUrl": null,
+  "status": null,
+  "title": null,
+  "denied": null,
+  "counts": null
+ },
+ "xpeng": {
+  "url": "https://www.xpeng.com/",
+  "finalUrl": "https://www.xpeng.com/",
+  "status": 200,
+  "title": "XPENG - Smart Electric Vehicles, SUVs & MPVs",
+  "denied": false,
+  "counts": {
+   "XPENG": 4,
+   "XPeng": 0,
+   "Xpeng": 0
+  }
+ },
+ "zeekr": {
+  "url": "https://www.zeekr.eu/",
+  "finalUrl": "https://www.zeekr.eu/",
+  "status": 200,
+  "title": "Zeekr Europe - premium electric vehicles for Europe",
+  "denied": false,
+  "counts": {
+   "Zeekr": 16,
+   "ZEEKR": 5
+  }
+ }
+}

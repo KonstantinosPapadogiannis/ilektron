@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car logos: every make in the vehicles table</title>
+<link rel="stylesheet" href="../../apps/web/node_modules/@fontsource-variable/geologica/index.css">
+<link rel="stylesheet" href="../../apps/web/node_modules/@fontsource/fira-sans-extra-condensed/900-italic.css">
+<link rel="stylesheet" href="../mockup-approved/styles.css">
+<link rel="stylesheet" href="../mockup-planner-search/combobox.css">
+<style>
+  :root { --text: "Geologica Variable", "Geologica", system-ui, sans-serif; }
+  .sheet { padding: 48px var(--gutter) 64px; }
+  .sheet h1 { font: italic 900 52px/0.95 var(--display); margin: 0 0 14px; }
+  .sheet h2 { font: italic 900 32px/1 var(--display); margin: 56px 0 8px; }
+  .sheet p { margin: 0 0 6px; color: var(--kerb); font-size: 15px; max-width: 96ch; }
+  .flist { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; margin-top: 20px; border-top: 2px solid var(--ink); }
+  .frow { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 64px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .fslot { display: grid; place-items: center; width: 56px; }
+  .fslot img, .ps-logo img { display: block; max-width: none; }
+  .fbrand { display: block; font-size: 13px; color: var(--kerb); }
+  .fname { display: block; font: 560 17px/1.25 var(--text); }
+  .fcount { font-size: 13px; color: var(--kerb); font-variant-numeric: tabular-nums; }
+  .nologo { display: block; width: 32px; height: 22px; border: 1.5px dashed var(--line); border-radius: 4px; }
+  .slist { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 28px; margin-top: 20px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .pair .ps-opt { border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 20px; font-size: 13px; }
+  thead th { text-align: left; font-weight: 500; color: var(--kerb); padding: 0 14px 10px 0; border-bottom: 2px solid var(--ink); }
+  tbody th { text-align: left; font: 560 15px/1.2 var(--text); padding-right: 14px; }
+  tbody th small { display: block; font: 400 12px/1.3 var(--text); color: var(--kerb); margin-top: 3px; }
+  td, tbody th { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .file { display: grid; place-items: center; width: 140px; height: 64px; border: 1px solid var(--line); border-radius: 6px; }
+  .file img { max-width: 124px; max-height: 52px; }
+  .file--dark { background: var(--ink); border-color: var(--ink); }
+  .none, .note { color: var(--kerb); }
+  .warn { color: #a33a00; font-weight: 600; }
+  .src { color: var(--kerb); max-width: 420px; overflow-wrap: anywhere; line-height: 1.35; }
+  .src b { color: var(--ink); font-weight: 560; }
+  .sha { font: 12px/1.3 ui-monospace, monospace; color: var(--kerb); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tint-002C5F" color-interpolation-filters="sRGB"><feFlood flood-color="#002C5F"/><feComposite in2="SourceAlpha" operator="in"/></filter><filter id="tint-0E3A2F" color-interpolation-filters="sRGB"><feFlood flood-color="#0E3A2F"/><feComposite in2="SourceAlpha" operator="in"/></filter></svg>
+<main class="sheet">
+  <h1>Car logos: every make in the vehicles table</h1>
+  <p>64 makes, 901 vehicles (2026-12-24, table vehicles, 901 rows). Files fetched 2026-12-24 from each maker's own site in a visible browser; each make is written as its maker writes it. Sorted by how many vehicles the make has.</p>
+  <p>Every mark has the same visual area (30 × 30 CSS px, at most 56 × 32), measured from its pixels by design/tools/logo-bounds.cjs. A dashed box marks a make with no official file.</p>
+  <h2>1. Fleet table</h2>
+  <p>The make, a real model of it from the table, and how many vehicles the make has.</p>
+  <div class="flist"><div class="frow"><span class="fslot"><span class="nologo" aria-hidden="true"></span></span><span><span class="fbrand">Tesla</span><span class="fname">Tesla Model 3 Long Range AWD</span></span><span class="fcount">88</span></div><div class="frow"><span class="fslot"><img src="logos/mercedes.svg" alt="" style="width:31px;height:30px;filter: brightness(0);"></span><span><span class="fbrand">Mercedes-Benz</span><span class="fname">Mercedes-Benz AMG EQE 43 4MATIC</span></span><span class="fcount">75</span></div><div class="frow"><span class="fslot"><img src="logos/audi.svg" alt="" style="width:51px;height:17.5px;filter: brightness(0);"></span><span><span class="fbrand">Audi</span><span class="fname">Audi A6 Avant e-tron</span></span><span class="fcount">54</span></div><div class="frow"><span class="fslot"><img src="logos/volkswagen.png" alt="" style="width:30px;height:30px;"></span><span><span class="fbrand">Volkswagen</span><span class="fname">Volkswagen e-Golf CCS</span></span><span class="fcount">51</span></div><div class="frow"><span class="fslot"><img src="logos/peugeot.png" alt="" style="width:38px;height:38px;"></span><span><span class="fbrand">Peugeot</span><span class="fname">Peugeot e-2008 11 kW-AC</span></span><span class="fcount">46</span></div><div class="frow"><span class="fslot"><img src="logos/porsche.svg" alt="" style="width:56px;height:4px;"></span><span><span class="fbrand">Porsche</span><span class="fname">Porsche Macan 4 Electric</span></span><span class="fcount">36</span></div><div class="frow"><span class="fslot"><img src="logos/bmw.svg" alt="" style="width:30px;height:31px;"></span><span><span class="fbrand">BMW</span><span class="fname">BMW i3 120 Ah</span></span><span class="fcount">34</span></div><div class="frow"><span class="fslot"><img src="logos/ford.svg" alt="" style="width:48.5px;height:19.5px;"></span><span><span class="fbrand">Ford</span><span class="fname">Ford Capri Extended Range AWD</span></span><span class="fcount">32</span></div><div class="frow"><span class="fslot"><img src="logos/volvo.svg" alt="" style="width:56.5px;height:4.5px;"></span><span><span class="fbrand">Volvo</span><span class="fname">Volvo C40 Recharge Single Motor</span></span><span class="fcount">32</span></div><div class="frow"><span class="fslot"><img src="logos/smart.svg" alt="" style="width:38.5px;height:38.5px;"></span><span><span class="fbrand">smart</span><span class="fname">smart #1 BRABUS</span></span><span class="fcount">31</span></div><div class="frow"><span class="fslot"><img src="logos/citroen.png" alt="" style="width:49px;height:31.5px;"></span><span><span class="fbrand">Citroën</span><span class="fname">Citroën C-Zero</span></span><span class="fcount">30</span></div><div class="frow"><span class="fslot"><img src="logos/skoda.svg" alt="" style="width:56px;height:7.5px;filter: url(#tint-0E3A2F);"></span><span><span class="fbrand">Škoda</span><span class="fname">Škoda CITIGOe iV CCS</span></span><span class="fcount">29</span></div><div class="frow"><span class="fslot"><img src="logos/kia.svg" alt="" style="width:56px;height:13px;"></span><span><span class="fbrand">Kia</span><span class="fname">Kia e-Niro 39 kWh</span></span><span class="fcount">28</span></div><div class="frow"><span class="fslot"><img src="logos/renault.svg" alt="" style="width:24.5px;height:32px;"></span><span><span class="fbrand">Renault</span><span class="fname">Renault 4 E-Tech 40 kWh 120hp</span></span><span class="fcount">28</span></div><div class="frow"><span class="fslot"><img src="logos/hyundai.svg" alt="" style="width:42px;height:21.5px;filter: url(#tint-002C5F);"></span><span><span class="fbrand">Hyundai</span><span class="fname">Hyundai INSTER Long Range</span></span><span class="fcount">25</span></div><div class="frow"><span class="fslot"><img src="logos/toyota.svg" alt="" style="width:37.5px;height:37.5px;"></span><span><span class="fbrand">Toyota</span><span class="fname">Toyota bZ4X AWD</span></span><span class="fcount">22</span></div><div class="frow"><span class="fslot"><img src="logos/opel.svg" alt="" style="width:32px;height:28px;"></span><span><span class="fbrand">Opel</span><span class="fname">Opel Frontera Electric 44 kWh</span></span><span class="fcount">21</span></div><div class="frow"><span class="fslot"><img src="logos/mg.svg" alt="" style="width:30px;height:30px;"></span><span><span class="fbrand">MG</span><span class="fname">MG Cyberster GT</span></span><span class="fcount">18</span></div><div class="frow"><span class="fslot"><img src="logos/nissan.svg" alt="" style="width:56px;height:6.5px;"></span><span><span class="fbrand">Nissan</span><span class="fname">Nissan Ariya 63 kWh</span></span><span class="fcount">18</span></div><div class="frow"><span class="fslot"><img src="logos/byd.svg" alt="" style="width:56.5px;height:19px;filter: brightness(0);"></span><span><span class="fbrand">BYD</span><span class="fname">BYD Atto 2 45.1 kWh Active/Boost</span></span><span class="fcount">14</span></div><div class="frow"><span class="fslot"><img src="logos/polestar.svg" alt="" style="width:56px;height:13.5px;"></span><span><span class="fbrand">Polestar</span><span class="fname">Polestar 2 Long Range Dual Motor</span></span><span class="fcount">14</span></div><div class="frow"><span class="fslot"><img src="logos/fiat.png" alt="" style="width:36.5px;height:28px;"></span><span><span class="fbrand">Fiat</span><span class="fname">Fiat 500e 3+1 24 kWh</span></span><span class="fcount">13</span></div><div class="frow"><span class="fslot"><img src="logos/mini.svg" alt="" style="width:45.5px;height:21px;"></span><span><span class="fbrand">MINI</span><span class="fname">MINI Aceman E</span></span><span class="fcount">13</span></div><div class="frow"><span class="fslot"><img src="logos/cupra.svg" alt="" style="width:60px;height:10px;filter: brightness(0);"></span><span><span class="fbrand">CUPRA</span><span class="fname">CUPRA Born 110 kW - 55 kWh</span></span><span class="fcount">12</span></div><div class="frow"><span class="fslot"><img src="logos/nio.svg" alt="" style="width:31px;height:29px;filter: brightness(0);"></span><span><span class="fbrand">NIO</span><span class="fname">NIO EL6 Long Range</span></span><span class="fcount">12</span></div><div class="frow"><span class="fslot"><img src="logos/xpeng.svg" alt="" style="width:56.5px;height:7.5px;filter: brightness(0);"></span><span><span class="fbrand">XPENG</span><span class="fname">XPENG G6 AWD Performance</span></span><span class="fcount">10</span></div><div class="frow"><span class="fslot"><img src="logos/zeekr.svg" alt="" style="width:56px;height:7px;filter: brightness(0);"></span><span><span class="fbrand">Zeekr</span><span class="fname">Zeekr 001 Long Range RWD</span></span><span class="fcount">8</span></div><div class="frow"><span class="fslot"><img src="logos/ds.png" alt="" style="width:69px;height:19px;filter: brightness(0);"></span><span><span class="fbrand">DS</span><span class="fname">DS 3 Crossback E-Tense 11 kW-AC</span></span><span class="fcount">7</span></div><div class="frow"><span class="fslot"><img src="logos/genesis.svg" alt="" style="width:57px;height:11.5px;"></span><span><span class="fbrand">Genesis</span><span class="fname">Genesis Electrified G80 Luxury</span></span><span class="fcount">7</span></div><div class="frow"><span class="fslot"><img src="logos/abarth.png" alt="" style="width:30.5px;height:30.5px;"></span><span><span class="fbrand">Abarth</span><span class="fname">Abarth 500e Cabrio</span></span><span class="fcount">6</span></div><div class="frow"><span class="fslot"><img src="logos/gwm.png" alt="" style="width:64.5px;height:17.5px;"></span><span><span class="fbrand">GWM</span><span class="fname">GWM ORA 03 48 kWh</span></span><span class="fcount">6</span></div><div class="frow"><span class="fslot"><img src="logos/lotus.svg" alt="" style="width:56px;height:12.5px;"></span><span><span class="fbrand">Lotus</span><span class="fname">Lotus Eletre R</span></span><span class="fcount">6</span></div><div class="frow"><span class="fslot"><img src="logos/lucid.svg" alt="" style="width:56.5px;height:3px;filter: brightness(0);"></span><span><span class="fbrand">Lucid</span><span class="fname">Lucid Air Dream Edition R</span></span><span class="fcount">6</span></div><div class="frow"><span class="fslot"><img src="logos/dacia.png" alt="" style="width:30px;height:30px;"></span><span><span class="fbrand">Dacia</span><span class="fname">Dacia Spring Electric</span></span><span class="fcount">5</span></div><div class="frow"><span class="fslot"><img src="logos/lexus.svg" alt="" style="width:35.5px;height:25.5px;"></span><span><span class="fbrand">Lexus</span><span class="fname">Lexus RZ 300e</span></span><span class="fcount">5</span></div><div class="frow"><span class="fslot"><img src="logos/chevrolet.svg" alt="" style="width:56px;height:56px;"></span><span><span class="fbrand">Chevrolet</span><span class="fname">Chevrolet Bolt 60 kWh</span></span><span class="fcount">4</span></div><div class="frow"><span class="fslot"><img src="logos/fisker.svg" alt="" style="width:35.5px;height:35.5px;"></span><span><span class="fbrand">Fisker</span><span class="fname">Fisker Ocean Extreme</span></span><span class="fcount">4</span></div><div class="frow"><span class="fslot"><img src="logos/jaguar.svg" alt="" style="width:56.5px;height:7px;"></span><span><span class="fbrand">Jaguar</span><span class="fname">Jaguar I-Pace EV320</span></span><span class="fcount">4</span></div><div class="frow"><span class="fslot"><img src="logos/vinfast.webp" alt="" style="width:56px;height:11px;"></span><span><span class="fbrand">VinFast</span><span class="fname">VinFast VF 8 Eco Extended Range</span></span><span class="fcount">4</span></div><div class="frow"><span class="fslot"><img src="logos/hongqi.png" alt="" style="width:35px;height:31px;"></span><span><span class="fbrand">Hongqi</span><span class="fname">Hongqi E-HS9 120 kWh</span></span><span class="fcount">3</span></div><div class="frow"><span class="fslot"><img src="logos/leapmotor.svg" alt="" style="width:56px;height:6px;filter: brightness(0);"></span><span><span class="fbrand">Leapmotor</span><span class="fname">Leapmotor B10 67.1 kWh</span></span><span class="fcount">3</span></div><div class="frow"><span class="fslot"><img src="logos/maserati.svg" alt="" style="width:24px;height:33px;filter: brightness(0);"></span><span><span class="fbrand">Maserati</span><span class="fname">Maserati GranCabrio Folgore</span></span><span class="fcount">3</span></div><div class="frow"><span class="fslot"><img src="logos/mitsubishi.svg" alt="" style="width:32.5px;height:28px;"></span><span><span class="fbrand">Mitsubishi</span><span class="fname">Mitsubishi i-MiEV</span></span><span class="fcount">3</span></div><div class="frow"><span class="fslot"><img src="logos/ora.png" alt="" style="width:44px;height:20.5px;filter: brightness(0);"></span><span><span class="fbrand">ORA</span><span class="fname">ORA Funky Cat 48 kWh</span></span><span class="fcount">3</span></div><div class="frow"><span class="fslot"><img src="logos/alfa.png" alt="" style="width:36.5px;height:30.5px;"></span><span><span class="fbrand">Alfa Romeo</span><span class="fname">Alfa Romeo Junior Elettrica 54 kWh 115 kW</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/alpine.png" alt="" style="width:42.5px;height:21.5px;filter: brightness(0);"></span><span><span class="fbrand">Alpine</span><span class="fname">Alpine A290 Electric 180 hp</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/dongfeng.png" alt="" style="width:56px;height:8px;filter: brightness(0);"></span><span><span class="fbrand">Dongfeng</span><span class="fname">Dongfeng Box 31.4 kWh</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/honda.png" alt="" style="width:58px;height:11.5px;"></span><span><span class="fbrand">Honda</span><span class="fname">Honda e Advance</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/jeep.png" alt="" style="width:47.5px;height:19px;filter: brightness(0);"></span><span><span class="fbrand">Jeep</span><span class="fname">Jeep Avenger Electric</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/maxus.png" alt="" style="width:47px;height:19px;filter: brightness(0);"></span><span><span class="fbrand">MAXUS</span><span class="fname">MAXUS EV80</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/mazda.svg" alt="" style="width:33px;height:27px;filter: brightness(0);"></span><span><span class="fbrand">Mazda</span><span class="fname">Mazda 6e</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/skywell.svg" alt="" style="width:56px;height:10px;"></span><span><span class="fbrand">Skywell</span><span class="fname">Skywell BE11 Long Range</span></span><span class="fcount">2</span></div><div class="frow"><span class="fslot"><img src="logos/cadillac.svg" alt="" style="width:48px;height:19px;"></span><span><span class="fbrand">Cadillac</span><span class="fname">Cadillac Lyriq 600 E4</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><span class="nologo" aria-hidden="true"></span></span><span><span class="fbrand">e.GO Mobile</span><span class="fname">e.GO Mobile x</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/elaris.svg" alt="" style="width:56px;height:12.5px;"></span><span><span class="fbrand">Elaris</span><span class="fname">Elaris BEO 86 kWh</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/kgm.svg" alt="" style="width:56px;height:9px;"></span><span><span class="fbrand">KGM</span><span class="fname">KGM Torres EVX</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/lancia.jpg" alt="" style="width:59.5px;height:28.5px;mix-blend-mode: multiply;"></span><span><span class="fbrand">Lancia</span><span class="fname">Lancia Ypsilon</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/man.webp" alt="" style="width:40px;height:23px;"></span><span><span class="fbrand">MAN</span><span class="fname">MAN eTGE</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/omoda.png" alt="" style="width:56px;height:7px;"></span><span><span class="fbrand">OMODA</span><span class="fname">OMODA E5</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/seat.svg" alt="" style="width:31.5px;height:31px;"></span><span><span class="fbrand">SEAT</span><span class="fname">SEAT Mii electric CCS</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><span class="nologo" aria-hidden="true"></span></span><span><span class="fbrand">Sono</span><span class="fname">Sono Sion</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/ssangyong.svg" alt="" style="width:56px;height:9px;"></span><span><span class="fbrand">SsangYong</span><span class="fname">SsangYong Korando e-Motion</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/subaru.webp" alt="" style="width:64.5px;height:17.5px;mix-blend-mode: multiply;"></span><span><span class="fbrand">Subaru</span><span class="fname">Subaru Solterra AWD</span></span><span class="fcount">1</span></div><div class="frow"><span class="fslot"><img src="logos/voyah.png" alt="" style="width:56px;height:16px;"></span><span><span class="fbrand">VOYAH</span><span class="fname">VOYAH Free 106 kWh</span></span><span class="fcount">1</span></div></div>
+  <h2>2. Planner search list</h2>
+  <p>Each option at rest and active, at the combobox's scale (0.72) in its 40 px slot.</p>
+  <div class="slist"><div class="pair"><div class="ps-opt"><span class="ps-logo"><span class="nologo" aria-hidden="true"></span></span><span><span class="ps-brand">Tesla</span><span class="ps-name">Model 3 Long Range AWD</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><span class="nologo" aria-hidden="true"></span></span><span><span class="ps-brand">Tesla</span><span class="ps-name">Model 3 Long Range AWD</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/mercedes.svg" alt="" style="width:22.3px;height:21.6px;filter: brightness(0);"></span><span><span class="ps-brand">Mercedes-Benz</span><span class="ps-name">AMG EQE 43 4MATIC</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/mercedes.svg" alt="" style="width:22.3px;height:21.6px;filter: brightness(0);"></span><span><span class="ps-brand">Mercedes-Benz</span><span class="ps-name">AMG EQE 43 4MATIC</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/audi.svg" alt="" style="width:36.7px;height:12.6px;filter: brightness(0);"></span><span><span class="ps-brand">Audi</span><span class="ps-name">A6 Avant e-tron</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/audi.svg" alt="" style="width:36.7px;height:12.6px;filter: brightness(0);"></span><span><span class="ps-brand">Audi</span><span class="ps-name">A6 Avant e-tron</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/volkswagen.png" alt="" style="width:21.6px;height:21.6px;"></span><span><span class="ps-brand">Volkswagen</span><span class="ps-name">e-Golf CCS</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/volkswagen.png" alt="" style="width:21.6px;height:21.6px;"></span><span><span class="ps-brand">Volkswagen</span><span class="ps-name">e-Golf CCS</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/peugeot.png" alt="" style="width:27.4px;height:27.4px;"></span><span><span class="ps-brand">Peugeot</span><span class="ps-name">e-2008 11 kW-AC</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/peugeot.png" alt="" style="width:27.4px;height:27.4px;"></span><span><span class="ps-brand">Peugeot</span><span class="ps-name">e-2008 11 kW-AC</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/porsche.svg" alt="" style="width:40.3px;height:2.9px;"></span><span><span class="ps-brand">Porsche</span><span class="ps-name">Macan 4 Electric</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/porsche.svg" alt="" style="width:40.3px;height:2.9px;"></span><span><span class="ps-brand">Porsche</span><span class="ps-name">Macan 4 Electric</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/bmw.svg" alt="" style="width:21.6px;height:22.3px;"></span><span><span class="ps-brand">BMW</span><span class="ps-name">i3 120 Ah</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/bmw.svg" alt="" style="width:21.6px;height:22.3px;"></span><span><span class="ps-brand">BMW</span><span class="ps-name">i3 120 Ah</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/ford.svg" alt="" style="width:34.9px;height:14px;"></span><span><span class="ps-brand">Ford</span><span class="ps-name">Capri Extended Range AWD</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/ford.svg" alt="" style="width:34.9px;height:14px;"></span><span><span class="ps-brand">Ford</span><span class="ps-name">Capri Extended Range AWD</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/volvo.svg" alt="" style="width:40.7px;height:3.2px;"></span><span><span class="ps-brand">Volvo</span><span class="ps-name">C40 Recharge Single Motor</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/volvo.svg" alt="" style="width:40.7px;height:3.2px;"></span><span><span class="ps-brand">Volvo</span><span class="ps-name">C40 Recharge Single Motor</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/smart.svg" alt="" style="width:27.7px;height:27.7px;"></span><span><span class="ps-brand">smart</span><span class="ps-name">#1 BRABUS</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/smart.svg" alt="" style="width:27.7px;height:27.7px;"></span><span><span class="ps-brand">smart</span><span class="ps-name">#1 BRABUS</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/citroen.png" alt="" style="width:35.3px;height:22.7px;"></span><span><span class="ps-brand">Citroën</span><span class="ps-name">C-Zero</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/citroen.png" alt="" style="width:35.3px;height:22.7px;"></span><span><span class="ps-brand">Citroën</span><span class="ps-name">C-Zero</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/skoda.svg" alt="" style="width:40.3px;height:5.4px;filter: url(#tint-0E3A2F);"></span><span><span class="ps-brand">Škoda</span><span class="ps-name">CITIGOe iV CCS</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/skoda.svg" alt="" style="width:40.3px;height:5.4px;filter: url(#tint-0E3A2F);"></span><span><span class="ps-brand">Škoda</span><span class="ps-name">CITIGOe iV CCS</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/kia.svg" alt="" style="width:40.3px;height:9.4px;"></span><span><span class="ps-brand">Kia</span><span class="ps-name">e-Niro 39 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/kia.svg" alt="" style="width:40.3px;height:9.4px;"></span><span><span class="ps-brand">Kia</span><span class="ps-name">e-Niro 39 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/renault.svg" alt="" style="width:17.6px;height:23px;"></span><span><span class="ps-brand">Renault</span><span class="ps-name">4 E-Tech 40 kWh 120hp</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/renault.svg" alt="" style="width:17.6px;height:23px;"></span><span><span class="ps-brand">Renault</span><span class="ps-name">4 E-Tech 40 kWh 120hp</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/hyundai.svg" alt="" style="width:30.2px;height:15.5px;filter: url(#tint-002C5F);"></span><span><span class="ps-brand">Hyundai</span><span class="ps-name">INSTER Long Range</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/hyundai.svg" alt="" style="width:30.2px;height:15.5px;filter: url(#tint-002C5F);"></span><span><span class="ps-brand">Hyundai</span><span class="ps-name">INSTER Long Range</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/toyota.svg" alt="" style="width:27px;height:27px;"></span><span><span class="ps-brand">Toyota</span><span class="ps-name">bZ4X AWD</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/toyota.svg" alt="" style="width:27px;height:27px;"></span><span><span class="ps-brand">Toyota</span><span class="ps-name">bZ4X AWD</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/opel.svg" alt="" style="width:23px;height:20.2px;"></span><span><span class="ps-brand">Opel</span><span class="ps-name">Frontera Electric 44 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/opel.svg" alt="" style="width:23px;height:20.2px;"></span><span><span class="ps-brand">Opel</span><span class="ps-name">Frontera Electric 44 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/mg.svg" alt="" style="width:21.6px;height:21.6px;"></span><span><span class="ps-brand">MG</span><span class="ps-name">Cyberster GT</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/mg.svg" alt="" style="width:21.6px;height:21.6px;"></span><span><span class="ps-brand">MG</span><span class="ps-name">Cyberster GT</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/nissan.svg" alt="" style="width:40.3px;height:4.7px;"></span><span><span class="ps-brand">Nissan</span><span class="ps-name">Ariya 63 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/nissan.svg" alt="" style="width:40.3px;height:4.7px;"></span><span><span class="ps-brand">Nissan</span><span class="ps-name">Ariya 63 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/byd.svg" alt="" style="width:40.7px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">BYD</span><span class="ps-name">Atto 2 45.1 kWh Active/Boost</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/byd.svg" alt="" style="width:40.7px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">BYD</span><span class="ps-name">Atto 2 45.1 kWh Active/Boost</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/polestar.svg" alt="" style="width:40.3px;height:9.7px;"></span><span><span class="ps-brand">Polestar</span><span class="ps-name">2 Long Range Dual Motor</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/polestar.svg" alt="" style="width:40.3px;height:9.7px;"></span><span><span class="ps-brand">Polestar</span><span class="ps-name">2 Long Range Dual Motor</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/fiat.png" alt="" style="width:26.3px;height:20.2px;"></span><span><span class="ps-brand">Fiat</span><span class="ps-name">500e 3+1 24 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/fiat.png" alt="" style="width:26.3px;height:20.2px;"></span><span><span class="ps-brand">Fiat</span><span class="ps-name">500e 3+1 24 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/mini.svg" alt="" style="width:32.8px;height:15.1px;"></span><span><span class="ps-brand">MINI</span><span class="ps-name">Aceman E</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/mini.svg" alt="" style="width:32.8px;height:15.1px;"></span><span><span class="ps-brand">MINI</span><span class="ps-name">Aceman E</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/cupra.svg" alt="" style="width:43.2px;height:7.2px;filter: brightness(0);"></span><span><span class="ps-brand">CUPRA</span><span class="ps-name">Born 110 kW - 55 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/cupra.svg" alt="" style="width:43.2px;height:7.2px;filter: brightness(0);"></span><span><span class="ps-brand">CUPRA</span><span class="ps-name">Born 110 kW - 55 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/nio.svg" alt="" style="width:22.3px;height:20.9px;filter: brightness(0);"></span><span><span class="ps-brand">NIO</span><span class="ps-name">EL6 Long Range</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/nio.svg" alt="" style="width:22.3px;height:20.9px;filter: brightness(0);"></span><span><span class="ps-brand">NIO</span><span class="ps-name">EL6 Long Range</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/xpeng.svg" alt="" style="width:40.7px;height:5.4px;filter: brightness(0);"></span><span><span class="ps-brand">XPENG</span><span class="ps-name">G6 AWD Performance</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/xpeng.svg" alt="" style="width:40.7px;height:5.4px;filter: brightness(0);"></span><span><span class="ps-brand">XPENG</span><span class="ps-name">G6 AWD Performance</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/zeekr.svg" alt="" style="width:40.3px;height:5px;filter: brightness(0);"></span><span><span class="ps-brand">Zeekr</span><span class="ps-name">001 Long Range RWD</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/zeekr.svg" alt="" style="width:40.3px;height:5px;filter: brightness(0);"></span><span><span class="ps-brand">Zeekr</span><span class="ps-name">001 Long Range RWD</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/ds.png" alt="" style="width:49.7px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">DS</span><span class="ps-name">3 Crossback E-Tense 11 kW-AC</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/ds.png" alt="" style="width:49.7px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">DS</span><span class="ps-name">3 Crossback E-Tense 11 kW-AC</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/genesis.svg" alt="" style="width:41px;height:8.3px;"></span><span><span class="ps-brand">Genesis</span><span class="ps-name">Electrified G80 Luxury</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/genesis.svg" alt="" style="width:41px;height:8.3px;"></span><span><span class="ps-brand">Genesis</span><span class="ps-name">Electrified G80 Luxury</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/abarth.png" alt="" style="width:22px;height:22px;"></span><span><span class="ps-brand">Abarth</span><span class="ps-name">500e Cabrio</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/abarth.png" alt="" style="width:22px;height:22px;"></span><span><span class="ps-brand">Abarth</span><span class="ps-name">500e Cabrio</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/gwm.png" alt="" style="width:46.4px;height:12.6px;"></span><span><span class="ps-brand">GWM</span><span class="ps-name">ORA 03 48 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/gwm.png" alt="" style="width:46.4px;height:12.6px;"></span><span><span class="ps-brand">GWM</span><span class="ps-name">ORA 03 48 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/lotus.svg" alt="" style="width:40.3px;height:9px;"></span><span><span class="ps-brand">Lotus</span><span class="ps-name">Eletre R</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/lotus.svg" alt="" style="width:40.3px;height:9px;"></span><span><span class="ps-brand">Lotus</span><span class="ps-name">Eletre R</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/lucid.svg" alt="" style="width:40.7px;height:2.2px;filter: brightness(0);"></span><span><span class="ps-brand">Lucid</span><span class="ps-name">Air Dream Edition R</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/lucid.svg" alt="" style="width:40.7px;height:2.2px;filter: brightness(0);"></span><span><span class="ps-brand">Lucid</span><span class="ps-name">Air Dream Edition R</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/dacia.png" alt="" style="width:21.6px;height:21.6px;"></span><span><span class="ps-brand">Dacia</span><span class="ps-name">Spring Electric</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/dacia.png" alt="" style="width:21.6px;height:21.6px;"></span><span><span class="ps-brand">Dacia</span><span class="ps-name">Spring Electric</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/lexus.svg" alt="" style="width:25.6px;height:18.4px;"></span><span><span class="ps-brand">Lexus</span><span class="ps-name">RZ 300e</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/lexus.svg" alt="" style="width:25.6px;height:18.4px;"></span><span><span class="ps-brand">Lexus</span><span class="ps-name">RZ 300e</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/chevrolet.svg" alt="" style="width:40.3px;height:40.3px;"></span><span><span class="ps-brand">Chevrolet</span><span class="ps-name">Bolt 60 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/chevrolet.svg" alt="" style="width:40.3px;height:40.3px;"></span><span><span class="ps-brand">Chevrolet</span><span class="ps-name">Bolt 60 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/fisker.svg" alt="" style="width:25.6px;height:25.6px;"></span><span><span class="ps-brand">Fisker</span><span class="ps-name">Ocean Extreme</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/fisker.svg" alt="" style="width:25.6px;height:25.6px;"></span><span><span class="ps-brand">Fisker</span><span class="ps-name">Ocean Extreme</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/jaguar.svg" alt="" style="width:40.7px;height:5px;"></span><span><span class="ps-brand">Jaguar</span><span class="ps-name">I-Pace EV320</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/jaguar.svg" alt="" style="width:40.7px;height:5px;"></span><span><span class="ps-brand">Jaguar</span><span class="ps-name">I-Pace EV320</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/vinfast.webp" alt="" style="width:40.3px;height:7.9px;"></span><span><span class="ps-brand">VinFast</span><span class="ps-name">VF 8 Eco Extended Range</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/vinfast.webp" alt="" style="width:40.3px;height:7.9px;"></span><span><span class="ps-brand">VinFast</span><span class="ps-name">VF 8 Eco Extended Range</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/hongqi.png" alt="" style="width:25.2px;height:22.3px;"></span><span><span class="ps-brand">Hongqi</span><span class="ps-name">E-HS9 120 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/hongqi.png" alt="" style="width:25.2px;height:22.3px;"></span><span><span class="ps-brand">Hongqi</span><span class="ps-name">E-HS9 120 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/leapmotor.svg" alt="" style="width:40.3px;height:4.3px;filter: brightness(0);"></span><span><span class="ps-brand">Leapmotor</span><span class="ps-name">B10 67.1 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/leapmotor.svg" alt="" style="width:40.3px;height:4.3px;filter: brightness(0);"></span><span><span class="ps-brand">Leapmotor</span><span class="ps-name">B10 67.1 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/maserati.svg" alt="" style="width:17.3px;height:23.8px;filter: brightness(0);"></span><span><span class="ps-brand">Maserati</span><span class="ps-name">GranCabrio Folgore</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/maserati.svg" alt="" style="width:17.3px;height:23.8px;filter: brightness(0);"></span><span><span class="ps-brand">Maserati</span><span class="ps-name">GranCabrio Folgore</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/mitsubishi.svg" alt="" style="width:23.4px;height:20.2px;"></span><span><span class="ps-brand">Mitsubishi</span><span class="ps-name">i-MiEV</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/mitsubishi.svg" alt="" style="width:23.4px;height:20.2px;"></span><span><span class="ps-brand">Mitsubishi</span><span class="ps-name">i-MiEV</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/ora.png" alt="" style="width:31.7px;height:14.8px;filter: brightness(0);"></span><span><span class="ps-brand">ORA</span><span class="ps-name">Funky Cat 48 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/ora.png" alt="" style="width:31.7px;height:14.8px;filter: brightness(0);"></span><span><span class="ps-brand">ORA</span><span class="ps-name">Funky Cat 48 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/alfa.png" alt="" style="width:26.3px;height:22px;"></span><span><span class="ps-brand">Alfa Romeo</span><span class="ps-name">Junior Elettrica 54 kWh 115 kW</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/alfa.png" alt="" style="width:26.3px;height:22px;"></span><span><span class="ps-brand">Alfa Romeo</span><span class="ps-name">Junior Elettrica 54 kWh 115 kW</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/alpine.png" alt="" style="width:30.6px;height:15.5px;filter: brightness(0);"></span><span><span class="ps-brand">Alpine</span><span class="ps-name">A290 Electric 180 hp</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/alpine.png" alt="" style="width:30.6px;height:15.5px;filter: brightness(0);"></span><span><span class="ps-brand">Alpine</span><span class="ps-name">A290 Electric 180 hp</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/dongfeng.png" alt="" style="width:40.3px;height:5.8px;filter: brightness(0);"></span><span><span class="ps-brand">Dongfeng</span><span class="ps-name">Box 31.4 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/dongfeng.png" alt="" style="width:40.3px;height:5.8px;filter: brightness(0);"></span><span><span class="ps-brand">Dongfeng</span><span class="ps-name">Box 31.4 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/honda.png" alt="" style="width:41.8px;height:8.3px;"></span><span><span class="ps-brand">Honda</span><span class="ps-name">e Advance</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/honda.png" alt="" style="width:41.8px;height:8.3px;"></span><span><span class="ps-brand">Honda</span><span class="ps-name">e Advance</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/jeep.png" alt="" style="width:34.2px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">Jeep</span><span class="ps-name">Avenger Electric</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/jeep.png" alt="" style="width:34.2px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">Jeep</span><span class="ps-name">Avenger Electric</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/maxus.png" alt="" style="width:33.8px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">MAXUS</span><span class="ps-name">EV80</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/maxus.png" alt="" style="width:33.8px;height:13.7px;filter: brightness(0);"></span><span><span class="ps-brand">MAXUS</span><span class="ps-name">EV80</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/mazda.svg" alt="" style="width:23.8px;height:19.4px;filter: brightness(0);"></span><span><span class="ps-brand">Mazda</span><span class="ps-name">6e</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/mazda.svg" alt="" style="width:23.8px;height:19.4px;filter: brightness(0);"></span><span><span class="ps-brand">Mazda</span><span class="ps-name">6e</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/skywell.svg" alt="" style="width:40.3px;height:7.2px;"></span><span><span class="ps-brand">Skywell</span><span class="ps-name">BE11 Long Range</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/skywell.svg" alt="" style="width:40.3px;height:7.2px;"></span><span><span class="ps-brand">Skywell</span><span class="ps-name">BE11 Long Range</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/cadillac.svg" alt="" style="width:34.6px;height:13.7px;"></span><span><span class="ps-brand">Cadillac</span><span class="ps-name">Lyriq 600 E4</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/cadillac.svg" alt="" style="width:34.6px;height:13.7px;"></span><span><span class="ps-brand">Cadillac</span><span class="ps-name">Lyriq 600 E4</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><span class="nologo" aria-hidden="true"></span></span><span><span class="ps-brand">e.GO Mobile</span><span class="ps-name">x</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><span class="nologo" aria-hidden="true"></span></span><span><span class="ps-brand">e.GO Mobile</span><span class="ps-name">x</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/elaris.svg" alt="" style="width:40.3px;height:9px;"></span><span><span class="ps-brand">Elaris</span><span class="ps-name">BEO 86 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/elaris.svg" alt="" style="width:40.3px;height:9px;"></span><span><span class="ps-brand">Elaris</span><span class="ps-name">BEO 86 kWh</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/kgm.svg" alt="" style="width:40.3px;height:6.5px;"></span><span><span class="ps-brand">KGM</span><span class="ps-name">Torres EVX</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/kgm.svg" alt="" style="width:40.3px;height:6.5px;"></span><span><span class="ps-brand">KGM</span><span class="ps-name">Torres EVX</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/lancia.jpg" alt="" style="width:42.8px;height:20.5px;mix-blend-mode: multiply;"></span><span><span class="ps-brand">Lancia</span><span class="ps-name">Ypsilon</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/lancia.jpg" alt="" style="width:42.8px;height:20.5px;mix-blend-mode: multiply;"></span><span><span class="ps-brand">Lancia</span><span class="ps-name">Ypsilon</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/man.webp" alt="" style="width:28.8px;height:16.6px;"></span><span><span class="ps-brand">MAN</span><span class="ps-name">eTGE</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/man.webp" alt="" style="width:28.8px;height:16.6px;"></span><span><span class="ps-brand">MAN</span><span class="ps-name">eTGE</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/omoda.png" alt="" style="width:40.3px;height:5px;"></span><span><span class="ps-brand">OMODA</span><span class="ps-name">E5</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/omoda.png" alt="" style="width:40.3px;height:5px;"></span><span><span class="ps-brand">OMODA</span><span class="ps-name">E5</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/seat.svg" alt="" style="width:22.7px;height:22.3px;"></span><span><span class="ps-brand">SEAT</span><span class="ps-name">Mii electric CCS</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/seat.svg" alt="" style="width:22.7px;height:22.3px;"></span><span><span class="ps-brand">SEAT</span><span class="ps-name">Mii electric CCS</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><span class="nologo" aria-hidden="true"></span></span><span><span class="ps-brand">Sono</span><span class="ps-name">Sion</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><span class="nologo" aria-hidden="true"></span></span><span><span class="ps-brand">Sono</span><span class="ps-name">Sion</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/ssangyong.svg" alt="" style="width:40.3px;height:6.5px;"></span><span><span class="ps-brand">SsangYong</span><span class="ps-name">Korando e-Motion</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/ssangyong.svg" alt="" style="width:40.3px;height:6.5px;"></span><span><span class="ps-brand">SsangYong</span><span class="ps-name">Korando e-Motion</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/subaru.webp" alt="" style="width:46.4px;height:12.6px;mix-blend-mode: multiply;"></span><span><span class="ps-brand">Subaru</span><span class="ps-name">Solterra AWD</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/subaru.webp" alt="" style="width:46.4px;height:12.6px;mix-blend-mode: multiply;"></span><span><span class="ps-brand">Subaru</span><span class="ps-name">Solterra AWD</span></span></div></div><div class="pair"><div class="ps-opt"><span class="ps-logo"><img src="logos/voyah.png" alt="" style="width:40.3px;height:11.5px;"></span><span><span class="ps-brand">VOYAH</span><span class="ps-name">Free 106 kWh</span></span></div><div class="ps-opt is-active"><span class="ps-logo"><img src="logos/voyah.png" alt="" style="width:40.3px;height:11.5px;"></span><span><span class="ps-brand">VOYAH</span><span class="ps-name">Free 106 kWh</span></span></div></div></div>
+  <h2>3. Sources</h2>
+  <table>
+    <thead><tr><th>Make</th><th>File as delivered</th><th>Size</th><th>Treatment</th><th>Source</th><th>sha256</th></tr></thead>
+    <tbody>
+<tr>
+    <th scope="row">Tesla</th>
+    <td><span class="none">no file</span></td>
+    <td><br></td>
+    <td></td>
+    <td class="src"><br><span class="note">waiting for the owner: tesla.com answers Access Denied</span></td>
+    <td class="sha"></td></tr>
+<tr>
+    <th scope="row">Mercedes-Benz<small>table: Mercedes</small></th>
+    <td><span class="file file--dark"><img src="logos/mercedes.svg" alt=""></span></td>
+    <td>29.35 × 28.35<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.mercedes-benz.com</b><br><span>mb-star-white.svg</span><br><span class="note">mercedes-benz.com, the white star</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">be9f132184cf</td></tr>
+<tr>
+    <th scope="row">Audi</th>
+    <td><span class="file file--dark"><img src="logos/audi.svg" alt=""></span></td>
+    <td>289 × 100<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>static.audi.com</b><br><span>Audi_Rings_wh-RGB-5SRAGCO4.svg</span><br><span class="note">audi.com header, the white rings</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">0dbd99e78907</td></tr>
+<tr>
+    <th scope="row">Volkswagen</th>
+    <td><span class="file"><img src="logos/volkswagen.png" alt=""></span></td>
+    <td>180 × 180<br><span class="">6.0 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.volkswagen.de</b><br><span>apple-touch-icon.png</span><br><span class="note">volkswagen.de touch icon, 180 x 180, blue roundel on white</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">d897ec2534af</td></tr>
+<tr>
+    <th scope="row">Peugeot</th>
+    <td><span class="file"><img src="logos/peugeot.png" alt=""></span></td>
+    <td>180 × 180<br><span class="">4.8 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.peugeot.com</b><br><span>favicon.png</span><br><span class="note">peugeot.com touch icon, 180 x 180, black lion shield on white</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">35c22e1f0cbb</td></tr>
+<tr>
+    <th scope="row">Porsche</th>
+    <td><span class="file"><img src="logos/porsche.svg" alt=""></span></td>
+    <td>234 × 17<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>newsroom.porsche.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">ffd5a8395b32</td></tr>
+<tr>
+    <th scope="row">BMW</th>
+    <td><span class="file"><img src="logos/bmw.svg" alt=""></span></td>
+    <td>116 × 120<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.bmwgroup.com</b><br><span>BMW_light.svg</span><br><span class="note">BMW Group site header, the version for light backgrounds</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">8cd81000c450</td></tr>
+<tr>
+    <th scope="row">Ford</th>
+    <td><span class="file"><img src="logos/ford.svg" alt=""></span></td>
+    <td>150 × 60<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.ford.gr</b><br><span>ford-logo_DSe_global_nav_Light.svg</span></td>
+    <td class="sha">9ed73cd87910</td></tr>
+<tr>
+    <th scope="row">Volvo</th>
+    <td><span class="file"><img src="logos/volvo.svg" alt=""></span></td>
+    <td>104 × 8<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.volvocars.com</b><br><span>volvo-spread-wordmark.svg</span></td>
+    <td class="sha">0e71e18343c6</td></tr>
+<tr>
+    <th scope="row">smart</th>
+    <td><span class="file"><img src="logos/smart.svg" alt=""></span></td>
+    <td>96 × 96<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>gd-gr.smart.com</b><br><span>favicon-light.svg</span><br><span class="note">smart.com (Greece) favicon, the emblem in #141413 on a white disc</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">eb1835bae844</td></tr>
+<tr>
+    <th scope="row">Citroën</th>
+    <td><span class="file"><img src="logos/citroen.png" alt=""></span></td>
+    <td>858 × 558<br><span class="">17.6 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.citroen.gr</b><br><span>logo858x558.PNG</span><br><span class="note">citroen.gr header, the emblem over the name</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">4c634f41f608</td></tr>
+<tr>
+    <th scope="row">Škoda<small>table: Skoda</small></th>
+    <td><span class="file"><img src="logos/skoda.svg" alt=""></span></td>
+    <td>120 × 16<br>vector</td>
+    <td>drawn #0E3A2F</td>
+    <td class="src"><b>www.skoda-auto.com</b><br><span>drawn in the page, saved from it</span><br><span class="note">header SVG saved from the page (the same on skoda.gr), xmlns added so it stands alone; no fill of its own, the site paints it rgb(14, 58, 47)</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">340ccd0aac02</td></tr>
+<tr>
+    <th scope="row">Kia</th>
+    <td><span class="file"><img src="logos/kia.svg" alt=""></span></td>
+    <td>128 × 30<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>worldwide.kia.com</b><br><span>drawn in the page, saved from it</span><br><span class="note">header SVG saved from the page; fill #05141F in the file</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">9aef4f416e60</td></tr>
+<tr>
+    <th scope="row">Renault</th>
+    <td><span class="file"><img src="logos/renault.svg" alt=""></span></td>
+    <td>66 × 86<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.renault.gr</b><br><span>drawn in the page, saved from it</span><br><span class="note">header SVG saved from the page; no fill, so black as an image (white on the site's dark header)</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">62a4626a9a83</td></tr>
+<tr>
+    <th scope="row">Hyundai</th>
+    <td><span class="file"><img src="logos/hyundai.svg" alt=""></span></td>
+    <td>74 × 38<br>vector</td>
+    <td>drawn #002C5F</td>
+    <td class="src"><b>www.hyundai.com</b><br><span>hyundai-logo.svg</span><br><span class="note">emblem only, white (hyundai.com footer); drawn in #002C5F, the fill of the newsroom's colour lockup</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">9e4c90927a12</td></tr>
+<tr>
+    <th scope="row">Toyota</th>
+    <td><span class="file"><img src="logos/toyota.svg" alt=""></span></td>
+    <td>32 × 32<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.toyota.gr</b><br><span>drawn in the page, saved from it</span><br><span class="note">header SVG saved from the page; currentColor, the site paints it rgb(21, 21, 27)</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">eba5cdfae057</td></tr>
+<tr>
+    <th scope="row">Opel<small>table: Opel / Vauxhall</small></th>
+    <td><span class="file"><img src="logos/opel.svg" alt=""></span></td>
+    <td>454.57 × 402.42<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.opel.com</b><br><span>OPEL_EMBLEM_2023_VERTICAL_BLACK_RGB.svg</span></td>
+    <td class="sha">ef6483699f18</td></tr>
+<tr>
+    <th scope="row">MG</th>
+    <td><span class="file"><img src="logos/mg.svg" alt=""></span></td>
+    <td>32 × 32<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.mgmotor.eu</b><br><span>drawn in the page, saved from it</span><br><span class="note">header SVG saved from the page; currentColor, so it draws black as an image (white on the site's dark header)</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">29ffb5602bb1</td></tr>
+<tr>
+    <th scope="row">Nissan</th>
+    <td><span class="file"><img src="logos/nissan.svg" alt=""></span></td>
+    <td>124 × 14<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>libs-europe.nissan-cdn.net</b><br><span>nissan-next-logo-text.svg</span></td>
+    <td class="sha">fae0e1832ce2</td></tr>
+<tr>
+    <th scope="row">BYD</th>
+    <td><span class="file file--dark"><img src="logos/byd.svg" alt=""></span></td>
+    <td>94 × 32<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.byd.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">fb2cd129a071</td></tr>
+<tr>
+    <th scope="row">Polestar</th>
+    <td><span class="file"><img src="logos/polestar.svg" alt=""></span></td>
+    <td>101 × 24<br>vector</td>
+    <td>as delivered<br><b>edited:</b> root fill=&quot;none&quot; changed to fill=&quot;#000000&quot;: the site paints the paths with CSS; the file alone draws nothing</td>
+    <td class="src"><b>www.polestar.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">33efc01aeae3</td></tr>
+<tr>
+    <th scope="row">Fiat</th>
+    <td><span class="file"><img src="logos/fiat.png" alt=""></span></td>
+    <td>100 × 76<br><span class="warn">2.7 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.fiat.it</b><br><span>Logo-100x76.png</span><br><span class="note">the largest file on fiat.it, fiat.gr and fiat.com is 100 x 76</span></td>
+    <td class="sha">e08448054a2d</td></tr>
+<tr>
+    <th scope="row">MINI<small>table: Mini</small></th>
+    <td><span class="file"><img src="logos/mini.svg" alt=""></span></td>
+    <td>39 × 18<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.mini.com</b><br><span>mini-logo.svg</span><br><span class="note">mini.com header, black</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">ea3462224660</td></tr>
+<tr>
+    <th scope="row">CUPRA</th>
+    <td><span class="file file--dark"><img src="logos/cupra.svg" alt=""></span></td>
+    <td>284 × 48<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.cupra.com</b><br><span>logo-cupra.svg</span></td>
+    <td class="sha">eb34516390f2</td></tr>
+<tr>
+    <th scope="row">NIO</th>
+    <td><span class="file file--dark"><img src="logos/nio.svg" alt=""></span></td>
+    <td>200 × 188<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>cdn-udp-public.eu.nio.com</b><br><span>nio-logo-white.svg</span></td>
+    <td class="sha">3a6a38e9bf1c</td></tr>
+<tr>
+    <th scope="row">XPENG</th>
+    <td><span class="file file--dark"><img src="logos/xpeng.svg" alt=""></span></td>
+    <td>148 × 20<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>a-cdn.xpeng.com</b><br><span>logo-white.be6f83f5.svg</span></td>
+    <td class="sha">664eafc0ddc4</td></tr>
+<tr>
+    <th scope="row">Zeekr</th>
+    <td><span class="file file--dark"><img src="logos/zeekr.svg" alt=""></span></td>
+    <td>114 × 14<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.zeekr.eu</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">ffa0c47b85d7</td></tr>
+<tr>
+    <th scope="row">DS</th>
+    <td><span class="file file--dark"><img src="logos/ds.png" alt=""></span></td>
+    <td>236 × 64<br><span class="">3.4 px per CSS px</span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.dsautomobiles.com</b><br><span>DS_D1_LogoMiniHeader_Desktop.png</span></td>
+    <td class="sha">99b62dc5d959</td></tr>
+<tr>
+    <th scope="row">Genesis</th>
+    <td><span class="file"><img src="logos/genesis.svg" alt=""></span></td>
+    <td>126 × 26<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.genesis.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">538a1875c736</td></tr>
+<tr>
+    <th scope="row">Abarth</th>
+    <td><span class="file"><img src="logos/abarth.png" alt=""></span></td>
+    <td>150 × 150<br><span class="">4.9 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.abarth.gr</b><br><span>header-home-button.png</span></td>
+    <td class="sha">63a5153c1c0d</td></tr>
+<tr>
+    <th scope="row">GWM</th>
+    <td><span class="file"><img src="logos/gwm.png" alt=""></span></td>
+    <td>1234 × 331<br><span class="">19.1 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.gwm-global.com</b><br><span>cc_logo-20250120.png</span></td>
+    <td class="sha">38593a2fef22</td></tr>
+<tr>
+    <th scope="row">Lotus</th>
+    <td><span class="file"><img src="logos/lotus.svg" alt=""></span></td>
+    <td>112 × 25<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.lotuscars.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">8d4d14809422</td></tr>
+<tr>
+    <th scope="row">Lucid</th>
+    <td><span class="file file--dark"><img src="logos/lucid.svg" alt=""></span></td>
+    <td>140 × 8<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>lucidmotors.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">00dea194421d</td></tr>
+<tr>
+    <th scope="row">Dacia</th>
+    <td><span class="file"><img src="logos/dacia.png" alt=""></span></td>
+    <td>180 × 180<br><span class="">6.0 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.dacia.gr</b><br><span>apple-touch-icon.png</span><br><span class="note">dacia.gr touch icon, 180 x 180, the white Link emblem on khaki</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">b570938e998e</td></tr>
+<tr>
+    <th scope="row">Lexus</th>
+    <td><span class="file"><img src="logos/lexus.svg" alt=""></span></td>
+    <td>120.33 × 85.33<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.lexus.gr</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">760be970419e</td></tr>
+<tr>
+    <th scope="row">Chevrolet</th>
+    <td><span class="file"><img src="logos/chevrolet.svg" alt=""></span></td>
+    <td>180 × 180<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.chevrolet.com</b><br><span>chevrolet-favicon-180.svg</span></td>
+    <td class="sha">8d76de09866d</td></tr>
+<tr>
+    <th scope="row">Fisker</th>
+    <td><span class="file"><img src="logos/fisker.svg" alt=""></span></td>
+    <td>73 × 73<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.fiskerinc.com</b><br><span>drawn in the page, saved from it</span><br><span class="note">Fisker Inc. is in liquidation; fiskerinc.com shows &quot;Under Maintenance&quot;</span></td>
+    <td class="sha">636d688357c5</td></tr>
+<tr>
+    <th scope="row">Jaguar</th>
+    <td><span class="file"><img src="logos/jaguar.svg" alt=""></span></td>
+    <td>122 × 15<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.jaguar.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">7371086083ca</td></tr>
+<tr>
+    <th scope="row">VinFast<small>table: Vinfast</small></th>
+    <td><span class="file"><img src="logos/vinfast.webp" alt=""></span></td>
+    <td>2369 × 463<br><span class="">42.3 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>static-cms-prod.vinfastauto.com</b><br><span>VinFast-logo-2026.png</span></td>
+    <td class="sha">289c560852f4</td></tr>
+<tr>
+    <th scope="row">Hongqi</th>
+    <td><span class="file"><img src="logos/hongqi.png" alt=""></span></td>
+    <td>151 × 134<br><span class="">4.3 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.hongqi-auto.com</b><br><span>logo.png</span></td>
+    <td class="sha">2f4b650f3ec2</td></tr>
+<tr>
+    <th scope="row">Leapmotor</th>
+    <td><span class="file file--dark"><img src="logos/leapmotor.svg" alt=""></span></td>
+    <td>187 × 20<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.leapmotor.net</b><br><span>logo-white.svg</span></td>
+    <td class="sha">82e6a77e281f</td></tr>
+<tr>
+    <th scope="row">Maserati</th>
+    <td><span class="file file--dark"><img src="logos/maserati.svg" alt=""></span></td>
+    <td>21 × 29<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.maserati.com</b><br><span>trident_mobile_white.svg</span></td>
+    <td class="sha">d617ee2ded8d</td></tr>
+<tr>
+    <th scope="row">Mitsubishi</th>
+    <td><span class="file"><img src="logos/mitsubishi.svg" alt=""></span></td>
+    <td>42.3 × 36.8<br>vector</td>
+    <td>as delivered<br><b>edited:</b> viewBox cut to the three diamonds (16.2 0 42.3 36.8): the white MITSUBISHI MOTORS lettering under them is for a black header and would be 3 px tall in the slot</td>
+    <td class="src"><b>www.mitsubishi-motors.gr</b><br><span>nav-logo-light.svg</span></td>
+    <td class="sha">4b26ec938066</td></tr>
+<tr>
+    <th scope="row">ORA</th>
+    <td><span class="file file--dark"><img src="logos/ora.png" alt=""></span></td>
+    <td>183 × 86<br><span class="">4.2 px per CSS px</span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.gwm-global.com</b><br><span>olol.png</span><br><span class="note">only on gwm-global.com; gwm-global.com/ora.html is an error page</span></td>
+    <td class="sha">534e1e90bea4</td></tr>
+<tr>
+    <th scope="row">Alfa Romeo</th>
+    <td><span class="file"><img src="logos/alfa.png" alt=""></span></td>
+    <td>144 × 120<br><span class="">4.0 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.alfaromeo.com</b><br><span>Logo-Alfa-144x120.png</span></td>
+    <td class="sha">e2aafca89f7b</td></tr>
+<tr>
+    <th scope="row">Alpine</th>
+    <td><span class="file file--dark"><img src="logos/alpine.png" alt=""></span></td>
+    <td>1702 × 857<br><span class="">40.2 px per CSS px</span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.alpinecars.com</b><br><span>logo-june-2024.png</span></td>
+    <td class="sha">b0e53cef867d</td></tr>
+<tr>
+    <th scope="row">Dongfeng</th>
+    <td><span class="file file--dark"><img src="logos/dongfeng.png" alt=""></span></td>
+    <td>1361 × 195<br><span class="">24.3 px per CSS px</span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.dongfeng-global.com</b><br><span>nav-logo.png</span></td>
+    <td class="sha">c9ff8250f3f2</td></tr>
+<tr>
+    <th scope="row">Honda</th>
+    <td><span class="file"><img src="logos/honda.png" alt=""></span></td>
+    <td>704 × 141<br><span class="">12.1 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.honda.de</b><br><span>Honda-logo-no-badge_RED_RGB.png</span></td>
+    <td class="sha">83e99d78528d</td></tr>
+<tr>
+    <th scope="row">Jeep</th>
+    <td><span class="file file--dark"><img src="logos/jeep.png" alt=""></span></td>
+    <td>174 × 69<br><span class="">3.7 px per CSS px</span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.jeep.gr</b><br><span>logo-jeep.png</span><br><span class="note">jeep.gr header, white wordmark</span><br><span>approved 2026-12-23</span></td>
+    <td class="sha">573d01beb1de</td></tr>
+<tr>
+    <th scope="row">MAXUS<small>table: Maxus</small></th>
+    <td><span class="file file--dark"><img src="logos/maxus.png" alt=""></span></td>
+    <td>316 × 128<br><span class="">6.7 px per CSS px</span></td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>en.saicmaxus.com</b><br><span>logo.png</span></td>
+    <td class="sha">9c5b44c15e83</td></tr>
+<tr>
+    <th scope="row">Mazda</th>
+    <td><span class="file file--dark"><img src="logos/mazda.svg" alt=""></span></td>
+    <td>60 × 48.9<br>vector</td>
+    <td>white file, drawn black</td>
+    <td class="src"><b>www.mazda.com</b><br><span>logo_mark_wh.svg</span></td>
+    <td class="sha">c9be4a5bfb8e</td></tr>
+<tr>
+    <th scope="row">Skywell</th>
+    <td><span class="file"><img src="logos/skywell.svg" alt=""></span></td>
+    <td>195.61 × 35<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>skywell-uk.com</b><br><span>Skywell_Logo_Colour.svg</span></td>
+    <td class="sha">615d5d7ec2b8</td></tr>
+<tr>
+    <th scope="row">Cadillac</th>
+    <td><span class="file"><img src="logos/cadillac.svg" alt=""></span></td>
+    <td>82 × 32<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.cadillac.com</b><br><span>cadillac-logo.svg</span></td>
+    <td class="sha">07a1557d6abb</td></tr>
+<tr>
+    <th scope="row">e.GO Mobile</th>
+    <td><span class="none">no file</span></td>
+    <td><br></td>
+    <td></td>
+    <td class="src"><br><span class="note">insolvent since 2024; e-go-mobile.com is now a gambling site</span></td>
+    <td class="sha"></td></tr>
+<tr>
+    <th scope="row">Elaris</th>
+    <td><span class="file"><img src="logos/elaris.svg" alt=""></span></td>
+    <td>160 × 35<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>www.elaris.eu</b><br><span>elaris-logo-yellow-6583add2.svg</span></td>
+    <td class="sha">df7e30c1973d</td></tr>
+<tr>
+    <th scope="row">KGM</th>
+    <td><span class="file"><img src="logos/kgm.svg" alt=""></span></td>
+    <td>114 × 18<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>en.kg-mobility.com</b><br><span>icon-logo.svg</span></td>
+    <td class="sha">59a2f7a10a28</td></tr>
+<tr>
+    <th scope="row">Lancia</th>
+    <td><span class="file"><img src="logos/lancia.jpg" alt=""></span></td>
+    <td>1080 × 519<br><span class="">18.2 px per CSS px</span></td>
+    <td>on white, multiplied into the page</td>
+    <td class="src"><b>www.lancia.com</b><br><span>logo-rect.jpg</span><br><span class="note">the header itself shows this JPEG on white</span></td>
+    <td class="sha">e025231ea19a</td></tr>
+<tr>
+    <th scope="row">MAN</th>
+    <td><span class="file"><img src="logos/man.webp" alt=""></span></td>
+    <td>116 × 66<br><span class="warn">2.9 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>media.man.eu</b><br><span>man_logo-1</span><br><span class="note">the header file is 116 x 66; the image server only pads it when asked for more</span></td>
+    <td class="sha">2b69db83be67</td></tr>
+<tr>
+    <th scope="row">OMODA<small>table: Omoda</small></th>
+    <td><span class="file"><img src="logos/omoda.png" alt=""></span></td>
+    <td>229 × 28<br><span class="">4.1 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.omodajaecoo.gr</b><br><span>Group-33218.png</span></td>
+    <td class="sha">3f94d50c44f4</td></tr>
+<tr>
+    <th scope="row">SEAT</th>
+    <td><span class="file"><img src="logos/seat.svg" alt=""></span></td>
+    <td>49 × 48<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>ds-assets.cupra.com</b><br><span>logo.svg</span></td>
+    <td class="sha">c41bce829ffe</td></tr>
+<tr>
+    <th scope="row">Sono</th>
+    <td><span class="none">no file</span></td>
+    <td><br></td>
+    <td></td>
+    <td class="src"><br><span class="note">Sono Motors stopped the Sion in 2023; sono-solar.com is a solar business</span></td>
+    <td class="sha"></td></tr>
+<tr>
+    <th scope="row">SsangYong</th>
+    <td><span class="file"><img src="logos/ssangyong.svg" alt=""></span></td>
+    <td>114 × 18<br>vector</td>
+    <td>as delivered</td>
+    <td class="src"><b>en.kg-mobility.com</b><br><span>icon-logo.svg</span><br><span class="note">SsangYong is KGM since 2023; ssangyong sites redirect to kg-mobility.com</span></td>
+    <td class="sha">59a2f7a10a28</td></tr>
+<tr>
+    <th scope="row">Subaru</th>
+    <td><span class="file"><img src="logos/subaru.webp" alt=""></span></td>
+    <td>3401 × 919<br><span class="">52.6 px per CSS px</span></td>
+    <td>on white, multiplied into the page</td>
+    <td class="src"><b>www.subaru.de</b><br><span>C&amp;BLogo_C-H_RGB.jpg</span></td>
+    <td class="sha">526de66ba04b</td></tr>
+<tr>
+    <th scope="row">VOYAH<small>table: Voyah</small></th>
+    <td><span class="file"><img src="logos/voyah.png" alt=""></span></td>
+    <td>315 × 90<br><span class="">5.6 px per CSS px</span></td>
+    <td>as delivered</td>
+    <td class="src"><b>www.voyah-global.com</b><br><span>drawn in the page, saved from it</span></td>
+    <td class="sha">d8dc5406c0ec</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

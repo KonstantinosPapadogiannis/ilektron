@@ -1,0 +1,965 @@
+{
+ "fetched": "2026-12-24",
+ "makes": [
+  {
+   "key": "volvo",
+   "brand": "Volvo",
+   "file": "volvo.svg",
+   "treatment": "none",
+   "source": "https://www.volvocars.com/static/shared/images/volvo-spread-wordmark.svg",
+   "page": "https://www.volvocars.com/gr/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Volvo"
+   ],
+   "vehicles": 32,
+   "sample": "C40 Recharge Single Motor",
+   "name": "Volvo"
+  },
+  {
+   "key": "porsche",
+   "brand": "Porsche",
+   "file": "porsche.svg",
+   "treatment": "none",
+   "source": "https://newsroom.porsche.com/en.html",
+   "page": "https://newsroom.porsche.com/en.html",
+   "dom": true,
+   "db": [
+    "Porsche"
+   ],
+   "vehicles": 36,
+   "sample": "Macan 4 Electric",
+   "name": "Porsche"
+  },
+  {
+   "key": "ford",
+   "brand": "Ford",
+   "file": "ford.svg",
+   "treatment": "none",
+   "source": "https://www.ford.gr/content/dam/guxeu/global-shared/header/ford-logo_DSe_global_nav_Light.svg",
+   "page": "https://www.ford.gr/",
+   "db": [
+    "Ford"
+   ],
+   "vehicles": 32,
+   "sample": "Capri Extended Range AWD",
+   "name": "Ford"
+  },
+  {
+   "key": "opel",
+   "brand": "Opel / Vauxhall",
+   "file": "opel.svg",
+   "treatment": "none",
+   "source": "https://www.opel.com/content/dam/opel/master/footer/OPEL_EMBLEM_2023_VERTICAL_BLACK_RGB.svg",
+   "page": "https://www.opel.com/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Opel",
+    "Opel / Vauxhall"
+   ],
+   "vehicles": 21,
+   "sample": "Frontera Electric 44 kWh",
+   "name": "Opel"
+  },
+  {
+   "key": "nissan",
+   "brand": "Nissan",
+   "file": "nissan.svg",
+   "treatment": "none",
+   "source": "https://libs-europe.nissan-cdn.net/etc/designs/pace-omni-nav/ui-build/assets/images/nissan-next-logo-text.svg",
+   "page": "https://www.nissan.gr/",
+   "db": [
+    "Nissan"
+   ],
+   "vehicles": 18,
+   "sample": "Ariya 63 kWh",
+   "name": "Nissan"
+  },
+  {
+   "key": "byd",
+   "brand": "BYD",
+   "file": "byd.svg",
+   "treatment": "light",
+   "source": "https://www.byd.com/eu",
+   "page": "https://www.byd.com/eu",
+   "dom": true,
+   "db": [
+    "BYD"
+   ],
+   "vehicles": 14,
+   "sample": "Atto 2 45.1 kWh Active/Boost",
+   "name": "BYD"
+  },
+  {
+   "key": "polestar",
+   "brand": "Polestar",
+   "file": "polestar.svg",
+   "treatment": "none",
+   "source": "https://www.polestar.com/global/",
+   "page": "https://www.polestar.com/global/",
+   "dom": true,
+   "edit": "root fill=\"none\" changed to fill=\"#000000\": the site paints the paths with CSS; the file alone draws nothing",
+   "db": [
+    "Polestar"
+   ],
+   "vehicles": 14,
+   "sample": "2 Long Range Dual Motor",
+   "name": "Polestar"
+  },
+  {
+   "key": "fiat",
+   "brand": "Fiat",
+   "file": "fiat.png",
+   "treatment": "none",
+   "source": "https://www.fiat.it/content/dam/fiat2023/master/Logo-100x76.png",
+   "page": "https://www.fiat.it/",
+   "note_fetch": "bytes the visible page loaded",
+   "note": "the largest file on fiat.it, fiat.gr and fiat.com is 100 x 76",
+   "db": [
+    "Fiat"
+   ],
+   "vehicles": 13,
+   "sample": "500e 3+1 24 kWh",
+   "name": "Fiat"
+  },
+  {
+   "key": "cupra",
+   "brand": "CUPRA",
+   "file": "cupra.svg",
+   "treatment": "light",
+   "source": "https://www.cupra.com/etc.clientlibs/cupra-website/components/clientlibs/resources/cupra-diagonal/icons/logo-cupra.svg",
+   "page": "https://www.cupra.com/en/",
+   "db": [
+    "CUPRA"
+   ],
+   "vehicles": 12,
+   "sample": "Born 110 kW - 55 kWh",
+   "name": "CUPRA"
+  },
+  {
+   "key": "nio",
+   "brand": "NIO",
+   "file": "nio.svg",
+   "treatment": "light",
+   "source": "https://cdn-udp-public.eu.nio.com/www-nio/cdn-static/mynio/nextjs/images/icons/nio-logo-white.svg",
+   "page": "https://www.nio.com/",
+   "db": [
+    "NIO"
+   ],
+   "vehicles": 12,
+   "sample": "EL6 Long Range",
+   "name": "NIO"
+  },
+  {
+   "key": "xpeng",
+   "brand": "XPENG",
+   "file": "xpeng.svg",
+   "treatment": "light",
+   "source": "https://a-cdn.xpeng.com//website/_next/static/media/logo-white.be6f83f5.svg",
+   "page": "https://www.xpeng.com/",
+   "db": [
+    "XPENG"
+   ],
+   "vehicles": 10,
+   "sample": "G6 AWD Performance",
+   "name": "XPENG"
+  },
+  {
+   "key": "zeekr",
+   "brand": "Zeekr",
+   "file": "zeekr.svg",
+   "treatment": "light",
+   "source": "https://www.zeekr.eu/",
+   "page": "https://www.zeekr.eu/",
+   "dom": true,
+   "db": [
+    "Zeekr"
+   ],
+   "vehicles": 8,
+   "sample": "001 Long Range RWD",
+   "name": "Zeekr"
+  },
+  {
+   "key": "genesis",
+   "brand": "Genesis",
+   "file": "genesis.svg",
+   "treatment": "none",
+   "source": "https://www.genesis.com/worldwide/en",
+   "page": "https://www.genesis.com/worldwide/en",
+   "dom": true,
+   "db": [
+    "Genesis"
+   ],
+   "vehicles": 7,
+   "sample": "Electrified G80 Luxury",
+   "name": "Genesis"
+  },
+  {
+   "key": "ds",
+   "brand": "DS",
+   "file": "ds.png",
+   "treatment": "light",
+   "source": "https://www.dsautomobiles.com/content/dam/ds/master/home/DS_D1_LogoMiniHeader_Desktop.png",
+   "page": "https://www.dsautomobiles.com/fr/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "DS"
+   ],
+   "vehicles": 7,
+   "sample": "3 Crossback E-Tense 11 kW-AC",
+   "name": "DS"
+  },
+  {
+   "key": "lotus",
+   "brand": "Lotus",
+   "file": "lotus.svg",
+   "treatment": "none",
+   "source": "https://www.lotuscars.com/en-GR",
+   "page": "https://www.lotuscars.com/en-GR",
+   "dom": true,
+   "db": [
+    "Lotus"
+   ],
+   "vehicles": 6,
+   "sample": "Eletre R",
+   "name": "Lotus"
+  },
+  {
+   "key": "abarth",
+   "brand": "Abarth",
+   "file": "abarth.png",
+   "treatment": "none",
+   "source": "https://www.abarth.gr/etc.clientlibs/abarth/clientlibs/clientlib-base/resources/images/header-home-button.png",
+   "page": "https://www.abarth.gr/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Abarth"
+   ],
+   "vehicles": 6,
+   "sample": "500e Cabrio",
+   "name": "Abarth"
+  },
+  {
+   "key": "lucid",
+   "brand": "Lucid",
+   "file": "lucid.svg",
+   "treatment": "light",
+   "source": "https://lucidmotors.com/",
+   "page": "https://lucidmotors.com/",
+   "dom": true,
+   "db": [
+    "Lucid"
+   ],
+   "vehicles": 6,
+   "sample": "Air Dream Edition R",
+   "name": "Lucid"
+  },
+  {
+   "key": "gwm",
+   "brand": "GWM",
+   "file": "gwm.png",
+   "treatment": "none",
+   "source": "https://www.gwm-global.com/dist/images/home-page/cc_logo-20250120.png",
+   "page": "https://www.gwm-global.com/",
+   "db": [
+    "GWM"
+   ],
+   "vehicles": 6,
+   "sample": "ORA 03 48 kWh",
+   "name": "GWM"
+  },
+  {
+   "key": "lexus",
+   "brand": "Lexus",
+   "file": "lexus.svg",
+   "treatment": "none",
+   "source": "https://www.lexus.gr/",
+   "page": "https://www.lexus.gr/",
+   "dom": true,
+   "db": [
+    "Lexus"
+   ],
+   "vehicles": 5,
+   "sample": "RZ 300e",
+   "name": "Lexus"
+  },
+  {
+   "key": "vinfast",
+   "brand": "Vinfast",
+   "file": "vinfast.webp",
+   "treatment": "none",
+   "source": "https://static-cms-prod.vinfastauto.com/statics/img/new-home-page/VinFast-logo-2026.png",
+   "page": "https://vinfastauto.com/vn_en",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Vinfast"
+   ],
+   "vehicles": 4,
+   "sample": "VF 8 Eco Extended Range",
+   "name": "VinFast"
+  },
+  {
+   "key": "fisker",
+   "brand": "Fisker",
+   "file": "fisker.svg",
+   "treatment": "none",
+   "source": "https://www.fiskerinc.com/",
+   "page": "https://www.fiskerinc.com/",
+   "dom": true,
+   "note": "Fisker Inc. is in liquidation; fiskerinc.com shows \"Under Maintenance\"",
+   "db": [
+    "Fisker"
+   ],
+   "vehicles": 4,
+   "sample": "Ocean Extreme",
+   "name": "Fisker"
+  },
+  {
+   "key": "chevrolet",
+   "brand": "Chevrolet",
+   "file": "chevrolet.svg",
+   "treatment": "none",
+   "source": "https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/favicon/chevrolet-favicon-180.svg",
+   "page": "https://www.chevrolet.com/",
+   "db": [
+    "Chevrolet"
+   ],
+   "vehicles": 4,
+   "sample": "Bolt 60 kWh",
+   "name": "Chevrolet"
+  },
+  {
+   "key": "jaguar",
+   "brand": "Jaguar",
+   "file": "jaguar.svg",
+   "treatment": "none",
+   "source": "https://www.jaguar.com/el-gr/index.html?akam_redirect=true",
+   "page": "https://www.jaguar.com/el-gr/index.html?akam_redirect=true",
+   "dom": true,
+   "db": [
+    "Jaguar"
+   ],
+   "vehicles": 4,
+   "sample": "I-Pace EV320",
+   "name": "Jaguar"
+  },
+  {
+   "key": "leapmotor",
+   "brand": "Leapmotor",
+   "file": "leapmotor.svg",
+   "treatment": "light",
+   "source": "https://www.leapmotor.net/images/default-source/b10/logo-white.svg?sfvrsn=c8a44e07_39",
+   "page": "https://www.leapmotor.net/",
+   "db": [
+    "Leapmotor"
+   ],
+   "vehicles": 3,
+   "sample": "B10 67.1 kWh",
+   "name": "Leapmotor"
+  },
+  {
+   "key": "hongqi",
+   "brand": "Hongqi",
+   "file": "hongqi.png",
+   "treatment": "none",
+   "source": "https://www.hongqi-auto.com/images/common/logo.png",
+   "page": "https://www.hongqi-auto.com/",
+   "db": [
+    "Hongqi"
+   ],
+   "vehicles": 3,
+   "sample": "E-HS9 120 kWh",
+   "name": "Hongqi"
+  },
+  {
+   "key": "ora",
+   "brand": "ORA",
+   "file": "ora.png",
+   "treatment": "light",
+   "source": "https://www.gwm-global.com/dist/images/home-page/olol.png",
+   "page": "https://www.gwm-global.com/",
+   "note": "only on gwm-global.com; gwm-global.com/ora.html is an error page",
+   "db": [
+    "ORA"
+   ],
+   "vehicles": 3,
+   "sample": "Funky Cat 48 kWh",
+   "name": "ORA"
+  },
+  {
+   "key": "maserati",
+   "brand": "Maserati",
+   "file": "maserati.svg",
+   "treatment": "light",
+   "source": "https://www.maserati.com/etc.clientlibs/maserati/clientlibs/clientlib-vendorRedesign/resources/img/trident_mobile_white.svg",
+   "page": "https://www.maserati.com/global/en",
+   "db": [
+    "Maserati"
+   ],
+   "vehicles": 3,
+   "sample": "GranCabrio Folgore",
+   "name": "Maserati"
+  },
+  {
+   "key": "mitsubishi",
+   "brand": "Mitsubishi",
+   "file": "mitsubishi.svg",
+   "treatment": "none",
+   "source": "https://www.mitsubishi-motors.gr/images/nav-logo-light.svg",
+   "page": null,
+   "note_fetch": "bytes the visible page loaded",
+   "edit": "viewBox cut to the three diamonds (16.2 0 42.3 36.8): the white MITSUBISHI MOTORS lettering under them is for a black header and would be 3 px tall in the slot",
+   "db": [
+    "Mitsubishi"
+   ],
+   "vehicles": 3,
+   "sample": "i-MiEV",
+   "name": "Mitsubishi"
+  },
+  {
+   "key": "skywell",
+   "brand": "Skywell",
+   "file": "skywell.svg",
+   "treatment": "none",
+   "source": "https://skywell-uk.com/wp-content/uploads/2024/08/Skywell_Logo_Colour.svg",
+   "page": "https://skywell-uk.com/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Skywell"
+   ],
+   "vehicles": 2,
+   "sample": "BE11 Long Range",
+   "name": "Skywell"
+  },
+  {
+   "key": "honda",
+   "brand": "Honda",
+   "file": "honda.png",
+   "treatment": "none",
+   "source": "https://www.honda.de/content/dam/central/cars/generic/honda-logo/Honda-logo-no-badge_RED_RGB.png",
+   "page": "https://www.honda.de/cars.html",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Honda"
+   ],
+   "vehicles": 2,
+   "sample": "e Advance",
+   "name": "Honda"
+  },
+  {
+   "key": "alfa",
+   "brand": "Alfa Romeo",
+   "file": "alfa.png",
+   "treatment": "none",
+   "source": "https://www.alfaromeo.com/content/dam/alfa/cross/Logo-Alfa-144x120.png",
+   "page": "https://www.alfaromeo.com/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Alfa Romeo"
+   ],
+   "vehicles": 2,
+   "sample": "Junior Elettrica 54 kWh 115 kW",
+   "name": "Alfa Romeo"
+  },
+  {
+   "key": "alpine",
+   "brand": "Alpine",
+   "file": "alpine.png",
+   "treatment": "light",
+   "source": "https://www.alpinecars.com/assets/images/logo-june-2024.png",
+   "page": "https://www.alpinecars.com/",
+   "db": [
+    "Alpine"
+   ],
+   "vehicles": 2,
+   "sample": "A290 Electric 180 hp",
+   "name": "Alpine"
+  },
+  {
+   "key": "mazda",
+   "brand": "Mazda",
+   "file": "mazda.svg",
+   "treatment": "light",
+   "source": "https://www.mazda.com/etc.clientlibs/mazda-com/clientlibs/clientlib-site/resources/images/icon/logo_mark_wh.svg",
+   "page": "https://www.mazda.com/en/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Mazda"
+   ],
+   "vehicles": 2,
+   "sample": "6e",
+   "name": "Mazda"
+  },
+  {
+   "key": "dongfeng",
+   "brand": "Dongfeng",
+   "file": "dongfeng.png",
+   "treatment": "light",
+   "source": "https://www.dongfeng-global.com/images/common/nav-logo.png",
+   "page": "https://www.dongfeng-global.com/",
+   "db": [
+    "Dongfeng"
+   ],
+   "vehicles": 2,
+   "sample": "Box 31.4 kWh",
+   "name": "Dongfeng"
+  },
+  {
+   "key": "maxus",
+   "brand": "Maxus",
+   "file": "maxus.png",
+   "treatment": "light",
+   "source": "https://en.saicmaxus.com/pc/static/img/header/logo.png",
+   "page": "https://en.saicmaxus.com/index.shtml",
+   "db": [
+    "Maxus"
+   ],
+   "vehicles": 2,
+   "sample": "EV80",
+   "name": "MAXUS"
+  },
+  {
+   "key": "cadillac",
+   "brand": "Cadillac",
+   "file": "cadillac.svg",
+   "treatment": "none",
+   "source": "https://www.cadillac.com/content/dam/cadillac/na/us/english/ux/share-nav-assets/cadillac-logo.svg",
+   "page": null,
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Cadillac"
+   ],
+   "vehicles": 1,
+   "sample": "Lyriq 600 E4",
+   "name": "Cadillac"
+  },
+  {
+   "key": "lancia",
+   "brand": "Lancia",
+   "file": "lancia.jpg",
+   "treatment": "multiply",
+   "source": "https://www.lancia.com/content/dam/lancia2023/cross/header/logo-rect.jpg",
+   "page": "https://www.lancia.com/",
+   "note_fetch": "bytes the visible page loaded",
+   "note": "the header itself shows this JPEG on white",
+   "db": [
+    "Lancia"
+   ],
+   "vehicles": 1,
+   "sample": "Ypsilon",
+   "name": "Lancia"
+  },
+  {
+   "key": "omoda",
+   "brand": "Omoda",
+   "file": "omoda.png",
+   "treatment": "none",
+   "source": "https://www.omodajaecoo.gr/wp-content/uploads/2025/05/Group-33218.png",
+   "page": "https://www.omodajaecoo.gr/",
+   "db": [
+    "Omoda"
+   ],
+   "vehicles": 1,
+   "sample": "E5",
+   "name": "OMODA"
+  },
+  {
+   "key": "voyah",
+   "brand": "Voyah",
+   "file": "voyah.png",
+   "treatment": "none",
+   "source": "https://www.voyah-global.com/",
+   "page": "https://www.voyah-global.com/",
+   "dom": true,
+   "db": [
+    "Voyah"
+   ],
+   "vehicles": 1,
+   "sample": "Free 106 kWh",
+   "name": "VOYAH"
+  },
+  {
+   "key": "subaru",
+   "brand": "Subaru",
+   "file": "subaru.webp",
+   "treatment": "multiply",
+   "source": "https://www.subaru.de/hs-fs/hubfs/C%26BLogo_C-H_RGB.jpg?width=3401&height=919&name=C%26BLogo_C-H_RGB.jpg",
+   "page": "https://www.subaru.de/",
+   "note_fetch": "bytes the visible page loaded",
+   "db": [
+    "Subaru"
+   ],
+   "vehicles": 1,
+   "sample": "Solterra AWD",
+   "name": "Subaru"
+  },
+  {
+   "key": "elaris",
+   "brand": "Elaris",
+   "file": "elaris.svg",
+   "treatment": "none",
+   "source": "https://www.elaris.eu/build/assets/elaris-logo-yellow-6583add2.svg",
+   "page": "https://www.elaris.eu/",
+   "db": [
+    "Elaris"
+   ],
+   "vehicles": 1,
+   "sample": "BEO 86 kWh",
+   "name": "Elaris"
+  },
+  {
+   "key": "man",
+   "brand": "MAN",
+   "file": "man.webp",
+   "treatment": "none",
+   "source": "https://media.man.eu/is/image/MAN/man_logo-1?wid=116&hei=66&fit=stretch&fmt=webp-alpha&qlt=60",
+   "page": "https://www.man.eu/gr/el/homepage.html",
+   "note": "the header file is 116 x 66; the image server only pads it when asked for more",
+   "db": [
+    "MAN"
+   ],
+   "vehicles": 1,
+   "sample": "eTGE",
+   "name": "MAN"
+  },
+  {
+   "key": "kgm",
+   "brand": "KGM",
+   "file": "kgm.svg",
+   "treatment": "none",
+   "source": "https://en.kg-mobility.com/images/cm/icons/icon-logo.svg",
+   "page": "https://en.kg-mobility.com/",
+   "db": [
+    "KGM"
+   ],
+   "vehicles": 1,
+   "sample": "Torres EVX",
+   "name": "KGM"
+  },
+  {
+   "key": "ssangyong",
+   "brand": "SsangYong",
+   "file": "ssangyong.svg",
+   "treatment": "none",
+   "source": "https://en.kg-mobility.com/images/cm/icons/icon-logo.svg",
+   "page": "https://en.kg-mobility.com/",
+   "note": "SsangYong is KGM since 2023; ssangyong sites redirect to kg-mobility.com",
+   "db": [
+    "SsangYong"
+   ],
+   "vehicles": 1,
+   "sample": "Korando e-Motion",
+   "name": "SsangYong"
+  },
+  {
+   "key": "seat",
+   "brand": "SEAT",
+   "file": "seat.svg",
+   "treatment": "none",
+   "source": "https://ds-assets.cupra.com/icons/seat/logo.svg",
+   "page": "https://www.seat.com/",
+   "db": [
+    "SEAT"
+   ],
+   "vehicles": 1,
+   "sample": "Mii electric CCS",
+   "name": "SEAT"
+  },
+  {
+   "key": "bmw",
+   "brand": "BMW",
+   "file": "bmw.svg",
+   "treatment": "none",
+   "source": "https://www.bmwgroup.com/etc.clientlibs/grpw-web/clientlibs/grpw-base/resources/images/logo/BMW_light.svg",
+   "note": "BMW Group site header, the version for light backgrounds",
+   "approved": "2026-12-23",
+   "db": [
+    "BMW"
+   ],
+   "vehicles": 34,
+   "sample": "i3 120 Ah",
+   "name": "BMW"
+  },
+  {
+   "key": "volkswagen",
+   "brand": "Volkswagen",
+   "file": "volkswagen.png",
+   "treatment": "none",
+   "source": "https://www.volkswagen.de/etc.clientlibs/clientlibs/vwa-ngw18/ngw18-frontend/apps/resources/statics/favicons/apple-touch-icon.png",
+   "note": "volkswagen.de touch icon, 180 x 180, blue roundel on white",
+   "approved": "2026-12-23",
+   "db": [
+    "Volkswagen"
+   ],
+   "vehicles": 51,
+   "sample": "e-Golf CCS",
+   "name": "Volkswagen"
+  },
+  {
+   "key": "kia",
+   "brand": "Kia",
+   "file": "kia.svg",
+   "treatment": "none",
+   "source": "https://worldwide.kia.com/en",
+   "dom": true,
+   "note": "header SVG saved from the page; fill #05141F in the file",
+   "approved": "2026-12-23",
+   "db": [
+    "Kia"
+   ],
+   "vehicles": 28,
+   "sample": "e-Niro 39 kWh",
+   "name": "Kia"
+  },
+  {
+   "key": "hyundai",
+   "brand": "Hyundai",
+   "file": "hyundai.svg",
+   "treatment": "tint",
+   "tint": "#002C5F",
+   "white": true,
+   "source": "https://www.hyundai.com/etc.clientlibs/hyundai-wwn3/clientlibs/main/resources/img/hyundai-logo.svg",
+   "tintSource": "https://www.hyundai.news/newsroom/etc.clientlibs/newsroom/clientlibs/main/resources/img/logo.svg",
+   "note": "emblem only, white (hyundai.com footer); drawn in #002C5F, the fill of the newsroom's colour lockup",
+   "approved": "2026-12-23",
+   "db": [
+    "Hyundai"
+   ],
+   "vehicles": 25,
+   "sample": "INSTER Long Range",
+   "name": "Hyundai"
+  },
+  {
+   "key": "peugeot",
+   "brand": "Peugeot",
+   "file": "peugeot.png",
+   "treatment": "none",
+   "source": "https://www.peugeot.com/etc/designs/peugeot/favicon.png",
+   "note": "peugeot.com touch icon, 180 x 180, black lion shield on white",
+   "approved": "2026-12-23",
+   "db": [
+    "Peugeot"
+   ],
+   "vehicles": 46,
+   "sample": "e-2008 11 kW-AC",
+   "name": "Peugeot"
+  },
+  {
+   "key": "mg",
+   "brand": "MG",
+   "file": "mg.svg",
+   "treatment": "none",
+   "source": "https://www.mgmotor.eu/",
+   "dom": true,
+   "note": "header SVG saved from the page; currentColor, so it draws black as an image (white on the site's dark header)",
+   "approved": "2026-12-23",
+   "db": [
+    "MG"
+   ],
+   "vehicles": 18,
+   "sample": "Cyberster GT",
+   "name": "MG"
+  },
+  {
+   "key": "skoda",
+   "brand": "Škoda",
+   "file": "skoda.svg",
+   "treatment": "tint",
+   "tint": "#0E3A2F",
+   "source": "https://www.skoda-auto.com/",
+   "dom": true,
+   "tintSource": "https://www.skoda-auto.com/",
+   "note": "header SVG saved from the page (the same on skoda.gr), xmlns added so it stands alone; no fill of its own, the site paints it rgb(14, 58, 47)",
+   "approved": "2026-12-23",
+   "db": [
+    "Skoda"
+   ],
+   "vehicles": 29,
+   "sample": "CITIGOe iV CCS",
+   "name": "Škoda"
+  },
+  {
+   "key": "renault",
+   "brand": "Renault",
+   "file": "renault.svg",
+   "treatment": "none",
+   "source": "https://www.renault.gr/",
+   "dom": true,
+   "note": "header SVG saved from the page; no fill, so black as an image (white on the site's dark header)",
+   "approved": "2026-12-23",
+   "db": [
+    "Renault"
+   ],
+   "vehicles": 28,
+   "sample": "4 E-Tech 40 kWh 120hp",
+   "name": "Renault"
+  },
+  {
+   "key": "dacia",
+   "brand": "Dacia",
+   "file": "dacia.png",
+   "treatment": "none",
+   "source": "https://www.dacia.gr/images/apple-touch-icon.png",
+   "note": "dacia.gr touch icon, 180 x 180, the white Link emblem on khaki",
+   "alt": "dacia-wordmark.svg",
+   "altSource": "https://www.dacia.gr/",
+   "altNote": "header wordmark saved from the page, fill #000",
+   "approved": "2026-12-23",
+   "db": [
+    "Dacia"
+   ],
+   "vehicles": 5,
+   "sample": "Spring Electric",
+   "name": "Dacia"
+  },
+  {
+   "key": "toyota",
+   "brand": "Toyota",
+   "file": "toyota.svg",
+   "treatment": "none",
+   "source": "https://www.toyota.gr/",
+   "dom": true,
+   "note": "header SVG saved from the page; currentColor, the site paints it rgb(21, 21, 27)",
+   "approved": "2026-12-23",
+   "db": [
+    "Toyota"
+   ],
+   "vehicles": 22,
+   "sample": "bZ4X AWD",
+   "name": "Toyota"
+  },
+  {
+   "key": "jeep",
+   "brand": "Jeep",
+   "file": "jeep.png",
+   "treatment": "light",
+   "source": "https://www.jeep.gr/content/dam/jeep-ee/master/logo-jeep.png",
+   "note": "jeep.gr header, white wordmark",
+   "approved": "2026-12-23",
+   "db": [
+    "Jeep"
+   ],
+   "vehicles": 2,
+   "sample": "Avenger Electric",
+   "name": "Jeep"
+  },
+  {
+   "key": "mercedes",
+   "brand": "Mercedes-Benz",
+   "file": "mercedes.svg",
+   "treatment": "light",
+   "source": "https://www.mercedes-benz.com/logos/mb-star-white.svg",
+   "note": "mercedes-benz.com, the white star",
+   "approved": "2026-12-23",
+   "db": [
+    "Mercedes"
+   ],
+   "vehicles": 75,
+   "sample": "AMG EQE 43 4MATIC",
+   "name": "Mercedes-Benz"
+  },
+  {
+   "key": "audi",
+   "brand": "Audi",
+   "file": "audi.svg",
+   "treatment": "light",
+   "source": "https://static.audi.com/assets/images/frontend/Audi_Rings_wh-RGB-5SRAGCO4.svg",
+   "note": "audi.com header, the white rings",
+   "approved": "2026-12-23",
+   "db": [
+    "Audi"
+   ],
+   "vehicles": 54,
+   "sample": "A6 Avant e-tron",
+   "name": "Audi"
+  },
+  {
+   "key": "mini",
+   "brand": "MINI",
+   "file": "mini.svg",
+   "treatment": "none",
+   "source": "https://www.mini.com/etc.clientlibs/settings/wcm/designs/minidigital-white/images/logo/resources/mini-logo.svg",
+   "note": "mini.com header, black",
+   "approved": "2026-12-23",
+   "db": [
+    "Mini"
+   ],
+   "vehicles": 13,
+   "sample": "Aceman E",
+   "name": "MINI"
+  },
+  {
+   "key": "smart",
+   "brand": "smart",
+   "file": "smart.svg",
+   "treatment": "none",
+   "source": "https://gd-gr.smart.com/__app__/website/005507f/assets/favicon-light.svg",
+   "note": "smart.com (Greece) favicon, the emblem in #141413 on a white disc",
+   "approved": "2026-12-23",
+   "db": [
+    "smart"
+   ],
+   "vehicles": 31,
+   "sample": "#1 BRABUS",
+   "name": "smart"
+  },
+  {
+   "key": "citroen",
+   "brand": "Citroën",
+   "file": "citroen.png",
+   "treatment": "none",
+   "source": "https://www.citroen.gr/content/dam/citroen/master/b2c/home/logo/logo858x558.PNG",
+   "note": "citroen.gr header, the emblem over the name",
+   "approved": "2026-12-23",
+   "db": [
+    "Citroën"
+   ],
+   "vehicles": 30,
+   "sample": "C-Zero",
+   "name": "Citroën"
+  },
+  {
+   "key": "tesla",
+   "brand": "Tesla",
+   "file": null,
+   "treatment": "none",
+   "source": null,
+   "note": "waiting for the owner: tesla.com answers Access Denied",
+   "db": [
+    "Tesla"
+   ],
+   "vehicles": 88,
+   "sample": "Model 3 Long Range AWD",
+   "name": "Tesla"
+  },
+  {
+   "key": "sono",
+   "brand": "Sono",
+   "file": null,
+   "treatment": "none",
+   "source": null,
+   "note": "Sono Motors stopped the Sion in 2023; sono-solar.com is a solar business",
+   "db": [
+    "Sono"
+   ],
+   "vehicles": 1,
+   "sample": "Sion",
+   "name": "Sono"
+  },
+  {
+   "key": "e.go",
+   "brand": "e.GO Mobile",
+   "file": null,
+   "treatment": "none",
+   "source": null,
+   "note": "insolvent since 2024; e-go-mobile.com is now a gambling site",
+   "db": [
+    "e.GO Mobile"
+   ],
+   "vehicles": 1,
+   "sample": "x",
+   "name": "e.GO Mobile"
+  }
+ ],
+ "vehicles_read": "2026-12-24, table vehicles, 901 rows"
+}

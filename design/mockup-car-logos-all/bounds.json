@@ -1,0 +1,1471 @@
+{
+ "area": 30,
+ "maxW": 56,
+ "maxH": 32,
+ "rows": [
+  {
+   "key": "volvo",
+   "file": "design/mockup-car-logos-all/logos/volvo.svg",
+   "intrinsic": {
+    "w": 104,
+    "h": 8
+   },
+   "mark": {
+    "fx": 0.991,
+    "fy": 1,
+    "cx": 0.496,
+    "cy": 0.5,
+    "aspect": 12.886,
+    "ink": 0.324
+   },
+   "shown": {
+    "w": 56,
+    "h": 4.3
+   },
+   "box": {
+    "w": 56.5,
+    "h": 4.5
+   }
+  },
+  {
+   "key": "porsche",
+   "file": "design/mockup-car-logos-all/logos/porsche.svg",
+   "intrinsic": {
+    "w": 234,
+    "h": 17
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.966,
+    "cx": 0.5,
+    "cy": 0.517,
+    "aspect": 14.256,
+    "ink": 0.498
+   },
+   "shown": {
+    "w": 56,
+    "h": 3.9
+   },
+   "box": {
+    "w": 56,
+    "h": 4
+   }
+  },
+  {
+   "key": "ford",
+   "file": "design/mockup-car-logos-all/logos/ford.svg",
+   "intrinsic": {
+    "w": 150,
+    "h": 60
+   },
+   "mark": {
+    "fx": 0.999,
+    "fy": 0.959,
+    "cx": 0.499,
+    "cy": 0.495,
+    "aspect": 2.603,
+    "ink": 0.594
+   },
+   "shown": {
+    "w": 48.4,
+    "h": 18.6
+   },
+   "box": {
+    "w": 48.5,
+    "h": 19.5
+   }
+  },
+  {
+   "key": "opel",
+   "file": "design/mockup-car-logos-all/logos/opel.svg",
+   "intrinsic": {
+    "w": 454.57,
+    "h": 402.42
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.13,
+    "ink": 0.162
+   },
+   "shown": {
+    "w": 31.9,
+    "h": 28.2
+   },
+   "box": {
+    "w": 32,
+    "h": 28
+   }
+  },
+  {
+   "key": "nissan",
+   "file": "design/mockup-car-logos-all/logos/nissan.svg",
+   "intrinsic": {
+    "w": 124,
+    "h": 14
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 8.857,
+    "ink": 0.398
+   },
+   "shown": {
+    "w": 56,
+    "h": 6.3
+   },
+   "box": {
+    "w": 56,
+    "h": 6.5
+   }
+  },
+  {
+   "key": "byd",
+   "file": "design/mockup-car-logos-all/logos/byd.svg",
+   "intrinsic": {
+    "w": 94,
+    "h": 32
+   },
+   "mark": {
+    "fx": 0.995,
+    "fy": 0.566,
+    "cx": 0.497,
+    "cy": 0.5,
+    "aspect": 5.162,
+    "ink": 0.422
+   },
+   "shown": {
+    "w": 56,
+    "h": 10.8
+   },
+   "box": {
+    "w": 56.5,
+    "h": 19
+   }
+  },
+  {
+   "key": "polestar",
+   "file": "design/mockup-car-logos-all/logos/polestar.svg",
+   "intrinsic": {
+    "w": 101,
+    "h": 24
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.932,
+    "cx": 0.5,
+    "cy": 0.471,
+    "aspect": 4.517,
+    "ink": 0.361
+   },
+   "shown": {
+    "w": 56,
+    "h": 12.4
+   },
+   "box": {
+    "w": 56,
+    "h": 13.5
+   }
+  },
+  {
+   "key": "fiat",
+   "file": "design/mockup-car-logos-all/logos/fiat.png",
+   "intrinsic": {
+    "w": 100,
+    "h": 76
+   },
+   "mark": {
+    "fx": 0.932,
+    "fy": 0.941,
+    "cx": 0.505,
+    "cy": 0.493,
+    "aspect": 1.304,
+    "ink": 0.642
+   },
+   "shown": {
+    "w": 34.3,
+    "h": 26.3
+   },
+   "box": {
+    "w": 36.5,
+    "h": 28
+   }
+  },
+  {
+   "key": "cupra",
+   "file": "design/mockup-car-logos-all/logos/cupra.svg",
+   "intrinsic": {
+    "w": 284,
+    "h": 48
+   },
+   "mark": {
+    "fx": 0.931,
+    "fy": 0.711,
+    "cx": 0.493,
+    "cy": 0.496,
+    "aspect": 7.748,
+    "ink": 0.295
+   },
+   "shown": {
+    "w": 56,
+    "h": 7.2
+   },
+   "box": {
+    "w": 60,
+    "h": 10
+   }
+  },
+  {
+   "key": "nio",
+   "file": "design/mockup-car-logos-all/logos/nio.svg",
+   "intrinsic": {
+    "w": 200,
+    "h": 188
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.064,
+    "ink": 0.589
+   },
+   "shown": {
+    "w": 30.9,
+    "h": 29.1
+   },
+   "box": {
+    "w": 31,
+    "h": 29
+   }
+  },
+  {
+   "key": "xpeng",
+   "file": "design/mockup-car-logos-all/logos/xpeng.svg",
+   "intrinsic": {
+    "w": 148,
+    "h": 20
+   },
+   "mark": {
+    "fx": 0.988,
+    "fy": 0.889,
+    "cx": 0.501,
+    "cy": 0.5,
+    "aspect": 8.221,
+    "ink": 0.246
+   },
+   "shown": {
+    "w": 56,
+    "h": 6.8
+   },
+   "box": {
+    "w": 56.5,
+    "h": 7.5
+   }
+  },
+  {
+   "key": "zeekr",
+   "file": "design/mockup-car-logos-all/logos/zeekr.svg",
+   "intrinsic": {
+    "w": 114,
+    "h": 14
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 8.143,
+    "ink": 0.375
+   },
+   "shown": {
+    "w": 56,
+    "h": 6.9
+   },
+   "box": {
+    "w": 56,
+    "h": 7
+   }
+  },
+  {
+   "key": "genesis",
+   "file": "design/mockup-car-logos-all/logos/genesis.svg",
+   "intrinsic": {
+    "w": 126,
+    "h": 26
+   },
+   "mark": {
+    "fx": 0.985,
+    "fy": 0.927,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 5.148,
+    "ink": 0.455
+   },
+   "shown": {
+    "w": 56,
+    "h": 10.9
+   },
+   "box": {
+    "w": 57,
+    "h": 11.5
+   }
+  },
+  {
+   "key": "ds",
+   "file": "design/mockup-car-logos-all/logos/ds.png",
+   "intrinsic": {
+    "w": 236,
+    "h": 64
+   },
+   "mark": {
+    "fx": 0.809,
+    "fy": 0.608,
+    "cx": 0.501,
+    "cy": 0.544,
+    "aspect": 4.903,
+    "ink": 0.276
+   },
+   "shown": {
+    "w": 56,
+    "h": 11.4
+   },
+   "box": {
+    "w": 69,
+    "h": 19
+   }
+  },
+  {
+   "key": "lotus",
+   "file": "design/mockup-car-logos-all/logos/lotus.svg",
+   "intrinsic": {
+    "w": 112,
+    "h": 25
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.804,
+    "cx": 0.5,
+    "cy": 0.402,
+    "aspect": 5.569,
+    "ink": 0.378
+   },
+   "shown": {
+    "w": 56,
+    "h": 10.1
+   },
+   "box": {
+    "w": 56,
+    "h": 12.5
+   }
+  },
+  {
+   "key": "abarth",
+   "file": "design/mockup-car-logos-all/logos/abarth.png",
+   "intrinsic": {
+    "w": 150,
+    "h": 150
+   },
+   "mark": {
+    "fx": 0.968,
+    "fy": 1,
+    "cx": 0.49,
+    "cy": 0.5,
+    "aspect": 0.968,
+    "ink": 0.769
+   },
+   "shown": {
+    "w": 29.5,
+    "h": 30.5
+   },
+   "box": {
+    "w": 30.5,
+    "h": 30.5
+   }
+  },
+  {
+   "key": "lucid",
+   "file": "design/mockup-car-logos-all/logos/lucid.svg",
+   "intrinsic": {
+    "w": 140,
+    "h": 8
+   },
+   "mark": {
+    "fx": 0.995,
+    "fy": 0.957,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 18.204,
+    "ink": 0.325
+   },
+   "shown": {
+    "w": 56,
+    "h": 3.1
+   },
+   "box": {
+    "w": 56.5,
+    "h": 3
+   }
+  },
+  {
+   "key": "gwm",
+   "file": "design/mockup-car-logos-all/logos/gwm.png",
+   "intrinsic": {
+    "w": 1234,
+    "h": 331
+   },
+   "mark": {
+    "fx": 0.87,
+    "fy": 0.665,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 4.877,
+    "ink": 0.384
+   },
+   "shown": {
+    "w": 56,
+    "h": 11.5
+   },
+   "box": {
+    "w": 64.5,
+    "h": 17.5
+   }
+  },
+  {
+   "key": "lexus",
+   "file": "design/mockup-car-logos-all/logos/lexus.svg",
+   "intrinsic": {
+    "w": 120.33,
+    "h": 85.33
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.41,
+    "ink": 0.367
+   },
+   "shown": {
+    "w": 35.6,
+    "h": 25.3
+   },
+   "box": {
+    "w": 35.5,
+    "h": 25.5
+   }
+  },
+  {
+   "key": "vinfast",
+   "file": "design/mockup-car-logos-all/logos/vinfast.webp",
+   "intrinsic": {
+    "w": 2369,
+    "h": 463
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 5.117,
+    "ink": 0.221
+   },
+   "shown": {
+    "w": 56,
+    "h": 10.9
+   },
+   "box": {
+    "w": 56,
+    "h": 11
+   }
+  },
+  {
+   "key": "fisker",
+   "file": "design/mockup-car-logos-all/logos/fisker.svg",
+   "intrinsic": {
+    "w": 73,
+    "h": 73
+   },
+   "mark": {
+    "fx": 0.851,
+    "fy": 0.85,
+    "cx": 0.499,
+    "cy": 0.5,
+    "aspect": 1.001,
+    "ink": 0.393
+   },
+   "shown": {
+    "w": 30,
+    "h": 30
+   },
+   "box": {
+    "w": 35.5,
+    "h": 35.5
+   }
+  },
+  {
+   "key": "chevrolet",
+   "file": "design/mockup-car-logos-all/logos/chevrolet.svg",
+   "intrinsic": {
+    "w": 180,
+    "h": 180
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.216,
+    "cx": 0.5,
+    "cy": 0.501,
+    "aspect": 4.624,
+    "ink": 0.646
+   },
+   "shown": {
+    "w": 56,
+    "h": 12.1
+   },
+   "box": {
+    "w": 56,
+    "h": 56
+   }
+  },
+  {
+   "key": "jaguar",
+   "file": "design/mockup-car-logos-all/logos/jaguar.svg",
+   "intrinsic": {
+    "w": 122,
+    "h": 15
+   },
+   "mark": {
+    "fx": 0.994,
+    "fy": 1,
+    "cx": 0.497,
+    "cy": 0.5,
+    "aspect": 8.082,
+    "ink": 0.282
+   },
+   "shown": {
+    "w": 56,
+    "h": 6.9
+   },
+   "box": {
+    "w": 56.5,
+    "h": 7
+   }
+  },
+  {
+   "key": "leapmotor",
+   "file": "design/mockup-car-logos-all/logos/leapmotor.svg",
+   "intrinsic": {
+    "w": 187,
+    "h": 20
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 9.35,
+    "ink": 0.271
+   },
+   "shown": {
+    "w": 56,
+    "h": 6
+   },
+   "box": {
+    "w": 56,
+    "h": 6
+   }
+  },
+  {
+   "key": "hongqi",
+   "file": "design/mockup-car-logos-all/logos/hongqi.png",
+   "intrinsic": {
+    "w": 151,
+    "h": 134
+   },
+   "mark": {
+    "fx": 0.932,
+    "fy": 0.886,
+    "cx": 0.51,
+    "cy": 0.501,
+    "aspect": 1.186,
+    "ink": 0.311
+   },
+   "shown": {
+    "w": 32.7,
+    "h": 27.5
+   },
+   "box": {
+    "w": 35,
+    "h": 31
+   }
+  },
+  {
+   "key": "ora",
+   "file": "design/mockup-car-logos-all/logos/ora.png",
+   "intrinsic": {
+    "w": 183,
+    "h": 86
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 2.128,
+    "ink": 0.341
+   },
+   "shown": {
+    "w": 43.8,
+    "h": 20.6
+   },
+   "box": {
+    "w": 44,
+    "h": 20.5
+   }
+  },
+  {
+   "key": "maserati",
+   "file": "design/mockup-car-logos-all/logos/maserati.svg",
+   "intrinsic": {
+    "w": 21,
+    "h": 29
+   },
+   "mark": {
+    "fx": 0.978,
+    "fy": 0.973,
+    "cx": 0.489,
+    "cy": 0.49,
+    "aspect": 0.728,
+    "ink": 0.246
+   },
+   "shown": {
+    "w": 23.3,
+    "h": 32
+   },
+   "box": {
+    "w": 24,
+    "h": 33
+   }
+  },
+  {
+   "key": "mitsubishi",
+   "file": "design/mockup-car-logos-all/logos/mitsubishi.svg",
+   "intrinsic": {
+    "w": 42.3,
+    "h": 36.8
+   },
+   "mark": {
+    "fx": 0.991,
+    "fy": 0.99,
+    "cx": 0.499,
+    "cy": 0.499,
+    "aspect": 1.151,
+    "ink": 0.335
+   },
+   "shown": {
+    "w": 32.2,
+    "h": 28
+   },
+   "box": {
+    "w": 32.5,
+    "h": 28
+   }
+  },
+  {
+   "key": "skywell",
+   "file": "design/mockup-car-logos-all/logos/skywell.svg",
+   "intrinsic": {
+    "w": 195.61,
+    "h": 35
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 5.589,
+    "ink": 0.192
+   },
+   "shown": {
+    "w": 56,
+    "h": 10
+   },
+   "box": {
+    "w": 56,
+    "h": 10
+   }
+  },
+  {
+   "key": "honda",
+   "file": "design/mockup-car-logos-all/logos/honda.png",
+   "intrinsic": {
+    "w": 704,
+    "h": 141
+   },
+   "mark": {
+    "fx": 0.965,
+    "fy": 0.594,
+    "cx": 0.5,
+    "cy": 0.516,
+    "aspect": 8.115,
+    "ink": 0.594
+   },
+   "shown": {
+    "w": 56,
+    "h": 6.9
+   },
+   "box": {
+    "w": 58,
+    "h": 11.5
+   }
+  },
+  {
+   "key": "alfa",
+   "file": "design/mockup-car-logos-all/logos/alfa.png",
+   "intrinsic": {
+    "w": 144,
+    "h": 120
+   },
+   "mark": {
+    "fx": 0.825,
+    "fy": 0.991,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 0.999,
+    "ink": 0.411
+   },
+   "shown": {
+    "w": 30,
+    "h": 30
+   },
+   "box": {
+    "w": 36.5,
+    "h": 30.5
+   }
+  },
+  {
+   "key": "alpine",
+   "file": "design/mockup-car-logos-all/logos/alpine.png",
+   "intrinsic": {
+    "w": 1702,
+    "h": 857
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.986,
+    "ink": 0.344
+   },
+   "shown": {
+    "w": 42.3,
+    "h": 21.3
+   },
+   "box": {
+    "w": 42.5,
+    "h": 21.5
+   }
+  },
+  {
+   "key": "mazda",
+   "file": "design/mockup-car-logos-all/logos/mazda.svg",
+   "intrinsic": {
+    "w": 60,
+    "h": 48.9
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.227,
+    "ink": 0.311
+   },
+   "shown": {
+    "w": 33.2,
+    "h": 27.1
+   },
+   "box": {
+    "w": 33,
+    "h": 27
+   }
+  },
+  {
+   "key": "dongfeng",
+   "file": "design/mockup-car-logos-all/logos/dongfeng.png",
+   "intrinsic": {
+    "w": 1361,
+    "h": 195
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 6.979,
+    "ink": 0.359
+   },
+   "shown": {
+    "w": 56,
+    "h": 8
+   },
+   "box": {
+    "w": 56,
+    "h": 8
+   }
+  },
+  {
+   "key": "maxus",
+   "file": "design/mockup-car-logos-all/logos/maxus.png",
+   "intrinsic": {
+    "w": 316,
+    "h": 128
+   },
+   "mark": {
+    "fx": 0.999,
+    "fy": 1,
+    "cx": 0.499,
+    "cy": 0.5,
+    "aspect": 2.466,
+    "ink": 0.205
+   },
+   "shown": {
+    "w": 47.1,
+    "h": 19.1
+   },
+   "box": {
+    "w": 47,
+    "h": 19
+   }
+  },
+  {
+   "key": "cadillac",
+   "file": "design/mockup-car-logos-all/logos/cadillac.svg",
+   "intrinsic": {
+    "w": 82,
+    "h": 32
+   },
+   "mark": {
+    "fx": 0.998,
+    "fy": 1,
+    "cx": 0.499,
+    "cy": 0.5,
+    "aspect": 2.556,
+    "ink": 0.434
+   },
+   "shown": {
+    "w": 48,
+    "h": 18.8
+   },
+   "box": {
+    "w": 48,
+    "h": 19
+   }
+  },
+  {
+   "key": "lancia",
+   "file": "design/mockup-car-logos-all/logos/lancia.jpg",
+   "intrinsic": {
+    "w": 1080,
+    "h": 519
+   },
+   "mark": {
+    "fx": 0.943,
+    "fy": 0.203,
+    "cx": 0.5,
+    "cy": 0.505,
+    "aspect": 9.655,
+    "ink": 0.254
+   },
+   "shown": {
+    "w": 56,
+    "h": 5.8
+   },
+   "box": {
+    "w": 59.5,
+    "h": 28.5
+   }
+  },
+  {
+   "key": "omoda",
+   "file": "design/mockup-car-logos-all/logos/omoda.png",
+   "intrinsic": {
+    "w": 229,
+    "h": 28
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 8.179,
+    "ink": 0.516
+   },
+   "shown": {
+    "w": 56,
+    "h": 6.8
+   },
+   "box": {
+    "w": 56,
+    "h": 7
+   }
+  },
+  {
+   "key": "voyah",
+   "file": "design/mockup-car-logos-all/logos/voyah.png",
+   "intrinsic": {
+    "w": 315,
+    "h": 90
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 3.5,
+    "ink": 0.171
+   },
+   "shown": {
+    "w": 56,
+    "h": 16
+   },
+   "box": {
+    "w": 56,
+    "h": 16
+   }
+  },
+  {
+   "key": "subaru",
+   "file": "design/mockup-car-logos-all/logos/subaru.webp",
+   "intrinsic": {
+    "w": 3401,
+    "h": 919
+   },
+   "mark": {
+    "fx": 0.868,
+    "fy": 0.509,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 6.304,
+    "ink": 0.443
+   },
+   "shown": {
+    "w": 56,
+    "h": 8.9
+   },
+   "box": {
+    "w": 64.5,
+    "h": 17.5
+   }
+  },
+  {
+   "key": "elaris",
+   "file": "design/mockup-car-logos-all/logos/elaris.svg",
+   "intrinsic": {
+    "w": 160,
+    "h": 35
+   },
+   "mark": {
+    "fx": 0.999,
+    "fy": 1,
+    "cx": 0.499,
+    "cy": 0.5,
+    "aspect": 4.566,
+    "ink": 0.422
+   },
+   "shown": {
+    "w": 56,
+    "h": 12.3
+   },
+   "box": {
+    "w": 56,
+    "h": 12.5
+   }
+  },
+  {
+   "key": "man",
+   "file": "design/mockup-car-logos-all/logos/man.webp",
+   "intrinsic": {
+    "w": 116,
+    "h": 66
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.987,
+    "cx": 0.5,
+    "cy": 0.507,
+    "aspect": 1.781,
+    "ink": 0.372
+   },
+   "shown": {
+    "w": 40,
+    "h": 22.5
+   },
+   "box": {
+    "w": 40,
+    "h": 23
+   }
+  },
+  {
+   "key": "kgm",
+   "file": "design/mockup-car-logos-all/logos/kgm.svg",
+   "intrinsic": {
+    "w": 114,
+    "h": 18
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 6.333,
+    "ink": 0.629
+   },
+   "shown": {
+    "w": 56,
+    "h": 8.8
+   },
+   "box": {
+    "w": 56,
+    "h": 9
+   }
+  },
+  {
+   "key": "ssangyong",
+   "file": "design/mockup-car-logos-all/logos/ssangyong.svg",
+   "intrinsic": {
+    "w": 114,
+    "h": 18
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 6.333,
+    "ink": 0.629
+   },
+   "shown": {
+    "w": 56,
+    "h": 8.8
+   },
+   "box": {
+    "w": 56,
+    "h": 9
+   }
+  },
+  {
+   "key": "seat",
+   "file": "design/mockup-car-logos-all/logos/seat.svg",
+   "intrinsic": {
+    "w": 49,
+    "h": 48
+   },
+   "mark": {
+    "fx": 0.981,
+    "fy": 0.936,
+    "cx": 0.497,
+    "cy": 0.499,
+    "aspect": 1.07,
+    "ink": 0.757
+   },
+   "shown": {
+    "w": 31,
+    "h": 29
+   },
+   "box": {
+    "w": 31.5,
+    "h": 31
+   }
+  },
+  {
+   "key": "bmw",
+   "file": "design/mockup-car-logos-all/logos/bmw.svg",
+   "intrinsic": {
+    "w": 116,
+    "h": 120
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.966,
+    "cx": 0.5,
+    "cy": 0.499,
+    "aspect": 1,
+    "ink": 0.293
+   },
+   "shown": {
+    "w": 30,
+    "h": 30
+   },
+   "box": {
+    "w": 30,
+    "h": 31
+   }
+  },
+  {
+   "key": "volkswagen",
+   "file": "design/mockup-car-logos-all/logos/volkswagen.png",
+   "intrinsic": {
+    "w": 180,
+    "h": 180
+   },
+   "mark": {
+    "fx": 0.994,
+    "fy": 0.993,
+    "cx": 0.501,
+    "cy": 0.5,
+    "aspect": 1.001,
+    "ink": 0.381
+   },
+   "shown": {
+    "w": 30,
+    "h": 30
+   },
+   "box": {
+    "w": 30,
+    "h": 30
+   }
+  },
+  {
+   "key": "kia",
+   "file": "design/mockup-car-logos-all/logos/kia.svg",
+   "intrinsic": {
+    "w": 128,
+    "h": 30
+   },
+   "mark": {
+    "fx": 0.996,
+    "fy": 1,
+    "cx": 0.498,
+    "cy": 0.5,
+    "aspect": 4.251,
+    "ink": 0.504
+   },
+   "shown": {
+    "w": 56,
+    "h": 13.2
+   },
+   "box": {
+    "w": 56,
+    "h": 13
+   }
+  },
+  {
+   "key": "hyundai",
+   "file": "design/mockup-car-logos-all/logos/hyundai.svg",
+   "intrinsic": {
+    "w": 74,
+    "h": 38
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.947,
+    "ink": 0.437
+   },
+   "shown": {
+    "w": 41.9,
+    "h": 21.5
+   },
+   "box": {
+    "w": 42,
+    "h": 21.5
+   }
+  },
+  {
+   "key": "peugeot",
+   "file": "design/mockup-car-logos-all/logos/peugeot.png",
+   "intrinsic": {
+    "w": 180,
+    "h": 180
+   },
+   "mark": {
+    "fx": 0.759,
+    "fy": 0.828,
+    "cx": 0.496,
+    "cy": 0.5,
+    "aspect": 0.917,
+    "ink": 0.76
+   },
+   "shown": {
+    "w": 28.7,
+    "h": 31.3
+   },
+   "box": {
+    "w": 38,
+    "h": 38
+   }
+  },
+  {
+   "key": "mg",
+   "file": "design/mockup-car-logos-all/logos/mg.svg",
+   "intrinsic": {
+    "w": 32,
+    "h": 32
+   },
+   "mark": {
+    "fx": 0.998,
+    "fy": 0.995,
+    "cx": 0.501,
+    "cy": 0.497,
+    "aspect": 1.003,
+    "ink": 0.422
+   },
+   "shown": {
+    "w": 30,
+    "h": 30
+   },
+   "box": {
+    "w": 30,
+    "h": 30
+   }
+  },
+  {
+   "key": "skoda",
+   "file": "design/mockup-car-logos-all/logos/skoda.svg",
+   "intrinsic": {
+    "w": 120,
+    "h": 16
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 7.5,
+    "ink": 0.499
+   },
+   "shown": {
+    "w": 56,
+    "h": 7.5
+   },
+   "box": {
+    "w": 56,
+    "h": 7.5
+   }
+  },
+  {
+   "key": "renault",
+   "file": "design/mockup-car-logos-all/logos/renault.svg",
+   "intrinsic": {
+    "w": 66,
+    "h": 86
+   },
+   "mark": {
+    "fx": 0.99,
+    "fy": 1,
+    "cx": 0.495,
+    "cy": 0.5,
+    "aspect": 0.76,
+    "ink": 0.354
+   },
+   "shown": {
+    "w": 24.3,
+    "h": 32
+   },
+   "box": {
+    "w": 24.5,
+    "h": 32
+   }
+  },
+  {
+   "key": "dacia",
+   "file": "design/mockup-car-logos-all/logos/dacia.png",
+   "intrinsic": {
+    "w": 180,
+    "h": 180
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1,
+    "ink": 0.915
+   },
+   "shown": {
+    "w": 30,
+    "h": 30
+   },
+   "box": {
+    "w": 30,
+    "h": 30
+   }
+  },
+  {
+   "key": "toyota",
+   "file": "design/mockup-car-logos-all/logos/toyota.svg",
+   "intrinsic": {
+    "w": 32,
+    "h": 32
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.647,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.544,
+    "ink": 0.403
+   },
+   "shown": {
+    "w": 37.3,
+    "h": 24.1
+   },
+   "box": {
+    "w": 37.5,
+    "h": 37.5
+   }
+  },
+  {
+   "key": "jeep",
+   "file": "design/mockup-car-logos-all/logos/jeep.png",
+   "intrinsic": {
+    "w": 174,
+    "h": 69
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 2.522,
+    "ink": 0.469
+   },
+   "shown": {
+    "w": 47.6,
+    "h": 18.9
+   },
+   "box": {
+    "w": 47.5,
+    "h": 19
+   }
+  },
+  {
+   "key": "mercedes",
+   "file": "design/mockup-car-logos-all/logos/mercedes.svg",
+   "intrinsic": {
+    "w": 29.35,
+    "h": 28.35
+   },
+   "mark": {
+    "fx": 0.968,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.002,
+    "ink": 0.268
+   },
+   "shown": {
+    "w": 30,
+    "h": 30
+   },
+   "box": {
+    "w": 31,
+    "h": 30
+   }
+  },
+  {
+   "key": "audi",
+   "file": "design/mockup-car-logos-all/logos/audi.svg",
+   "intrinsic": {
+    "w": 289,
+    "h": 100
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 1,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 2.89,
+    "ink": 0.416
+   },
+   "shown": {
+    "w": 51,
+    "h": 17.6
+   },
+   "box": {
+    "w": 51,
+    "h": 17.5
+   }
+  },
+  {
+   "key": "mini",
+   "file": "design/mockup-car-logos-all/logos/mini.svg",
+   "intrinsic": {
+    "w": 39,
+    "h": 18
+   },
+   "mark": {
+    "fx": 1,
+    "fy": 0.951,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 2.278,
+    "ink": 0.239
+   },
+   "shown": {
+    "w": 45.3,
+    "h": 19.9
+   },
+   "box": {
+    "w": 45.5,
+    "h": 21
+   }
+  },
+  {
+   "key": "smart",
+   "file": "design/mockup-car-logos-all/logos/smart.svg",
+   "intrinsic": {
+    "w": 96,
+    "h": 96
+   },
+   "mark": {
+    "fx": 0.806,
+    "fy": 0.75,
+    "cx": 0.528,
+    "cy": 0.5,
+    "aspect": 1.075,
+    "ink": 0.549
+   },
+   "shown": {
+    "w": 31.1,
+    "h": 28.9
+   },
+   "box": {
+    "w": 38.5,
+    "h": 38.5
+   }
+  },
+  {
+   "key": "citroen",
+   "file": "design/mockup-car-logos-all/logos/citroen.png",
+   "intrinsic": {
+    "w": 858,
+    "h": 558
+   },
+   "mark": {
+    "fx": 0.623,
+    "fy": 0.935,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.024,
+    "ink": 0.202
+   },
+   "shown": {
+    "w": 30.4,
+    "h": 29.6
+   },
+   "box": {
+    "w": 49,
+    "h": 31.5
+   }
+  }
+ ]
+}

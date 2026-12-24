@@ -1,5 +1,5 @@
-// usage: node design/tools/logo-bounds.cjs [--area=30] [--max-w=56] [--max-h=32] [--keys=opel,ford,citroen=path/to/file.png] > design/mockup-car-logos/bounds.json
-// Measures where each car logo in design/mockup-car-logos/logos.json actually draws on a white page:
+// usage: node design/tools/logo-bounds.cjs [--dir=design/mockup-car-logos] [--area=30] [--max-w=56] [--max-h=32] [--keys=opel,ford,citroen=path/to/file.png] > design/mockup-car-logos/bounds.json
+// Measures where each car logo in <dir>/logos.json actually draws on a white page:
 // the box of the pixels that are not white once the file's treatment is applied ("light" and "tint"
 // files are drawn black for this), as a share of the file's own width and height. An opaque icon on
 // a coloured tile measures as the whole tile, which is what the reader sees. Makes without an
@@ -10,12 +10,14 @@
 // It then sizes each logo for the fleet table so the marks carry the same visual weight: a mark of
 // aspect a gets sqrt(area^2 * a) by sqrt(area^2 / a) CSS px, capped at max-w by max-h, and the <img>
 // box is that size divided by the share the mark fills of its file, so the file's own margin is kept.
+// Makes listed without a file (none found yet) are left out. Raster files of any type the browser
+// decodes (png, webp, jpg) are sized from their pixels; a "multiply" file is a raster on white, drawn as is.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('/home/papadooo/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');
 
 const root = path.resolve(__dirname, '..', '..');
-const dir = path.join(root, 'design', 'mockup-car-logos');
+const dir = path.join(root, (process.argv.find((a) => a.startsWith('--dir=')) || '--dir=design/mockup-car-logos').slice('--dir='.length));
 const arg = (name, fallback) => Number((process.argv.find((a) => a.startsWith(`--${name}=`)) || '').split('=')[1] || fallback);
 const AREA = arg('area', 30);
 const MAX_W = arg('max-w', 56);
@@ -24,25 +26,28 @@ const KEYS = (process.argv.find((a) => a.startsWith('--keys=')) || '--keys=').sl
 
 /** The file's own size: width/height attributes, else the viewBox, else the raster's. */
 function intrinsic(file, buf) {
-  if (file.endsWith('.png')) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  if (!file.endsWith('.svg')) return null; // a raster: its pixels, read in the browser
   const tag = buf.toString('utf8').match(/<svg\b[^>]*>/s)[0];
   const attr = (name) => {
-    const m = tag.match(new RegExp(`\\s${name}="([\\d.]+)(px)?"`));
+    const m = tag.match(new RegExp(`\\s${name}=["']([\\d.]+)(px)?["']`));
     return m ? Number(m[1]) : null;
   };
-  const vb = tag.match(/viewBox="([^"]+)"/);
+  const vb = tag.match(/viewBox=["']([^"']+)["']/);
   const [, , vw, vh] = vb ? vb[1].trim().split(/[\s,]+/).map(Number) : [];
   return { w: attr('width') ?? vw, h: attr('height') ?? vh };
 }
 
 (async () => {
-  const listed = JSON.parse(fs.readFileSync(path.join(dir, 'logos.json'), 'utf8')).makes;
+  const all = JSON.parse(fs.readFileSync(path.join(dir, 'logos.json'), 'utf8')).makes;
+  const listed = all.filter((m) => m.file || !Object.hasOwn(m, 'source') || m.source !== null);
   const makes = [...listed, ...KEYS.map((k) => { const [key, at] = k.split('='); return { key, at, file: null, treatment: 'none' }; })];
   const items = makes.map((m) => {
     const file = m.at ? path.join(root, m.at) : m.file ? path.join(dir, 'logos', m.file) : path.join(root, 'apps', 'web', 'public', 'logos', 'cars', `${m.key}.svg`);
     const buf = fs.readFileSync(file);
-    const mime = file.endsWith('.png') ? 'image/png' : 'image/svg+xml';
-    return { key: m.key, file: path.relative(root, file), black: m.treatment !== 'none', size: intrinsic(file, buf), url: `data:${mime};base64,${buf.toString('base64')}` };
+    const ext = path.extname(file).slice(1).toLowerCase();
+    const mime = ext === 'svg' ? 'image/svg+xml' : `image/${ext === 'jpg' ? 'jpeg' : ext}`;
+    const black = m.treatment === 'light' || m.treatment === 'tint';
+    return { key: m.key, file: path.relative(root, file), black, size: intrinsic(file, buf), url: `data:${mime};base64,${buf.toString('base64')}` };
   });
 
   const b = await chromium.launch({ executablePath: '/home/papadooo/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome' });
@@ -53,6 +58,7 @@ function intrinsic(file, buf) {
       const img = new Image();
       img.src = it.url;
       await img.decode();
+      if (!it.size) it.size = { w: img.naturalWidth, h: img.naturalHeight };
       // Drawn large, so a thin stroke is still several pixels wide.
       const scale = 800 / Math.max(it.size.w, it.size.h);
       const W = Math.round(it.size.w * scale);
@@ -81,7 +87,7 @@ function intrinsic(file, buf) {
       }
       const fx = (x1 - x0 + 1) / W;
       const fy = (y1 - y0 + 1) / H;
-      out.push({ key: it.key, fx, fy, cx: (x0 + x1 + 1) / 2 / W, cy: (y0 + y1 + 1) / 2 / H, ink: ink / (fx * W * fy * H) });
+      out.push({ key: it.key, size: it.size, fx, fy, cx: (x0 + x1 + 1) / 2 / W, cy: (y0 + y1 + 1) / 2 / H, ink: ink / (fx * W * fy * H) });
     }
     return out;
   }, items);
@@ -89,7 +95,8 @@ function intrinsic(file, buf) {
 
   const round = (n) => Math.round(n * 2) / 2;
   const rows = measured.map((m, i) => {
-    const { size, file } = items[i];
+    const { file } = items[i];
+    const { size } = m;
     const aspect = (m.fx * size.w) / (m.fy * size.h);
     let w = AREA * Math.sqrt(aspect);
     let h = AREA / Math.sqrt(aspect);
