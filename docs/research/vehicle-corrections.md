@@ -2,7 +2,7 @@
 
 Research behind `config/vehicles_corrections.yaml` (task A of the planner search work).
 **Status on 24/12/2026: Konstantinos approved the Audi sample and its six proposals. The
-importer applies the file (ADR 0023); the brands are done in groups, see Progress.** Every
+importer applies the file (ADR 0023). All 50 brands with "1C" rows are done, see Progress.** Every
 entry of the file carries its own source; the sections below hold what the file cannot say.
 
 A "1C" row is one where the source gives `dc_max_kw == usable_kwh` with a curve not marked
@@ -69,7 +69,21 @@ Approved on 24/12/2026:
 | Lexus | 3 | Done: 5 rows corrected, 1 copy hidden |
 | Subaru | 1 | Done: 1 row corrected, 1 copy hidden |
 | Honda | 2 | Done: 2 rows corrected, no copies; the second Honda e is pending in the source |
-| BYD 9, NIO 6, the other 12 brands | 46 | Not started |
+| BYD | 9 | Done: 10 rows corrected, 11 copies hidden |
+| NIO | 6 | Done: 10 rows corrected, 11 copies hidden |
+| XPENG | 4 | Done: 9 rows corrected, 4 copies hidden |
+| GWM | 3 | Done: 6 rows corrected, 3 copies hidden |
+| ORA | 3 | Done: no maker's source found, 3 copies hidden |
+| Hongqi | 3 | Done: kW confirmed, 3 copies hidden |
+| Voyah | 2 | Done: kW and time confirmed, 2 copies hidden |
+| Vinfast | 3 | Done: 4 rows corrected, 2 copies hidden |
+| Fisker | 4 | Done: 2 rows corrected, 4 copies hidden |
+| Jaguar | 4 | Done: 4 rows corrected, 3 copies hidden |
+| Lucid | 2 | Done: 1 row corrected, 5 copies hidden |
+| Elaris | 1 | Done: 1 row corrected, 1 copy hidden |
+| SsangYong | 1 | Done: 1 row corrected, 1 copy hidden |
+| e.GO Mobile | 1 | Not confirmed: no maker's page left; marked as an estimate |
+| MAN | 0 | Done: 1 row corrected |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -517,3 +531,50 @@ One hidden row was not a kW = kWh copy: `a746d26e`, the XC40 P8 of 2020 again.
 of ford.com answered 403 and is not used. The brochures of `mg.co.uk` lead to its media centre and
 the EV80 page of `maxus.se` is gone. Hidden rows that were not kW = kWh copies: `95f31d11`,
 `19a3be79`, `648346fc`, `87057bdd`, `10efce79`, `188ee036`.
+
+## BYD, NIO, XPENG, GWM, ORA, Hongqi, Voyah, Vinfast, Elaris, SsangYong, Fisker, Lucid, Jaguar, e.GO Mobile, MAN
+
+- **Measured curves of the source are too fast for almost every brand of this group.** Against the
+  maker's own time they take 15 to 50 per cent less: BYD Seal U, Atto 3 and Dolphin 60.4, NIO,
+  ORA, XPENG, Elaris, Hongqi, Lucid and above all Fisker. Where the maker gives kW and a time the
+  curve is fitted to them; where it gives no time, the curve stays.
+- **Measured curves that stay:** the Dolphin 44.9 (26 minutes, BYD says 28), the Voyah Free and the
+  NIO ET5 Touring with 75 kWh (within 15 per cent).
+- **The I-Pace of 2018:** Jaguar gives 0 to 80 per cent in about 40 minutes at 100 kW. With 84 kWh
+  usable that would need the full 100 kW all the way, so the measured curve (47 minutes) is only
+  put under the official peak and marked as an estimate.
+- BYD writes its model names in capitals (DOLPHIN, SEAL, SEAL U, ATTO 3, TANG). They are stored in
+  title case, like the other makers' names: Dolphin, Seal, Seal U, Atto 3, Tang.
+- NIO: the price lists give one figure per battery, 140 kW and 30 minutes for 75 kWh, 125 kW and
+  40 minutes for 100 kWh. The 100 kWh battery of the ET5 Touring also comes as a 180 kW version.
+  The copies without a model are named by their consumption.
+- GWM ORA 03 and 07 from the German technical data, 15 to 80 per cent. The older ORA Funky Cat
+  rows have no page of the maker left.
+- Fisker has closed. Its specification sheet is gone and comes from the archive.
+- MAN eTGE from the TGE catalogue published by MAN Georgia (`man.com.ge`), the only maker's
+  document with its DC power that was found.
+- Where the maker gives a time but no peak (BYD Atto 3, Vinfast, SsangYong, Fisker), the kW of the
+  source stays with the official time.
+
+**Not confirmed:**
+
+| What | Rows |
+|---|---|
+| Seal 61.4 kWh Comfort: not in the European brochure; only its name is corrected | `c2832ebc` |
+| NIO EL8: no charging figures on its page | `dc8f4b5e`, `8b6d4f7c` |
+| Usable kWh of the NIO 75 kWh rows (70.5, 73.5 and 75 in the source) | NIO |
+| XPENG P5: the archived page has no charging figures | `e02242d9` |
+| ORA Funky Cat: kWh, kW and time; 48 and 63 kWh look like the whole battery | `2df555af`, `ea6ca8a9`, `b5f82608` |
+| Hongqi E-HS9: 130 kW of the 120 kWh car, the times and the usable kWh | Hongqi |
+| Voyah Free: the source gives 100 kWh usable, Voyah 106 kWh; the row is marked as an estimate | `2a891d9e` |
+| Fisker Ocean Sport and Ultra | `9102f0d4`, `817bc60e` |
+| Lucid Air Pure and Touring: kW and usable kWh; the times of the Dream Edition | Lucid |
+| I-Pace EV320 and the I-Pace of 2023: the newest brochure found is that of 2021 | `755da8dd`, `b29c57a4` |
+| e.GO e.wave X: `e-go-mobile.com` now leads to an unrelated site and the archive holds only "Coming Soon" | `ca7bb6f1` |
+
+**Refused or gone:** a guessed NIO EL8 page answered 403 and was not tried again. 404: the ATTO 3
+pages of `byd.com`, `press.bydauto.be/byd-seal-u`, the Seal U release on `media.byd.com`,
+`ora-motor.de/technische-daten`, `hongqi.no/e-hs9/`. Gone, so the archive was used:
+`gwmora.co.uk`, the Fisker specification sheet, `xpeng.com/nl/p5`, `e-go-mobile.com`. Hidden rows
+that were not kW = kWh copies: BYD `45793ab3`, `1a97f551`, `352427b1`; NIO `49bbef13`,
+`4ca4e2f6`, `236b5856`, `db9d93ce`, `e6ef34ba`; Voyah `4e77364e`.

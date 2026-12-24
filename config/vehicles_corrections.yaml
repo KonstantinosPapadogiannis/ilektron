@@ -8353,3 +8353,669 @@ corrections:
     retrieved: 2026-12-24
     notes: >
       The kit gives the whole battery, 68.8 kWh.
+  # --- BYD ---
+  # "DOLPHIN / 44.9 kWh Active" 2023, 44.9 kWh, 60 kW
+  6b6e802d-fd00-4d53-800e-aa602f3993ed:
+    model: Dolphin
+    variant: "44.9 kWh Active"
+    obc_kw: 7
+    source_url: https://bydukmedia.com/en/news-articles/byd-dolphin-leaps-into-europe-bringing-innovation-in-agile-and-affordable-high-tech-electric-mobility.html
+    retrieved: 2026-12-24
+    notes: >
+      BYD: 60 kW DC, 7 kW AC, 30 to 80 per cent in 28 minutes. The curve of the source
+      gives 26 minutes and stays.
+  # "44. / 9kwh active" 2023, 44.9 kWh, 44.9 kW
+  d0abdb70-fa96-4b3e-89fb-5a84107c040d:
+    duplicate_of: 6b6e802d-fd00-4d53-800e-aa602f3993ed
+  # "Dolphin / Active" 2023, 44.9 kWh, 60 kW
+  45793ab3-b91a-eb7e-f422-7e549e208f47:
+    duplicate_of: 6b6e802d-fd00-4d53-800e-aa602f3993ed
+  # "DOLPHIN / 44.9 kWh Boost" 2023, 44.9 kWh, 60 kW
+  1f18ba9c-a5f2-4a66-8cf7-7fb3ca56e3d1:
+    model: Dolphin
+    variant: "44.9 kWh Boost"
+    obc_kw: 7
+    source_url: https://bydukmedia.com/en/news-articles/byd-dolphin-leaps-into-europe-bringing-innovation-in-agile-and-affordable-high-tech-electric-mobility.html
+    retrieved: 2026-12-24
+    notes: >
+      Same charging as the Active. The curve of the source stays.
+  # "44. / 9kwh boost" 2023, 44.9 kWh, 44.9 kW
+  dec7b944-6a0b-4287-86f5-721a176632f4:
+    duplicate_of: 1f18ba9c-a5f2-4a66-8cf7-7fb3ca56e3d1
+  # "Dolphin / Boost" 2023, 44.9 kWh, 60 kW
+  1a97f551-c5ef-ec82-3bc0-95ae32cedd88:
+    duplicate_of: 1f18ba9c-a5f2-4a66-8cf7-7fb3ca56e3d1
+  # "DOLPHIN / 60.4 kWh" 2023, 60.5 kWh, 88 kW
+  563faa98-0993-4e73-a3ab-de8ad6a1abe3:
+    model: Dolphin
+    variant: "60.4 kWh"
+    dc_max_kw: 88
+    dc_curve_basis: fitted
+    charge_time: {from: 30, to: 80, minutes: 29}
+    source_url: https://bydukmedia.com/en/news-articles/byd-dolphin-leaps-into-europe-bringing-innovation-in-agile-and-affordable-high-tech-electric-mobility.html
+    retrieved: 2026-12-24
+    notes: >
+      The release gives the rated battery, 60.4 kWh, and the times of the Comfort and
+      the Design, which charge alike. The curve of the source took 24 minutes.
+  # "60. / 4kwh" 2023, 60.5 kWh, 60.5 kW
+  b8f8e4bd-4b1b-4afe-9a80-133e58e253a1:
+    duplicate_of: 563faa98-0993-4e73-a3ab-de8ad6a1abe3
+  # "Dolphin / 60.5 kWh" 2023, 60.5 kWh, 88 kW
+  352427b1-f39e-03e1-606f-bd34c653166e:
+    duplicate_of: 563faa98-0993-4e73-a3ab-de8ad6a1abe3
+  # "ATTO 3" 2022, 60.5 kWh, 89 kW
+  d5ad08a1-03c4-4d7c-8df5-72d8618fac36:
+    model: Atto 3
+    variant: null
+    dc_max_kw: 89
+    dc_curve_basis: fitted
+    charge_time: {from: 30, to: 80, minutes: 29}
+    source_url: https://bydeurope.com/article/436
+    retrieved: 2026-12-24
+    notes: >
+      The pre-sale release gives 60.48 kWh and 29 minutes from 30 to 80 per cent but no
+      peak, so the kW of the source stays. Its curve took 24 minutes.
+  # "3" 2022, 60.5 kWh, 60.5 kW
+  86af5836-55f8-473a-a1dd-aabe159856c0:
+    duplicate_of: d5ad08a1-03c4-4d7c-8df5-72d8618fac36
+  # "Seal / 82.5 kWh RWD Design" 2023, 82.5 kWh, 150 kW
+  ed282b7b-43c3-eafc-8934-ef9ab02c7a80:
+    model: Seal
+    variant: "82.5 kWh RWD Design"
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 37}
+    source_url: https://www.byd.com/material/byd-site/eu/product/seal/BYD%20SEAL%20V4.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The brochure also gives 26 minutes from 30 to 80 per cent.
+  # "82. / 5kwh rwd design" 2023, 82.5 kWh, 82.5 kW
+  bff2e305-4637-4b77-9a6b-13c245e43e49:
+    duplicate_of: ed282b7b-43c3-eafc-8934-ef9ab02c7a80
+  # "Seal / 82.5 kWh AWD Excellence" 2023, 82.5 kWh, 150 kW
+  1af288ad-76d7-da19-60c3-a183e2e5ba76:
+    model: Seal
+    variant: "82.5 kWh AWD Excellence"
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 37}
+    source_url: https://www.byd.com/material/byd-site/eu/product/seal/BYD%20SEAL%20V4.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The brochure also gives 26 minutes from 30 to 80 per cent.
+  # "82. / 5kwh awd excellence" 2023, 82.5 kWh, 82.5 kW
+  7f742bcc-1fa0-4b90-a407-f019a0317445:
+    duplicate_of: 1af288ad-76d7-da19-60c3-a183e2e5ba76
+  # "SEAL / U 71.8 kWh Comfort" 2024, 71.8 kWh, 115 kW
+  05a4162c-6ab6-4c6a-b28e-92425aa271e1:
+    model: Seal U
+    variant: "71.8 kWh Comfort"
+    dc_max_kw: 115
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 42}
+    source_url: https://www.byd.com/material/byd-site/eu/pdfs/seal-u/Seal%20U-0225-BPS-EN-V5.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The curve of the source took 31 minutes from 10 to 80 per cent.
+  # "u 71. / 8kwh comfort" 2024, 71.8 kWh, 71.8 kW
+  164de895-3bec-4e7e-ae7d-e964f3c08e40:
+    duplicate_of: 05a4162c-6ab6-4c6a-b28e-92425aa271e1
+  # "SEAL / U 87 kWh Design" 2024, 87 kWh, 140 kW
+  7085ed02-a2e8-4ff9-ac80-4ae3bba07b89:
+    model: Seal U
+    variant: "87 kWh Design"
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 43}
+    source_url: https://www.byd.com/material/byd-site/eu/pdfs/seal-u/Seal%20U-0225-BPS-EN-V5.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The curve of the source took 31 minutes from 10 to 80 per cent.
+  # "SEAL U 87 kWh Design / 87kwh design" 2024, 87 kWh, 87 kW
+  7c7fb7d2-a1e4-4de7-b82e-95baf4f43be1:
+    duplicate_of: 7085ed02-a2e8-4ff9-ac80-4ae3bba07b89
+  # "flagship" 2024, 108.8 kWh, 108.8 kW
+  1031fd4c-0241-43a6-afea-f8cdebb6ecc4:
+    model: Tang
+    variant: null
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 30, to: 80, minutes: 30}
+    source_url: https://www.byd.com/eu/electric-cars/tang
+    retrieved: 2026-12-24
+    notes: >
+      BYD sells one Tang in Europe, with the 108.8 kWh battery; "flagship" is not one of
+      its names there.
+  # "SEAL / 61.4 kWh RWD Comfort" 2025, 61.4 kWh, 110 kW
+  c2832ebc-649e-47e6-b835-32413c05d260:
+    model: Seal
+    variant: "61.4 kWh RWD Comfort"
+    source_url: https://www.byd.com/material/byd-site/eu/product/seal/BYD%20SEAL%20V4.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Only the name, as in the brochure; the European brochure does not list the 61.4
+      kWh car, so its figures stay as in the source.
+  # --- NIO ---
+  # "EL7 Standard Range" 2022, 75 kWh, 140 kW
+  4c68df8f-6a35-4be4-8300-a4d5472db8a5:
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www-cdn.eu.nio.com/officialsite/subscription/20230420/NIO_EL7_Preisliste_DE_2304.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 75 kWh battery only: 140 kW DC and 10 to 80 per cent in
+      30 minutes. The usable kWh of the source stays. The copy without a model is the
+      EL7 by its consumption.
+  # "EL7 / 75 kWh" 2022, 70.5 kWh, 140 kW
+  49bbef13-aa8d-ab4b-de0b-e29ce3b67a69:
+    duplicate_of: 4c68df8f-6a35-4be4-8300-a4d5472db8a5
+  # "standard range" 2022, 73.5 kWh, 73.5 kW
+  3192cf6c-e411-49ed-bd98-ba45cca32c80:
+    duplicate_of: 4c68df8f-6a35-4be4-8300-a4d5472db8a5
+  # "EL7 Long Range" 2022, 90 kWh, 127 kW
+  062f5c3f-bdf5-4710-ad3c-9c3d8c94f1b4:
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 40}
+    source_url: https://www-cdn.eu.nio.com/officialsite/subscription/20230420/NIO_EL7_Preisliste_DE_2304.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 100 kWh battery only: 125 kW DC and 10 to 80 per cent in
+      40 minutes. The usable kWh of the source stays. The copy without a model is the
+      EL7 by its consumption.
+  # "EL7 / 100 kWh" 2022, 90 kWh, 140 kW
+  4ca4e2f6-0efd-481b-d8ca-ea679d541fec:
+    duplicate_of: 062f5c3f-bdf5-4710-ad3c-9c3d8c94f1b4
+  # "long range" 2022, 90 kWh, 90 kW
+  16f84a97-8e16-4088-ba1f-0f78772f3c45:
+    duplicate_of: 062f5c3f-bdf5-4710-ad3c-9c3d8c94f1b4
+  # "ET5 Standard Range" 2022, 75 kWh, 140 kW
+  6bc6f3f5-1f31-40d4-a671-01b8779d464f:
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www-cdn.eu.nio.com/officialsite/subscription/20230420/NIO_ET5_Preisliste_DE_2304.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 75 kWh battery only: 140 kW DC and 10 to 80 per cent in
+      30 minutes. The usable kWh of the source stays.
+  # "ET5 / 75 kWh" 2022, 70.5 kWh, 140 kW
+  236b5856-72ea-504f-896a-3ff25984e884:
+    duplicate_of: 6bc6f3f5-1f31-40d4-a671-01b8779d464f
+  # "ET5 / 100 kWh" 2022, 90 kWh, 140 kW
+  dbd86015-f328-e153-8e86-5c4bb9ae5332:
+    model: ET5
+    variant: Long Range
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 40}
+    source_url: https://www-cdn.eu.nio.com/officialsite/subscription/20230420/NIO_ET5_Preisliste_DE_2304.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 100 kWh battery only: 125 kW DC and 10 to 80 per cent in
+      40 minutes. The usable kWh of the source stays.
+  # "ET7 Standard Range" 2022, 73.5 kWh, 140 kW
+  2ba4aa86-99ff-4f17-bf73-78c5306841c2:
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www-cdn.eu.nio.com/officialsite/subscription/20230420/NIO_ET7_Preisliste_DE_2304.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 75 kWh battery only: 140 kW DC and 10 to 80 per cent in
+      30 minutes. The usable kWh of the source stays.
+  # "ET7 Long Range" 2022, 90 kWh, 127 kW
+  6adb04c2-3e3c-46c7-ab61-212efb4488e4:
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 40}
+    source_url: https://www-cdn.eu.nio.com/officialsite/subscription/20230420/NIO_ET7_Preisliste_DE_2304.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 100 kWh battery only: 125 kW DC and 10 to 80 per cent in
+      40 minutes. The usable kWh of the source stays.
+  # "EL6 Standard Range" 2023, 75 kWh, 140 kW
+  bc8bff05-0b9c-43c8-b913-6952282c0010:
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www-cdn.eu.nio.com/officialsite/files/2023-07-04/NIO_EL6_DE_Preisliste_202306.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 75 kWh battery only: 140 kW DC and 10 to 80 per cent in
+      30 minutes. The usable kWh of the source stays. The copy without a model is the
+      EL6 by its consumption.
+  # "EL6 / 75kWh" 2023, 70.5 kWh, 140 kW
+  db9d93ce-f0ff-64c5-1f3a-974e0bb75c62:
+    duplicate_of: bc8bff05-0b9c-43c8-b913-6952282c0010
+  # "standard range" 2023, 73.5 kWh, 73.5 kW
+  eca1e9b9-f0cb-49be-9e6a-a443706fe570:
+    duplicate_of: bc8bff05-0b9c-43c8-b913-6952282c0010
+  # "EL6 Long Range" 2023, 90 kWh, 180 kW
+  d42885b0-0c15-4db4-a1de-99021c897fda:
+    dc_max_kw: 125
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 40}
+    source_url: https://www-cdn.eu.nio.com/officialsite/files/2023-07-04/NIO_EL6_DE_Preisliste_202306.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 100 kWh battery only: 125 kW DC and 10 to 80 per cent in
+      40 minutes. The usable kWh of the source stays. The copy without a model is the
+      EL6 by its consumption.
+  # "EL6 / 100kWh" 2023, 90 kWh, 125 kW
+  e6ef34ba-44f1-2ded-bc38-50be71c7068b:
+    duplicate_of: d42885b0-0c15-4db4-a1de-99021c897fda
+  # "long range" 2023, 90 kWh, 90 kW
+  79b97311-feb4-49c2-806a-063a0e4fb6cc:
+    duplicate_of: d42885b0-0c15-4db4-a1de-99021c897fda
+  # "ET5 Touring Standard Range" 2023, 75 kWh, 140 kW
+  e68ba3f7-46f5-4c81-b55e-d2d8ae0a1643:
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.nio.com/cdn-static/luban/nextjs/images/default-large-files/NIO_ET5_Touring_Preisliste
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives the 75 kWh battery only: 140 kW DC and 10 to 80 per cent in
+      30 minutes. The usable kWh of the source stays.
+  # "touring standard range" 2023, 73.5 kWh, 73.5 kW
+  20d2077d-8938-4320-bf85-db1ede2c6b34:
+    duplicate_of: e68ba3f7-46f5-4c81-b55e-d2d8ae0a1643
+  # "ET5 Touring Long Range" 2023, 100 kWh, 180 kW
+  a3f6aa3f-fa42-4d63-89e7-bae07b8b52b0:
+    usable_kwh: 90
+    dc_max_kw: 180
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.nio.com/cdn-static/luban/nextjs/images/default-large-files/NIO_ET5_Touring_Preisliste
+    retrieved: 2026-12-24
+    notes: >
+      The 100 kWh battery comes with 125 kW (40 minutes) or 180 kW (30 minutes), and a
+      swap station may give either; the 180 kW one is stored. 90 kWh usable as in the
+      other rows of the source with this battery.
+  # "touring long range" 2023, 90 kWh, 90 kW
+  98bd8523-351e-4ef3-9dc8-83c04dd6c04d:
+    duplicate_of: a3f6aa3f-fa42-4d63-89e7-bae07b8b52b0
+  # --- XPENG ---
+  # "G9 RWD Standard Range" 2023, 75.8 kWh, 260 kW
+  b2eac246-0437-4176-aaf9-1f9cd8292005:
+    dc_max_kw: 260
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.xpeng.com/ae/g9specs.html
+    retrieved: 2026-12-24
+    notes: >
+      The specification page gives 260 kW for the Standard Range and 300 kW for the
+      others.
+  # "rwd standard range" 2023, 75.8 kWh, 75.8 kW
+  73a290fc-029b-412f-ad2a-2b1fff25b705:
+    duplicate_of: b2eac246-0437-4176-aaf9-1f9cd8292005
+  # "G9 AWD Performance" 2023, 93.1 kWh, 319 kW
+  2e9b4545-ddf5-422b-a37e-ebaed70d5c7d:
+    dc_max_kw: 300
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.xpeng.com/news/0186161f6fd585aab2752c9e85ce02f4
+    retrieved: 2026-12-24
+    notes: >
+      The European launch release: up to 300 kW, 10 to 80 per cent in 20 minutes.
+  # "G9 RWD Long Range" 2023, 93.1 kWh, 319 kW
+  2c72724a-2b0e-4efe-b58e-7260ed6eb7bd:
+    dc_max_kw: 300
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.xpeng.com/news/0186161f6fd585aab2752c9e85ce02f4
+    retrieved: 2026-12-24
+    notes: >
+      The European launch release: up to 300 kW, 10 to 80 per cent in 20 minutes.
+  # "G6 RWD Standard Range" 2024, 66 kWh, 215 kW
+  cf41a7d1-03f1-4246-945c-dd192d122a47:
+    dc_max_kw: 215
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.xpeng.com/ae/g6specs.html
+    retrieved: 2026-12-24
+    notes: >
+      The specification page gives 215 kW for the Standard Range and 280 kW for the
+      others, 10 to 80 per cent in 20 minutes.
+  # "G6 AWD Performance" 2024, 87.5 kWh, 280 kW
+  313f4d73-bf0a-407b-baae-3600183a9d91:
+    dc_max_kw: 280
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.xpeng.com/ae/g6specs.html
+    retrieved: 2026-12-24
+  # "G6 RWD Long Range" 2024, 87.5 kWh, 280 kW
+  5e158fa1-9e56-4213-843a-a9720d0edd2e:
+    dc_max_kw: 280
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 20}
+    source_url: https://www.xpeng.com/ae/g6specs.html
+    retrieved: 2026-12-24
+  # "P7 AWD Performance" 2023, 82.7 kWh, 182 kW
+  bc43a6c5-375d-445a-ac12-c078035028ba:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.xpeng.com/news/0186161f6fd585aab2752c9e85ce02f4
+    retrieved: 2026-12-24
+    notes: >
+      The European launch release: up to 175 kW, 10 to 80 per cent in 29 minutes. The
+      curve of the source took 21 minutes.
+  # "awd / performance" 2023, 82.7 kWh, 82.7 kW
+  91855a5a-8f53-4943-aaae-0f9cffb23d23:
+    duplicate_of: bc43a6c5-375d-445a-ac12-c078035028ba
+  # "P7 RWD Long Range" 2023, 82.7 kWh, 182 kW
+  25e2270e-57e2-4866-bda9-728714a7e8fe:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.xpeng.com/news/0186161f6fd585aab2752c9e85ce02f4
+    retrieved: 2026-12-24
+    notes: >
+      The European launch release: up to 175 kW, 10 to 80 per cent in 29 minutes. The
+      curve of the source took 21 minutes.
+  # "rwd long range" 2023, 82.7 kWh, 82.7 kW
+  e4cb15db-b014-43b7-accf-8c4e14336757:
+    duplicate_of: 25e2270e-57e2-4866-bda9-728714a7e8fe
+  # "P7 Wing Edition" 2023, 82.7 kWh, 182 kW
+  89aec69e-f172-46fb-a117-aebde47e9a0d:
+    dc_max_kw: 175
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 29}
+    source_url: https://www.xpeng.com/news/0186161f6fd585aab2752c9e85ce02f4
+    retrieved: 2026-12-24
+    notes: >
+      The European launch release: up to 175 kW, 10 to 80 per cent in 29 minutes. The
+      curve of the source took 21 minutes.
+  # "wing edition" 2023, 82.7 kWh, 82.7 kW
+  f745d4ba-f13f-490c-9847-f2675dc63914:
+    duplicate_of: 89aec69e-f172-46fb-a117-aebde47e9a0d
+  # --- GWM ---
+  # "ORA 03 / 48 kWh" 2024, 45.4 kWh, 64 kW
+  888ae5b2-2c49-47b0-b45f-b40a1f7b93e9:
+    dc_max_kw: 64
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 43}
+    source_url: https://www.gwm-motor.de/technische-daten-ora-03
+    retrieved: 2026-12-24
+  # "ORA 03 48 kWh / 48kwh" 2024, 45.4 kWh, 45.4 kW
+  af69107b-d7e0-4586-8636-0d2b0db02294:
+    duplicate_of: 888ae5b2-2c49-47b0-b45f-b40a1f7b93e9
+  # "ORA 03 / 63 kWh" 2024, 59.3 kWh, 69 kW
+  89df9485-f17f-4719-94f0-00f37ee5c9e8:
+    dc_max_kw: 67
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 48}
+    source_url: https://www.gwm-motor.de/technische-daten-ora-03
+    retrieved: 2026-12-24
+  # "ORA 03 63 kWh / 63kwh" 2024, 59.3 kWh, 59.3 kW
+  1201ace4-e67b-453c-a8a8-3958e9ebbe6b:
+    duplicate_of: 89df9485-f17f-4719-94f0-00f37ee5c9e8
+  # "ORA 03 / GT" 2024, 59.3 kWh, 69 kW
+  d12f7a17-06f2-446b-bfac-53334b453d12:
+    dc_max_kw: 67
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 48}
+    source_url: https://www.gwm-motor.de/technische-daten-ora-03
+    retrieved: 2026-12-24
+  # "ORA 03 GT / gt" 2024, 59.3 kWh, 59.3 kW
+  d6d82c76-1617-46e7-b73a-3f3f7e1034b9:
+    duplicate_of: d12f7a17-06f2-446b-bfac-53334b453d12
+  # "ORA 07 / Pro" 2024, 64.3 kWh, 88 kW
+  172f8907-4b81-475b-aa0a-5347c6fcc46c:
+    dc_max_kw: 88
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 36}
+    source_url: https://www.gwm-motor.de/technische-daten-ora-07
+    retrieved: 2026-12-24
+  # "ORA 07 / Pure" 2024, 64.3 kWh, 88 kW
+  14e658c4-0776-4e52-a7ff-2e515165a384:
+    dc_max_kw: 88
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 36}
+    source_url: https://www.gwm-motor.de/technische-daten-ora-07
+    retrieved: 2026-12-24
+  # "ORA 07 / GT" 2024, 83.5 kWh, 88 kW
+  b9b1006b-4ac1-4f82-9067-72a53dcdcea3:
+    dc_max_kw: 88
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 43}
+    source_url: https://www.gwm-motor.de/technische-daten-ora-07
+    retrieved: 2026-12-24
+  # --- ORA ---
+  # "cat / 48kwh" 2022, 45.4 kWh, 45.4 kW
+  fe35ac2a-4671-4a67-a7d1-e71a479178dc:
+    duplicate_of: 2df555af-c559-4057-9359-575ce2224a81
+  # "cat / 63kwh" 2023, 59.3 kWh, 59.3 kW
+  ef473799-fd54-4f88-87ec-97fa07405598:
+    duplicate_of: ea6ca8a9-0d4d-4577-b1ef-d6d9acaf0734
+  # "cat / gt" 2023, 59.3 kWh, 59.3 kW
+  234a8455-c9ed-4cc3-9c82-9a4ed64d88c1:
+    duplicate_of: b5f82608-005f-435e-903b-14af6dad0532
+  # --- Hongqi ---
+  # "84kwh" 2022, 76.5 kWh, 76.5 kW
+  98845759-9d1d-4d08-84d4-e568e6ccf356:
+    duplicate_of: 718a4930-0503-45ae-8276-859c3f19e8e5
+  # "99kwh" 2022, 90 kWh, 90 kW
+  75a8d13a-ab78-4d78-abbd-bba56cb020eb:
+    duplicate_of: 9f0477eb-6fec-4172-b63c-dc734d53aa5b
+  # "120kwh" 2023, 112 kWh, 112 kW
+  7d584a2f-3a1a-4817-aae7-5f664681c040:
+    duplicate_of: bf03511c-3327-1c81-04d1-9a57476fceb5
+  # --- Voyah ---
+  # "106kwh" 2023, 100 kWh, 100 kW
+  5a7c7068-8986-4867-86a3-63fd5fcac554:
+    duplicate_of: 2a891d9e-817b-44be-8fd9-b6b4f978dc4f
+  # "Free / 106 kWh Premium Standaard" 2023, 100 kWh, 100 kW
+  4e77364e-693a-609b-b92a-13374b18496b:
+    duplicate_of: 2a891d9e-817b-44be-8fd9-b6b4f978dc4f
+  # --- Vinfast ---
+  # "VF 8 / Eco Extended Range" 2023, 87.7 kWh, 150 kW
+  df92dbd6-fe19-1412-55fe-1ffe68ebdcfe:
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 70, minutes: 31}
+    source_url: https://static-cms-prod.vinfastauto.us/cms-vinfast-us/Specs/VF-8-Spec.pdf
+    retrieved: 2026-12-24
+    notes: >
+      VinFast gives 87.7 kWh usable and 10 to 70 per cent in 31 minutes but no peak, so
+      the kW of the source stays.
+  # "8 eco extended range" 2023, 87.7 kWh, 87.7 kW
+  9b24b64a-5c49-4bae-a45d-abd9b85bce08:
+    duplicate_of: df92dbd6-fe19-1412-55fe-1ffe68ebdcfe
+  # "VF 8 / Plus Extended Range" 2023, 87.7 kWh, 150 kW
+  67640576-7319-a016-a026-90ebe94bd58f:
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 70, minutes: 31}
+    source_url: https://static-cms-prod.vinfastauto.us/cms-vinfast-us/Specs/VF-8-Spec.pdf
+    retrieved: 2026-12-24
+    notes: >
+      VinFast gives 87.7 kWh usable and 10 to 70 per cent in 31 minutes but no peak, so
+      the kW of the source stays.
+  # "8 plus extended range" 2023, 87.7 kWh, 87.7 kW
+  bad372cc-4813-48b7-83f4-fe656381b20e:
+    duplicate_of: 67640576-7319-a016-a026-90ebe94bd58f
+  # "VF 9 / Extended Range" 2024, 123 kWh, 170 kW
+  0290299d-c212-e59a-5dbc-61679056506a:
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 70, minutes: 35}
+    source_url: https://vinfastauto.us/vehicles/vf-9
+    retrieved: 2026-12-24
+    notes: >
+      VinFast gives 123 kWh usable and 10 to 70 per cent in 35 minutes but no peak, so
+      the 170 kW of the source stays.
+  # "9 extended range" 2025, 123 kWh, 123 kW
+  7d767304-7a81-4864-94d3-4109e976747c:
+    model: VF 9
+    variant: Extended Range
+    dc_max_kw: 170
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 70, minutes: 35}
+    source_url: https://vinfastauto.us/vehicles/vf-9
+    retrieved: 2026-12-24
+    notes: >
+      VinFast gives 123 kWh usable and 10 to 70 per cent in 35 minutes but no peak, so
+      the 170 kW of the source stays. The 170 kW is that of the source's 2024 VF 9; this
+      row had the kWh as its kW.
+  # --- Elaris ---
+  # "BEO 86 kWh" 2023, 81 kWh, 100 kW
+  e81cda37-cbd7-443f-9c1b-a22764953a04:
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www.elaris.eu/beo
+    retrieved: 2026-12-24
+    notes: >
+      The curve of the source took 35 minutes.
+  # "86kwh" 2023, 81 kWh, 81 kW
+  b6fa0b81-60ee-4b14-aa94-dffbd6d81687:
+    duplicate_of: e81cda37-cbd7-443f-9c1b-a22764953a04
+  # --- SsangYong ---
+  # "Korando e-Motion" 2022, 56 kWh, 80 kW
+  0da4d01f-14b2-68e3-419f-5fba512ed9d1:
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 33}
+    source_url: https://bluesky-cogcms.cdn.imgeng.in/media/wmmb3ugk/18046-ssangyong-korando-e-motion-brochure-oct2023.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The brochure gives 20 to 80 per cent in 33 minutes at a 100 kW charger but no peak
+      of the car, so the kW of the source stays.
+  # "e-motion" 2022, 56 kWh, 56 kW
+  9d844745-09ea-45aa-b232-831cd0783be8:
+    duplicate_of: 0da4d01f-14b2-68e3-419f-5fba512ed9d1
+  # --- Fisker ---
+  # "Ocean Extreme" 2023, 106.5 kWh, 250 kW
+  ecea7a00-75af-4fc6-8df2-4457fc3581cd:
+    usable_kwh: 106
+    dc_max_kw: 250
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34.6}
+    source_url: https://web.archive.org/web/20231127020817/https://img.fiskerinc.com/image/upload/v1688074996/web%203.0/CMS%20content/vdp/12.23%20Update/2023_Fisker_Ocean_Specifications_US_1_bl3ncu.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Fisker has closed and its sheet is gone, so the archived copy. It gives 106 kWh
+      usable and 10 to 80 per cent in 34 min 35 s but no peak, so the kW of the source
+      stays. The curve of the source took 21 minutes.
+  # "extreme" 2023, 106.5 kWh, 106.5 kW
+  f3adc497-465f-468b-934a-18d9e3dcbdd2:
+    duplicate_of: ecea7a00-75af-4fc6-8df2-4457fc3581cd
+  # "Ocean One" 2023, 106.5 kWh, 250 kW
+  ecb8c4fd-dc57-4b57-ba71-a1bb57e69b0a:
+    usable_kwh: 106
+    dc_max_kw: 250
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 34.6}
+    source_url: https://web.archive.org/web/20231127020817/https://img.fiskerinc.com/image/upload/v1688074996/web%203.0/CMS%20content/vdp/12.23%20Update/2023_Fisker_Ocean_Specifications_US_1_bl3ncu.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Fisker has closed and its sheet is gone, so the archived copy. It gives 106 kWh
+      usable and 10 to 80 per cent in 34 min 35 s but no peak, so the kW of the source
+      stays. The curve of the source took 21 minutes.
+  # "one" 2023, 106.5 kWh, 106.5 kW
+  3a69c89e-0309-48ad-aadc-1d5b68505760:
+    duplicate_of: ecb8c4fd-dc57-4b57-ba71-a1bb57e69b0a
+  # "ultra" 2023, 106.5 kWh, 106.5 kW
+  65b5e08f-a334-480f-8450-707b5e5a60c5:
+    duplicate_of: 817bc60e-ae15-4eae-9fe4-f92df5eb4df1
+  # "sport" 2023, 71 kWh, 71 kW
+  9daec225-510f-4aa6-a408-7d07eae2b91a:
+    duplicate_of: 9102f0d4-b395-4251-9795-7fae8b7b9e25
+  # --- Lucid ---
+  # "Air Grand Touring" 2023, 112 kWh, 253 kW
+  6cf03c78-21ae-4a57-a1f5-246515fe37cd:
+    dc_max_kw: 300
+    dc_curve_basis: scaled
+    source_url: https://lucidmotors.com/media/document/lucid-air-grand-touring-technical-specs-me-260524.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The Grand Touring sheet gives up to 300 kW and 400 km in 16 minutes, with no
+      state-of-charge window.
+  # "grand touring" 2023, 112 kWh, 112 kW
+  9835471b-3758-4603-a6d6-cf46567962be:
+    duplicate_of: 6cf03c78-21ae-4a57-a1f5-246515fe37cd
+  # "pure / awd" 2023, 92 kWh, 92 kW
+  14569f25-7806-4b35-9a72-507ed36e6af2:
+    duplicate_of: b517de4a-9763-4bd2-a626-8c04601421fe
+  # "touring" 2023, 92 kWh, 92 kW
+  04be3de7-078e-492c-90c9-594b0e95d204:
+    duplicate_of: c727205b-f69f-488b-88dc-5517904c8d19
+  # "dream edition r" 2022, 118 kWh, 118 kW
+  643f13b4-3eb5-415a-a3ca-6adb300b9bf6:
+    duplicate_of: 90ee193e-f285-7c4e-90ab-ec2779b13e7f
+  # "Air Dream Edition / P" 2022, 118 kWh, 118 kW
+  d08d4555-8e1e-44a8-ba99-f19bf02d96ea:
+    duplicate_of: afb131a1-bff2-4d5d-857a-e08140fa96c3
+  # --- Jaguar ---
+  # "i-Pace" 2018, 84 kWh, 105 kW
+  8da12395-cf7a-4ccf-886f-e25ade426457:
+    model: I-Pace
+    variant: EV400
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://media.jlr.com/jaguar/en-us/news/2018/03/jaguar-charges-ahead-all-new-electric-i-pace
+    retrieved: 2026-12-24
+    notes: >
+      Jaguar: 100 kW, 0 to 80 per cent in about 40 minutes. With 84 kWh usable that is
+      only possible at the full 100 kW all the way, so the time is not used to fit; the
+      measured curve of the source, 47 minutes, is kept as an estimate under the
+      official peak.
+  # "I-Pace / EV400" 2018, 84.7 kWh, 84.7 kW
+  2e7e245d-0372-4b68-a987-87d36f0daa5f:
+    duplicate_of: 8da12395-cf7a-4ccf-886f-e25ade426457
+  # "i-Pace / EV400" 2020, 84 kWh, 105 kW
+  f77ac610-ac67-48c7-af8a-f78e0bf31c70:
+    model: I-Pace
+    variant: EV400
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://www.jaguar.co.uk/content/dam/jdx/pdfs/uk/X590_20MY_MB_V10_DX.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The 2020 brochure: up to 100 kW DC, with a 7 kW single-phase charger on board; the
+      11 kW of the source came with the 2021 model year.
+  # "ev400" 2020, 84.7 kWh, 84.7 kW
+  68c4e955-9d79-416f-9f92-c0b307df02e9:
+    duplicate_of: f77ac610-ac67-48c7-af8a-f78e0bf31c70
+  # "i-Pace / EV320" 2020, 84 kWh, 105 kW
+  755da8dd-f3d7-48de-a92a-bee65c5e6201:
+    model: I-Pace
+    variant: EV320
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://www.jaguar.com/content/dam/jdx/pdfs/uk/X590_21MY_EBro_GE_V8a_DX.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The 2021 brochure: up to 100 kW DC and an 11 kW three-phase charger. It names the
+      EV400 only.
+  # "ev320" 2020, 84.7 kWh, 84.7 kW
+  ff3cf596-c04b-4dd2-a27d-deaf0ececc22:
+    duplicate_of: 755da8dd-f3d7-48de-a92a-bee65c5e6201
+  # "ev400" 2023, 84.7 kWh, 84.7 kW
+  b29c57a4-7b35-4ff7-a387-03d0d72f42d6:
+    model: I-Pace
+    variant: EV400
+    dc_max_kw: 100
+    dc_curve_basis: scaled
+    source_url: https://www.jaguar.com/content/dam/jdx/pdfs/uk/X590_21MY_EBro_GE_V8a_DX.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The newest brochure found is that of 2021: up to 100 kW DC and an 11 kW
+      three-phase charger.
+  # --- MAN ---
+  # "e TGE" 2020, 35.8 kWh, 40 kW
+  e7717ac1-90fa-4bea-9272-52afc10facc4:
+    model: eTGE
+    variant: null
+    dc_max_kw: 40
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://man.com.ge/storage/280/man_tge_product_catalogue.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The MAN TGE catalogue, as published by MAN Georgia: 35.8 kWh, 7.2 kW AC, 80 per
+      cent in 45 minutes at up to 40 kW DC.

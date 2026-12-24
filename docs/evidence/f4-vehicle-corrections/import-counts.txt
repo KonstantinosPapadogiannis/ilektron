@@ -13,6 +13,7 @@ BMW, Mini               1044     12                0         175        830     
 Renault .. Mitsubishi   1005     12                0         147        781        179        45
 Volvo .. Zeekr           982     12                0         117        761        176        45
 Ford .. Honda            954     12                0          70        722        186        46
+BYD .. MAN               901     12                0          22        672        183        46
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
 Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
@@ -51,3 +52,20 @@ Toyota: 19 rows corrected, 6 copies deleted (28 -> 22 rows, 3 of them from the e
 Lexus: 5 rows corrected, 1 copy deleted (6 -> 5 rows).
 Subaru: 1 row corrected, 1 copy deleted (2 -> 1 row).
 Honda: 2 rows corrected, no copies (2 rows).
+BYD: 10 rows corrected, 11 copies deleted (25 -> 14 rows, 4 of them from the extra file).
+NIO: 10 rows corrected, 11 copies deleted (23 -> 12 rows).
+XPENG: 9 rows corrected, 4 copies deleted (14 -> 10 rows).
+GWM: 6 rows corrected, 3 copies deleted (9 -> 6 rows).
+ORA: no rows corrected, 3 copies deleted (6 -> 3 rows).
+Hongqi: no rows corrected, 3 copies deleted (6 -> 3 rows).
+Voyah: no rows corrected, 2 copies deleted (3 -> 1 row).
+Vinfast: 4 rows corrected, 2 copies deleted (6 -> 4 rows).
+Elaris: 1 row corrected, 1 copy deleted (2 -> 1 row).
+SsangYong: 1 row corrected, 1 copy deleted (2 -> 1 row).
+Fisker: 2 rows corrected, 4 copies deleted (8 -> 4 rows).
+Lucid: 1 row corrected, 5 copies deleted (11 -> 6 rows).
+Jaguar: 4 rows corrected, 3 copies deleted (7 -> 4 rows).
+e.GO Mobile: no rows corrected, no copies (1 row), marked as an estimate.
+MAN: 1 row corrected, no copies (1 row).
+The 22 kW = kWh rows left are all marked as estimates: 19 Tesla rows (tesla.com refuses us),
+the Partner Tepee Electric of 2017, the Voyah Free and the e.GO e.wave X.
