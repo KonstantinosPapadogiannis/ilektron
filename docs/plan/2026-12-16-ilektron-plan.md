@@ -52,6 +52,7 @@
 - **RAG:** μόνο σε επίσημα κείμενα, με chunking ανά άρθρο, hybrid retrieval και reranker.
   - Golden set ≥150 ερωτήσεων, με κλειδωμένο test split.
   - Η βελτίωση έναντι του ErgoHub αποδεικνύεται με ablation στο ίδιο golden set.
+- **Καιρός (M19, νέο, 24/12/2026):** ο planner δείχνει τη θερμοκρασία στο σημείο και την ώρα της φόρτισης, από το MET Norway, με συμβουλές για κρύο και ζέστη (Φ4β).
 - **MCP:** ένας server δίνει τα ίδια tools στον δικό μας assistant και στο Claude Desktop/Code. Ισχύουν όρια κόστους ανά χρήστη και συνολικά.
 - **Χρόνος:** η γραμμή demo θέλει ~66 ώρες, ενώ ως την Κυριακή μένουν ~53 ώρες δουλειάς.
   - Το §3 ορίζει σειρά περικοπών.
@@ -197,6 +198,7 @@
 | Φιλοξενούμενο routing | ORS: 2.000 αιτήματα/μέρα δωρεάν. GraphHopper: 500 credits/μέρα, μετά €69/€199/€479. |
 | Geocoding | Το δημόσιο Nominatim απαγορεύει φορτίο παραγωγής. |
 | Open EV Data | MIT, με υποχρεωτική ορατή αναφορά «Open EV Data». Το repo αρχειοθετήθηκε στις 4/5/2025, άρα ο κατάλογος είναι παγωμένος. |
+| MET Norway Locationforecast 2.0 (έλεγχος 24/12/2026) | Δωρεάν, χωρίς κλειδί· άδεια CC BY 4.0 και NLOD 2.0, που επιτρέπουν και εμπορική χρήση με αναφορά «Data from MET Norway». Υποχρεωτικό User-Agent που ταυτοποιεί την εφαρμογή και δίνει τρόπο επικοινωνίας· αλλιώς 403. Συντεταγμένες το πολύ 4 δεκαδικά (με 5+ δίνει 403). Σεβασμός του `Expires` και χρήση του `If-Modified-Since`· συνολικά κάτω από 20 αιτήματα/s. Πρόγνωση 9 ημερών· εκτός Σκανδιναβίας ενημερώνεται κάθε 6 ώρες, και το ίδιο αίτημα επιτρέπεται το πολύ κάθε 3 ώρες. Χωρίς SLA. Το όνομα του προϊόντος δεν πρέπει να υπονοεί σχέση με Yr, NRK ή MET, και δεν χρησιμοποιούμε το λογότυπο του Yr. |
 | ElevenLabs | Scribe v2 $0,22/ώρα, Realtime $0,39/ώρα· TTS Flash $0,04 και v3 $0,08 ανά 1k χαρακτήρες. Δεν ξαναελέγχθηκαν: «προς επαλήθευση». |
 
 ---
@@ -279,7 +281,7 @@ ilektron/
 | Δίκτυο φόρτισης | `operators` (party_id, name_raw, website, logo_sha256) · `brands` (slug, display_name, logo, source) · `locations` (ΟCPI id, name, address, city, postal_code, `geom geography(Point,4326)`, publish, is_test, operator/suboperator/owner, brand_id, opening_times, twentyfourseven, last_updated, removed_at) · `evses` (**id** bigint, location_id, ocpi_uid, ocpi_evse_id, status, status_since, capabilities, removed_at, UNIQUE(location_id, ocpi_uid)) · `connectors` (evse_id, ocpi_id, standard, format, power_type, max_voltage, max_amperage, max_electric_power, kw) · `tariffs` (ocpi_id, party_id, currency, type, elements jsonb, content_hash, last_updated) · `connector_tariffs` | Το `owner` δεν εκτίθεται ποτέ από το API. Τα χρήματα αποθηκεύονται σε `NUMERIC` και διαβάζονται ως `Decimal`. |
 | Κατάσταση | `status_events` (evse_id → `evses.id`, status, observed_at, source_last_updated, sync_run_id), PARTITION BY RANGE(observed_at) ανά μήνα · `operator_heartbeats` (operator_id, last_change_at, checked_at) | Αλλαγή κλειδιού (§2.8). Διατήρηση: απόφαση 12. |
 | Ποιότητα | `data_quality_issues` (kind, severity, entity_type, entity_id, details, first_seen_at, last_seen_at, resolved_at) | Οι κανόνες του M13 τρέχουν από την πρώτη μέρα. |
-| Οχήματα και παράδοση | `vehicles` (brand, model, variant, usable_kwh, obc_kw, dc_max_kw, dc_curve, consumption_kwh_100km, ports, source, source_url) · `handover_points` (slug, name_el, name_en, kind, geom, source) · `charging_sessions` (P1: εκτίμηση έναντι πραγματικού) | — |
+| Οχήματα και παράδοση | `vehicles` (brand, model, variant, usable_kwh, obc_kw, dc_max_kw, dc_curve, consumption_kwh_100km, ports, source, source_url) · `handover_points` (slug, name_el, name_en, kind, geom, altitude_m, source) · `charging_sessions` (P1: εκτίμηση έναντι πραγματικού) | Ο καιρός (M19) δεν έχει πίνακα: οι προγνώσεις μένουν στο Redis όσο ορίζει το `Expires` του MET Norway (Φ4β). |
 | Κανόνες | `policy_rules` (key, version, jurisdiction, rule jsonb, legal_basis, kb_chunk_id, effective_from, effective_to, verified_at, status verified/unverified/superseded) | Κάθε υπολογισμός επιστρέφει key και version. Ένας κανόνας unverified εμφανίζεται ως «προς επαλήθευση». |
 | B2B | `orgs` (name, is_scenario) · `memberships` (role) · `fleet_vehicles` (vehicle_id, powertrain, co2_g_km, list_price, contract_type, lease_months, start_date, is_scenario) · `settlement_policies` (version, target, tolerance, eta, price, service_fee, cap, vat_rate, effective_from, effective_to) · `settlements` (rental_ref, policy_id, soc_target, soc_return, quote, decision, reason, decided_by, decided_at) · `quota_reports` (year, inputs_hash, result, rule_versions) | Κάθε query περιορίζεται στον οργανισμό του χρήστη. Δεν κρατάμε πινακίδες ούτε στοιχεία πελατών. |
 | Ταυτότητα | `users` · `webauthn_credentials` (credential_id, public_key, sign_count, transports, backup_eligible, backup_state, aaguid, name, last_used_at) · `oauth_identities` (provider, subject, email) · `sessions` (token_hash, created_at, last_seen_at, expires_at, revoked_at, ip_trunc) · `email_tokens` (purpose, token_hash, expires_at, used_at) · `access_tokens` (prefix, hash, scopes, org, last_used_at, revoked_at) | Τα `access_tokens` είναι τα personal tokens για το MCP (απόφαση N10). |
@@ -299,7 +301,7 @@ ilektron/
 | Οχήματα | `GET /api/v1/vehicles?query=&ids=` · `GET /api/v1/vehicles/{id}` | δημόσια | Φ4 |
 | Αναζήτηση | `GET /api/v1/search?q=` (μόνο στα δικά μας δεδομένα) | δημόσια | Φ3 |
 | Υπολογισμοί | `POST /api/v1/cost/estimate` (M1) · `POST /api/v1/stations/rank` (M2) · `POST /api/v1/itineraries/fit` (M3) | δημόσια, με rate limit | Φ2, Φ4 |
-| Παράδοση | `GET /api/v1/handover/points` · `GET /api/v1/handover/points/{id}` · `POST /api/v1/handover/plan` | δημόσια | Φ4 |
+| Παράδοση | `GET /api/v1/handover/points` · `GET /api/v1/handover/points/{id}` · `POST /api/v1/handover/plan` (από το Φ4β με πεδίο `weather`) | δημόσια | Φ4, Φ4β |
 | Επικοινωνία | `POST /api/v1/enquiries` | δημόσια, rate limit, συναίνεση | Φ3 |
 | Συναίνεση | `GET /api/v1/consent/registry` · `POST /api/v1/consents` | δημόσια | Φ7 |
 | Auth | `POST /api/v1/auth/passkeys/register/options` και `/verify` · `POST /api/v1/auth/passkeys/login/options` και `/verify` · `GET /api/v1/auth/google/start` · `GET /api/v1/auth/google/callback` · `POST /api/v1/auth/email/verify` · `POST /api/v1/auth/recovery` · `POST /api/v1/auth/logout` · `POST /api/v1/auth/logout-all` | — | Φ6 |
@@ -326,7 +328,7 @@ ilektron/
 |---|---|---|---|
 | `search_stations(lat, lon, radius_km, filters)` · `get_station(id)` · `get_live_status(ids)` · `list_networks()` | δεδομένα, M5 | δημόσια | Φ9 |
 | `get_tariffs(station_id)` · `estimate_session_cost(station_id, kwh, minutes, start_at)` | M1 | δημόσια | Φ9 |
-| `estimate_charge(vehicle_id, from_soc, to_soc, station_id)` · `plan_handover(point_id, vehicle_id, soc_now, soc_target, ready_by)` · `search_vehicles(query)` | M2 | δημόσια | Φ9 |
+| `estimate_charge(vehicle_id, from_soc, to_soc, station_id)` · `plan_handover(point_id, vehicle_id, soc_now, soc_target, ready_by)` · `search_vehicles(query)` | M2, M19 (το `plan_handover` επιστρέφει και το πεδίο `weather`) | δημόσια | Φ9 |
 | `knowledge_search(query, filters)` | RAG | δημόσια | Φ9 |
 | `ev_fit(vehicle_id, origin, destination, soc_start)` | M3 | δημόσια | αν προλάβουμε |
 | `quote_settlement(vehicle_id, soc_target, soc_return, policy_id)` · `quota_status(org_id, year)` | M4, M7 | token και org scope | Φ11 |
@@ -438,6 +440,7 @@ ilektron/
 | Tool | — | `confirm_action(action_id)` | Η επιβεβαίωση των write tools πρέπει να ισχύει και έξω από το δικό μας UI (Claude Desktop/Code). |
 | Endpoints | — | `GET /api/v1/stations/geo`, `GET /api/v1/status?ids=`, `GET /api/v1/vehicles?ids=` | Ο χάρτης φορτώνει με ένα αίτημα και ETag· οι 23 κλήσεις του mockup γίνονται μία. |
 | Πίνακας | — | `operator_heartbeats` | Υλοποιεί τον κανόνα stale (απόφαση N1). |
+| Module | — | M19 «Καιρός και θερμοκρασία» (P1) | Προστέθηκε στις 24/12/2026 με απόφαση του Κωνσταντίνου· η θερμοκρασία αλλάζει τον χρόνο φόρτισης και την κατανάλωση (Φ4β). |
 
 ---
 
@@ -601,6 +604,61 @@ ilektron/
   - Golden M2: 18′ × 20 €/ώρα = 6,00 €, μείον 4,10 € = 1,90 €.
   - Golden M3: 77 kWh, 17 kWh/100 km, 250 km, 90%→10%· χρειάζεται 48,875 kWh, έχει 61,6 kWh, άρα χωράει.
   - E2E του planner.
+
+### Φ4β · M19 καιρός και θερμοκρασία στον planner · 3 ώρες · δυσκολία μέτρια · demo: όχι (μετά τον planner)
+
+Προστέθηκε στις 24/12/2026. Ξεκινά μόλις το `POST /api/v1/handover/plan` του Φ4 δίνει αποτελέσματα.
+
+- **Γιατί:**
+  - Μια κρύα μπαταρία δέχεται λιγότερα kW, και ο πολύ μεγάλος καύσωνας φέρνει επίσης περιορισμό ισχύος από το BMS.
+  - Η θέρμανση ή ο κλιματισμός της καμπίνας ανεβάζουν την κατανάλωση.
+  - Ο υπεύθυνος του σταθμού ενοικίασης και ο οδηγός πρέπει να το ξέρουν πριν ξεκινήσει η φόρτιση.
+- **Πηγή:** MET Norway Locationforecast 2.0, endpoint `compact` (όροι στο §1.6).
+  - User-Agent: `ilektron/<version> https://github.com/KonstantinosPapadogiannis/ilektron`, χωρίς προσωπικό email.
+  - Η αναφορά «Δεδομένα καιρού: MET Norway», με σύνδεσμο στην άδεια, μπαίνει δίπλα στην ένδειξη και στη σελίδα «Πηγές και άδειες».
+- **Πώς δουλεύει:**
+  - Πρόγνωση μόνο για τη θέση και την ώρα της φόρτισης που υπολογίζει ο planner. Δεν φέρνουμε καιρό για όλους τους σταθμούς.
+  - Οι συντεταγμένες στρογγυλεύονται σε 2 δεκαδικά (~1 km), ώστε κοντινοί σταθμοί να μοιράζονται το ίδιο αίτημα· ποτέ πάνω από 4.
+  - Το `altitude` στέλνεται για τα σημεία παράδοσης, από το `altitude_m` του `handover_points.yaml` με πηγή· αλλού παραλείπεται.
+  - Cache στο Redis ως το `Expires`· μετά, αίτημα με `If-Modified-Since`. Ποτέ ξανά το ίδιο αίτημα πριν από 3 ώρες.
+  - Διαλέγουμε το βήμα της πρόγνωσης που είναι πιο κοντά στην ώρα της φόρτισης. Πέρα από τον ορίζοντα των 9 ημερών δεν δείχνουμε τίποτα.
+  - Το πεδίο `weather` της απάντησης: `temp_c`, `at`, `forecast_updated_at`, `band` (cold, mild ή hot), `advice` (κλειδιά i18n), `source`.
+- **Στάδιο 1, ποιοτικό (αυτή η φάση):**
+  - Η ένδειξη δείχνει θερμοκρασία, ώρα και ώρα έκδοσης της πρόγνωσης.
+  - Συμβουλές για κρύο:
+    - Βάλτε τον σταθμό στην πλοήγηση, ώστε να ζεσταθεί η μπαταρία πριν φτάσει, αν το μοντέλο το υποστηρίζει.
+    - Προθερμάνετε την καμπίνα όσο το αυτοκίνητο είναι στην πρίζα πριν την παράδοση.
+  - Για ζέστη, η αντίστοιχη συμβουλή είναι ψύξη της καμπίνας στην πρίζα.
+  - Ο χρόνος φόρτισης, το κόστος και η κατανάλωση **δεν αλλάζουν**. Υπάρχει μόνο η σημείωση «με χαμηλή θερμοκρασία η φόρτιση μπορεί να αργήσει».
+  - Τα όρια των ζωνών είναι επιλογή προϊόντος, όχι μέτρηση: προτείνονται ≤ 5 °C για κρύο και ≥ 35 °C για ζέστη, στο `config/weather.yaml`. Εγκρίνονται μαζί με το mockup.
+- **Στάδιο 2, αριθμητικό (μετά από έρευνα):**
+  - Προσαρμογή της κατανάλωσης στο M3, και του χρόνου φόρτισης στο M2 αν υπάρχουν στοιχεία.
+  - Συντελεστές μόνο από δημοσιευμένες μελέτες σε πραγματικούς στόλους, με πηγή ανά συντελεστή.
+  - Τα αποτελέσματα εμφανίζονται ως εύρος, και κάθε συντελεστής έχει golden test.
+  - Αν δεν βρεθούν αξιόπιστα στοιχεία για την ταχύτητα φόρτισης, προσαρμόζεται μόνο η κατανάλωση (§6, σημείο 25).
+- **Τι δεν κάνει:**
+  - Δεν στέλνει εντολές στο αυτοκίνητο, γιατί δεν υπάρχει σύνδεση telematics.
+  - Δεν ισχυρίζεται ανά μοντέλο ότι υποστηρίζει προθέρμανση μπαταρίας: το Open EV Data δεν έχει αυτό το πεδίο (§6, σημείο 26).
+- **Αστοχία:**
+  - Αν το MET Norway δεν απαντήσει, ή δώσει 429 ή 403, ο planner δουλεύει κανονικά με την ένδειξη «Πρόγνωση καιρού μη διαθέσιμη».
+  - Μια παλιά πρόγνωση δεν εμφανίζεται ποτέ ως τρέχουσα.
+  - Στην offline λειτουργία χρησιμοποιείται αποθηκευμένη απάντηση με την ένδειξη «δείγμα».
+- **UI:**
+  - Πρώτα έρευνα: πώς δείχνουν τον καιρό οι planners φόρτισης και οι εφαρμογές πλοήγησης.
+  - Μετά mockup της ένδειξης στο slip και στη σελίδα σημείου παράδοσης, για κρύο, ζέστη, κανονική θερμοκρασία και «μη διαθέσιμη».
+  - Υλοποίηση μετά την έγκριση. Κείμενα σε el και en στο i18n.
+- **Αρχεία:**
+  - Client και cache: `ilektron_api/weather/` (client, cache, schemas).
+  - Κανόνες: `domain/weather/advice.py`.
+  - Config: `config/weather.yaml`.
+- **Κίνδυνοι:**
+  - Δεν υπάρχει SLA.
+  - Η πρόγνωση για την Ελλάδα ανανεώνεται κάθε 6 ώρες.
+- **Απόδειξη:**
+  - Unit tests: στρογγυλοποίηση συντεταγμένων, σεβασμός του `Expires`, 304 με `If-Modified-Since`, User-Agent, fallback στα 429/403/timeout, επιλογή βήματος και όρια ζωνών.
+  - Contract test με αποθηκευμένη απάντηση του `compact`.
+  - Screenshots του slip για τις τέσσερις καταστάσεις σε 1440 και 390 px.
+  - Το `docs/evidence/phi4b-weather/`.
 
 ### Φ5 · Δημόσιο frontend · 9 ώρες · δυσκολία υψηλή · demo: ναι
 - **Περιεχόμενο:**
@@ -834,7 +892,7 @@ ilektron/
 
 | Μέσα | Αν προλάβουμε | Μετά το demo |
 |---|---|---|
-| M5 από την πρώτη μέρα, M1, M2 απλό, M4, M7 βασικό, RAG με eval και ablation, MCP, assistant με citations και όρια κόστους, αρχική, χάρτης, σελίδα σταθμού, passkeys, σελίδες «Σχέδιο», offline λειτουργία | M3· Google· πλήρης σελίδα planner· σελίδες οχημάτων και δικτύων· σελίδες admin | φωνή· M6, M8, M9, M11, M12, M13 πλήρες· σελίδες οργανισμού πέρα από ποσόστωση και επιστροφές· OAuth 2.1 στο MCP· Photon· online |
+| M5 από την πρώτη μέρα, M1, M2 απλό, M4, M7 βασικό, RAG με eval και ablation, MCP, assistant με citations και όρια κόστους, αρχική, χάρτης, σελίδα σταθμού, passkeys, σελίδες «Σχέδιο», offline λειτουργία | M3· Google· πλήρης σελίδα planner· σελίδες οχημάτων και δικτύων· σελίδες admin | φωνή· M6, M8, M9, M11, M12, M13 πλήρες· M19 καιρός (Φ4β)· σελίδες οργανισμού πέρα από ποσόστωση και επιστροφές· OAuth 2.1 στο MCP· Photon· online |
 
 **Σειρά περικοπών**, αν την Παρασκευή το βράδυ είμαστε πίσω:
 1. Οι σελίδες οχημάτων, δικτύων και ο πλήρης planner περιορίζονται σε ό,τι χρειάζεται η αρχική.
@@ -941,6 +999,11 @@ ilektron/
 22. Cookies `__Host-` σε http://localhost. «προς επαλήθευση» με Playwright· η εναλλακτική είναι `tls internal` στο Caddy.
 23. Σύνδεση του Claude Desktop σε remote MCP με Bearer header μέσα από το `mcp-remote`. «προς επαλήθευση».
 24. Η ποιότητα του ελληνικού stemmer της Postgres για το FTS. «προς επαλήθευση»· την κρίνει το ablation.
+
+**Καιρός (M19)**
+25. Αν υπάρχουν δημοσιευμένα, αξιόπιστα στοιχεία για το πώς η θερμοκρασία αλλάζει την ταχύτητα φόρτισης DC, και όχι μόνο την αυτονομία. «προς επαλήθευση», με έρευνα πριν από το στάδιο 2 του Φ4β.
+26. Ποια μοντέλα υποστηρίζουν προθέρμανση μπαταρίας από την πλοήγηση· το Open EV Data δεν το καταγράφει. «προς επαλήθευση»· ως τότε η συμβουλή λέει «αν το μοντέλο το υποστηρίζει».
+27. Τα ονόματα των πεδίων της απάντησης του `compact` (π.χ. `air_temperature`). «προς επαλήθευση», με πραγματική απάντηση στην αρχή του Φ4β.
 
 **Επαληθεύτηκε σήμερα:**
 - Οι χρονοσφραγίδες του ΜΥΦΑΗ είναι UTC (§1.1).
@@ -1072,6 +1135,7 @@ ilektron/
 - **Παρτίδες:**
   - **Πέμπτη:** χάρτης με λίστα, σελίδα σταθμού.
   - **Παρασκευή:** assistant (σελίδα και widget), sign-in/sign-up και λογαριασμός, επιστροφές και ποσόστωση.
+  - **Μετά το Φ4:** η ένδειξη καιρού του M19 στο slip και στη σελίδα σημείου παράδοσης (Φ4β).
   - Οι σελίδες κατάστασης δεδομένων, πηγών, νομικών και σφαλμάτων προκύπτουν από τα ίδια components· τις βλέπεις ως screenshots πριν από το commit.
 
 ## 10. Επαλήθευση end-to-end
@@ -1129,6 +1193,11 @@ make demo-offline # το ίδιο demo χωρίς δίκτυο
 - **OSRM:** https://github.com/Project-OSRM/osrm-backend (issue #5265 για τη μνήμη)
 - **PMTiles και Protomaps:** https://docs.protomaps.com · OpenFreeMap: https://openfreemap.org
 - **Open EV Data:** https://github.com/KilowattApp/open-ev-data
+- **MET Norway:**
+  - Locationforecast 2.0: https://api.met.no/weatherapi/locationforecast/2.0/documentation
+  - όροι χρήσης: https://api.met.no/doc/TermsOfService
+  - άδεια: https://api.met.no/doc/License
+  - πολιτική αδειών: https://www.met.no/en/free-meteorological-data/Licensing-and-crediting
 - **OCPI:** https://github.com/ocpi/ocpi
 - **Legal plugins:** https://github.com/anthropics/claude-for-legal · https://github.com/anthropics/knowledge-work-plugins
 - **Πρότυπο δήλωσης προσβασιμότητας:** https://eur-lex.europa.eu/eli/dec_impl/2018/1523/oj
