@@ -72,3 +72,6 @@ The 22 kW = kWh rows left are all marked as estimates: 19 Tesla rows (tesla.com 
 the Partner Tepee Electric of 2017, the Voyah Free and the e.GO e.wave X.
 Extra file: the 12 rows get the maker's DC time and a fitted curve marked as an estimate (no curve 46 -> 34, estimates 672 -> 684).
 Corsa-e and Mokka-e: not added (the Mokka-e of 2021 is already 91b69192; no official consumption of the Corsa-e could be opened).
+Fleet section after the corrections (fleet-1440.png, live page on :8740, visible browser, 24/12/2026):
+12 of 23 cars listed, 8 of them marked "εκτιμώμενη καμπύλη" (dashed curve); no page error. The only
+failed request is /api/v1/handover/points (404), the handover endpoint of Φ4-T2, not built yet.
