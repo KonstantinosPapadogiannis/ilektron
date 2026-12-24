@@ -1,7 +1,7 @@
 # 0028. The route fit (M3): energy for a route, and stops along its corridor
 
-Status: Accepted for the API. Decided in Φ4-T5 (24/12/2026). Two choices wait for
-Κωνσταντίνος's view: the ferry note's copy and `stop_soc_to_pct` 80. The MCP tool `ev_fit` is
+Status: Accepted for the API. Decided in Φ4-T5 (24/12/2026). Κωνσταντίνος approved the ferry
+note's copy and `stop_soc_to_pct` 80 on 24/12/2026. The MCP tool `ev_fit` is
 deferred to the MCP phase. There is no UI: a screen needs an approved mockup first.
 
 ## Context
@@ -31,7 +31,7 @@ itself.
   to the first ferry. The port is the ferry step's first coordinate.
 - With a ferry the fit ends at the port (`route.ends_at = "port"`). It adds `ferry` and a note
   (el/en): «Η διαδρομή συνεχίζει με πλοίο (…). Ο υπολογισμός σταματά στο λιμάνι: δεν λογαριάζει
-  φόρτιση στο πλοίο ούτε τη διαδρομή μετά την αποβίβαση.» This copy waits for approval.
+  φόρτιση στο πλοίο ούτε τη διαδρομή μετά την αποβίβαση.» This copy was approved on 24/12/2026.
 
 ### Stops along the corridor
 They are computed only when the charge falls short.
@@ -48,7 +48,7 @@ They are computed only when the charge falls short.
   drive term of M2's cost. A station is dropped when OSRM has no road to it, or when its road
   distance from the start is beyond the reach.
 - **The charge at a stop.** It is timed from soc_min to `stop_soc_to_pct` (80, our choice and
-  not a measurement), which makes it an upper bound. The answer lists this as an assumption.
+  not a measurement, approved 24/12/2026), which makes it an upper bound. The answer lists this as an assumption.
 - **The order.** Each stop says whether the rest of the route fits after that charge
   (`then_fits`). Stops with `then_fits` come first, and the order within each group stays M2's.
   The list is then cut to `limit`. We added this rule because of a live finding: on Syntagma →

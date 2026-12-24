@@ -33,4 +33,4 @@ a replaced decision becomes `Superseded by NNNN` and stays in place.
 | [0025](0025-handover-points.md) | Handover points: OpenStreetMap elements in a file, counted in one query | Accepted |
 | [0026](0026-station-ranking.md) | Station ranking (M2): a generalized cost on OSRM roads, and near on the station list | Accepted; explanation wording other than the brief's sentence pending approval |
 | [0027](0027-handover-plan.md) | The handover plan (M2): the rank from a point, each station's week, and the live slip | Accepted; slip copy, hours tag and tag removal approved 24/12/2026 |
-| [0028](0028-itinerary-fit.md) | The route fit (M3): energy for a route, stops along a 3 km AFIR corridor, a ferry ends at the port | Accepted for the API; ferry note copy and stop SoC 80 % pending approval |
+| [0028](0028-itinerary-fit.md) | The route fit (M3): energy for a route, stops along a 3 km AFIR corridor, a ferry ends at the port | Accepted for the API; ferry note copy and stop SoC 80 % approved 24/12/2026 |
