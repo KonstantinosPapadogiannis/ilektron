@@ -1,0 +1,506 @@
+[
+ {
+  "state": "cold",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "hot",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "mild",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "unavailable",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [],
+  "targets": []
+ },
+ {
+  "state": "cold",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "hot",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "mild",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "unavailable",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [],
+  "targets": []
+ },
+ {
+  "state": "cold",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "hot",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "mild",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "unavailable",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [],
+  "targets": []
+ },
+ {
+  "state": "cold",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "hot",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 28
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "mild",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   },
+   {
+    "inWx": true,
+    "text": "MET Norway",
+    "href": "https://api.met.no/doc/License",
+    "outline": true
+   }
+  ],
+  "targets": [
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   },
+   {
+    "text": "MET Norway",
+    "w": 77,
+    "h": 15,
+    "inline": true
+   }
+  ]
+ },
+ {
+  "state": "unavailable",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "passes": 27
+  },
+  "keys": [],
+  "targets": []
+ }
+]

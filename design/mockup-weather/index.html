@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ilektron: ο καιρός στο φύλλο φόρτισης (mockup M19)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Geologica:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../mockup-approved/styles.css">
+  <link rel="stylesheet" href="weather.css">
+  <script>
+    // ?state=cold | hot | mild | unavailable, &lang=el | en. weather.js renders the rest.
+    const q = new URLSearchParams(location.search);
+    document.documentElement.dataset.state = q.get('state') || 'cold';
+    document.documentElement.lang = q.get('lang') === 'en' ? 'en' : 'el';
+  </script>
+</head>
+<body>
+  <!-- Mockup chrome, not product UI: which state this is and where its figures come from. -->
+  <aside class="mock" aria-label="Στοιχεία του mockup">
+    <div class="mock__inner wrap">
+      <p class="mock__title">Mockup M19: ο καιρός στο φύλλο φόρτισης και στη σελίδα σημείου</p>
+      <nav class="mock__switch" aria-label="Κατάσταση">
+        <a data-state-link="cold" href="?state=cold">Κρύο</a>
+        <a data-state-link="hot" href="?state=hot">Ζέστη</a>
+        <a data-state-link="mild" href="?state=mild">Ήπιο</a>
+        <a data-state-link="unavailable" href="?state=unavailable">Μη διαθέσιμη</a>
+      </nav>
+      <p class="mock__data" id="mock-data"></p>
+    </div>
+  </aside>
+
+  <header class="top">
+    <div class="top__inner wrap">
+      <a class="mark" href="#" aria-label="ilektron, αρχική" data-t-aria="home"><span class="mark__i">i</span>lektron</a>
+      <nav class="nav" aria-label="Κύρια" data-t-aria="navLabel">
+        <a href="#plan" data-t="navPlan">Πλάνο φόρτισης</a>
+        <a href="#point" data-t="navPoints">Σημεία παράδοσης</a>
+        <a href="#" data-t="navFleet">Μοντέλα στόλου</a>
+        <a href="#" data-t="navNetworks">Δίκτυα</a>
+        <a href="#" data-t="navDrivers">Για οδηγούς</a>
+      </nav>
+      <div class="top__end">
+        <div class="lang" role="group" aria-label="Γλώσσα" data-t-aria="langLabel">
+          <a href="?lang=el" data-lang="el">EL</a>
+          <a href="?lang=en" data-lang="en">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. The charging slip of plan-1 (ath-airport, 24/12), with the forecast on its stub. -->
+    <section class="slip-wrap wrap" id="plan" aria-labelledby="slip-title" tabindex="-1">
+      <article class="slip">
+        <div class="slip__stub">
+          <h2 id="slip-title" class="slip__title" data-t="slipTitle">Φύλλο φόρτισης</h2>
+          <dl class="stub">
+            <div><dt data-t="car">Όχημα</dt><dd>Tesla Model Y Long Range AWD Launch Series</dd></div>
+            <div><dt data-t="point">Παράδοση</dt><dd data-t="pointName">Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»</dd></div>
+            <div><dt data-t="charge">Φόρτιση</dt><dd class="stub__soc">20 → 80%</dd></div>
+            <div><dt data-t="energy">Ενέργεια</dt><dd>45 kWh</dd></div>
+            <div><dt data-t="range">Αυτονομία που προστίθεται</dt><dd data-t="rangeAdd">+269 χλμ.</dd></div>
+          </dl>
+          <!-- The forecast for station 1 when the car gets there: weather.js fills it from the plan's `weather`. -->
+          <section class="wx" id="wx-slip" aria-labelledby="wx-slip-label"></section>
+          <p class="stub__note" data-t="note"></p>
+        </div>
+
+        <div class="slip__body">
+          <div class="slip__list">
+            <p class="slip__status" data-t="ready">Οι πιο συμφέρουσες στάσεις κοντά στο σημείο</p>
+            <ol class="options" id="options"></ol>
+          </div>
+          <div class="slip__map">
+            <!-- A still of the live slip's map for this plan (docs/evidence/f4-t4/slip/slip-live-el-1440.png). -->
+            <img class="map-still" src="img/slip-map-ath-airport.png" width="427" height="826" alt="" data-t-alt="mapAlt">
+            <p class="map-credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. The top of the handover point page. The page itself is Φ5 and not designed yet: only the badge's place is. -->
+    <section class="pp wrap" id="point" aria-labelledby="pp-title">
+      <p class="pp__flag">Σελίδα σημείου παράδοσης (/handover/ath-airport). Η σελίδα σχεδιάζεται στη Φ5, μαζί με τη σελίδα σταθμού· εδώ φαίνεται μόνο πού κάθεται ο καιρός.</p>
+      <div class="pp__head">
+        <div class="pp__id">
+          <nav class="pp__crumbs" aria-label="Διαδρομή" data-t-aria="crumbsLabel">
+            <a href="#" data-t="navPoints">Σημεία παράδοσης</a>
+          </nav>
+          <h1 id="pp-title" class="pp__title"><span class="pp__code">ATH</span><span data-t="pointName">Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»</span></h1>
+          <p class="pp__counts" data-t="counts"></p>
+          <a class="btn btn--signal" href="#plan" data-t="planHere">Πλάνο φόρτισης από εδώ</a>
+        </div>
+        <section class="wx wx--page" id="wx-point" aria-labelledby="wx-point-label"></section>
+      </div>
+      <div class="pp__rest" aria-hidden="true"><span>Φ5</span></div>
+    </section>
+  </main>
+
+  <script src="weather.js"></script>
+</body>
+</html>
