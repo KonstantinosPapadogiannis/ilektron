@@ -1,0 +1,25 @@
+# RED: the T5 tests against HEAD 6bd8f46 (the code before T5), in a scratch worktree
+
+## domain/test_fit.py
+ERROR services/api/tests/domain/test_fit.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
+
+## test_ranking_roads.py
+FAILED services/api/tests/test_ranking_roads.py::test_route_asks_for_the_steps_and_reads_the_ferry
+FAILED services/api/tests/test_ranking_roads.py::test_no_route_between_the_two_is_none
+FAILED services/api/tests/test_ranking_roads.py::test_any_route_failure_is_roads_unavailable[refused]
+FAILED services/api/tests/test_ranking_roads.py::test_any_route_failure_is_roads_unavailable[server-error]
+FAILED services/api/tests/test_ranking_roads.py::test_any_route_failure_is_roads_unavailable[not-json]
+FAILED services/api/tests/test_ranking_roads.py::test_any_route_failure_is_roads_unavailable[no-routes]
+FAILED services/api/tests/test_ranking_roads.py::test_any_route_failure_is_roads_unavailable[bad-step]
+FAILED services/api/tests/test_ranking_roads.py::test_legs_to_asks_many_sources_to_one_destination
+8 failed, 16 passed in 0.05s
+
+## test_ranking_config.py
+FAILED services/api/tests/test_ranking_config.py::test_the_fit_defaults_are_the_briefs
+FAILED services/api/tests/test_ranking_config.py::test_a_bad_fit_config_stops_the_api[stop-at-floor]
+FAILED services/api/tests/test_ranking_config.py::test_a_bad_fit_config_stops_the_api[no-corridor]
+FAILED services/api/tests/test_ranking_config.py::test_a_bad_fit_config_stops_the_api[negative-margin]
+FAILED services/api/tests/test_ranking_config.py::test_a_bad_fit_config_stops_the_api[unknown-key]
+5 failed, 12 passed in 0.05s

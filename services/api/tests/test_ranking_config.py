@@ -66,3 +66,30 @@ def test_an_empty_file_is_refused(tmp_path: Path) -> None:
 
     with pytest.raises(ValidationError):
         load_ranking_config(path)
+
+
+# --- config/fit.yaml (M3, ADR 0028) ---
+
+
+def test_the_fit_defaults_are_the_briefs() -> None:
+    from ilektron_api.itineraries.config import load_fit_config
+
+    config = load_fit_config(Path(__file__).parents[3] / "config" / "fit.yaml")
+    assert (config.soc_min_pct, config.margin_pct) == (10, 15)  # features.md §M3
+    assert config.corridor_km == 3  # AFIR Article 2(3)(a)
+    assert config.corridor_source.url.endswith("CELEX:32023R1804")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"stop_soc_to_pct": 10}, {"corridor_km": 0}, {"margin_pct": -1}, {"surprise": 1}],
+    ids=["stop-at-floor", "no-corridor", "negative-margin", "unknown-key"],
+)
+def test_a_bad_fit_config_stops_the_api(change: dict[str, object]) -> None:
+    from pydantic import ValidationError
+
+    from ilektron_api.itineraries.config import FitConfig, load_fit_config
+
+    doc = load_fit_config(Path(__file__).parents[3] / "config" / "fit.yaml").model_dump()
+    with pytest.raises(ValidationError):
+        FitConfig.model_validate({**doc, **change})

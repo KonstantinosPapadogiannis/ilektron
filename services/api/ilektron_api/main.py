@@ -17,6 +17,8 @@ from ilektron_api.errors import install_error_handlers
 from ilektron_api.handover.plan import router as plan_router
 from ilektron_api.handover.router import router as handover_router
 from ilektron_api.health import router as health_router
+from ilektron_api.itineraries.config import load_fit_config
+from ilektron_api.itineraries.router import router as fit_router
 from ilektron_api.meta.router import router as meta_router
 from ilektron_api.networks.router import router as networks_router
 from ilektron_api.ranking.config import load_ranking_config
@@ -50,6 +52,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Read before anything is opened: the ranking cannot run without its assumptions,
         # so a missing or malformed file stops the API at start-up, not at a request.
         app.state.ranking_config = load_ranking_config(settings.config_dir / "ranking.yaml")
+        app.state.fit_config = load_fit_config(settings.config_dir / "fit.yaml")
         app.state.engine = make_engine(settings)
         app.state.sessionmaker = make_sessionmaker(app.state.engine)
         app.state.redis = Redis.from_url(
@@ -96,6 +99,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(vehicles_router, dependencies=read)
     app.include_router(handover_router, dependencies=read)
     app.include_router(plan_router, dependencies=compute)
+    app.include_router(fit_router, dependencies=compute)
     app.include_router(enquiry_token_router, dependencies=read)
     app.include_router(enquiries_router, dependencies=enquiry)
     app.mount("/metrics", make_asgi_app())

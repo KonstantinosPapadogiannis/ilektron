@@ -28,8 +28,10 @@ from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_api.clock import get_now
+from ilektron_api.domain.fit.route import Step
 from ilektron_api.domain.ranking.rank import Leg
 from ilektron_api.enquiries import form_token
+from ilektron_api.itineraries.router import get_route_router
 from ilektron_api.main import create_app
 from ilektron_api.ranking.roads import Place, RoadsUnavailable
 from ilektron_api.ranking.router import get_road_router
@@ -64,6 +66,16 @@ class Roads:
             raise RoadsUnavailable("1 of 1 tables failed")
         return {key: Leg(seconds=600, metres=8000) for key in stops}
 
+    async def legs_to(self, end: Place, stops: Mapping[str, Place]) -> dict[str, Leg | None]:
+        return {key: Leg(seconds=600, metres=8000) for key in stops}
+
+    async def route(self, start: Place, end: Place) -> list[Step]:
+        """100 km on one step, from anywhere but ROADS_DOWN_AT."""
+        if start == ROADS_DOWN_AT:
+            raise RoadsUnavailable("no answer (ConnectError)")
+        line = ((start.lon, start.lat), (end.lon, end.lat))
+        return [Step(mode="driving", metres=100_000, seconds=4_000, coordinates=line)]
+
 
 @dataclass(frozen=True)
 class Probe:
@@ -81,6 +93,14 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
     unknown = f"/v1/stations/{UNKNOWN}"
     rank = {"vehicle_id": VEHICLE, "lat": 35.33707, "lon": 25.17396, "soc_from": 20, "soc_to": 80}
     plan = {"vehicle_id": VEHICLE, "point": POINT, "soc_from": 20, "soc_to": 80}
+    # 50 kWh at 16 kWh/100 km: 100 km fit from 90 %, not from 20 %.
+    fit = {
+        "vehicle_id": VEHICLE,
+        "origin": {"lat": 35.33707, "lon": 25.17396},
+        "destination": {"lat": 35.2, "lon": 25.3},
+        "soc_from": 90,
+    }
+    down = {"lat": ROADS_DOWN_AT.lat, "lon": ROADS_DOWN_AT.lon}
     return {
         "GET /healthz": [Probe("/healthz", 200, 0)],
         "GET /readyz": [Probe("/readyz", 200, 1)],
@@ -197,6 +217,15 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
                 json={**rank, "lat": ROADS_DOWN_AT.lat, "lon": ROADS_DOWN_AT.lon},
             ),
             Probe("/v1/handover/plan", 422, 0, json={**plan, "lat": 35.33707}),
+        ],
+        # The vehicle, then the route; a fit short of energy adds the rank's one statement.
+        "POST /v1/itineraries/fit": [
+            Probe("/v1/itineraries/fit", 200, 1, json=fit),
+            Probe("/v1/itineraries/fit", 200, 2, json={**fit, "soc_from": 20}),
+            Probe("/v1/itineraries/fit", 404, 1, json={**fit, "vehicle_id": NO_VEHICLE}),
+            Probe("/v1/itineraries/fit", 503, 1, json={**fit, "origin": down}),
+            Probe("/v1/itineraries/fit", 422, 0, json={**fit, "soc_from": 10}),
+            Probe("/v1/itineraries/fit", 422, 0, json={**fit, "margin": 5}),
         ],
         "GET /v1/sync/status": [Probe("/v1/sync/status", 200, 1)],
         "GET /v1/sources": [Probe("/v1/sources", 200, 0)],
@@ -369,6 +398,7 @@ async def app(migrated_db: Settings, engine: AsyncEngine, redis_db: str) -> Asyn
     application = create_app(migrated_db.model_copy(update={"redis_url": redis_db}))
     application.dependency_overrides[get_now] = lambda: NOW
     application.dependency_overrides[get_road_router] = Roads
+    application.dependency_overrides[get_route_router] = Roads
     async with application.router.lifespan_context(application):
         yield application
 

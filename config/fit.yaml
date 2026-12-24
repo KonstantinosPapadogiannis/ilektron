@@ -1,0 +1,22 @@
+# EV fit of a route (M3, features.md §M3, ADR 0028): what POST /v1/itineraries/fit assumes
+# when a request leaves a value out. The API reads this file at start-up; a bad value
+# stops it. Every value is stated back in the answer.
+
+# The brief's two assumptions: arrive with at least soc_min_pct of usable, and add
+# margin_pct to the energy the average consumption gives.
+soc_min_pct: 10
+margin_pct: 15
+
+# A stop is a charger within corridor_km, in a straight line, of the route. AFIR counts a
+# station as "along the TEN-T road network" within 3 km driving distance of the nearest
+# exit (Article 2(3)(a)); a straight-line buffer of 3 km holds every station within 3 km
+# of driving, since no road is shorter than the straight line.
+corridor_km: 3
+corridor_source:
+  title: Regulation (EU) 2023/1804 (AFIR), Article 2(3)(a)
+  publisher: European Parliament and Council
+  url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1804
+  published: "2023-09-13"
+
+# What a stop charges to. Our choice, not a measurement: a request may set its own.
+stop_soc_to_pct: 80

@@ -137,7 +137,7 @@ _RANK_SQL = """
         WHERE t.id IN (SELECT unnest(p.tariff_ids) FROM plugs p)
     )
     SELECT
-        (SELECT jsonb_build_object('lat', ST_Y(o.g::geometry), 'lon', ST_X(o.g::geometry))
+        (SELECT jsonb_build_object('lat', ST_Y(o.at::geometry), 'lon', ST_X(o.at::geometry))
          FROM origin o) AS origin,
         (SELECT to_jsonb(v) FROM vehicle v) AS vehicle,
         (SELECT COALESCE(jsonb_agg(to_jsonb(s) ORDER BY s.id), '[]') FROM sites s) AS sites,
@@ -146,10 +146,30 @@ _RANK_SQL = """
         (SELECT COALESCE(jsonb_object_agg(u.id, to_jsonb(u) - 'id'), '{}') FROM used u)
             AS tariffs
 """
-AT_COORDINATES = "SELECT ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography AS g"
-AT_POINT = "SELECT p.geom AS g FROM handover_points p WHERE p.slug = :point"
+# The origin is two things: g, the area the stations are within radius_m of, and at,
+# where the roads start. Around a place they are the same point; along a route (M3), g
+# is the route's line.
+AT_COORDINATES = (
+    "SELECT pt AS g, pt AS at"
+    " FROM (SELECT ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography AS pt) o"
+)
+AT_POINT = "SELECT p.geom AS g, p.geom AS at FROM handover_points p WHERE p.slug = :point"
+ALONG_LINE = (
+    "SELECT ST_SetSRID(ST_GeomFromGeoJSON(:line), 4326)::geography AS g,"
+    " ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography AS at"
+)
 RANK_SQL = text(_RANK_SQL.replace("{origin}", AT_COORDINATES))
 RANK_FROM_POINT_SQL = text(_RANK_SQL.replace("{origin}", AT_POINT))
+RANK_ALONG_SQL = text(_RANK_SQL.replace("{origin}", ALONG_LINE))
+
+
+@dataclass(frozen=True)
+class Corridor:
+    """Stations within the radius of a line (GeoJSON LineString), with the roads from
+    ``start`` (M3, ADR 0028)."""
+
+    start: Place
+    line: str
 
 
 @dataclass(frozen=True)
@@ -355,7 +375,7 @@ def _explanation(ranking: Ranking) -> ExplanationOut | None:
     )
 
 
-def _losses(config: RankingConfig) -> LossesOut:
+def losses_out(config: RankingConfig) -> LossesOut:
     losses = config.losses
     return LossesOut(
         ac=[LossBandOut(from_kw=band.from_kw, fraction=band.fraction) for band in losses.ac],
@@ -369,10 +389,10 @@ async def rank_from(
     roads: RoadRouter,
     config: RankingConfig,
     now: datetime,
-    origin: Place | str,
+    origin: Place | str | Corridor,
     asked: Asked,
 ) -> Ranked:
-    """The ranking around ``origin``: coordinates, or a handover point's id."""
+    """The ranking around ``origin``: coordinates, a handover point's id, or a corridor."""
     params: dict[str, Any] = {
         "vehicle_id": asked.vehicle_id,
         "radius_m": asked.radius_km * 1000.0,
@@ -380,6 +400,9 @@ async def rank_from(
     if isinstance(origin, str):
         statement = RANK_FROM_POINT_SQL
         params["point"] = origin
+    elif isinstance(origin, Corridor):
+        statement = RANK_ALONG_SQL
+        params.update(lat=origin.start.lat, lon=origin.start.lon, line=origin.line)
     else:
         statement = RANK_SQL
         params.update(lat=origin.lat, lon=origin.lon)
@@ -394,6 +417,8 @@ async def rank_from(
     start = (
         origin
         if isinstance(origin, Place)
+        else origin.start
+        if isinstance(origin, Corridor)
         else Place(lat=float(row.origin["lat"]), lon=float(row.origin["lon"]))
     )
 
@@ -461,7 +486,7 @@ async def rank_from(
         options=[_option(n, option) for n, option in enumerate(ranking.options, start=1)],
         explanation=_explanation(ranking),
         assumptions=assumptions,
-        losses=_losses(config),
+        losses=losses_out(config),
         road_data=RoadDataOut.model_validate(config.road_data.model_dump()),
     )
     return Ranked(answer=answer, consumption_kwh_100km=float(v["consumption_kwh_100km"]))

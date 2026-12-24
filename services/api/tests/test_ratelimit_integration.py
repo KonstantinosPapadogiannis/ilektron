@@ -49,6 +49,7 @@ POLICY_OF = {
     "GET /v1/handover/points": "read",
     "GET /v1/handover/points/{point_id}": "read",
     "POST /v1/handover/plan": "compute",
+    "POST /v1/itineraries/fit": "compute",
     "GET /v1/sync/status": "read",
     "GET /v1/sources": "read",
     "GET /v1/meta": "read",

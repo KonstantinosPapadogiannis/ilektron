@@ -192,3 +192,93 @@ async def test_the_api_keeps_the_origin_out_of_its_log(settings: Settings) -> No
         logging.getLogger("httpx").removeHandler(keep)
 
     assert [r.getMessage() for r in keep.records if "25.14421" in r.getMessage()] == []
+
+
+# --- M3: the route with its steps, and the tables back to the route's end (ADR 0028) ---
+
+END = Place(lat=37.9488, lon=23.6372)
+
+
+def _route_answer(request: httpx.Request) -> httpx.Response:
+    step = {
+        "mode": "driving",
+        "distance": 1200.0,
+        "duration": 90.0,
+        "name": "Ακτή Μιαούλη",
+        "geometry": {"type": "LineString", "coordinates": [[23.64, 37.94], [23.637, 37.948]]},
+    }
+    ferry = {
+        "mode": "ferry",
+        "distance": 328193.7,
+        "duration": 30000.0,
+        "name": "Πειραιάς - Ηράκλειο",
+        "geometry": {"type": "LineString", "coordinates": [[23.637, 37.948], [25.14, 35.34]]},
+    }
+    body = {"code": "Ok", "routes": [{"legs": [{"steps": [step, ferry]}]}]}
+    return httpx.Response(200, json=body)
+
+
+async def test_route_asks_for_the_steps_and_reads_the_ferry() -> None:
+    router, seen = _router(_route_answer)
+
+    steps = await router.route(ORIGIN, END)
+
+    assert steps is not None
+    assert [s.mode for s in steps] == ["driving", "ferry"]
+    assert steps[1].name == "Πειραιάς - Ηράκλειο"
+    assert steps[0].coordinates == ((23.64, 37.94), (23.637, 37.948))
+    (request,) = seen
+    assert request.url.path == "/route/v1/driving/25.14421,35.33874;23.63720,37.94880"
+    assert dict(request.url.params) == {
+        "overview": "false",
+        "steps": "true",
+        "geometries": "geojson",
+    }
+
+
+async def test_no_route_between_the_two_is_none() -> None:
+    router, _ = _router(_answer(400, json.dumps({"code": "NoRoute", "message": "Impossible"})))
+
+    assert await router.route(ORIGIN, END) is None
+
+
+@pytest.mark.parametrize(
+    "handler",
+    [
+        _raise(httpx.ConnectError("refused")),
+        _answer(500, "{}"),
+        _answer(200, "not json"),
+        _answer(200, json.dumps({"code": "Ok", "routes": []})),
+        _answer(200, json.dumps({"code": "Ok", "routes": [{"legs": [{"steps": [{}]}]}]})),
+    ],
+    ids=["refused", "server-error", "not-json", "no-routes", "bad-step"],
+)
+async def test_any_route_failure_is_roads_unavailable(handler: Handler) -> None:
+    router, _ = _router(handler)
+
+    with pytest.raises(RoadsUnavailable):
+        await router.route(ORIGIN, END)
+
+
+async def test_legs_to_asks_many_sources_to_one_destination() -> None:
+    def column(request: httpx.Request) -> httpx.Response:
+        count = len(request.url.params["sources"].split(";"))
+        body = {
+            "code": "Ok",
+            "durations": [[60.0 * i] for i in range(1, count + 1)],
+            "distances": [[1000.0 * i] if i < count else [None] for i in range(1, count + 1)],
+        }
+        return httpx.Response(200, json=body)
+
+    router, seen = _router(column)
+    stops = {"S1": Place(lat=35.3, lon=25.1), "S2": Place(lat=35.2, lon=25.2)}
+
+    legs = await router.legs_to(END, stops)
+
+    assert legs == {"S1": Leg(seconds=60.0, metres=1000.0), "S2": None}
+    (request,) = seen
+    assert dict(request.url.params) == {
+        "sources": "1;2",
+        "destinations": "0",
+        "annotations": "duration,distance",
+    }

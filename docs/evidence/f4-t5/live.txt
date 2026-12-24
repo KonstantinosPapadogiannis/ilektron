@@ -1,0 +1,76 @@
+# Φ4-T5 live checks, 2026-12-24T17:05:51Z, through Caddy :8740/api (dev DB, OSRM v26.6.1)
+
+## 0. How OSRM's car profile marks a ferry: Piraeus -> Heraklion, the steps not driven
+  route 330611 m 30915.7 s
+  step mode ferry | 328193.7 m | Πειραιάς - Ηράκλειο | starts at [23.637218, 37.948769]
+
+## 1. Model Y, Syntagma -> Thessaloniki, 90 %: short of energy, stops along the corridor
+HTTP 200  0.261306s  6263 bytes
+  vehicle: Tesla Model Y Long Range AWD Launch Series | usable_kwh 75.0 | consumption 16.7
+  route: {'km': '499.785', 'minutes': 346, 'ends_at': 'destination'} | ferry: None
+  soc_from 90 | settings: {'soc_min': 10, 'margin_pct': 15, 'corridor_km': 3, 'stop_soc_to': 80}
+  corridor_source: Regulation (EU) 2023/1804 (AFIR), Article 2(3)(a) https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1804
+  needed_kwh 95.984 | available_kwh 60 | fits False | shortfall_kwh 35.984 | reach_km 312.418 | arrival_soc None
+  stations_considered: 370 | excluded: {'incompatible': 3, 'out_of_service': 13, 'restricted': 0, 'unreachable': 0, 'closed': 58}
+  assumptions: ['departure_now', 'average_consumption', 'stop_charge_from_soc_min', 'leaves_when_charged', 'reliability_not_priced']
+  #1 ΣΕΑ Αλμυρού προς Θεσσαλονίκη (ΑΛΜΥΡΟΣ) | T2_COMBO DC 180.0 kW AVAILABLE | from start 189 min 266383 m | detour 2 min 10 m | wait 0 | charge 21 min at 167.6 kW | price 33.77-33.77 EUR | C 41.44 | then 233.413 km, fits True
+  #2 ΣΕΑ Αλμυρού προς Αθήνα (ΑΛΜΥΡΟΣ) | T2_COMBO DC 180.0 kW AVAILABLE | from start 197 min 275879 m | detour 22 min 27205 m | wait 0 | charge 21 min at 167.6 kW | price 33.77-33.77 EUR | C 48.10 | then 251.111 km, fits True
+  #3 Chargespot - Aegean SEA Almyrou Kathodos DC (Almyros) | T2_COMBO DC 60.0 kW AVAILABLE | from start 197 min 275995 m | detour 22 min 27235 m | wait 0 | charge 59 min at 60.0 kW | price 35.24-35.24 EUR | C 62.24 | then 251.025 km, fits True
+  #4 Chargespot - Aegean SEA Almyrou Anodos DC (Almyros) | T2 AC 22.0 kW AVAILABLE | from start 189 min 266505 m | detour 2 min 25 m | wait 0 | charge 308 min at 11.0 kW | price 26.33-26.33 EUR | C 129.66 | then 233.306 km, fits True
+  #5 Chargespot - Galaxias Almyros (Almyros) | T2 AC 22.0 kW AVAILABLE | from start 203 min 285113 m | detour 8 min 2757 m | wait 0 | charge 308 min at 11.0 kW | price 26.33-26.33 EUR | C 131.66 | then 217.429 km, fits True
+  #6 Shell 394 (ΚΗΦΙΣΙΑ) | T2_COMBO DC 180.0 kW AVAILABLE | from start 20 min 17380 m | detour 4 min 846 m | wait 0 | charge 21 min at 167.6 kW | price 33.77-33.77 EUR | C 42.10 | then 483.252 km, fits False
+
+## 2. Model Y, Piraeus -> Heraklion, 80 %: a ferry, the fit stops at the port
+HTTP 200  0.011456s  2046 bytes
+  vehicle: Tesla Model Y Long Range AWD Launch Series | usable_kwh 75.0 | consumption 16.7
+  route: {'km': '1.605', 'minutes': 4, 'ends_at': 'port'} | ferry: {'name': 'Πειραιάς - Ηράκλειο', 'port': {'lat': 37.948769, 'lon': 23.637218}, 'km': '328.193'}
+  note (el): Η διαδρομή συνεχίζει με πλοίο (Πειραιάς - Ηράκλειο). Ο υπολογισμός σταματά στο λιμάνι: δεν λογαριάζει φόρτιση στο πλοίο ούτε τη διαδρομή μετά την αποβίβαση.
+  soc_from 80 | settings: {'soc_min': 10, 'margin_pct': 15, 'corridor_km': 3, 'stop_soc_to': 80}
+  corridor_source: Regulation (EU) 2023/1804 (AFIR), Article 2(3)(a) https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1804
+  needed_kwh 0.309 | available_kwh 52.5 | fits True | shortfall_kwh 0 | reach_km 273.366 | arrival_soc 79.5
+  stations_considered: None | excluded: None
+  assumptions: ['departure_now', 'average_consumption']
+
+## 3. Model Y, Syntagma -> Athens airport, 40 %: fits
+HTTP 200  0.013382s  1508 bytes
+  vehicle: Tesla Model Y Long Range AWD Launch Series | usable_kwh 75.0 | consumption 16.7
+  route: {'km': '35.093', 'minutes': 34, 'ends_at': 'destination'} | ferry: None
+  soc_from 40 | settings: {'soc_min': 10, 'margin_pct': 15, 'corridor_km': 3, 'stop_soc_to': 80}
+  corridor_source: Regulation (EU) 2023/1804 (AFIR), Article 2(3)(a) https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1804
+  needed_kwh 6.74 | available_kwh 22.5 | fits True | shortfall_kwh 0 | reach_km 117.156 | arrival_soc 31.0
+  stations_considered: None | excluded: None
+  assumptions: ['departure_now', 'average_consumption']
+
+## 4. B 250 e (no DC figures), Syntagma -> Thessaloniki, 100 %: AC stops only
+HTTP 200  0.147165s  6298 bytes
+  vehicle: Mercedes B 250 e None | usable_kwh 28.0 | consumption 18.7
+  route: {'km': '499.785', 'minutes': 346, 'ends_at': 'destination'} | ferry: None
+  soc_from 100 | settings: {'soc_min': 10, 'margin_pct': 15, 'corridor_km': 3, 'stop_soc_to': 80}
+  corridor_source: Regulation (EU) 2023/1804 (AFIR), Article 2(3)(a) https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1804
+  needed_kwh 107.479 | available_kwh 25.2 | fits False | shortfall_kwh 82.279 | reach_km 117.182 | arrival_soc None
+  stations_considered: 324 | excluded: {'incompatible': 46, 'out_of_service': 7, 'restricted': 0, 'unreachable': 0, 'closed': 55}
+  assumptions: ['departure_now', 'average_consumption', 'stop_charge_from_soc_min', 'leaves_when_charged', 'reliability_not_priced']
+  #1 Kotronakis Group - Kamatero (Kamatero) | T2 AC 22.0 kW AVAILABLE | from start 14 min 10274 m | detour 8 min 4725 m | wait 0 | charge 115 min at 11.0 kW | price 0.00-0.00 EUR | C 41.00 | then 494.237 km, fits False
+  #2 Λιοσίων (Αθήνα) | T2 AC 22.1 kW AVAILABLE | from start 4 min 2141 m | detour 2 min 632 m | wait 0 | charge 115 min at 11.0 kW | price 8.14-8.14 EUR | C 47.14 | then 498.277 km, fits False
+  #3 Σκουφά (Αθήνα) | T2 AC 11.0 kW AVAILABLE | from start 2 min 642 m | detour 3 min 1247 m | wait 0 | charge 115 min at 11.0 kW | price 8.14-8.14 EUR | C 47.47 | then 500.391 km, fits False
+  #4 Αθηνάς (Αθήνα) | T2 AC 22.0 kW AVAILABLE | from start 4 min 1542 m | detour 3 min 1364 m | wait 0 | charge 115 min at 11.0 kW | price 8.14-8.14 EUR | C 47.47 | then 499.608 km, fits False
+  #5 Ιακωβίδου (Αθήνα) | T2 AC 15.9 kW AVAILABLE | from start 9 min 6169 m | detour 3 min 1371 m | wait 0 | charge 115 min at 11.0 kW | price 8.14-8.14 EUR | C 47.47 | then 494.987 km, fits False
+  #6 Πλατεία Ελευθερίας (Αθήνα) | T2 AC 15.9 kW AVAILABLE | from start 4 min 1837 m | detour 3 min 1543 m | wait 0 | charge 115 min at 11.0 kW | price 8.14-8.14 EUR | C 47.47 | then 499.491 km, fits False
+
+## 5. Section 1 five times, for the time it takes
+HTTP 200  0.253115s  6263 bytes
+HTTP 200  0.224872s  6263 bytes
+HTTP 200  0.201277s  6263 bytes
+HTTP 200  0.198539s  6263 bytes
+HTTP 200  0.258600s  6263 bytes
+
+## 6. Problems
+   vehicle_not_found HTTP 404
+   soc_at_floor HTTP 422
+   validation_failed HTTP 422
+   validation_failed HTTP 422
+
+## 7. OSRM stopped: 503 routing_unavailable, then back
+HTTP 503  0.011387s  197 bytes
+   503 routing_unavailable /api/v1/itineraries/fit
+HTTP 200  0.015713s  1508 bytes

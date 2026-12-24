@@ -1019,6 +1019,47 @@
         }
       }
     },
+    "/v1/itineraries/fit": {
+      "post": {
+        "tags": [
+          "itineraries"
+        ],
+        "summary": "Fit Itinerary",
+        "operationId": "fit_itinerary_v1_itineraries_fit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FitOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/enquiries/token": {
       "get": {
         "tags": [
@@ -1731,6 +1772,375 @@
         "title": "ExplanationOut",
         "description": "Why the first option beats the second, from a template."
       },
+      "FerryOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The crossing's name in OpenStreetMap, e.g. «Πειραιάς - Ηράκλειο»."
+          },
+          "port": {
+            "$ref": "#/components/schemas/OriginOut",
+            "description": "Where the crossing starts: the fit stops here."
+          },
+          "km": {
+            "type": "string",
+            "title": "Km"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "port",
+          "km"
+        ],
+        "title": "FerryOut"
+      },
+      "FitOut": {
+        "properties": {
+          "vehicle": {
+            "$ref": "#/components/schemas/FitVehicleOut"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OriginOut"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/OriginOut"
+          },
+          "departure_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departure At"
+          },
+          "route": {
+            "$ref": "#/components/schemas/RouteOut"
+          },
+          "ferry": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FerryOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The route goes on by sea: the fit ends at the port."
+          },
+          "note": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocalizedText"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "soc_from": {
+            "type": "integer",
+            "title": "Soc From"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/FitSettingsOut"
+          },
+          "needed_kwh": {
+            "type": "string",
+            "title": "Needed Kwh",
+            "description": "km × kWh/100 km / 100 × (1 + margin)."
+          },
+          "available_kwh": {
+            "type": "string",
+            "title": "Available Kwh",
+            "description": "usable × (soc_from − soc_min) / 100."
+          },
+          "fits": {
+            "type": "boolean",
+            "title": "Fits"
+          },
+          "shortfall_kwh": {
+            "type": "string",
+            "title": "Shortfall Kwh"
+          },
+          "reach_km": {
+            "type": "string",
+            "title": "Reach Km",
+            "description": "How far the energy above the floor drives."
+          },
+          "arrival_soc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Arrival Soc",
+            "description": "At the end, when it fits; rounded down."
+          },
+          "stops": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StopOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stops",
+            "description": "Null when it fits."
+          },
+          "stations_considered": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stations Considered"
+          },
+          "excluded": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExcludedOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "assumptions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "departure_now",
+                "average_consumption",
+                "stop_charge_from_soc_min",
+                "leaves_when_charged",
+                "reliability_not_priced",
+                "dc_curve_estimated"
+              ]
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "losses": {
+            "$ref": "#/components/schemas/LossesOut"
+          },
+          "road_data": {
+            "$ref": "#/components/schemas/RoadDataOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "vehicle",
+          "origin",
+          "destination",
+          "departure_at",
+          "route",
+          "ferry",
+          "note",
+          "soc_from",
+          "settings",
+          "needed_kwh",
+          "available_kwh",
+          "fits",
+          "shortfall_kwh",
+          "reach_km",
+          "arrival_soc",
+          "stops",
+          "stations_considered",
+          "excluded",
+          "assumptions",
+          "losses",
+          "road_data"
+        ],
+        "title": "FitOut"
+      },
+      "FitRequest": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Vehicle Id"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/PlaceIn"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/PlaceIn"
+          },
+          "soc_from": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Soc From",
+            "description": "State of charge at departure, % of usable."
+          },
+          "soc_min": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 50.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Soc Min",
+            "description": "The floor to arrive with, % of usable."
+          },
+          "margin_pct": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Margin Pct",
+            "description": "Added to the energy, %."
+          },
+          "corridor_km": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Corridor Km",
+            "description": "Stops within this straight-line distance of the route."
+          },
+          "stop_soc_to": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stop Soc To",
+            "description": "What a stop charges to."
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Stops to return.",
+            "default": 6
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "vehicle_id",
+          "origin",
+          "destination",
+          "soc_from"
+        ],
+        "title": "FitRequest",
+        "description": "A drive from ``origin`` to ``destination``: does the charge cover it, and if not,\nwhere to stop. A value left out is the one ``config/fit.yaml`` sets."
+      },
+      "FitSettingsOut": {
+        "properties": {
+          "soc_min": {
+            "type": "integer",
+            "title": "Soc Min"
+          },
+          "margin_pct": {
+            "type": "integer",
+            "title": "Margin Pct"
+          },
+          "corridor_km": {
+            "type": "integer",
+            "title": "Corridor Km"
+          },
+          "corridor_source": {
+            "$ref": "#/components/schemas/ilektron_api__ranking__schemas__SourceOut"
+          },
+          "stop_soc_to": {
+            "type": "integer",
+            "title": "Stop Soc To"
+          }
+        },
+        "type": "object",
+        "required": [
+          "soc_min",
+          "margin_pct",
+          "corridor_km",
+          "corridor_source",
+          "stop_soc_to"
+        ],
+        "title": "FitSettingsOut"
+      },
+      "FitVehicleOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "variant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variant"
+          },
+          "usable_kwh": {
+            "type": "number",
+            "title": "Usable Kwh"
+          },
+          "consumption_kwh_100km": {
+            "type": "number",
+            "title": "Consumption Kwh 100Km"
+          },
+          "dc_curve_is_default": {
+            "type": "boolean",
+            "title": "Dc Curve Is Default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "brand",
+          "model",
+          "variant",
+          "usable_kwh",
+          "consumption_kwh_100km",
+          "dc_curve_is_default"
+        ],
+        "title": "FitVehicleOut"
+      },
       "GeoFeature": {
         "properties": {
           "type": {
@@ -2284,6 +2694,31 @@
           "lon"
         ],
         "title": "OriginOut"
+      },
+      "PlaceIn": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 42.0,
+            "minimum": 34.0,
+            "title": "Lat",
+            "description": "WGS84."
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 19.0,
+            "title": "Lon",
+            "description": "WGS84."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lat",
+          "lon"
+        ],
+        "title": "PlaceIn"
       },
       "PlanOriginOut": {
         "properties": {
@@ -3114,6 +3549,34 @@
         ],
         "title": "RoadDataOut"
       },
+      "RouteOut": {
+        "properties": {
+          "km": {
+            "type": "string",
+            "title": "Km",
+            "description": "The road driven: to the destination, or to the port."
+          },
+          "minutes": {
+            "type": "integer",
+            "title": "Minutes"
+          },
+          "ends_at": {
+            "type": "string",
+            "enum": [
+              "destination",
+              "port"
+            ],
+            "title": "Ends At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "km",
+          "minutes",
+          "ends_at"
+        ],
+        "title": "RouteOut"
+      },
       "SearchResultOut": {
         "properties": {
           "id": {
@@ -3489,6 +3952,116 @@
           "missing"
         ],
         "title": "StatusOut"
+      },
+      "StopOut": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "station": {
+            "$ref": "#/components/schemas/RankStationOut"
+          },
+          "connector": {
+            "$ref": "#/components/schemas/RankConnectorOut"
+          },
+          "from_start": {
+            "$ref": "#/components/schemas/DriveOut",
+            "description": "The road from the origin to the station."
+          },
+          "detour": {
+            "$ref": "#/components/schemas/DriveOut",
+            "description": "Origin → station → end, less origin → end: what the stop adds. M2's drive term is this detour."
+          },
+          "arrive_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Arrive At"
+          },
+          "wait_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wait Minutes"
+          },
+          "charge": {
+            "$ref": "#/components/schemas/ChargeOut",
+            "description": "From soc_min to stop_soc_to: an upper bound."
+          },
+          "opening": {
+            "type": "string",
+            "enum": [
+              "open",
+              "unknown"
+            ],
+            "title": "Opening"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "money_eur": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Money Eur"
+          },
+          "cost_eur": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Eur"
+          },
+          "then_km": {
+            "type": "string",
+            "title": "Then Km",
+            "description": "The road from the station to the end."
+          },
+          "then_fits": {
+            "type": "boolean",
+            "title": "Then Fits",
+            "description": "Charged to stop_soc_to, the energy covers the rest with the margin."
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "station",
+          "connector",
+          "from_start",
+          "detour",
+          "arrive_at",
+          "wait_minutes",
+          "charge",
+          "opening",
+          "price",
+          "money_eur",
+          "cost_eur",
+          "then_km",
+          "then_fits"
+        ],
+        "title": "StopOut"
       },
       "SummaryAddressOut": {
         "properties": {

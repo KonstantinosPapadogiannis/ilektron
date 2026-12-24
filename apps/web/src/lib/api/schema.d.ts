@@ -390,6 +390,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/itineraries/fit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Fit Itinerary */
+        post: operations["fit_itinerary_v1_itineraries_fit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/enquiries/token": {
         parameters: {
             query?: never;
@@ -703,6 +720,149 @@ export interface components {
             gain_eur: string;
             text: components["schemas"]["LocalizedText"];
         };
+        /** FerryOut */
+        FerryOut: {
+            /**
+             * Name
+             * @description The crossing's name in OpenStreetMap, e.g. «Πειραιάς - Ηράκλειο».
+             */
+            name: string;
+            /** @description Where the crossing starts: the fit stops here. */
+            port: components["schemas"]["OriginOut"];
+            /** Km */
+            km: string;
+        };
+        /** FitOut */
+        FitOut: {
+            vehicle: components["schemas"]["FitVehicleOut"];
+            origin: components["schemas"]["OriginOut"];
+            destination: components["schemas"]["OriginOut"];
+            /**
+             * Departure At
+             * Format: date-time
+             */
+            departure_at: string;
+            route: components["schemas"]["RouteOut"];
+            /** @description The route goes on by sea: the fit ends at the port. */
+            ferry: components["schemas"]["FerryOut"] | null;
+            note: components["schemas"]["LocalizedText"] | null;
+            /** Soc From */
+            soc_from: number;
+            settings: components["schemas"]["FitSettingsOut"];
+            /**
+             * Needed Kwh
+             * @description km × kWh/100 km / 100 × (1 + margin).
+             */
+            needed_kwh: string;
+            /**
+             * Available Kwh
+             * @description usable × (soc_from − soc_min) / 100.
+             */
+            available_kwh: string;
+            /** Fits */
+            fits: boolean;
+            /** Shortfall Kwh */
+            shortfall_kwh: string;
+            /**
+             * Reach Km
+             * @description How far the energy above the floor drives.
+             */
+            reach_km: string;
+            /**
+             * Arrival Soc
+             * @description At the end, when it fits; rounded down.
+             */
+            arrival_soc: string | null;
+            /**
+             * Stops
+             * @description Null when it fits.
+             */
+            stops: components["schemas"]["StopOut"][] | null;
+            /** Stations Considered */
+            stations_considered: number | null;
+            excluded: components["schemas"]["ExcludedOut"] | null;
+            /** Assumptions */
+            assumptions: ("departure_now" | "average_consumption" | "stop_charge_from_soc_min" | "leaves_when_charged" | "reliability_not_priced" | "dc_curve_estimated")[];
+            losses: components["schemas"]["LossesOut"];
+            road_data: components["schemas"]["RoadDataOut"];
+        };
+        /**
+         * FitRequest
+         * @description A drive from ``origin`` to ``destination``: does the charge cover it, and if not,
+         *     where to stop. A value left out is the one ``config/fit.yaml`` sets.
+         */
+        FitRequest: {
+            /**
+             * Vehicle Id
+             * Format: uuid
+             */
+            vehicle_id: string;
+            origin: components["schemas"]["PlaceIn"];
+            destination: components["schemas"]["PlaceIn"];
+            /**
+             * Soc From
+             * @description State of charge at departure, % of usable.
+             */
+            soc_from: number;
+            /**
+             * Soc Min
+             * @description The floor to arrive with, % of usable.
+             */
+            soc_min?: number | null;
+            /**
+             * Margin Pct
+             * @description Added to the energy, %.
+             */
+            margin_pct?: number | null;
+            /**
+             * Corridor Km
+             * @description Stops within this straight-line distance of the route.
+             */
+            corridor_km?: number | null;
+            /**
+             * Stop Soc To
+             * @description What a stop charges to.
+             */
+            stop_soc_to?: number | null;
+            /**
+             * Limit
+             * @description Stops to return.
+             * @default 6
+             */
+            limit: number;
+        };
+        /** FitSettingsOut */
+        FitSettingsOut: {
+            /** Soc Min */
+            soc_min: number;
+            /** Margin Pct */
+            margin_pct: number;
+            /** Corridor Km */
+            corridor_km: number;
+            corridor_source: components["schemas"]["ilektron_api__ranking__schemas__SourceOut"];
+            /** Stop Soc To */
+            stop_soc_to: number;
+        };
+        /** FitVehicleOut */
+        FitVehicleOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Brand */
+            brand: string;
+            /** Model */
+            model: string;
+            /** Variant */
+            variant: string | null;
+            /** Usable Kwh */
+            usable_kwh: number;
+            /** Consumption Kwh 100Km */
+            consumption_kwh_100km: number;
+            /** Dc Curve Is Default */
+            dc_curve_is_default: boolean;
+        };
         /** GeoFeature */
         GeoFeature: {
             /**
@@ -943,6 +1103,19 @@ export interface components {
             /** Lat */
             lat: number;
             /** Lon */
+            lon: number;
+        };
+        /** PlaceIn */
+        PlaceIn: {
+            /**
+             * Lat
+             * @description WGS84.
+             */
+            lat: number;
+            /**
+             * Lon
+             * @description WGS84.
+             */
             lon: number;
         };
         /** PlanOriginOut */
@@ -1288,6 +1461,21 @@ export interface components {
              */
             as_of: string;
         };
+        /** RouteOut */
+        RouteOut: {
+            /**
+             * Km
+             * @description The road driven: to the destination, or to the port.
+             */
+            km: string;
+            /** Minutes */
+            minutes: number;
+            /**
+             * Ends At
+             * @enum {string}
+             */
+            ends_at: "destination" | "port";
+        };
         /** SearchResultOut */
         SearchResultOut: {
             /** Id */
@@ -1411,6 +1599,46 @@ export interface components {
             items: components["schemas"]["StationStatusOut"][];
             /** Missing */
             missing: string[];
+        };
+        /** StopOut */
+        StopOut: {
+            /** Rank */
+            rank: number;
+            station: components["schemas"]["RankStationOut"];
+            connector: components["schemas"]["RankConnectorOut"];
+            /** @description The road from the origin to the station. */
+            from_start: components["schemas"]["DriveOut"];
+            /** @description Origin → station → end, less origin → end: what the stop adds. M2's drive term is this detour. */
+            detour: components["schemas"]["DriveOut"];
+            /**
+             * Arrive At
+             * Format: date-time
+             */
+            arrive_at: string;
+            /** Wait Minutes */
+            wait_minutes: number | null;
+            /** @description From soc_min to stop_soc_to: an upper bound. */
+            charge: components["schemas"]["ChargeOut"];
+            /**
+             * Opening
+             * @enum {string}
+             */
+            opening: "open" | "unknown";
+            price: components["schemas"]["PriceOut"] | null;
+            /** Money Eur */
+            money_eur: string | null;
+            /** Cost Eur */
+            cost_eur: string | null;
+            /**
+             * Then Km
+             * @description The road from the station to the end.
+             */
+            then_km: string;
+            /**
+             * Then Fits
+             * @description Charged to stop_soc_to, the energy covers the rest with the margin.
+             */
+            then_fits: boolean;
         };
         /** SummaryAddressOut */
         SummaryAddressOut: {
@@ -2209,6 +2437,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HandoverPlanOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    fit_itinerary_v1_itineraries_fit_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FitRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FitOut"];
                 };
             };
             /** @description Validation Error */
