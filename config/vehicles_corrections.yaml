@@ -3339,3 +3339,1577 @@ corrections:
   # "x long range plus" 2020, 98 kWh, 98 kW
   7763e553-2fb8-4f1c-9d0e-b7bb9cdc9171:
     duplicate_of: 95b3a97a-659a-4ba8-8639-1616c2d6374e
+  # --- Peugeot ---
+  # "I-on" 2010, 14.5 kWh, 50 kW
+  28b61ff5-734a-412e-9241-dec4c27d1a38:
+    model: iOn
+    variant: null
+    obc_kw: 3.1
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/de-de/peugeot/press/i0n-eine-antwort-von-peugeot-auf-neue-herausforderungen
+    retrieved: 2026-12-24
+    notes: >
+      50 kW and 80 per cent in 30 minutes. On-board charger: 14 A at 220 V, about 3.1
+      kW.
+  # "iOn" 2011, 14.5 kWh, 100 kW
+  b53ea80a-d536-44f7-9612-d1f9268b0ae3:
+    obc_kw: 3.1
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/de-de/peugeot/press/i0n-eine-antwort-von-peugeot-auf-neue-herausforderungen
+    retrieved: 2026-12-24
+    notes: >
+      50 kW and 80 per cent in 30 minutes. On-board charger: 14 A at 220 V, about 3.1
+      kW.
+  # "iOn" 2016, 14.5 kWh, 100 kW
+  4b144960-5aef-40d6-8331-eaf84a2423c0:
+    obc_kw: 3.1
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/de-de/peugeot/press/i0n-eine-antwort-von-peugeot-auf-neue-herausforderungen
+    retrieved: 2026-12-24
+    notes: >
+      50 kW and 80 per cent in 30 minutes. On-board charger: 14 A at 220 V, about 3.1
+      kW.
+  # "Partner" 2013, 22.5 kWh, 50 kW
+  e60a8ec6-a6dd-46ae-846a-35cb57f1d8e3:
+    model: Partner Electric
+    variant: null
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-partner-electric-100-partner-100-electric
+    retrieved: 2026-12-24
+    notes: >
+      Peugeot gives the time, about 30 minutes to 80 per cent, and no power: the 50 kW
+      are the source's.
+  # "Partner Tepee / Electric" 2017, 20.5 kWh, 20.5 kW
+  c8bdf356-3c32-4242-82a7-a8863607424a:
+    model: Partner Tepee Electric
+    variant: null
+    obc_kw: 3.2
+    source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-partner-tepee-electric-electric-cars-take-on-a-new-dimension
+    retrieved: 2026-12-24
+    notes: >
+      14 A at most from a socket, about 3.2 kW. Peugeot gives 95 A over CHAdeMO and 80
+      per cent in 30 minutes, but no power, so the source's stays.
+  # "e-208 / 11 kW-AC" 2020, 45 kWh, 100 kW
+  de7bac96-33ed-44f2-964e-21a4878e9f00:
+    usable_kwh: 46.3
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+      The measured curve of the source stays: it agrees with the official 100 kW and 30
+      minutes to 80 per cent.
+  # "e-208 / 7,2 kW-AC" 2020, 45 kWh, 100 kW
+  926efa33-4c55-43df-80f3-4b8d2d65a00a:
+    usable_kwh: 46.3
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+      The measured curve of the source stays: it agrees with the official 100 kW and 30
+      minutes to 80 per cent.
+  # "e-208 / 50 kWh" 2023, 46.3 kWh, 101 kW
+  b0989043-34ca-2cd4-752d-16589c24daed:
+    model: E-208
+    variant: "50 kWh"
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: de7bac96-33ed-44f2-964e-21a4878e9f00
+    charge_time: {from: 20, to: 80, minutes: 25}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "50kwh" 2023, 46.3 kWh, 46.3 kW
+  32169454-4adc-4fd4-b4e7-ccf35c84f023:
+    duplicate_of: b0989043-34ca-2cd4-752d-16589c24daed
+  # "51kwh" 2022, 48.1 kWh, 48.1 kW
+  62fcf058-feb8-4dbf-8ca0-e7421fbf8267:
+    model: e-208
+    variant: "51 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "e-208 51 kWh" 2023, 48.1 kWh, 100 kW
+  733c8dff-3281-4e5f-acef-a481f931711e:
+    model: E-208
+    variant: "51 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "51kwh" 2023, 48.1 kWh, 48.1 kW
+  6ea2a2f5-529d-4ce1-8473-d7f5e25e211a:
+    duplicate_of: 733c8dff-3281-4e5f-acef-a481f931711e
+  # "e-2008 / 11 kW-AC" 2020, 47.5 kWh, 100 kW
+  9d101a26-eaaa-4058-a251-5221b45ffd91:
+    usable_kwh: 46.3
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+      The measured curve of the source stays: it agrees with the official 100 kW and 30
+      minutes to 80 per cent.
+  # "suv" 2020, 46.3 kWh, 46.3 kW
+  45ef619a-1f24-4e47-a61a-c58169ade50e:
+    duplicate_of: 9d101a26-eaaa-4058-a251-5221b45ffd91
+  # "e-2008 / 7,2 kW-AC" 2020, 47.5 kWh, 100 kW
+  72695d36-29c4-4726-8ca8-5333fb3f9865:
+    usable_kwh: 46.3
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+      The measured curve of the source stays: it agrees with the official 100 kW and 30
+      minutes to 80 per cent.
+  # "e-2008 SUV" 2021, 46.3 kWh, 101 kW
+  7676a1a9-a78c-42ed-846d-c9e72767a37d:
+    model: e-2008
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 9d101a26-eaaa-4058-a251-5221b45ffd91
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-electric-revolution-continues-with-the-all-new-2008-suv-and-e-2008-suv
+    retrieved: 2026-12-24
+  # "suv" 2021, 46.3 kWh, 46.3 kW
+  4b1144dd-c339-40bf-918e-ead376d3d06e:
+    duplicate_of: 7676a1a9-a78c-42ed-846d-c9e72767a37d
+  # "e-2008 / 50 kWh" 2023, 46.3 kWh, 101 kW
+  4d2160e9-b977-d5b3-070c-62b0b66e78fc:
+    model: E-2008
+    variant: "50 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 9d101a26-eaaa-4058-a251-5221b45ffd91
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-electric-revolution-continues-with-the-all-new-2008-suv-and-e-2008-suv
+    retrieved: 2026-12-24
+    notes: >
+      Peugeot's figures for the car of 2020 with the same battery.
+  # "e-2008 54 kWh" 2023, 50.8 kWh, 100 kW
+  f84478bc-3d6d-4fa6-9853-08ef9e9f6849:
+    model: E-2008
+    variant: "54 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "54kwh" 2023, 50.8 kWh, 50.8 kW
+  613102c0-80cf-43df-9ce1-8c15b947b02e:
+    duplicate_of: f84478bc-3d6d-4fa6-9853-08ef9e9f6849
+  # "e-308 SW" 2023, 50.8 kWh, 100 kW
+  8317fb78-fa67-4ebd-8567-1d7f1ad16cd8:
+    model: E-308 SW
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 25}
+    source_url: https://www.media.stellantis.com/em-en/peugeot/press/peugeot-e-308-and-e-308-sw-100-electric-versions-for-both-308-models
+    retrieved: 2026-12-24
+    notes: >
+      Less than 25 minutes in the launch release; Peugeot's later release for the
+      E-Style version says 30.
+  # "sw" 2023, 50.8 kWh, 50.8 kW
+  00a17b72-7a7d-4132-8c13-14a59512bb7e:
+    duplicate_of: 8317fb78-fa67-4ebd-8567-1d7f1ad16cd8
+  # "e-408 58 kWh" 2024, 58.2 kWh, 120 kW
+  96bfbf8a-002b-4d95-9b7a-d15727787608:
+    model: E-408
+    variant: "58 kWh"
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 31}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "e-3008 73 kWh" 2023, 73 kWh, 160 kW
+  c017a9e7-136e-4417-9d67-34c23176230d:
+    model: E-3008
+    variant: "73 kWh"
+    usable_kwh: 73.7
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "73kwh" 2023, 73 kWh, 73 kW
+  2c522087-c714-488c-9b6a-f92d63019d22:
+    duplicate_of: c017a9e7-136e-4417-9d67-34c23176230d
+  # "e-3008 / 73 kWh Dual Motor" 2024, 73 kWh, 160 kW
+  d80a1251-0ad1-52a1-00b8-3a07a61e171e:
+    model: E-3008
+    variant: "73 kWh Dual Motor"
+    usable_kwh: 73.7
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "73kwh dual motor" 2025, 73 kWh, 73 kW
+  bedd5cce-2e21-4509-9b4d-5bf824468eed:
+    model: E-3008
+    variant: "73 kWh Dual Motor"
+    usable_kwh: 73.7
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+    notes: >
+      The source has no model name. Its consumption is that of the E-3008 with two
+      motors, not of the E-5008.
+  # "e-3008 97 kWh Long Range" 2024, 97 kWh, 160 kW
+  67a0155f-1e43-477c-ba92-0990a4d3c875:
+    model: E-3008
+    variant: "97 kWh Long Range"
+    usable_kwh: 96.9
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "97kwh long range" 2024, 96.9 kWh, 96.9 kW
+  66986860-d7f3-41f5-99dc-f6a88f2896b5:
+    duplicate_of: 67a0155f-1e43-477c-ba92-0990a4d3c875
+  # "e-3008 / 98 kWh Long Range" 2024, 98 kWh, 160 kW
+  b3cc5188-7397-1d8c-aa4f-01219bb6c792:
+    duplicate_of: 67a0155f-1e43-477c-ba92-0990a4d3c875
+  # "e-5008 73 kWh" 2024, 73 kWh, 160 kW
+  bc53f413-a9b9-45da-8af6-521c4b6b0235:
+    model: E-5008
+    variant: "73 kWh"
+    usable_kwh: 73.7
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "e-5008 73 kWh Dual Motor" 2025, 73 kWh, 160 kW
+  11b25a85-4f21-4a7c-98d2-025639fcc0cf:
+    model: E-5008
+    variant: "73 kWh Dual Motor"
+    usable_kwh: 73.7
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "e-5008 97 kWh Long Range" 2024, 96.9 kWh, 160 kW
+  40ce641c-a183-4c33-9270-0f358705645d:
+    model: E-5008
+    variant: "97 kWh Long Range"
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+  # "e-Partner / 50 kWh" 2021, 45 kWh, 100 kW
+  0079aec6-e65f-be1a-9a15-cb28ff6a2edd:
+    usable_kwh: 46.3
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+      The measured curve of the source stays: it agrees with the official 100 kW and 30
+      minutes to 80 per cent.
+  # "e-Rifter Standard 50 kWh" 2021, 50 kWh, 101 kW
+  8a17417a-36ed-405b-bfb7-a7742afd87a9:
+    model: e-Rifter
+    variant: Standard 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.peugeot.co.uk/about-us/brand/news-articles/peugeot-launches-new%20e-Rifter-as-it-continues-its-electric-vehicl-expansion.html
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner, the van of the same car. 46.3 kWh usable is Peugeot UK's
+      figure for this battery, in the e-208 with 136 hp.
+  # "standard / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  4ca57bb5-7678-4fd5-a5ff-f513343c3bfa:
+    duplicate_of: 8a17417a-36ed-405b-bfb7-a7742afd87a9
+  # "e-Rifter Long 50 kWh" 2021, 50 kWh, 101 kW
+  f6bcc16d-fc3f-464b-bf7b-49c6e3378faf:
+    model: e-Rifter
+    variant: Long 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.peugeot.co.uk/about-us/brand/news-articles/peugeot-launches-new%20e-Rifter-as-it-continues-its-electric-vehicl-expansion.html
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner, the van of the same car. 46.3 kWh usable is Peugeot UK's
+      figure for this battery, in the e-208 with 136 hp.
+  # "long / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  917b0571-eb1b-4534-b7a7-5e7dba76a896:
+    duplicate_of: f6bcc16d-fc3f-464b-bf7b-49c6e3378faf
+  # "e-Rifter M 50 kWh" 2024, 50 kWh, 100 kW
+  f79dd895-5348-4bb4-938f-9573026b489f:
+    model: E-Rifter
+    variant: Standard 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-e-rifter-a-full-of-life-multipurpose-leisure-vehicle
+    retrieved: 2026-12-24
+    notes: >
+      Peugeot calls the two lengths Standard and Long.
+  # "e-Rifter XL 50 kWh" 2024, 50 kWh, 100 kW
+  d9c6a912-b7fb-4a71-a3cd-f3030ca9e2d2:
+    model: E-Rifter
+    variant: Long 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-e-rifter-a-full-of-life-multipurpose-leisure-vehicle
+    retrieved: 2026-12-24
+    notes: >
+      Peugeot calls the two lengths Standard and Long.
+  # "E-Traveller / 50 kWh 11 kW-AC" 2020, 45 kWh, 98 kW
+  ca526f1f-69d7-9c32-ac5b-13333fe57e78:
+    model: e-Traveller
+    variant: "50 kWh 11 kW-AC"
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/ch-fr/peugeot/press/next-gen-travel-nouveau-peugeot-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+      The source's own curve for this row takes 17 per cent longer than Peugeot says.
+  # "E-Traveller / 50 kWh 7.4 kW-AC" 2020, 45 kWh, 98 kW
+  04980813-ec12-1047-40ea-4c6c44b60171:
+    model: e-Traveller
+    variant: "50 kWh 7.4 kW-AC"
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/ch-fr/peugeot/press/next-gen-travel-nouveau-peugeot-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+      The source's own curve for this row takes 17 per cent longer than Peugeot says.
+  # "e-Traveller Standard 50 kWh" 2020, 50 kWh, 101 kW
+  c290b499-c9a5-476d-bd08-c162ac326bee:
+    model: e-Traveller
+    variant: Standard 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/ch-fr/peugeot/press/next-gen-travel-nouveau-peugeot-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # "standard / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  911d1404-0962-4cd8-a674-5d6b61609a1d:
+    duplicate_of: c290b499-c9a5-476d-bd08-c162ac326bee
+  # "e-Traveller Long 50 kWh" 2020, 50 kWh, 101 kW
+  f82da320-fbb2-4ca5-af7e-785d54dd2bf9:
+    model: e-Traveller
+    variant: Long 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/ch-fr/peugeot/press/next-gen-travel-nouveau-peugeot-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # "long / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  ad8b4ad6-9424-4b31-9c7c-2fe0cc3555f4:
+    duplicate_of: f82da320-fbb2-4ca5-af7e-785d54dd2bf9
+  # "e-Traveller Compact 50 kWh" 2021, 50 kWh, 101 kW
+  fca5d551-bfdb-4fcf-9ab7-f7978678ff59:
+    model: e-Traveller
+    variant: Compact 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/ch-fr/peugeot/press/next-gen-travel-nouveau-peugeot-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # "compact / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  cef093ee-add7-4f9d-bf29-b484f36a4bca:
+    duplicate_of: fca5d551-bfdb-4fcf-9ab7-f7978678ff59
+  # "e-Expert Combi Compact 50 kWh" 2021, 50 kWh, 101 kW
+  12fa953c-24ec-4b5d-9310-060b49f5a859:
+    model: e-Expert Combi
+    variant: Compact 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/next-generation-van-all-new-peugeot-e-expert
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # "combi compact / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  50e2574f-761c-4cf2-9977-ca14e5443f4c:
+    duplicate_of: 12fa953c-24ec-4b5d-9310-060b49f5a859
+  # "e-Expert Combi Standard 50 kWh" 2021, 50 kWh, 101 kW
+  262b7ab9-9dbe-49b5-a3b3-e1766c307a2b:
+    model: e-Expert Combi
+    variant: Standard 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/next-generation-van-all-new-peugeot-e-expert
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # "combi standard / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  f04dbf31-5780-473f-867f-3cce583d55ec:
+    duplicate_of: 262b7ab9-9dbe-49b5-a3b3-e1766c307a2b
+  # "e-Expert Combi Long 50 kWh" 2021, 50 kWh, 101 kW
+  f87a9281-d7f4-47dc-9dab-9ee85a9fa2c5:
+    model: e-Expert Combi
+    variant: Long 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/next-generation-van-all-new-peugeot-e-expert
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80 per cent.
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # "combi long / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  2dffe255-0142-4215-8deb-e51601b2509b:
+    duplicate_of: f87a9281-d7f4-47dc-9dab-9ee85a9fa2c5
+  # "E-Expert / 75 kWh 11 kW-AC" 2020, 75 kWh, 100 kW
+  35acc9cb-95e7-b6de-5f64-a35089e3315a:
+    usable_kwh: 68
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-reveals-new-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      68 kWh usable of 75 is Peugeot UK's figure for this battery (E-Traveller release).
+      The measured curve of the source stays: it agrees with the official 100 kW and 45
+      minutes to 80 per cent.
+  # "e-Traveller Standard 75 kWh" 2021, 75 kWh, 100 kW
+  9719e8fd-41c1-48aa-9b55-67ddb91b78fa:
+    model: e-Traveller
+    variant: Standard 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/ch-fr/peugeot/press/next-gen-travel-nouveau-peugeot-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Expert with the same battery, 100 kW and 45 minutes to 80 per cent.
+      68 kWh usable of 75 is Peugeot UK's figure for this battery (E-Traveller release).
+  # "standard / 75kwh" 2021, 68 kWh, 68 kW
+  b0fd6384-dddf-4c1a-a2a7-83034b8144d1:
+    duplicate_of: 9719e8fd-41c1-48aa-9b55-67ddb91b78fa
+  # "e-Traveller Long 75 kWh" 2021, 75 kWh, 100 kW
+  036e6741-2643-460f-b6ab-0ecf1a281dac:
+    model: e-Traveller
+    variant: Long 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/ch-fr/peugeot/press/next-gen-travel-nouveau-peugeot-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Expert with the same battery, 100 kW and 45 minutes to 80 per cent.
+      68 kWh usable of 75 is Peugeot UK's figure for this battery (E-Traveller release).
+  # "long / 75kwh" 2021, 68 kWh, 68 kW
+  d7eb5eec-faa1-44b8-a791-e531671e1c87:
+    duplicate_of: 036e6741-2643-460f-b6ab-0ecf1a281dac
+  # "e-Expert Combi Standard 75 kWh" 2021, 75 kWh, 100 kW
+  8bf0df83-d81a-4626-a731-d24792224a45:
+    model: e-Expert Combi
+    variant: Standard 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/next-generation-van-all-new-peugeot-e-expert
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Expert with the same battery, 100 kW and 45 minutes to 80 per cent.
+      68 kWh usable of 75 is Peugeot UK's figure for this battery (E-Traveller release).
+  # "combi standard / 75kwh" 2021, 68 kWh, 68 kW
+  f628bb0b-9ce8-445e-901c-5386fe088aa2:
+    duplicate_of: 8bf0df83-d81a-4626-a731-d24792224a45
+  # "e-Expert Combi Long 75 kWh" 2021, 75 kWh, 100 kW
+  9c0fd4b2-e0d6-4fa8-9ac6-cea4c1051494:
+    model: e-Expert Combi
+    variant: Long 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/next-generation-van-all-new-peugeot-e-expert
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Expert with the same battery, 100 kW and 45 minutes to 80 per cent.
+      68 kWh usable of 75 is Peugeot UK's figure for this battery (E-Traveller release).
+  # "combi long / 75kwh" 2021, 68 kWh, 68 kW
+  be7688fc-df40-4c32-a357-eb61441efe2c:
+    duplicate_of: 9c0fd4b2-e0d6-4fa8-9ac6-cea4c1051494
+  # "e-Traveller L2 75 kWh" 2024, 75 kWh, 100 kW
+  3f211093-53bb-4b1a-bdbd-b1659a6775f5:
+    model: E-Traveller
+    variant: L2 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-reveals-new-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Expert with the same battery, 100 kW and 45 minutes to 80 per cent.
+      68 kWh usable of 75 is Peugeot UK's figure for this battery (E-Traveller release).
+  # "e-Traveller L3 75 kWh" 2024, 75 kWh, 100 kW
+  6f58af11-b5ec-472b-ba57-25a71d89750c:
+    model: E-Traveller
+    variant: L3 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/uk-en/peugeot/press/peugeot-reveals-new-e-traveller
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the e-Expert with the same battery, 100 kW and 45 minutes to 80 per cent.
+      68 kWh usable of 75 is Peugeot UK's figure for this battery (E-Traveller release).
+  # "e-Traveller L2 50 kWh" 2024, 50 kWh, 101 kW
+  c73895f9-0675-4893-88e3-4fda9926e102:
+    model: E-Traveller
+    variant: L2 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-e-traveller-allure-made-for-transport-professionals
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # "e-Traveller L3 50 kWh" 2024, 50 kWh, 101 kW
+  ea47d238-9eb0-4ee6-8fcb-7fc94b56dfdf:
+    model: E-Traveller
+    variant: L3 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 38}
+    source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-e-traveller-allure-made-for-transport-professionals
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for this battery, in the e-208 with 136 hp.
+  # --- Citroën ---
+  # "C-Zero" 2011, 14.5 kWh, 100 kW
+  8517dc9c-c0d3-4d79-9e15-2cccd3d5fbcb:
+    obc_kw: 3.5
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/es-es/citroen/press/citroen-c-zero-solucion-100-electrica-1632574676
+    retrieved: 2026-12-24
+    notes: >
+      50 kW at most, 80 per cent in 30 minutes. On-board charger: 16 A at 220 V, about
+      3.5 kW.
+  # "C-Zero" 2016, 14.5 kWh, 100 kW
+  d5fd724b-d141-4b5c-80ac-a711ed82da4e:
+    obc_kw: 3.5
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/es-es/citroen/press/citroen-c-zero-solucion-100-electrica-1632574676
+    retrieved: 2026-12-24
+    notes: >
+      50 kW at most, 80 per cent in 30 minutes. On-board charger: 16 A at 220 V, about
+      3.5 kW.
+  # "E-Berlingo Multispace" 2017, 20.5 kWh, 40 kW
+  6eb8f457-e2c7-4ddd-9827-99dad6ff821e:
+    obc_kw: 3.2
+    dc_max_kw: 40
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/citroen-e-berlingo-multispace-the-leisure-activity-vehicle-goes-electric
+    retrieved: 2026-12-24
+    notes: >
+      Citroën gives the time, 80 per cent in 30 minutes, and no power: the 40 kW are the
+      source's. 14 A at most from a socket, about 3.2 kW.
+  # "E-Berlingo / Multispace" 2017, 20.5 kWh, 20.5 kW
+  b32249a4-c9d6-4a2b-81fa-87097f212e62:
+    duplicate_of: 6eb8f457-e2c7-4ddd-9827-99dad6ff821e
+  # "e-C3" 2024, 44 kWh, 44 kW
+  067cd58d-aa06-4ed4-b0e8-36ac348b3a47:
+    model: ë-C3
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 26}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/citroen-reveals-the-all-new-e-c3-the-first-european-affordable-electric-car
+    retrieved: 2026-12-24
+  # "e-C3 Aircross" 2024, 44 kWh, 100 kW
+  01353cfc-25c2-41cd-9071-1979bba3af03:
+    model: ë-C3 Aircross
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 26}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/all-new-citroen-c3-aircross-the-most-affordable-and-comfortable-multi-energies-compact-suv-available-with-7-seats
+    retrieved: 2026-12-24
+  # "e-C4" 2021, 46.3 kWh, 101 kW
+  dfe2ec23-0e39-48f3-906e-a8ada54de0d7:
+    model: ë-C4
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: de7bac96-33ed-44f2-964e-21a4878e9f00
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/citroen/press/new-c4-and-new-e-c4-100-electric-citroen-reinvents-the-compact-hatchback
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-208, which has the same 50 kWh battery, 100 kW and 30
+      minutes to 80 per cent.
+  # "e-C4" 2024, 46.3 kWh, 100 kW
+  de8dda4a-9233-4e50-8c2f-664db4bd8bcf:
+    model: ë-C4
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: de7bac96-33ed-44f2-964e-21a4878e9f00
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/citroen/press/new-c4-and-new-e-c4-100-electric-citroen-reinvents-the-compact-hatchback
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-208, which has the same 50 kWh battery, 100 kW and 30
+      minutes to 80 per cent.
+  # "x" 2022, 46.3 kWh, 46.3 kW
+  5255e80d-3bca-4510-a351-cacb4414310a:
+    model: ë-C4 X
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: de7bac96-33ed-44f2-964e-21a4878e9f00
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/citroen/press/new-all-electric-citroen-e-c4-x-to-launch-in-the-uk-four-door-fastback-elegance-with-added-suv-attitude
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-208, which has the same 50 kWh battery, 100 kW and 30
+      minutes to 80 per cent.
+  # "e-C4 X" 2024, 46.3 kWh, 100 kW
+  858aac20-e9d7-41fc-bf6e-881180729a8d:
+    model: ë-C4 X
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: de7bac96-33ed-44f2-964e-21a4878e9f00
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uk-en/citroen/press/new-all-electric-citroen-e-c4-x-to-launch-in-the-uk-four-door-fastback-elegance-with-added-suv-attitude
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-208, which has the same 50 kWh battery, 100 kW and 30
+      minutes to 80 per cent.
+  # "54kwh" 2023, 50.8 kWh, 50.8 kW
+  b5a79ec8-d893-405b-8053-296bec05f58e:
+    model: ë-C4
+    variant: "54 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/citroen-e-c4-and-e-c4-x-deliver-more-power-with-new-efficient-electric-engine-and-more-range-up-to-420-km
+    retrieved: 2026-12-24
+    notes: >
+      Citroën says less than 30 minutes.
+  # "e-C4 54 kWh" 2024, 50.8 kWh, 100 kW
+  2f3755f9-35f3-4656-a195-dcd47abb30e7:
+    model: ë-C4
+    variant: "54 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/citroen-e-c4-and-e-c4-x-deliver-more-power-with-new-efficient-electric-engine-and-more-range-up-to-420-km
+    retrieved: 2026-12-24
+    notes: >
+      Citroën says less than 30 minutes.
+  # "x / 54kwh" 2023, 50.8 kWh, 50.8 kW
+  01041fa1-4343-4512-aeb7-0f5e673c9372:
+    model: ë-C4 X
+    variant: "54 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/citroen-e-c4-and-e-c4-x-deliver-more-power-with-new-efficient-electric-engine-and-more-range-up-to-420-km
+    retrieved: 2026-12-24
+    notes: >
+      Citroën says less than 30 minutes.
+  # "e-C4 X 54 kWh" 2024, 50.8 kWh, 100 kW
+  7dce0341-5cff-4caa-8bc9-8be9b10a480d:
+    model: ë-C4 X
+    variant: "54 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/citroen-e-c4-and-e-c4-x-deliver-more-power-with-new-efficient-electric-engine-and-more-range-up-to-420-km
+    retrieved: 2026-12-24
+    notes: >
+      Citroën says less than 30 minutes.
+  # "m / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  09ed5346-a145-4121-9ceb-4bb9eb257acb:
+    model: ë-Berlingo
+    variant: M 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/e-berlingo-citroen-supplements-the-renowned-versatility-of-the-pioneering-leisure-activity-vehicle-with-an-electric-version-to-meet-new-customers-expectations
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner, the van of the same car, with the same 50 kWh
+      battery, 100 kW and 30 minutes to 80 per cent.
+  # "xl / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  9fde8973-4c70-4580-81f9-c64b01612f1c:
+    model: ë-Berlingo
+    variant: XL 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/e-berlingo-citroen-supplements-the-renowned-versatility-of-the-pioneering-leisure-activity-vehicle-with-an-electric-version-to-meet-new-customers-expectations
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner, the van of the same car, with the same 50 kWh
+      battery, 100 kW and 30 minutes to 80 per cent.
+  # "e-Berlingo M 50 kWh" 2024, 50 kWh, 150 kW
+  ce5232bc-8651-4804-bea6-30c9dcdcbdec:
+    model: ë-Berlingo
+    variant: M 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/smarter-versatile-and-electric-new-citroen-e-berlingo-upgrades-your-active-life
+    retrieved: 2026-12-24
+  # "e-Berlingo XL 50 kWh" 2024, 50 kWh, 150 kW
+  d0d90cf3-404c-48a2-b352-f83f560fba9b:
+    model: ë-Berlingo
+    variant: XL 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/citroen/press/smarter-versatile-and-electric-new-citroen-e-berlingo-upgrades-your-active-life
+    retrieved: 2026-12-24
+  # "e-Jumpy Combi XS 50 kWh" 2020, 46.3 kWh, 101 kW
+  29f7e318-5f8e-4a14-9fe4-c354a03bbb84:
+    model: ë-Jumpy Combi
+    variant: XS 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. The ë-Jumpy is the van of the same car.
+  # "combi xs / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  76385029-18a0-4111-8549-846ea2f59ddb:
+    duplicate_of: 29f7e318-5f8e-4a14-9fe4-c354a03bbb84
+  # "e-Jumpy Combi M 50 kWh" 2020, 46.3 kWh, 150 kW
+  0e8d1287-fac4-4815-ab4a-be11f64edcd1:
+    model: ë-Jumpy Combi
+    variant: M 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. The ë-Jumpy is the van of the same car.
+  # "combi m / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  b79ffff2-ed7e-4ef9-aa77-bad449a42d04:
+    duplicate_of: 0e8d1287-fac4-4815-ab4a-be11f64edcd1
+  # "e-Jumpy Combi XL 50 kWh" 2020, 46.3 kWh, 101 kW
+  f4e91220-9c44-425b-a0d5-4866ac4ea1d7:
+    model: ë-Jumpy Combi
+    variant: XL 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. The ë-Jumpy is the van of the same car.
+  # "combi xl / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  7099639a-dbab-425a-9a2f-0af2682e5e54:
+    duplicate_of: f4e91220-9c44-425b-a0d5-4866ac4ea1d7
+  # "e-Jumpy Combi M 75 kWh" 2020, 68 kWh, 100 kW
+  b49f1512-462d-40a0-b3d1-7fc42cbf3c76:
+    model: ë-Jumpy Combi
+    variant: M 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent. The ë-Jumpy is the van of the same car.
+  # "combi m / 75kwh" 2020, 68 kWh, 68 kW
+  85775695-743e-482d-9fcd-c2ec2cf00e14:
+    duplicate_of: b49f1512-462d-40a0-b3d1-7fc42cbf3c76
+  # "e-Jumpy Combi XL 75 kWh" 2020, 68 kWh, 100 kW
+  1c660aa7-3660-47c1-a195-0aad5d19ab84:
+    model: ë-Jumpy Combi
+    variant: XL 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent. The ë-Jumpy is the van of the same car.
+  # "combi xl / 75kwh" 2020, 68 kWh, 68 kW
+  5465545a-fd26-4126-9193-33070bb9760d:
+    duplicate_of: 1c660aa7-3660-47c1-a195-0aad5d19ab84
+  # "e-SpaceTourer XS 50 kWh" 2020, 46.3 kWh, 101 kW
+  2bf9762d-0e09-44ac-852f-6f67ed5f9335:
+    model: ë-SpaceTourer
+    variant: XS 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent.
+  # "xs / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  e6ad3a10-48f8-4226-bbad-2bc899b597f0:
+    duplicate_of: 2bf9762d-0e09-44ac-852f-6f67ed5f9335
+  # "xl / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  c8c9788b-e78f-48eb-8b0b-362be4755300:
+    model: ë-SpaceTourer
+    variant: XL 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      The source has no model name: length, battery and year are those of the
+      ë-SpaceTourer. Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30
+      minutes to 80 per cent.
+  # "e-SpaceTourer M 50 kWh" 2024, 46.3 kWh, 150 kW
+  eb9521ed-5c1b-4a3b-92de-76dc49f98aef:
+    model: ë-SpaceTourer
+    variant: M 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. 46.3 kWh usable, as in the other rows with this battery and at Peugeot
+      UK for the e-208.
+  # "e-SpaceTourer XL 50 kWh" 2024, 50 kWh, 101 kW
+  b1f790b0-2797-4a83-a8e9-d7bc48da32c4:
+    model: ë-SpaceTourer
+    variant: XL 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. 46.3 kWh usable, as in the other rows with this battery and at Peugeot
+      UK for the e-208.
+  # "m / 75kwh" 2021, 68 kWh, 68 kW
+  6944d19b-e3e0-4cbd-af29-9afde00e1783:
+    model: ë-SpaceTourer
+    variant: M 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      The source has no model name: length, battery and year are those of the
+      ë-SpaceTourer. Curve of the Peugeot E-Expert with the same battery, 100 kW and 45
+      minutes to 80 per cent.
+  # "xl / 75kwh" 2021, 68 kWh, 68 kW
+  eee4481e-dc24-438e-84e5-40d6cde6f405:
+    model: ë-SpaceTourer
+    variant: XL 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      The source has no model name: length, battery and year are those of the
+      ë-SpaceTourer. Curve of the Peugeot E-Expert with the same battery, 100 kW and 45
+      minutes to 80 per cent.
+  # "e-SpaceTourer M 75 kWh" 2024, 68 kWh, 150 kW
+  14f2e71a-a54e-4978-bb2b-7889441fbc0e:
+    model: ë-SpaceTourer
+    variant: M 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent.
+  # "e-SpaceTourer XL 75 kWh" 2024, 68 kWh, 150 kW
+  ec83bb8c-b98c-481c-97f5-5e6f4241f00b:
+    model: ë-SpaceTourer
+    variant: XL 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/fr-fr/citroen/press/citroen-e-spacetourer-ouverture-des-commandes-transporter-jusqu-a-9-personnes-en-mode-e-confort
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent.
+  # --- Opel / Vauxhall ---
+  # "combi s / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  4be1e627-e3c0-47ae-ae89-44c1ac3df08c:
+    model: Vivaro-e Combi
+    variant: S 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/time-to-go-electric-new-opel-vivaro-e-on-sale-now-in-germany-from-26-650-with-environmental-bonus
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. The version name Combi is the source's.
+  # "combi m / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  55dc8c1b-e0d2-4535-bb96-3a0ec0045b3c:
+    model: Vivaro-e Combi
+    variant: M 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/time-to-go-electric-new-opel-vivaro-e-on-sale-now-in-germany-from-26-650-with-environmental-bonus
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. The version name Combi is the source's.
+  # "combi l / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  3a867227-c8e6-4e0e-8815-d2cfcdc14c3d:
+    model: Vivaro-e Combi
+    variant: L 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/time-to-go-electric-new-opel-vivaro-e-on-sale-now-in-germany-from-26-650-with-environmental-bonus
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent. The version name Combi is the source's.
+  # "combi m / 75kwh" 2020, 68 kWh, 68 kW
+  291a1a08-2b63-4bcf-b0a9-f7e3d79466bb:
+    model: Vivaro-e Combi
+    variant: M 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/time-to-go-electric-new-opel-vivaro-e-on-sale-now-in-germany-from-26-650-with-environmental-bonus
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent. The version name Combi is the source's.
+  # "combi l / 75kwh" 2020, 68 kWh, 68 kW
+  22b4e77d-c44f-4972-8094-301d6f7eb526:
+    model: Vivaro-e Combi
+    variant: L 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/time-to-go-electric-new-opel-vivaro-e-on-sale-now-in-germany-from-26-650-with-environmental-bonus
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent. The version name Combi is the source's.
+  # "life s / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  270dd2f9-27e5-462a-8e07-6a5d3d226894:
+    model: Zafira-e Life
+    variant: S 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/opel-zafira-e-life-new-emissions-free-flagship-of-exclusive-travel
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent.
+  # "life m / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  ea9119ac-1d0a-4b71-84af-67614f1c1731:
+    model: Zafira-e Life
+    variant: M 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/opel-zafira-e-life-new-emissions-free-flagship-of-exclusive-travel
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent.
+  # "life l / 50kwh" 2020, 46.3 kWh, 46.3 kW
+  5f7c2576-d0fc-4203-9f68-25a1cc9a05ae:
+    model: Zafira-e Life
+    variant: L 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/opel-zafira-e-life-new-emissions-free-flagship-of-exclusive-travel
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent.
+  # "life m / 75kwh" 2021, 68 kWh, 68 kW
+  a3032f9c-62ca-45d6-9b4a-9683f519de4f:
+    model: Zafira-e Life
+    variant: M 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/opel-zafira-e-life-new-emissions-free-flagship-of-exclusive-travel
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent.
+  # "life l / 75kwh" 2021, 68 kWh, 68 kW
+  299db8e6-5be3-4eaf-8c5d-de60d626de36:
+    model: Zafira-e Life
+    variant: L 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/opel-zafira-e-life-new-emissions-free-flagship-of-exclusive-travel
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent.
+  # "life / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  33f1ab02-6612-42ec-a1fa-c65971599cd6:
+    model: Combo-e Life
+    variant: "50 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/available-to-order-now-new-opel-combo-e-life
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner, the van of the same car, with the same 50 kWh
+      battery, 100 kW and 30 minutes to 80 per cent.
+  # "life xl / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  641d572b-49cb-4876-b5fb-7140ed6d8f15:
+    model: Combo-e Life
+    variant: XL 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/available-to-order-now-new-opel-combo-e-life
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner, the van of the same car, with the same 50 kWh
+      battery, 100 kW and 30 minutes to 80 per cent.
+  # "50kwh" 2021, 46.3 kWh, 46.3 kW
+  91b69192-c83a-4bb6-ad28-c7224b52a51f:
+    model: Mokka-e
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 9d101a26-eaaa-4058-a251-5221b45ffd91
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/opel-mokka-e-stylish-suv-leads-opel-s-fast-charging-line-up
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-2008: same 50 kWh battery, 100 kW and 30 minutes to 80 per
+      cent. The time is in Opel's release on its electric range.
+  # "54kwh" 2023, 50.8 kWh, 50.8 kW
+  5b614e3f-72f7-4c28-bcbb-ea1dd48852a7:
+    model: Mokka Electric
+    variant: "54 kWh"
+    obc_kw: 11
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.media.stellantis.com/uk-en/vauxhall/press/vauxhall-opens-orders-for-mokka-electric-long-range-with-new-54kwh-battery
+    retrieved: 2026-12-24
+    notes: >
+      Vauxhall's release: Opel's own is no longer on its site.
+  # "electric / 50kwh" 2023, 46.3 kWh, 46.3 kW
+  b8c4197e-c479-4992-9046-62578a449d1d:
+    model: Corsa Electric
+    variant: "50 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: de7bac96-33ed-44f2-964e-21a4878e9f00
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uploads/uk/model-pricelist/presskitvauxhallcorsamay2024-689dbe07c5a67.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-208: same 50 kWh battery, 100 kW and 30 minutes to 80 per
+      cent.
+  # "electric / 51kwh" 2023, 48.1 kWh, 48.1 kW
+  90bedcf8-8f8b-42e5-94b6-b2eeadb8e4fd:
+    model: Corsa Electric
+    variant: "51 kWh"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uploads/uk/model-pricelist/presskitvauxhallcorsamay2024-689dbe07c5a67.pdf
+    retrieved: 2026-12-24
+  # "electric" 2023, 50.8 kWh, 50.8 kW
+  eb228232-3b0e-4387-8fb1-338c72e3a8c1:
+    model: Astra Electric
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/astra-electric-press-kit
+    retrieved: 2026-12-24
+    notes: >
+      Opel says less than 30 minutes to 80 per cent and does not name the starting
+      charge. Vauxhall counts from 0 for the Mokka with the same battery.
+  # "sports tourer electric" 2023, 50.8 kWh, 50.8 kW
+  0efeb141-5ba5-401e-a28c-2d39070315be:
+    model: Astra Sports Tourer Electric
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/opel/press/astra-electric-press-kit
+    retrieved: 2026-12-24
+    notes: >
+      Opel says less than 30 minutes to 80 per cent and does not name the starting
+      charge. Vauxhall counts from 0 for the Mokka with the same battery.
+  # "Ampera-e" 2017, 58 kWh, 58 kW
+  ab0fda31-8a5c-4a1d-b9c3-460d1e3b26e5:
+    obc_kw: 7.4
+    dc_max_kw: 50
+    dc_curve_basis: scaled
+    source_url: https://www.media.stellantis.com/ch-de/opel/press/das-elektroauto-von-opel-revolutioniert-das-autofahren
+    retrieved: 2026-12-24
+    notes: >
+      50 kW DC and up to 7.4 kW AC on one phase. Opel gives 150 km in 30 minutes and no
+      time to 80 per cent.
+  # --- Fiat ---
+  # "500e" 2013, 21.3 kWh, 40 kW
+  53f0d524-01bf-dace-0553-897eef13cb0c:
+    dc_max_kw: null
+    source_url: https://vehicleinfo.mopar.com/assets/publications/en-us/Fiat/2013/500e/358.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The American 500e of 2013. Its user's guide describes charging from 120 V and 240
+      V AC only and no DC charging: the source's 40 kW were a default. The 6.6 kW
+      on-board charger is in Fiat's release on the 2014 car.
+  # "500e / Berlina 42 kWh" 2020, 37.3 kWh, 85 kW
+  22f521ce-42ca-40d7-bfdb-5d33b1bd9cbe:
+    model: "500e"
+    variant: Hatchback 42 kWh
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://www.fiat.co.uk/content/dam/fiat2023/uk/price-and-specification-guides/new500/fiat-500e.pdf
+    retrieved: 2026-12-24
+    notes: >
+      85 kW DC, 11 kW AC, 80 per cent in 35 minutes. The source's own curve is a fifth
+      faster than that.
+  # "hatchback / 42kwh" 2020, 37.3 kWh, 37.3 kW
+  d96cebaf-2c0f-4764-95d4-2e2e1de8e7ee:
+    duplicate_of: 22f521ce-42ca-40d7-bfdb-5d33b1bd9cbe
+  # "cabrio / 42kwh" 2020, 37.3 kWh, 37.3 kW
+  b54c6c6c-9033-42fc-b85b-540e0604abf9:
+    model: "500e"
+    variant: Cabrio 42 kWh
+    obc_kw: 11
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://www.fiat.co.uk/content/dam/fiat2023/uk/price-and-specification-guides/new500/fiat-500e.pdf
+    retrieved: 2026-12-24
+  # "3+1 / 42kwh" 2020, 37.3 kWh, 37.3 kW
+  538be4cc-b539-4c13-bf61-fdeae5aa8333:
+    model: "500e"
+    variant: "3+1 42 kWh"
+    obc_kw: 11
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://www.fiat.co.uk/content/dam/fiat2023/uk/price-and-specification-guides/new500/fiat-500e.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Figures of the hatchback and the Cabrio with the same battery.
+  # "500e / Berlina 25 kWh" 2021, 21.3 kWh, 50 kW
+  2f2b159b-9b03-450f-9818-c139323d1735:
+    model: "500e"
+    variant: Hatchback 24 kWh
+    obc_kw: 11
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.fiat.co.uk/content/dam/fiat2023/uk/price-and-specification-guides/new500/fiat-500e.pdf
+    retrieved: 2026-12-24
+    notes: >
+      50 kW is in Fiat Germany's document, the time and 11 kW AC in Fiat UK's guide,
+      which prints 85 kW for both batteries. The source's own curve is a quarter faster
+      than that.
+  # "hatchback / 24kwh" 2020, 21.3 kWh, 21.3 kW
+  d5f83217-02c7-44e0-bb51-fc97f0c27733:
+    duplicate_of: 2f2b159b-9b03-450f-9818-c139323d1735
+  # "3+1 / 24kwh" 2022, 21.3 kWh, 21.3 kW
+  344cffa8-3a86-4608-b488-d5981545a607:
+    model: "500e"
+    variant: "3+1 24 kWh"
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/uploads/de/model-pricelist/fiat500ebaureihentext2022-624e9dc186b77.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Figures of the hatchback with the same battery. Fiat Germany offered the small
+      battery in the hatchback only: that this body had it is the source's word.
+  # "cabrio / 24kwh" 2022, 21.3 kWh, 21.3 kW
+  539b31b3-c39e-4d10-babd-81205448b437:
+    model: "500e"
+    variant: Cabrio 24 kWh
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.fiat.co.uk/content/dam/fiat2023/uk/price-and-specification-guides/new500/fiat-500e.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Fiat UK sold the trims with the 24 kWh battery as hatchback and convertible. 50 kW
+      is in Fiat Germany's document: the UK guide prints 85 kW for both batteries.
+  # "600e" 2023, 50.8 kWh, 50.8 kW
+  55dcbaf7-e28f-254c-9b39-409b5fdd8947:
+    model: "600e"
+    variant: null
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.fiat.co.uk/models/fiat-600-electric
+    retrieved: 2026-12-24
+  # "Grande Panda" 2024, 43.8 kWh, 100 kW
+  76e810fd-df36-43f9-aa0b-152cbb3e8f16:
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.fiat.co.uk/models/grande-panda-electric/technical-data/modal-engine
+    retrieved: 2026-12-24
+  # "E-Ulysse L2 50 kWh" 2022, 46.3 kWh, 101 kW
+  4b22bd00-15c6-448b-9ebb-4b5a6da57b07:
+    model: E-Ulysse
+    variant: L2 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/es-es/fiat/press/nuevo-e-ulysse-continuando-el-viaje-de-fiat-hacia-la-electrificacion
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent.
+  # "l2 / 50kwh" 2022, 46.3 kWh, 46.3 kW
+  1e75cfef-c9b1-4f2d-99b3-5b90197d6256:
+    duplicate_of: 4b22bd00-15c6-448b-9ebb-4b5a6da57b07
+  # "E-Ulysse L3 50 kWh" 2022, 46.3 kWh, 101 kW
+  4f788c25-1cf9-4772-bf6c-dcec5a49df42:
+    model: E-Ulysse
+    variant: L3 50 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/es-es/fiat/press/nuevo-e-ulysse-continuando-el-viaje-de-fiat-hacia-la-electrificacion
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot e-Partner: same 50 kWh battery, 100 kW and 30 minutes to 80
+      per cent.
+  # "l3 / 50kwh" 2022, 46.3 kWh, 46.3 kW
+  902ea7a7-f6a7-4024-a1e7-cbbdb1966758:
+    duplicate_of: 4f788c25-1cf9-4772-bf6c-dcec5a49df42
+  # "E-Ulysse L2 75 kWh" 2022, 68 kWh, 100 kW
+  1c804ccf-72fb-49c7-9a0e-ca0c7a663bef:
+    model: E-Ulysse
+    variant: L2 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/es-es/fiat/press/nuevo-e-ulysse-continuando-el-viaje-de-fiat-hacia-la-electrificacion
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent.
+  # "l2 / 75kwh" 2022, 68 kWh, 68 kW
+  7cf48c24-c5a4-4e64-8f1b-9c31e850871b:
+    duplicate_of: 1c804ccf-72fb-49c7-9a0e-ca0c7a663bef
+  # "E-Ulysse L3 75 kWh" 2022, 68 kWh, 100 kW
+  999bf31d-a129-4081-8496-507214f4f3f4:
+    model: E-Ulysse
+    variant: L3 75 kWh
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.media.stellantis.com/es-es/fiat/press/nuevo-e-ulysse-continuando-el-viaje-de-fiat-hacia-la-electrificacion
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the Peugeot E-Expert with the same battery, 100 kW and 45 minutes to 80
+      per cent.
+  # "l3 / 75kwh" 2022, 68 kWh, 68 kW
+  c288793a-6756-4e51-8fff-183bfd176184:
+    duplicate_of: 999bf31d-a129-4081-8496-507214f4f3f4
+  # --- DS ---
+  # "3 Crossback E-Tense / 11 kW-AC" 2020, 46 kWh, 100 kW
+  430ca2cd-bd4b-482a-8776-85a8c7d3435c:
+    usable_kwh: 46.3
+    source_url: https://www.peugeot.co.uk/news/drive-electric-on-uk-motorways-rapid-charging-times-2026.html
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is Peugeot UK's figure for the same battery in the e-208. The
+      measured curve stays: it agrees with DS's 100 kW and 30 minutes to 80 per cent.
+  # "3 Crossback E-Tense / 7,2 kW-AC" 2020, 46 kWh, 100 kW
+  3b5bb8d1-0f34-4c05-861c-45d19a8883b9:
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 430ca2cd-bd4b-482a-8776-85a8c7d3435c
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/ds/press/ds-3-crossback-e-tense-the-electric-revolution
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the 2020 car with the 11 kW charger, the same battery and DC maximum.
+  # "3 Crossback E-Tense" 2021, 46.3 kWh, 101 kW
+  cf1010ad-5985-4d73-8d7f-47a4b922c49c:
+    obc_kw: 11
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 430ca2cd-bd4b-482a-8776-85a8c7d3435c
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/ds/press/ds-3-crossback-e-tense-the-electric-revolution
+    retrieved: 2026-12-24
+    notes: >
+      Curve of the 2020 car with the 11 kW charger, the same battery and DC maximum.
+  # "crossback e-tense" 2021, 46.3 kWh, 46.3 kW
+  839504c0-0f02-4e5f-b2ec-c5fbaf5808f8:
+    duplicate_of: cf1010ad-5985-4d73-8d7f-47a4b922c49c
+  # "3 E-Tense" 2022, 50.8 kWh, 100 kW
+  6e7d9d39-c9cf-4fa0-8aa8-316641daf63d:
+    obc_kw: 11
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.media.stellantis.com/em-en/ds/press/new-ds-3-the-art-of-refinement-2
+    retrieved: 2026-12-24
+  # "e-tense" 2022, 50.8 kWh, 50.8 kW
+  5140fed6-190c-4bd0-89d6-c64136a2e395:
+    duplicate_of: 6e7d9d39-c9cf-4fa0-8aa8-316641daf63d
+  # "N°8 FWD" 2024, 74 kWh, 160 kW
+  b8f734dd-f727-4217-9475-652fb12f37ed:
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 26}
+    source_url: https://www.media.stellantis.com/uploads/uk/attachment//ds_n8_price_and_specification_guide-69aef33a56c19.pdf
+    retrieved: 2026-12-24
+  # "N°8 AWD Long Range" 2024, 97.2 kWh, 200 kW
+  76a9bb0f-4256-46d5-8795-5614a2733735:
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.media.stellantis.com/uploads/uk/attachment//ds_n8_price_and_specification_guide-69aef33a56c19.pdf
+    retrieved: 2026-12-24
+  # "N°8 FWD Long Range" 2024, 97.2 kWh, 200 kW
+  c4b087b3-3e2c-4723-ab25-cc9d5fe8a159:
+    dc_max_kw: 160
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.media.stellantis.com/uploads/uk/attachment//ds_n8_price_and_specification_guide-69aef33a56c19.pdf
+    retrieved: 2026-12-24
+  # --- Abarth ---
+  # "500e Convertible" 2023, 37.8 kWh, 85 kW
+  2273eb5b-1f60-408b-9225-962e0ee51520:
+    model: "500e"
+    variant: Cabrio
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://www.media.stellantis.com/uk-en/abarth/press/abarth-500e-uk-pricing-and-specification-announced
+    retrieved: 2026-12-24
+  # "convertible" 2023, 37.8 kWh, 37.8 kW
+  2bc3791c-f0bd-4a0d-82bc-80ab11e57657:
+    duplicate_of: 2273eb5b-1f60-408b-9225-962e0ee51520
+  # "500e Scorpionissima" 2023, 37.8 kWh, 85 kW
+  5ae0a3e1-bc84-4a36-99c8-8fc5480882da:
+    model: "500e"
+    variant: Scorpionissima
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://www.media.stellantis.com/uk-en/abarth/press/abarth-500e-uk-pricing-and-specification-announced
+    retrieved: 2026-12-24
+  # "scorpionissima" 2023, 37.8 kWh, 37.8 kW
+  c596c2eb-b868-49b5-b1e4-c83cac46ad84:
+    duplicate_of: 5ae0a3e1-bc84-4a36-99c8-8fc5480882da
+  # "hatchback" 2023, 37.8 kWh, 37.8 kW
+  e270a688-4e2a-4017-a856-82cdfba1816f:
+    model: "500e"
+    variant: Hatchback
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://www.media.stellantis.com/uk-en/abarth/press/abarth-500e-uk-pricing-and-specification-announced
+    retrieved: 2026-12-24
+  # "500E / hatchback" 2024, 42.2 kWh, 85 kW
+  a7805129-057a-45a1-b9a5-3cef58aceb3d:
+    model: "500e"
+    variant: Hatchback
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 35}
+    source_url: https://www.media.stellantis.com/uk-en/abarth/press/abarth-500e-uk-pricing-and-specification-announced
+    retrieved: 2026-12-24
+    notes: >
+      42.2 kWh is the battery's full size, not the usable part. Abarth publishes no
+      usable figure, so the source's stays.
+  # "600e Scorpionissima" 2024, 50.8 kWh, 100 kW
+  4c8056b2-f149-49c8-aa9e-0c41dbdc8fcd:
+    model: "600e"
+    variant: Scorpionissima
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.media.stellantis.com/uploads/it/model-document/abarth600e_technicalsheet-6720bb5f92145.pdf
+    retrieved: 2026-12-24
+  # "600e Turismo" 2024, 50.8 kWh, 100 kW
+  4af9142c-1a9a-4dc1-92a1-999277a44f6d:
+    model: "600e"
+    variant: Turismo
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 27}
+    source_url: https://www.media.stellantis.com/uploads/it/model-document/abarth600e_technicalsheet-6720bb5f92145.pdf
+    retrieved: 2026-12-24
+  # --- Jeep ---
+  # "Avenger Electric" 2023, 50.8 kWh, 100 kW
+  ffbc06b2-c096-4278-b367-977dc336e794:
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 24}
+    source_url: https://www.media.stellantis.com/em-en/jeep/press/jeep-avenger-makes-its-debut
+    retrieved: 2026-12-24
+  # "electric" 2023, 50.8 kWh, 50.8 kW
+  52dd947f-4253-4cda-802b-9328ba36ae66:
+    duplicate_of: ffbc06b2-c096-4278-b367-977dc336e794
+  # "Avenger Electric 1st Edition" 2023, 50.8 kWh, 100 kW
+  c3d2bfc7-44a8-4732-aeec-f3eebef90e63:
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 24}
+    source_url: https://www.media.stellantis.com/em-en/jeep/press/jeep-avenger-makes-its-debut
+    retrieved: 2026-12-24
+  # "electric 1st edition" 2023, 50.8 kWh, 50.8 kW
+  fda909f5-15b0-4dd6-83a9-477cea02996e:
+    duplicate_of: c3d2bfc7-44a8-4732-aeec-f3eebef90e63
+  # "Avenger / 1st Edition" 2023, 50.8 kWh, 100 kW
+  28b17ead-a637-9680-a128-e058374567ce:
+    duplicate_of: c3d2bfc7-44a8-4732-aeec-f3eebef90e63
+  # --- Maserati ---
+  # "GranTurismo / Folgore" 2024, 83 kWh, 270 kW
+  4eb5aeab-b146-42c6-a316-24911bac8374:
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 18}
+    source_url: https://www.media.stellantis.com/uk-en/maserati/press/new-maserati-granturismo
+    retrieved: 2026-12-24
+  # "folgore" 2024, 83 kWh, 83 kW
+  48a80c9f-35c4-463e-994f-1c6722e46394:
+    duplicate_of: 4eb5aeab-b146-42c6-a316-24911bac8374
+  # "GranCabrio Folgore" 2024, 83 kWh, 270 kW
+  e26f0508-4eea-4111-89d6-6625aec9b5de:
+    obc_kw: 22
+    dc_max_kw: 270
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 18}
+    source_url: https://www.maserati.com/content/dam/maserati/international/Brochures/my24/grancabrio/Grancabrio-Trofeo-and-Folgore-Digital-Catalogue.pdf
+    retrieved: 2026-12-24
+  # "Grecale / Folgore" 2024, 95 kWh, 150 kW
+  cb7606c3-6175-6e7b-0602-b4d609c3b596:
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 29}
+    source_url: https://www.maserati.com/us/en/models/grecale/grecale-folgore
+    retrieved: 2026-12-24

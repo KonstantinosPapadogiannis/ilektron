@@ -41,7 +41,15 @@ Approved on 24/12/2026:
 | SEAT | 1 | Done: 1 row corrected, 2 copies hidden |
 | Porsche | 18 | Done: 36 rows corrected, 15 copies hidden |
 | Tesla | 40 | Partly: 38 rows corrected, 17 copies hidden, 19 rows without a confirmed power |
-| Opel / Vauxhall 19, Hyundai 19, Kia 16, BMW 14, Volvo 13, Polestar 11, the other 35 brands | 233 | Not started |
+| Opel / Vauxhall | 19 | Done: 19 rows corrected, no copies |
+| Peugeot | 9 | Done: 46 rows corrected, 21 copies hidden, 1 power not confirmed |
+| Fiat | 9 | Done: 13 rows corrected, 6 copies hidden |
+| Citroën | 5 | Done: 30 rows corrected, 7 copies hidden |
+| Abarth | 3 | Done: 6 rows corrected, 2 copies hidden |
+| Jeep | 2 | Done: 2 rows corrected, 3 copies hidden |
+| DS | 1 | Done: 7 rows corrected, 2 copies hidden |
+| Maserati | 1 | Done: 3 rows corrected, 1 copy hidden |
+| Hyundai 19, Kia 16, BMW 14, Volvo 13, Polestar 11, Renault 11, the other 27 brands | 184 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -291,3 +299,35 @@ give the gross 79.2 and 93.4.
 
 The Model X P100D of 2017 (`03660dee`, 100 kW in the source) belongs with them. What would settle
 all of them: Tesla's own pages, opened and saved by a person.
+
+## Peugeot, Citroën, Opel / Vauxhall, Fiat, DS, Abarth, Jeep, Maserati
+
+- **One table covers most of Peugeot.** Peugeot UK lists usable kWh, DC maximum and minutes from 20 to
+  80 per cent for its electric range (`peugeot.co.uk/news/drive-electric-on-uk-motorways-…-2026`). The
+  rest comes from the releases on `media.stellantis.com` and from price lists.
+- **Same battery, same figures.** The brands share their batteries: 50 kWh (46.3 usable), 54 kWh
+  (50.8 usable) and 75 kWh in the vans (68 usable). Each brand states 100 kW and its own time.
+- **The measured curves of the source agree with the makers' times**, so sister models take them and
+  are not marked as estimates: the e-208 (`de7bac96`) for the ë-C4, Corsa Electric and others, the
+  e-2008 (`9d101a26`) for the Mokka-e, the DS 3 Crossback (`430ca2cd`) for the other two DS 3
+  Crossbacks, the e-Partner (`0079aec6`) for the small vans and the 50 kWh large vans, the e-Expert
+  (`35acc9cb`) for the 75 kWh vans. The 54 kWh cars have no measured curve and stay estimates.
+- 18 of the 19 Opel rows had no model name ("life m 50kwh"). Length, battery and year gave it back.
+- The American Fiat 500e of 2013 has no DC charging in its user's guide. The source gave it 40 kW.
+- The DS N°8 Long Range charges at 160 kW, not 200.
+
+**Not confirmed:**
+
+| What | Rows |
+|---|---|
+| DC power of the Partner Tepee Electric (20.5 kW in the source; Peugeot gives 95 A and 30 minutes) | `c8bdf356` |
+| DC power of the E-Berlingo Multispace (40 kW is the source's) and the first Partner Electric (50 kW) | `6eb8f457`, `e60a8ec6` |
+| Usable kWh of the 51 kWh battery: 48.1 in the source, 51.0 in Peugeot UK's table, which looks like the full size | e-208 and Corsa Electric 51 kWh |
+| Usable kWh of the 50 kWh vans of 2024: 46.3 here, 42 net of 49 in Peugeot Germany's price list of 2026 | 2024 vans |
+| Usable kWh of the Abarth 500e: 42.2 is the full size | `a7805129` |
+| That the 24 kWh Fiat 500e was sold as a 3+1 | `344cffa8` |
+| The e-308's time: 25 or 30 minutes, depending on the document | e-308 |
+| "Combi" in the name of the Vivaro-e | five Vivaro-e rows |
+
+Two hidden rows were not kW = kWh copies: the E-3008 `b3cc5188` and the Avenger `28b17ead` repeat a
+row that stays.

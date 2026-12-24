@@ -7,6 +7,7 @@ Audi, 24/12/2026      1239     12                0         510       1073       
 Mercedes, smart       1208     12                0         442       1041        135        32
 VW group, Porsche     1153     12                0         358        998        123        32
 Tesla                 1136     12                0         319        981        123        32
+Stellantis            1094     12                0         243        884        177        33
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
 Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
@@ -17,3 +18,11 @@ CUPRA: 8 rows corrected, 4 copies deleted (16 -> 12 rows).
 SEAT: 1 row corrected, 2 copies deleted (3 -> 1 row).
 Porsche: 36 rows corrected, 15 copies deleted (51 -> 36 rows).
 Tesla: 38 rows corrected, 17 copies deleted (105 -> 88 rows), 19 rows still without a confirmed power.
+Peugeot: 46 rows corrected, 21 copies deleted (67 -> 46 rows), 1 row still without a confirmed power.
+Citroën: 30 rows corrected, 7 copies deleted (37 -> 30 rows).
+Opel / Vauxhall: 19 rows corrected, no copies (19 rows).
+Fiat: 13 rows corrected, 6 copies deleted (19 -> 13 rows), 1 of them without DC.
+DS: 7 rows corrected, 2 copies deleted (9 -> 7 rows).
+Abarth: 6 rows corrected, 2 copies deleted (8 -> 6 rows).
+Jeep: 2 rows corrected, 3 copies deleted (5 -> 2 rows).
+Maserati: 3 rows corrected, 1 copy deleted (4 -> 3 rows).
