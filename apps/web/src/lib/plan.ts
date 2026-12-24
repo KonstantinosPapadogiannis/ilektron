@@ -1,5 +1,6 @@
 /** Charging slip rules, ported from the approved mockup (design/mockup-approved/app.js). */
 import type { Locale } from "@/i18n";
+import { ApiError } from "@/lib/api/client";
 import type { PlanRequest, PlanStation } from "@/lib/api/types";
 import { formatNumber } from "@/lib/format";
 import type { PlanQuery } from "@/lib/planner";
@@ -25,19 +26,26 @@ export function planRequest(query: PlanQuery, radiusKm: number): PlanRequest {
 }
 
 /** The station's name, else its network; null when the data has neither (show slip.stationFallback). */
-export function stationName(s: Pick<PlanStation, "name" | "name_en" | "brand">, locale: Locale): string | null {
-  return (locale === "en" && s.name_en) || s.name || s.brand || null;
+export function stationName(s: Pick<PlanStation, "name" | "brand">): string | null {
+  return s.name || s.brand || null;
 }
 
-/** [lat, lon] of a station; the API sends GeoJSON's [lon, lat]. */
-export function stationLatLon(s: PlanStation): [number, number] {
-  const [lon, lat] = s.location.coordinates;
-  return [lat, lon];
+/** [lat, lon] of a station. */
+export function stationLatLon(s: Pick<PlanStation, "lat" | "lon">): [number, number] {
+  return [s.lat, s.lon];
 }
 
-export function directionsUrl(s: PlanStation): string {
-  const [lat, lon] = stationLatLon(s);
-  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+export function directionsUrl(s: Pick<PlanStation, "lat" | "lon">): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
+}
+
+/**
+ * What the slip says when a plan fails: the API answers with a problem code, so an answer
+ * without one (no answer at all, or a proxy's error page) never reached it.
+ */
+export function planFailure(error: unknown): "common.error" | "slip.failRouting" | "slip.failServer" {
+  if (!(error instanceof ApiError) || error.code === null) return "common.error";
+  return error.code === "routing_unavailable" ? "slip.failRouting" : "slip.failServer";
 }
 
 /**

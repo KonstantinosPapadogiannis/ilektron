@@ -26,7 +26,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ilektron_api.cache import ResponseCache
 from ilektron_api.clock import Now
-from ilektron_api.handover.schemas import HandoverPointList, HandoverPointOut
+from ilektron_api.handover.schemas import (
+    POINT_ID,
+    POINT_ID_MAX,
+    HandoverPointList,
+    HandoverPointOut,
+)
 from ilektron_api.stations.router import DC_50KW
 from ilektron_common.problem import ProblemError
 from ilektron_db.session import session_scope
@@ -130,7 +135,7 @@ async def list_points(
 @router.get("/points/{point_id}", response_model=HandoverPointOut)
 async def get_point(
     point_id: Annotated[
-        str, Path(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=64, description="The slug.")
+        str, Path(pattern=POINT_ID, max_length=POINT_ID_MAX, description="The slug.")
     ],
     session: Annotated[AsyncSession, Depends(get_session)],
     radius_km: RadiusKm = DEFAULT_RADIUS_KM,

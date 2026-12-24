@@ -1,16 +1,19 @@
+import { ApiError } from "@/lib/api/client";
 import type { PlanStation } from "@/lib/api/types";
 import { testVehicle } from "@/test/api";
 
-import { directionsUrl, formatDistance, planRequest, plotPoints, stationName } from "./plan";
+import { directionsUrl, formatDistance, planFailure, planRequest, plotPoints, stationName } from "./plan";
 
+// Test data, not a real station.
 const station = (over: Partial<PlanStation> = {}): PlanStation => ({
+  id: "GR-TEST-1",
   name: "Shell 118 Αεροδρόμιο",
-  name_en: null,
   brand: "nrg incharge",
-  location: { coordinates: [23.9361, 37.9328] },
-  opening_hours: "24/7",
-  address: { city: "Σπάτα" },
-  access: null,
+  address: "Οδός δοκιμής 1",
+  city: "Σπάτα",
+  lat: 37.9328,
+  lon: 23.9361,
+  hours: { always: true, regular: [] },
   ...over,
 });
 
@@ -35,16 +38,26 @@ describe("planRequest", () => {
   });
 });
 
-it("stationName prefers the English name under /en, then the name, then the network", () => {
-  expect(stationName(station({ name_en: "Shell 118 Airport" }), "en")).toBe("Shell 118 Airport");
-  expect(stationName(station({ name_en: "Shell 118 Airport" }), "el")).toBe("Shell 118 Αεροδρόμιο");
-  expect(stationName(station({ name_en: null }), "en")).toBe("Shell 118 Αεροδρόμιο");
-  expect(stationName(station({ name: null }), "el")).toBe("nrg incharge");
-  expect(stationName(station({ name: null, brand: null }), "el")).toBeNull();
+it("stationName is the station's name, else its network", () => {
+  expect(stationName(station())).toBe("Shell 118 Αεροδρόμιο");
+  expect(stationName(station({ name: null }))).toBe("nrg incharge");
+  expect(stationName(station({ name: null, brand: null }))).toBeNull();
 });
 
-it("directionsUrl turns GeoJSON's [lon, lat] round", () => {
+it("directionsUrl drives to the station", () => {
   expect(directionsUrl(station())).toBe("https://www.google.com/maps/dir/?api=1&destination=37.9328,23.9361");
+});
+
+describe("planFailure", () => {
+  it.each([
+    ["no answer at all", new TypeError("Failed to fetch"), "common.error"],
+    ["a proxy's error page, without a problem code", new ApiError(502, null), "common.error"],
+    ["the roads not answering", new ApiError(503, "routing_unavailable"), "slip.failRouting"],
+    ["the API failing", new ApiError(500, "internal_error"), "slip.failServer"],
+    ["the API refusing the request", new ApiError(404, "point_not_found"), "slip.failServer"],
+  ])("%s", (_, error, key) => {
+    expect(planFailure(error)).toBe(key);
+  });
 });
 
 describe("formatDistance", () => {

@@ -80,6 +80,7 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
     station = f"/v1/stations/{STATION}"
     unknown = f"/v1/stations/{UNKNOWN}"
     rank = {"vehicle_id": VEHICLE, "lat": 35.33707, "lon": 25.17396, "soc_from": 20, "soc_to": 80}
+    plan = {"vehicle_id": VEHICLE, "point": POINT, "soc_from": 20, "soc_to": 80}
     return {
         "GET /healthz": [Probe("/healthz", 200, 0)],
         "GET /readyz": [Probe("/readyz", 200, 1)],
@@ -181,6 +182,21 @@ def _probes(connector_id: int, token: str) -> dict[str, list[Probe]]:
             Probe(f"/v1/handover/points/{POINT}", 200, 1),
             Probe("/v1/handover/points/kos-airport", 404, 1),
             Probe("/v1/handover/points/KOS", 422, 0),
+        ],
+        # The rank's one statement, with the point read in it: the vehicle is checked
+        # before the point, and both before the roads are asked.
+        "POST /v1/handover/plan": [
+            Probe("/v1/handover/plan", 200, 1, json=plan),
+            Probe("/v1/handover/plan", 200, 1, json=rank),  # the rank's body is a plan's too
+            Probe("/v1/handover/plan", 404, 1, json={**plan, "point": "kos-airport"}),
+            Probe("/v1/handover/plan", 404, 1, json={**plan, "vehicle_id": NO_VEHICLE}),
+            Probe(
+                "/v1/handover/plan",
+                503,
+                1,
+                json={**rank, "lat": ROADS_DOWN_AT.lat, "lon": ROADS_DOWN_AT.lon},
+            ),
+            Probe("/v1/handover/plan", 422, 0, json={**plan, "lat": 35.33707}),
         ],
         "GET /v1/sync/status": [Probe("/v1/sync/status", 200, 1)],
         "GET /v1/sources": [Probe("/v1/sources", 200, 0)],

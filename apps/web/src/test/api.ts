@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 
 import { API_BASE } from "@/lib/api/client";
-import type { HandoverPoint, Vehicle, VehicleList } from "@/lib/api/types";
+import type { HandoverPlan, HandoverPoint, PlanOption, Vehicle, VehicleList } from "@/lib/api/types";
 
 /** A status code alone answers with the API's problem+json; anything else is served as a 200 JSON body. */
 export type Reply = number | Response | object;
@@ -79,6 +79,67 @@ export function testPoint(over: Pick<HandoverPoint, "id" | "name"> & Partial<Han
     stations: 0,
     dc_stations: 0,
     dc_50kw_plus: 0,
+    ...over,
+  };
+}
+
+/** An option's fields, with its station, connector, drive and charge each overridden in part. */
+export type OptionChanges = Partial<Omit<PlanOption, "station" | "connector" | "drive" | "charge">> & {
+  station?: Partial<PlanOption["station"]>;
+  connector?: Partial<PlanOption["connector"]>;
+  drive?: Partial<PlanOption["drive"]>;
+  charge?: Partial<PlanOption["charge"]>;
+};
+
+/** Test data, not a real charger: the fields a test leaves out get neutral values. */
+export function testOption({ station, connector, drive, charge, ...over }: OptionChanges = {}): PlanOption {
+  return {
+    rank: 1,
+    station: { id: "GR-TEST-1", name: null, brand: null, address: "", city: "", lat: 0, lon: 0, hours: null, ...station },
+    connector: {
+      id: 1,
+      evse_id: 1,
+      socket: "T2",
+      standard: "IEC_62196_T2",
+      current: "AC",
+      kw: 22,
+      status: "AVAILABLE",
+      stale: false,
+      ...connector,
+    },
+    drive: { minutes: 0, metres: 0, ...drive },
+    wait_minutes: 0,
+    charge: { minutes: 0, kw: 0, kwh_billed: 0, loss: 0, ...charge },
+    minutes: 0,
+    arrive_at: "2026-12-24T10:00:00Z",
+    opening: "open",
+    price: null,
+    money_eur: null,
+    cost_eur: null,
+    ...over,
+  };
+}
+
+/** Test data, not a real plan: the fields a test leaves out get neutral values. */
+export function testPlan(over: Partial<HandoverPlan> = {}): HandoverPlan {
+  return {
+    vehicle: { id: "v1", brand: "Test", model: "One", variant: null, usable_kwh: 0, dc_curve_is_default: false },
+    origin: { point: null, lat: 0, lon: 0 },
+    departure_at: "2026-12-24T10:00:00Z",
+    soc_from: 20,
+    soc_to: 80,
+    radius_km: 15,
+    energy_kwh: 0,
+    plans: { ac: null, dc: null },
+    weights: { vot_eur_h: "20", detour_eur_km: "0" },
+    stations_considered: 0,
+    excluded: { incompatible: 0, out_of_service: 0, restricted: 0, unreachable: 0, closed: 0 },
+    options: [],
+    explanation: null,
+    assumptions: [],
+    losses: { ac: [], dc: 0, source: { title: "", publisher: "", url: "https://example.org/", published: "2026-01-01" } },
+    road_data: { source: "", licence: "", licence_url: "https://example.org/", as_of: "2026-01-01" },
+    range_added_km: 0,
     ...over,
   };
 }

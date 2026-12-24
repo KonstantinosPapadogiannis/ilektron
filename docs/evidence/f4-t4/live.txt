@@ -1,0 +1,131 @@
+# Φ4-T4 live checks, 2026-12-24T16:06:49Z, through Caddy :8740/api (dev DB, OSRM v26.6.1)
+
+## 1. Plan: the planner's default, Model Y from ath-airport, 20 -> 80 %, defaults
+HTTP 200  0.077967s  5827 bytes
+  vehicle: Tesla Model Y Long Range AWD Launch Series | usable_kwh 75.0 | dc_curve_is_default False
+  origin: {'lat': 37.93605, 'lon': 23.94718, 'point': 'ath-airport'} | soc 20 -> 80 | energy_kwh 45.0 | range_added_km 269 | radius_km 15
+  plans: {'ac': None, 'dc': None} | weights: {'vot_eur_h': '20', 'detour_eur_km': '0'}
+  stations_considered: 203 | excluded: {'incompatible': 2, 'out_of_service': 8, 'restricted': 1, 'unreachable': 0, 'closed': 19}
+  assumptions: ['departure_now', 'soc_from_at_plug_in', 'leaves_when_charged', 'reliability_not_priced']
+  road_data: {'source': '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', 'licence': 'ODbL 1.0', 'licence_url': 'https://opendatacommons.org/licenses/odbl/1-0/', 'as_of': '2026-12-15T21:21:14Z'}
+  #1 AIA HUB (Athina) | T2_COMBO DC 300.0 kW AVAILABLE | drive 7 min 3242 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 26.50-27.50 EUR | C 35.17 | opening open
+      hours: always
+  #2 My market - Σπάτα (ΣΠΑΤΑ) | T2_COMBO DC 150.0 kW AVAILABLE | drive 14 min 8074 m | wait 0 | charge 21 min at 144.8 kW, 50.0 kWh billed | price 28.62-28.62 EUR | C 40.29 | opening open
+      hours: always
+  #3 Shell 483 (ΚΟΡΩΠΙ) | T2_COMBO DC 180.0 kW AVAILABLE | drive 16 min 10643 m | wait 0 | charge 19 min at 165.8 kW, 50.0 kWh billed | price 28.62-28.62 EUR | C 40.29 | opening open
+      hours: always
+  #4 AIA Shopping Area Factory outlet (Spata) | T2_COMBO DC 480.0 kW AVAILABLE | drive 9 min 4088 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 32.00-32.00 EUR | C 40.33 | opening open
+      hours: always
+  #5 AVIN 4100 (ΠΟΡΤΟ ΡΑΦΤΗ) | T2_COMBO DC 180.0 kW AVAILABLE | drive 17 min 12591 m | wait 0 | charge 19 min at 165.8 kW, 50.0 kWh billed | price 28.62-28.62 EUR | C 40.62 | opening open
+      hours: always
+  #6 AIA Short Term 1 Parking B (Spata) | T2_COMBO DC 180.0 kW AVAILABLE | drive 9 min 2151 m | wait 0 | charge 19 min at 165.8 kW, 50.0 kWh billed | price 32.00-32.00 EUR | C 41.33 | opening open
+      hours: always
+  explanation: {'el': 'Ο σταθμός «AIA HUB» κοστίζει 1,12 € λιγότερο και γλιτώνει 12 λεπτά.', 'en': 'AIA HUB costs €1.12 less and saves 12 minutes.'}
+
+## 2. Plan: the same, five times, for the time it takes
+HTTP 200  0.074491s  5827 bytes
+HTTP 200  0.071814s  5827 bytes
+HTTP 200  0.070745s  5827 bytes
+HTTP 200  0.069295s  5827 bytes
+HTTP 200  0.070365s  5827 bytes
+
+## 3. Plan: Model Y from piraeus-port, whose stations carry weekly hours
+HTTP 200  0.163367s  6155 bytes
+  vehicle: Tesla Model Y Long Range AWD Launch Series | usable_kwh 75.0 | dc_curve_is_default False
+  origin: {'lat': 37.94814, 'lon': 23.64343, 'point': 'piraeus-port'} | soc 20 -> 80 | energy_kwh 45.0 | range_added_km 269 | radius_km 15
+  plans: {'ac': None, 'dc': None} | weights: {'vot_eur_h': '20', 'detour_eur_km': '0'}
+  stations_considered: 526 | excluded: {'incompatible': 4, 'out_of_service': 11, 'restricted': 0, 'unreachable': 0, 'closed': 71}
+  assumptions: ['departure_now', 'soc_from_at_plug_in', 'leaves_when_charged', 'reliability_not_priced']
+  road_data: {'source': '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', 'licence': 'ODbL 1.0', 'licence_url': 'https://opendatacommons.org/licenses/odbl/1-0/', 'as_of': '2026-12-15T21:21:14Z'}
+  #1 PPA Hub (Piraeus) | T2_COMBO DC 300.0 kW AVAILABLE | drive 4 min 1946 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 26.50-27.50 EUR | C 34.17 | opening open
+      hours: always
+  #2 Village Rentis HUB (Agios Ioannis Rentis) | T2_COMBO DC 320.0 kW AVAILABLE | drive 8 min 4971 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 26.50-27.50 EUR | C 35.50 | opening open
+      hours: always
+  #3 BP Kalypso R114 - Piraeus (Peiraias) | T2_COMBO DC 120.0 kW AVAILABLE | drive 5 min 2280 m | wait 0 | charge 26 min at 119.3 kW, 50.0 kWh billed | price 28.00-28.00 EUR | C 38.33 | opening open
+      hours: Mon 06:00-21:59, Tue 06:00-21:59, Wed 06:00-21:59, Thu 06:00-21:59, Fri 06:00-21:59, Sat 06:00-21:59, Sun 06:00-21:59
+  #4 Shell 108 (ΧΑΙΔΑΡΙ) | T2_COMBO DC 360.0 kW AVAILABLE | drive 15 min 10905 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 28.62-28.62 EUR | C 38.95 | opening open
+      hours: always
+  #5 Top Parks Piraeus (Peiraias) | T2_COMBO DC 300.0 kW AVAILABLE | drive 6 min 3441 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 32.00-32.00 EUR | C 39.33 | opening open
+      hours: always
+  #6 Chargespot - JYSK Peiraia (Pireas) | T2_COMBO DC 120.0 kW AVAILABLE | drive 3 min 1303 m | wait 0 | charge 26 min at 119.3 kW, 50.0 kWh billed | price 30.21-30.21 EUR | C 39.88 | opening open
+      hours: Mon 09:00-21:00, Tue 09:00-21:00, Wed 09:00-21:00, Thu 09:00-21:00, Fri 09:00-21:00, Sat 09:00-20:00
+  explanation: {'el': 'Ο σταθμός «PPA Hub» κοστίζει το ίδιο και γλιτώνει 4 λεπτά.', 'en': 'PPA Hub costs the same and saves 4 minutes.'}
+
+## 4. Plan from coordinates, as from the driver's position: Syntagma (OSM node 5374534510)
+HTTP 200  0.230235s  5589 bytes
+  vehicle: Tesla Model Y Long Range AWD Launch Series | usable_kwh 75.0 | dc_curve_is_default False
+  origin: {'lat': 37.9755, 'lon': 23.73567, 'point': None} | soc 20 -> 80 | energy_kwh 45.0 | range_added_km 269 | radius_km 15
+  plans: {'ac': None, 'dc': None} | weights: {'vot_eur_h': '20', 'detour_eur_km': '0'}
+  stations_considered: 791 | excluded: {'incompatible': 5, 'out_of_service': 25, 'restricted': 1, 'unreachable': 0, 'closed': 105}
+  assumptions: ['departure_now', 'soc_from_at_plug_in', 'leaves_when_charged', 'reliability_not_priced']
+  road_data: {'source': '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', 'licence': 'ODbL 1.0', 'licence_url': 'https://opendatacommons.org/licenses/odbl/1-0/', 'as_of': '2026-12-15T21:21:14Z'}
+  #1 Village Rentis HUB (Agios Ioannis Rentis) | T2_COMBO DC 320.0 kW AVAILABLE | drive 12 min 7423 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 26.50-27.50 EUR | C 36.83 | opening open
+      hours: always
+  #2 OAKA Hub (Marousi) | T2_COMBO DC 300.0 kW AVAILABLE | drive 15 min 10274 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 26.50-27.50 EUR | C 37.83 | opening open
+      hours: always
+  #3 PPA Hub (Piraeus) | T2_COMBO DC 300.0 kW AVAILABLE | drive 16 min 12384 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 26.50-27.50 EUR | C 38.17 | opening open
+      hours: always
+  #4 BP Albetrol - Athina (Athens) | T2_COMBO DC 120.0 kW AVAILABLE | drive 5 min 2550 m | wait 0 | charge 26 min at 119.3 kW, 50.0 kWh billed | price 28.00-28.00 EUR | C 38.33 | opening open
+      hours: always
+  #5 Shell 108 (ΧΑΙΔΑΡΙ) | T2_COMBO DC 360.0 kW AVAILABLE | drive 14 min 8916 m | wait 0 | charge 16 min at 197.9 kW, 50.0 kWh billed | price 28.62-28.62 EUR | C 38.62 | opening open
+      hours: always
+  #6 BP Kalypso R106 - Katehaki (Athens) | T2_COMBO DC 120.0 kW AVAILABLE | drive 6 min 4145 m | wait 0 | charge 26 min at 119.3 kW, 50.0 kWh billed | price 28.00-28.00 EUR | C 38.67 | opening open
+      hours: always
+  explanation: {'el': 'Ο σταθμός «Village Rentis HUB» κοστίζει το ίδιο και γλιτώνει 3 λεπτά.', 'en': 'Village Rentis HUB costs the same and saves 3 minutes.'}
+
+## 5. Plan: Mercedes B 250 e (no DC figures) from her-airport, 10 -> 90 %
+HTTP 200  0.035777s  6035 bytes
+  vehicle: Mercedes B 250 e None | usable_kwh 28.0 | dc_curve_is_default False
+  origin: {'lat': 35.33707, 'lon': 25.17396, 'point': 'her-airport'} | soc 10 -> 90 | energy_kwh 22.4 | range_added_km 119 | radius_km 15
+  plans: {'ac': None, 'dc': 'no_port'} | weights: {'vot_eur_h': '20', 'detour_eur_km': '0'}
+  stations_considered: 91 | excluded: {'incompatible': 12, 'out_of_service': 6, 'restricted': 0, 'unreachable': 0, 'closed': 0}
+  assumptions: ['departure_now', 'soc_from_at_plug_in', 'leaves_when_charged', 'reliability_not_priced']
+  road_data: {'source': '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', 'licence': 'ODbL 1.0', 'licence_url': 'https://opendatacommons.org/licenses/odbl/1-0/', 'as_of': '2026-12-15T21:21:14Z'}
+  #1 METRO Cash & Carry - Ηράκλειο (ΝΕΑ ΑΛΙΚΑΡΝΑΣΣΟΣ) | T2 AC 22.0 kW AVAILABLE | drive 2 min 956 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed | price 11.13-11.13 EUR | C 55.80 | opening open
+      hours: always
+  #2 Chargespot - Best Hellenic (N. Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 2 min 1109 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed | price 11.23-11.23 EUR | C 55.90 | opening open
+      hours: always
+  #3 Acrovolt Kritikos Heraklion Leof. Papanastasiou (Iraklio) | T2 AC 11.0 kW AVAILABLE | drive 7 min 5374 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed | price 9.64-9.64 EUR | C 55.97 | opening open
+      hours: always
+  #4 G474 AB Alikarnassos (Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 4 min 1862 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed | price 10.84-10.84 EUR | C 56.17 | opening open
+      hours: always
+  #5 Top Parks Irakleio (Nea Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 4 min 2066 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed | price 10.84-10.84 EUR | C 56.17 | opening open
+      hours: always
+  #6 277 Sklavenitis Alikarnassos (Nea Alikarnassos) | T2 AC 22.0 kW AVAILABLE | drive 5 min 2164 m | wait 0 | charge 132 min at 11.0 kW, 24.086 kWh billed | price 10.84-10.84 EUR | C 56.51 | opening open
+      hours: Mon 08:00-21:00, Tue 08:00-21:00, Wed 08:00-21:00, Thu 08:00-21:00, Fri 08:00-21:00, Sat 08:00-20:00
+  explanation: {'el': 'Ο σταθμός «METRO Cash & Carry - Ηράκλειο» κοστίζει 0,10 € λιγότερο, στον ίδιο χρόνο.', 'en': 'METRO Cash & Carry - Ηράκλειο costs €0.10 less, in the same time.'}
+  vehicles in the catalogue with a DC port and no DC curve, the case of a DC plan no_curve: 0
+
+## 6. Plan errors
+  {"vehicle_id":"00000000-0000-4000-8000-000000000000","point":"ath-airport","soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Vehicle not found","status":404,"code":"vehicle_not_found","instance":"/api/v1/handover/plan"} [HTTP 404]
+  {"vehicle_id":"f971d26b-2207-45d1-869b-6721d0b38a9b","point":"atlantis","soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Handover point not found","status":404,"code":"point_not_found","instance":"/api/v1/handover/plan"} [HTTP 404]
+  {"vehicle_id":"f971d26b-2207-45d1-869b-6721d0b38a9b","point":"ATH Airport","soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/handover/plan","errors":[{"loc":["body","point"],"type":"string_pattern_mismatch","msg":"String should match pattern '^[a-z0-9]+(-[a-z0-9]+)*$'"}]} [HTTP 422]
+  {"vehicle_id":"f971d26b-2207-45d1-869b-6721d0b38a9b","point":"ath-airport","lat":37.9755,"lon":23.73567,"soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/handover/plan","errors":[{"loc":["body"],"type":"value_error","msg":"Value error, a point or coordinates, not both"}]} [HTTP 422]
+  {"vehicle_id":"f971d26b-2207-45d1-869b-6721d0b38a9b","lat":37.9755,"soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/handover/plan","errors":[{"loc":["body"],"type":"value_error","msg":"Value error, a point, or both lat and lon"}]} [HTTP 422]
+  {"vehicle_id":"f971d26b-2207-45d1-869b-6721d0b38a9b","lat":23.73567,"lon":37.9755,"soc_from":20,"soc_to":80}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/handover/plan","errors":[{"loc":["body","lat"],"type":"greater_than_equal","msg":"Input should be greater than or equal to 34"},{"loc":["body","lon"],"type":"less_than_equal","msg":"Input should be less than or equal to 30"}]} [HTTP 422]
+  {"vehicle_id":"f971d26b-2207-45d1-869b-6721d0b38a9b","point":"ath-airport","soc_from":80,"soc_to":20}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/handover/plan","errors":[{"loc":["body"],"type":"value_error","msg":"Value error, soc_to must be above soc_from"}]} [HTTP 422]
+  {"vehicle_id":"f971d26b-2207-45d1-869b-6721d0b38a9b","point":"ath-airport","soc_from":20,"soc_to":80,"weights":{"vot_eur_h":"0"}}
+  -> {"type":"about:blank","title":"Validation failed","status":422,"code":"validation_failed","instance":"/api/v1/handover/plan","errors":[{"loc":["body","weights"],"type":"extra_forbidden","msg":"Extra inputs are not permitted"}]} [HTTP 422]
+
+## 7. The plan is the rank from the point: POST /v1/stations/rank from ath-airport's coordinates
+  HTTP 200  0.123136s
+  plan options: [('GR-ZAP-S4', 8258), ('GR-NRG-S215', 2153), ('GR-NRG-S29', 1786), ('GR-PPC-Scs43256-L', 52800), ('GR-NRG-S40', 1811), ('GR-PPC-Scs43113-L', 10370)]
+  rank options: [('GR-ZAP-S4', 8258), ('GR-NRG-S215', 2153), ('GR-NRG-S29', 1786), ('GR-PPC-Scs43256-L', 52800), ('GR-NRG-S40', 1811), ('GR-PPC-Scs43113-L', 10370)]
+  same stations and connectors, in the same order
+
+## 8. Plan while OSRM is stopped (docker compose stop osrm), then started again
+   Container ilektron-osrm-1 Stopping
+   Container ilektron-osrm-1 Stopped
+  -> {"type":"about:blank","title":"Road routing is unavailable","status":503,"code":"routing_unavailable","detail":"The roads to the stations could not be had; try again shortly.","instance":"/api/v1/handover/plan"} [HTTP 503  0.030183s]
+  api log: "msg": "ranking without roads: 1 of 2 tables failed, 1 cancelled: no answer (ConnectError)"
+   Container ilektron-osrm-1 Starting
+   Container ilektron-osrm-1 Started
+  osrm: healthy
+  -> after: HTTP 200  0.087748s

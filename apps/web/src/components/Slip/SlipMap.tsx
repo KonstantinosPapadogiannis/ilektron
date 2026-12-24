@@ -2,19 +2,16 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useLocale } from "@/i18n/useLocale";
-import type { HandoverPlan } from "@/lib/api/types";
+import type { HandoverPlan, PlanOption } from "@/lib/api/types";
 import { formatNumber } from "@/lib/format";
 import type { Basemap, LonLat } from "@/lib/map/basemap";
 import { plotPoints, stationLatLon, stationName } from "@/lib/plan";
 
 import styles from "./Slip.module.css";
 
-/** The search a plan request runs, drawn while it is out. */
+/** The search a plan request runs, drawn while it is out: around the handover point or the device. */
 export interface MapSearch {
-  /** Set when the origin is a handover point; its position is known once a plan from it has come back. */
-  pointId?: string;
-  /** Set when the origin is the device's position. */
-  at?: LonLat;
+  at: LonLat;
   km: number;
 }
 
@@ -57,12 +54,14 @@ export function SlipMap({ plan, search, originLabel, active, onActive }: SlipMap
   const [failed, setFailed] = useState(false);
   const pins = useRef<HTMLElement[]>([]);
   const onActiveRef = useRef(onActive);
-  /** Where each handover point is, as the plans from it gave it. */
-  const origins = useRef(new Map<string, LonLat>());
 
   useEffect(() => {
     onActiveRef.current = onActive;
   });
+
+  /** A pin's title: the row's name and its charging minutes. */
+  const pinTitle = (o: PlanOption) =>
+    `${stationName(o.station) ?? t("slip.stationFallback")} · ${formatNumber(o.charge.minutes, locale)} ${t("units.min")}`;
 
   useEffect(() => {
     const container = canvas.current;
@@ -96,7 +95,7 @@ export function SlipMap({ plan, search, originLabel, active, onActive }: SlipMap
     };
   }, [locale, t]);
 
-  const searchKey = search ? `${search.pointId ?? search.at?.join(",")}@${search.km}` : null;
+  const searchKey = search ? `${search.at.join(",")}@${search.km}` : null;
 
   useEffect(() => {
     if (!basemap) return;
@@ -106,14 +105,12 @@ export function SlipMap({ plan, search, originLabel, active, onActive }: SlipMap
     if (plan) {
       basemap.clearRing();
       const origin: LonLat = [plan.origin.lon, plan.origin.lat];
-      if (plan.origin.id) origins.current.set(plan.origin.id, origin);
       off.push(basemap.place(marker(`${styles.pin} ${styles.pinOrigin}`, originLabel).element, origin));
       const stations = plan.options.map((o, i) => {
         const [lat, lon] = stationLatLon(o.station);
-        const name = stationName(o.station, locale) ?? t("slip.stationFallback");
         const { element, pin } = marker(
-          `${styles.pin} ${o.current === "DC" ? styles.pinDc : styles.pinAc}`,
-          `${name} · ${formatNumber(o.minutes, locale)} ${t("units.min")}`,
+          `${styles.pin} ${o.connector.current === "DC" ? styles.pinDc : styles.pinAc}`,
+          pinTitle(o),
           String(i + 1),
         );
         pin.addEventListener("mouseenter", () => onActiveRef.current(i));
@@ -124,14 +121,11 @@ export function SlipMap({ plan, search, originLabel, active, onActive }: SlipMap
       });
       basemap.frame([origin, ...stations]);
     } else if (search) {
-      const center = search.at ?? (search.pointId ? origins.current.get(search.pointId) : undefined);
-      if (center) {
-        const north = basemap.ring(center, search.km);
-        off.push(basemap.place(marker(`${styles.pin} ${styles.pinOrigin}`, originLabel).element, center));
-        const label = marker(styles.ringLabel ?? "", "", `${formatNumber(search.km, locale)} ${t("units.km")}`);
-        off.push(basemap.place(label.element, north));
-        basemap.frame([center], search.km);
-      } else basemap.clearRing();
+      const north = basemap.ring(search.at, search.km);
+      off.push(basemap.place(marker(`${styles.pin} ${styles.pinOrigin}`, originLabel).element, search.at));
+      const label = marker(styles.ringLabel ?? "", "", `${formatNumber(search.km, locale)} ${t("units.km")}`);
+      off.push(basemap.place(label.element, north));
+      basemap.frame([search.at], search.km);
     } else basemap.clearRing();
 
     return () => off.forEach((remove) => remove());
@@ -157,21 +151,18 @@ export function SlipMap({ plan, search, originLabel, active, onActive }: SlipMap
       {plan && plot && (
         <div className={styles.plot} style={{ "--ratio": plot.ratio } as CSSProperties} aria-hidden="true">
           <span className={`${styles.pin} ${styles.pinOrigin}`} style={at(plot.points[0]!)} title={originLabel} />
-          {plan.options.map((o, i) => {
-            const name = stationName(o.station, locale) ?? t("slip.stationFallback");
-            return (
-              <span
-                key={i}
-                className={`${styles.pin} ${o.current === "DC" ? styles.pinDc : styles.pinAc} ${active === i ? styles.pinActive : ""}`}
-                style={{ ...at(plot.points[i + 1]!), zIndex: active === i ? plan.options.length + 1 : plan.options.length - i }}
-                title={`${name} · ${formatNumber(o.minutes, locale)} ${t("units.min")}`}
-                onMouseEnter={() => onActive(i)}
-                onMouseLeave={() => onActive(null)}
-              >
-                {i + 1}
-              </span>
-            );
-          })}
+          {plan.options.map((o, i) => (
+            <span
+              key={i}
+              className={`${styles.pin} ${o.connector.current === "DC" ? styles.pinDc : styles.pinAc} ${active === i ? styles.pinActive : ""}`}
+              style={{ ...at(plot.points[i + 1]!), zIndex: active === i ? plan.options.length + 1 : plan.options.length - i }}
+              title={pinTitle(o)}
+              onMouseEnter={() => onActive(i)}
+              onMouseLeave={() => onActive(null)}
+            >
+              {i + 1}
+            </span>
+          ))}
         </div>
       )}
       <p className={styles.credit}>

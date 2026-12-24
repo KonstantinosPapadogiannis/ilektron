@@ -373,6 +373,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/handover/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Plan Handover */
+        post: operations["plan_handover_v1_handover_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/enquiries/token": {
         parameters: {
             query?: never;
@@ -733,6 +750,49 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /**
+         * HandoverPlanOut
+         * @description The rank from the point: its options and why, on which assumptions, and how far
+         *     the charge takes the car.
+         */
+        HandoverPlanOut: {
+            vehicle: components["schemas"]["RankVehicleOut"];
+            origin: components["schemas"]["PlanOriginOut"];
+            /**
+             * Departure At
+             * Format: date-time
+             */
+            departure_at: string;
+            /** Soc From */
+            soc_from: number;
+            /** Soc To */
+            soc_to: number;
+            /** Radius Km */
+            radius_km: number;
+            /**
+             * Energy Kwh
+             * @description The energy the battery stores.
+             */
+            energy_kwh: number;
+            plans: components["schemas"]["PlansOut"];
+            weights: components["schemas"]["WeightsOut"];
+            /** Stations Considered */
+            stations_considered: number;
+            excluded: components["schemas"]["ExcludedOut"];
+            /** Options */
+            options: components["schemas"]["RankOptionOut"][];
+            /** @description When the first two options have known prices and minutes. */
+            explanation: components["schemas"]["ExplanationOut"] | null;
+            /** Assumptions */
+            assumptions: ("departure_now" | "soc_from_at_plug_in" | "leaves_when_charged" | "reliability_not_priced" | "dc_curve_estimated")[];
+            losses: components["schemas"]["LossesOut"];
+            road_data: components["schemas"]["RoadDataOut"];
+            /**
+             * Range Added Km
+             * @description The stored energy at the vehicle's average consumption, rounded down.
+             */
+            range_added_km: number;
+        };
         /** HandoverPointOut */
         HandoverPointOut: {
             /**
@@ -784,6 +844,24 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** HoursPeriodOut */
+        HoursPeriodOut: {
+            /**
+             * Weekday
+             * @description ISO weekday: 1 is Monday, 7 is Sunday.
+             */
+            weekday: number;
+            /**
+             * Begin
+             * @description Local time, HH:MM.
+             */
+            begin: string;
+            /**
+             * End
+             * @description Local time, HH:MM: 23:59 is the end of the day, and an end before the begin runs past midnight.
+             */
+            end: string;
         };
         /** LocalizedText */
         LocalizedText: {
@@ -866,6 +944,68 @@ export interface components {
             lat: number;
             /** Lon */
             lon: number;
+        };
+        /** PlanOriginOut */
+        PlanOriginOut: {
+            /** Lat */
+            lat: number;
+            /** Lon */
+            lon: number;
+            /**
+             * Point
+             * @description The handover point's id; null for coordinates.
+             */
+            point: string | null;
+        };
+        /**
+         * PlanRequest
+         * @description A plan from a handover point, or from coordinates (the driver's own position): one
+         *     of the two. It weighs time as ``config/ranking.yaml`` does and offers public chargers
+         *     only; ``POST /v1/stations/rank`` takes other weights, sockets and access.
+         */
+        PlanRequest: {
+            /**
+             * Vehicle Id
+             * Format: uuid
+             */
+            vehicle_id: string;
+            /**
+             * Point
+             * @description A handover point's id, e.g. ath-airport.
+             */
+            point?: string | null;
+            /**
+             * Lat
+             * @description The origin without a point, WGS84.
+             */
+            lat?: number | null;
+            /**
+             * Lon
+             * @description The origin without a point, WGS84.
+             */
+            lon?: number | null;
+            /**
+             * Soc From
+             * @description State of charge at plug-in, % of usable.
+             */
+            soc_from: number;
+            /**
+             * Soc To
+             * @description State of charge to charge to.
+             */
+            soc_to: number;
+            /**
+             * Radius Km
+             * @description Stations within this distance.
+             * @default 15
+             */
+            radius_km: number;
+            /**
+             * Limit
+             * @description Options to return.
+             * @default 6
+             */
+            limit: number;
         };
         /**
          * PlansOut
@@ -1085,6 +1225,8 @@ export interface components {
             lat: number;
             /** Lon */
             lon: number;
+            /** @description Null when the registry gives no week, or one with a period that cannot be read: a day left out of a list of hours reads as a closed day. */
+            hours: components["schemas"]["StationHoursOut"] | null;
         };
         /** RankVehicleOut */
         RankVehicleOut: {
@@ -1188,6 +1330,22 @@ export interface components {
             events: components["schemas"]["StatusEventOut"][];
             /** Next Cursor */
             next_cursor: string | null;
+        };
+        /**
+         * StationHoursOut
+         * @description The station's week in its own time zone, from the registry's opening_times.
+         */
+        StationHoursOut: {
+            /**
+             * Always
+             * @description Open every minute of the week; regular is then empty.
+             */
+            always: boolean;
+            /**
+             * Regular
+             * @description By weekday, then by time.
+             */
+            regular: components["schemas"]["HoursPeriodOut"][];
         };
         /** StationOut */
         StationOut: {
@@ -2018,6 +2176,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HandoverPointOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    plan_handover_v1_handover_plan_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HandoverPlanOut"];
                 };
             };
             /** @description Validation Error */

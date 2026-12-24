@@ -1,0 +1,83 @@
+{
+ "width": 390,
+ "path": "/",
+ "fixture": false,
+ "undecided": 6,
+ "missing": [],
+ "pseudo": 0,
+ "blamed": {},
+ "underThePseudo": [],
+ "seeThrough": [],
+ "decidedByHand": 0,
+ "belowTheirLevel": [],
+ "lowest": null,
+ "pairs": [],
+ "other": [
+  {
+   "target": "._mark_etp78_4 > ._i_1mf9z_4",
+   "why": "Element has a 1:1 contrast ratio with the background",
+   "text": "i",
+   "fg": "#000000",
+   "bg": "#ffffff",
+   "ratio": 21,
+   "need": 3,
+   "image": null,
+   "unpainted": true
+  },
+  {
+   "target": "#_r_0_-point",
+   "why": "Element's background color could not be determined due to a background image",
+   "text": "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»Λιμάνι ΠειραιάΛ",
+   "fg": "#000000",
+   "bg": "#ffffff",
+   "ratio": 21,
+   "need": 4.5,
+   "image": "select",
+   "unpainted": false
+  },
+  {
+   "target": "._text_lxyx2_8",
+   "why": "Element's background color could not be determined because it partially overlaps other elements",
+   "text": "σταθμοί φόρτισης σε όλη την Ελλάδα, ζωντανά από ",
+   "fg": "#000000",
+   "bg": "#ffd000",
+   "ratio": 14.27,
+   "need": 4.5,
+   "image": null,
+   "unpainted": false
+  },
+  {
+   "target": ".maplibregl-marker.maplibregl-marker-anchor-center[aria-hidden=\"true\"]:nth-child(9) > ._pinDc_txy1l_130._pin_txy1l_124",
+   "why": "Element content is too short to determine if it is actual text content",
+   "text": "6",
+   "fg": "#ffffff",
+   "bg": "#000000",
+   "ratio": 21,
+   "need": 4.5,
+   "image": null,
+   "unpainted": false
+  },
+  {
+   "target": "._credit_txy1l_141 > a[target=\"_blank\"][rel=\"noopener\"]",
+   "why": "Element's background color could not be determined because element contains an image node",
+   "text": "© OpenStreetMap",
+   "fg": "#000000",
+   "bg": "#fcfdfd",
+   "ratio": 20.57,
+   "need": 4.5,
+   "image": null,
+   "unpainted": false
+  },
+  {
+   "target": "._mark_qcq0h_3 > ._i_1mf9z_4",
+   "why": "Element has a 1:1 contrast ratio with the background",
+   "text": "i",
+   "fg": "#ffffff",
+   "bg": "#000000",
+   "ratio": 21,
+   "need": 3,
+   "image": null,
+   "unpainted": true
+  }
+ ]
+}

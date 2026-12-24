@@ -123,6 +123,22 @@ class ExcludedOut(BaseModel):
     closed: int
 
 
+class HoursPeriodOut(BaseModel):
+    weekday: int = Field(ge=1, le=7, description="ISO weekday: 1 is Monday, 7 is Sunday.")
+    begin: str = Field(description="Local time, HH:MM.")
+    end: str = Field(
+        description="Local time, HH:MM: 23:59 is the end of the day, and an end before"
+        " the begin runs past midnight."
+    )
+
+
+class StationHoursOut(BaseModel):
+    """The station's week in its own time zone, from the registry's opening_times."""
+
+    always: bool = Field(description="Open every minute of the week; regular is then empty.")
+    regular: list[HoursPeriodOut] = Field(description="By weekday, then by time.")
+
+
 class RankStationOut(BaseModel):
     id: str
     name: str | None
@@ -131,6 +147,10 @@ class RankStationOut(BaseModel):
     city: str
     lat: float
     lon: float
+    hours: StationHoursOut | None = Field(
+        description="Null when the registry gives no week, or one with a period that cannot"
+        " be read: a day left out of a list of hours reads as a closed day."
+    )
 
 
 class RankConnectorOut(BaseModel):

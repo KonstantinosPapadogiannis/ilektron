@@ -1,0 +1,52 @@
+Visible locations: 4345
+  hours null (no week, or a period that cannot be read): 18
+  always (twentyfourseven, or a whole week of periods): 3699  -> «Ανοιχτό 24/7»
+  regular periods: 628  -> «Ωράριο …»
+  of which the same hours every day, written without the days: 217
+
+Groups of days in the tag (el):
+  1: 342
+  2: 267
+  3: 12
+  4: 2
+  5: 4
+  6: 1
+
+Tag length in characters (el): median 26, p90 44, p99 80, max 124
+
+Commonest tags (el):
+  168 × Ωράριο Δευ–Παρ 08:00–21:00 · Σάβ 08:00–20:00
+  95 × Ωράριο 06:00–22:00
+  75 × Ωράριο Δευ–Σάβ 07:00–21:00
+  20 × Ωράριο 06:00–21:59
+  16 × Ωράριο Δευ–Σάβ 08:00–21:00
+  14 × Ωράριο 07:00–21:00
+  11 × Ωράριο 06:00–23:59
+  11 × Ωράριο Δευ–Παρ 06:00–21:00 · Σάβ 06:00–20:00
+
+Longest tags (el, then en):
+  GR-PPC-Scs42726-L
+    Ωράριο Δευ 08:30–16:30 · Τρί 08:30–14:30, 16:30–18:00 · Τετ 08:30–16:30 · Πέμ–Παρ 08:30–14:30, 16:30–18:00 · Σάβ 10:30–13:00
+    Hours Mon 08:30–16:30 · Tue 08:30–14:30, 16:30–18:00 · Wed 08:30–16:30 · Thu–Fri 08:30–14:30, 16:30–18:00 · Sat 10:30–13:00
+  GR-NRG-S1192
+    Ωράριο Δευ 06:00–22:59 · Τρί 06:00–17:59 · Τετ 06:00–22:59 · Πέμ 06:00–17:59 · Παρ 06:00–22:59 · Σάβ 06:00–17:59
+    Hours Mon 06:00–22:59 · Tue 06:00–17:59 · Wed 06:00–22:59 · Thu 06:00–17:59 · Fri 06:00–22:59 · Sat 06:00–17:59
+  GR-EMU-S7078391518882312101791371-L
+    Ωράριο Δευ–Τετ 00:00–23:59 · Πέμ 18:30–23:59 · Παρ 00:00–23:59 · Σάβ 15:00–23:59 · Κυρ 00:00–23:59
+    Hours Mon–Wed 00:00–23:59 · Thu 18:30–23:59 · Fri 00:00–23:59 · Sat 15:00–23:59 · Sun 00:00–23:59
+  GR-PPC-Scs33493-L
+    Ωράριο Δευ 10:00–17:59 · Τρί 10:00–20:59 · Τετ 10:00–17:59 · Πέμ 10:00–20:59 · Παρ–Σάβ 10:00–23:59
+    Hours Mon 10:00–17:59 · Tue 10:00–20:59 · Wed 10:00–17:59 · Thu 10:00–20:59 · Fri–Sat 10:00–23:59
+  GR-PPC-Scs40697-L
+    Ωράριο Δευ 08:30–17:00 · Τρί 08:30–19:00 · Τετ 08:30–17:00 · Πέμ 08:00–19:00 · Παρ 08:30–19:00
+    Hours Mon 08:30–17:00 · Tue 08:30–19:00 · Wed 08:30–17:00 · Thu 08:00–19:00 · Fri 08:30–19:00
+
+Weeks with a day of two periods or more: 7
+Longest group of days (el): 32 characters, «Δευ–Παρ 00:00–01:59, 06:00–23:59», GR-HEC-SE003
+  its week: Δευ–Παρ 00:00–01:59, 06:00–23:59 · Σάβ 00:00–23:59 · Κυρ 00:00–01:59, 06:00–23:59
+Longest group of days (en): 32 characters, «Mon–Fri 00:00–01:59, 06:00–23:59», GR-HEC-SE003
+  its week: Mon–Fri 00:00–01:59, 06:00–23:59 · Sat 00:00–23:59 · Sun 00:00–01:59, 06:00–23:59
+Longest piece the slip keeps on one line (el): 21 characters, «Δευ–Παρ 00:00–23:59 ·», GR-EMU-S1786529360860466960244207-L
+Longest piece the slip keeps on one line (en): 21 characters, «Mon–Fri 00:00–23:59 ·», GR-EMU-S1786529360860466960244207-L
+
+Weeks with a period past midnight: 0

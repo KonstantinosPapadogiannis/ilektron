@@ -1,0 +1,27 @@
+{
+ "width": 1440,
+ "path": "/",
+ "fixture": true,
+ "hold": [],
+ "fail": [],
+ "map": "drawn",
+ "height": 9102,
+ "overflow": 0,
+ "logs": [
+  "api: 200 /src/lib/api/client.ts",
+  "api: 200 /src/lib/api/queries.ts",
+  "reqfail: http://localhost:8740/api/v1/handover/points?radius_km=10 net::ERR_ABORTED",
+  "reqfail: http://localhost:8740/api/v1/vehicles?ids=f971d26b-2207-45d1-869b-6721d0b38a9b&ids=65ab6616-4b88-49fb-9563-2e51e0c66d83&ids=cfe2ae21-4c85-5f4f-0603-52980ce580f2&ids=438d036a-66dd-4dd0-8d0c-eeaa4e1e82cb&ids=776644a5-1ec8-cb13-92d1-ac9d10c36826&ids=bc318a9b-d468-c4f5-17d2-09ad143e453a&ids=b58bc94d-d929-ad71-d95b-08b877bf76ba&ids=b9e7c949-6ebd-4dc4-99f1-407805f8bb88&ids=3eeb9402-b4af-2db7-6c0a-93490753db61&ids=733c8dff-3281-4e5f-acef-a481f931711e&ids=f84478bc-3d6d-4fa6-9853-08ef9e9f6849&ids=8c8b6921-b0d7-41bd-8f45-fff68ed8b34a&ids=12bf535a-a2fb-55cf-cd1a-4433104a0108&ids=468bac3a-0cc5-4fc8-bd76-e635897463cb&ids=6d89611f-5622-f983-8949-fc6dedaf4b1a&ids=005874fa-8049-4ee7-925c-d46134d024d4&ids=32d73f44-3116-4fa0-ae7e-1067116094e5&ids=ffbc06b2-c096-4278-b367-977dc336e794&ids=dbd87e96-697f-4cf9-a2b8-1c3f57c54f8b&ids=a368aa50-fa4e-4842-b363-8b7a7e13977d&ids=91a05bbc-978f-4e36-9d36-5e59bee46c8d&ids=9a8e280a-5f21-9a8d-0f82-9623f72f1ae0&ids=de8dda4a-9233-4e50-8c2f-664db4bd8bcf net::ERR_ABORTED",
+  "reqfail: http://localhost:8740/api/v1/networks net::ERR_ABORTED",
+  "reqfail: http://localhost:8740/api/v1/meta net::ERR_ABORTED",
+  "reqfail: http://localhost:8740/api/v1/stations/summary net::ERR_ABORTED",
+  "reqfail: http://localhost:8740/api/v1/enquiries/token net::ERR_ABORTED",
+  "api: 200 /api/v1/handover/points",
+  "api: 200 /api/v1/vehicles",
+  "api: 200 /api/v1/stations/summary",
+  "api: 200 /api/v1/meta",
+  "api: 200 /api/v1/networks",
+  "api: 200 /api/v1/enquiries/token",
+  "api: 200 /api/v1/handover/plan"
+ ]
+}

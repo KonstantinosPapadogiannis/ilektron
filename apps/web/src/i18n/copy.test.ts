@@ -1,5 +1,6 @@
 // Checks that every text in the approved mockup made it into el.json / en.json unchanged,
-// apart from the ones rewritten for ΜΥΦΑΗ (decision N4), which are checked separately.
+// apart from the ones rewritten for ΜΥΦΑΗ (decision N4) and for the ranked plan (Φ4-T4),
+// which are checked separately.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -122,6 +123,12 @@ const N4: Record<string, string> = {
   footLive: "footer.live",
 };
 
+/**
+ * Mockup STRINGS keys the plan no longer prints as the mockup did (Φ4-T4, approved 2026-12-24): it ranks by
+ * cost and time, not by minutes and distance, and leaves stations for customers out. Checked below.
+ */
+const PLAN_COPY = ["statusReady", "note", "empty", "customers"];
+
 /** Mockup STRINGS key → our key, the mockup's arguments and the matching i18next options. */
 const DYNAMIC: [string, string, unknown[], Record<string, unknown>][] = [
   ["title", "meta.title", [], {}],
@@ -136,11 +143,7 @@ const DYNAMIC: [string, string, unknown[], Record<string, unknown>][] = [
   ["directionsLabel", "slip.directionsLabel", ["ΕΚΟ Κηφισίας"], { name: "ΕΚΟ Κηφισίας" }],
   ["pick", "slip.pick", [], {}],
   ["open247", "slip.open247", [], {}],
-  ["customers", "slip.customers", [], {}],
   ["hours", "slip.hours", ["07:00–23:00"], { hours: "07:00–23:00" }],
-  ["statusReady", "slip.ready", [], {}],
-  ["note", "slip.note", ["12", 15], { count: 12, km: 15 }],
-  ["empty", "slip.empty", [15], { km: 15 }],
   ["widen", "slip.widen", [40], { km: 40 }],
   ["error", "common.error", [], {}],
   ["retry", "common.retry", [], {}],
@@ -236,13 +239,15 @@ describe("dynamic copy", () => {
     }
   });
 
-  it("formats counts by locale, as the mockup did with Intl", () => {
-    expect(tEl("slip.note", { count: 1234, km: 40 })).toBe((STRINGS.el.note as Fn)("1.234", 40));
-    expect(tEn("slip.note", { count: 1234, km: 40 })).toBe((STRINGS.en.note as Fn)("1,234", 40));
+  it("checks every key of the mockup’s STRINGS somewhere in this file", () => {
+    const checked = new Set([...DYNAMIC.map(([key]) => key), "boardCells", "facts", "stamp", ...PLAN_COPY]);
+    for (const lang of ["el", "en"] as const) {
+      expect(Object.keys(STRINGS[lang]).filter((key) => !checked.has(key)), lang).toEqual([]);
+    }
   });
 
   it("uses the singular where the mockup always said the plural", () => {
-    expect(tEl("slip.note", { count: 1, km: 15 })).toMatch(/^Ελέγξαμε 1 σταθμό σε/);
+    expect(tEl("slip.note", { count: 1, km: 15, vot: "20" })).toMatch(/^Ελέγξαμε 1 σταθμό σε/);
     expect(tEl("points.cellAll", { count: 1 })).toBe("1 φορτιστής");
     expect(tEn("fleet.time", { count: 1, km: 9 })).toBe("1 minute, +9 km of range");
     expect(tEl("networks.otherNets", { count: 1, list: "A (2)" })).toBe("Ακόμη 1 δίκτυο με λιγότερους σταθμούς: A (2).");
@@ -278,6 +283,54 @@ describe("ΜΥΦΑΗ texts (decision N4)", () => {
     expect(tEn("networks.stamp", { count: 4358, updated: "16 December 2026, 14:32" })).toBe(
       "MYFAH data, last updated 16 December 2026, 14:32, 4,358 stations.",
     );
+  });
+});
+
+describe("slip plan copy (Φ4-T4, approved 2026-12-24)", () => {
+  /** Our key, its options, and the approved Greek and English. */
+  const APPROVED: [string, Record<string, unknown>, string, string][] = [
+    ["slip.ready", {}, "Οι πιο συμφέρουσες στάσεις κοντά στο σημείο", "The best-value stops near the point"],
+    ["slip.readyYou", {}, "Οι πιο συμφέρουσες στάσεις κοντά σας", "The best-value stops near you"],
+    [
+      "slip.note",
+      { count: 203, km: 15, vot: "20" },
+      "Ελέγξαμε 203 σταθμούς σε ακτίνα 15 χλμ. Η σειρά βγαίνει από το κόστος της φόρτισης και τον χρόνο ως το τέλος της, με κάθε ώρα να μετράει 20 €. Όσοι δεν φαίνονται ελεύθεροι τώρα ή δεν δηλώνουν τιμή έρχονται μετά.",
+      "We checked 203 stations within 15 km. They are ranked by what the charge costs and the time until it is done, with each hour counted as €20. Stations that don’t show as free right now or don’t publish a price come after.",
+    ],
+    [
+      "slip.empty",
+      { km: 15 },
+      "Σε 15 χλμ. από το σημείο δεν βρέθηκε φορτιστής που να εξυπηρετεί αυτό το μοντέλο τώρα.",
+      "No charger within 15 km of the point can charge this model right now.",
+    ],
+    [
+      "slip.emptyYou",
+      { km: 15 },
+      "Σε 15 χλμ. από εσάς δεν βρέθηκε φορτιστής που να εξυπηρετεί αυτό το μοντέλο τώρα.",
+      "No charger within 15 km of you can charge this model right now.",
+    ],
+    [
+      "slip.failRouting",
+      {},
+      "Η υπηρεσία δρομολόγησης δεν απαντά αυτή τη στιγμή, οπότε δεν μετρήθηκαν οι διαδρομές ως τους σταθμούς. Ξαναδοκιμάστε σε λίγο.",
+      "The routing service isn’t answering right now, so the drives to the stations couldn’t be measured. Try again shortly.",
+    ],
+    ["slip.failServer", {}, "Ο διακομιστής απάντησε με σφάλμα. Ξαναδοκιμάστε σε λίγο.", "The server answered with an error. Try again shortly."],
+  ];
+
+  it.each(APPROVED)("prints %s as approved", (key, params, greek, english) => {
+    expect(tEl(key, params)).toBe(greek);
+    expect(tEn(key, params)).toBe(english);
+  });
+
+  it("formats the station count by locale, as the mockup did with Intl", () => {
+    expect(tEl("slip.note", { count: 1234, km: 40, vot: "20" })).toMatch(/^Ελέγξαμε 1\.234 σταθμούς σε ακτίνα 40 χλμ\. /);
+    expect(tEn("slip.note", { count: 1234, km: 40, vot: "20" })).toMatch(/^We checked 1,234 stations within 40 km\. /);
+  });
+
+  it("has no «customers only» tag, since the plan leaves those stations out", () => {
+    expect(el.slip).not.toHaveProperty("customers");
+    expect(en.slip).not.toHaveProperty("customers");
   });
 });
 

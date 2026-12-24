@@ -1,7 +1,8 @@
 # ruff: noqa: RUF001, RUF002, RUF003 -- Greek names, copy and the formula, not Latin letters.
-"""``POST /v1/stations/rank`` (Φ4-T3, M2, ADR 0026) against the real schema (``make up``,
-Postgres on :5442, Redis db 15). The roads come from a stand-in for OSRM, whose client
-has its own tests (test_ranking_roads.py); everything else is the API's.
+"""``POST /v1/stations/rank`` (Φ4-T3, M2, ADR 0026) and ``POST /v1/handover/plan``, the
+rank from a handover point (Φ4-T4), against the real schema (``make up``, Postgres on
+:5442, Redis db 15). The roads come from a stand-in for OSRM, whose client has its own
+tests (test_ranking_roads.py); everything else is the API's.
 
 Every station sits due south of central Heraklion, at a distance chosen well away from
 the radii the tests ask for: one degree of latitude there is 110.947 km on WGS84.
@@ -382,6 +383,7 @@ async def test_an_option_says_where_on_what_when_and_for_how_much(
             "city": "Ηράκλειο",
             "lat": pytest.approx(ORIGIN_LAT - 8 / KM_PER_DEGREE_LAT, abs=1e-9),
             "lon": pytest.approx(ORIGIN_LON, abs=1e-9),
+            "hours": {"always": True, "regular": []},
         },
         "connector": {
             "id": connector_id,
@@ -471,6 +473,30 @@ async def test_a_request_may_weigh_time_and_distance_its_own_way(
     assert _ids(per_km) == ["GR-A", "GR-B"]
     assert per_km["weights"] == {"vot_eur_h": "20", "detour_eur_km": "0.5"}
     assert [o["money_eur"] for o in per_km["options"]] == ["13.25", "20.10"]
+
+
+async def test_a_station_carries_its_week_when_the_registry_gives_one(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    weekdays = {
+        "twentyfourseven": False,
+        "regular_hours": [
+            {"weekday": d, "period_begin": "08:00", "period_end": "21:00"} for d in range(1, 6)
+        ],
+    }
+    await _station(engine, "GR-WEEK", 4, evse(dc(50, flat("10.00"))), opening_times=weekdays)
+    await _station(engine, "GR-NONE", 6, evse(dc(50, flat("12.00"))), opening_times=None)
+    roads.roads = {"GR-WEEK": road(10, 6.5), "GR-NONE": road(12, 8)}
+
+    answer = await _rank(client)
+
+    assert [o["station"]["hours"] for o in answer["options"]] == [
+        {
+            "always": False,
+            "regular": [{"weekday": d, "begin": "08:00", "end": "21:00"} for d in range(1, 6)],
+        },
+        None,
+    ]
 
 
 async def test_the_limit_cuts_the_list_and_one_option_has_no_explanation(
@@ -748,6 +774,202 @@ async def test_a_request_outside_the_contract_is_a_422_problem(
     client: AsyncClient, roads: FakeRoads, changes: dict[str, Any]
 ) -> None:
     problem = await _problem(client, 422, **changes)
+
+    assert problem["code"] == "validation_failed"
+    assert roads.asked == []
+
+
+# --- the handover plan: the rank from a point (Φ4-T4) ----------------------------------
+
+PLAN_URL = "/v1/handover/plan"
+POINT = "her-test"
+POINT_KM_SOUTH = 10.0  # the plan's radius is drawn around the point, not the origin
+
+
+async def _point(engine: AsyncEngine, km_south: float = POINT_KM_SOUTH) -> None:
+    async with driver_connection(engine) as conn:
+        await conn.execute(
+            "INSERT INTO handover_points (slug, position, name_el, name_en, kind, geom, source)"
+            " VALUES ($1, 1, 'Σημείο δοκιμής', 'Test point', 'city',"
+            " ST_SetSRID(ST_MakePoint($3, $2), 4326)::geography,"
+            " 'https://www.openstreetmap.org/node/1')",
+            POINT,
+            ORIGIN_LAT - km_south / KM_PER_DEGREE_LAT,
+            ORIGIN_LON,
+        )
+
+
+def _plan_body(**changes: Any) -> dict[str, Any]:
+    """A plan from the point; a change to None leaves that field out."""
+    body: dict[str, Any] = {"vehicle_id": str(CAR), "point": POINT, "soc_from": 20, "soc_to": 80}
+    body.update(changes)
+    return {key: value for key, value in body.items() if value is not None}
+
+
+async def _plan(client: AsyncClient, **changes: Any) -> dict[str, Any]:
+    r = await client.post(PLAN_URL, json=_plan_body(**changes))
+    assert r.status_code == 200, r.text
+    answer: dict[str, Any] = r.json()
+    return answer
+
+
+async def _plan_problem(client: AsyncClient, status: int, **changes: Any) -> dict[str, Any]:
+    r = await client.post(PLAN_URL, json=_plan_body(**changes))
+    assert r.status_code == status, r.text
+    assert r.headers["content-type"].startswith(PROBLEM_MEDIA_TYPE)
+    problem: dict[str, Any] = r.json()
+    return problem
+
+
+async def test_a_plan_from_a_point_ranks_the_chargers_around_the_point(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _point(engine)
+    # 12 km from the point and 22 from the origin; 8 km from the origin and 18 from the point.
+    await _station(engine, "GR-BY-POINT", POINT_KM_SOUTH + 12, evse(dc(50, flat("10.00"))))
+    await _station(engine, "GR-BY-ORIGIN", -8, evse(dc(50, flat("10.00"))))
+    roads.roads = {"GR-BY-POINT": road(14, 12.5)}
+
+    answer = await _plan(client)
+
+    point_lat = ORIGIN_LAT - POINT_KM_SOUTH / KM_PER_DEGREE_LAT
+    assert answer["origin"] == {
+        "point": POINT,
+        "lat": pytest.approx(point_lat, abs=1e-9),
+        "lon": pytest.approx(ORIGIN_LON, abs=1e-9),
+    }
+    assert _ids(answer) == ["GR-BY-POINT"]
+    assert answer["stations_considered"] == 1
+    ((origin, stops),) = roads.asked
+    assert origin.lat == pytest.approx(point_lat, abs=1e-9)
+    assert origin.lon == pytest.approx(ORIGIN_LON, abs=1e-9)
+    assert sorted(stops) == ["GR-BY-POINT"]
+
+
+async def test_a_plan_from_coordinates_is_the_rank_from_there(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _golden(engine, roads)
+
+    rank = await _rank(client)
+    plan = await _plan(client, point=None, lat=ORIGIN_LAT, lon=ORIGIN_LON)
+
+    assert plan.pop("origin") == {"point": None, "lat": ORIGIN_LAT, "lon": ORIGIN_LON}
+    assert plan.pop("range_added_km") == 225
+    del rank["origin"]
+    assert plan == rank
+
+
+async def test_the_plan_says_how_far_the_charge_takes_the_car_never_rounding_up(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    await _point(engine)
+
+    # 60 kWh from 20 % to 80 % stores 36 kWh: 225 km at 16 kWh/100 km.
+    assert (await _plan(client))["range_added_km"] == 225
+    # To 77 %, 34.2 kWh: 213.75 km.
+    assert (await _plan(client, soc_to=77))["range_added_km"] == 213
+
+
+async def test_a_plan_for_a_car_without_dc_figures_offers_ac_and_no_dc_plan(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    # ADR 0024: AC only, or no DC plan said in so many words; never an assumed power.
+    await _point(engine, km_south=0)
+    await _station(engine, "GR-MIX", 4, evse(dc(100, flat("14.10"))), evse(ac(22, flat("6.00"))))
+    await _station(engine, "GR-DC", 6, evse(dc(150, flat("9.00"))))
+    roads.roads = {"GR-MIX": road(10, 6.5), "GR-DC": road(12, 8)}
+
+    answer = await _plan(client, vehicle_id=str(NO_DC_FIGURES))
+
+    assert answer["plans"] == {"ac": None, "dc": "no_curve"}
+    assert [(o["station"]["id"], o["connector"]["current"]) for o in answer["options"]] == [
+        ("GR-MIX", "AC")
+    ]
+    assert answer["excluded"]["incompatible"] == 1
+
+
+async def test_a_plan_leaves_out_chargers_for_customers_only(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _point(engine, km_south=0)
+    await _station(engine, "GR-RES", 4, evse(dc(50, flat("10.00")), parking=("CUSTOMERS",)))
+    roads.roads = {"GR-RES": road(10, 6.5)}
+
+    answer = await _plan(client)
+
+    assert answer["options"] == []
+    assert answer["excluded"]["restricted"] == 1
+
+
+async def test_a_plan_from_an_unknown_point_is_a_404_problem(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _point(engine)
+    await _station(engine, "GR-A", POINT_KM_SOUTH, evse(dc(50, flat("10.00"))))
+
+    problem = await _plan_problem(client, 404, point="nowhere")
+
+    assert problem["code"] == "point_not_found"
+    assert roads.asked == []
+
+
+async def test_a_plan_for_an_unknown_vehicle_is_a_404_problem(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _point(engine)
+
+    problem = await _plan_problem(client, 404, vehicle_id=str(uuid.UUID(int=7)))
+
+    assert problem["code"] == "vehicle_not_found"
+    assert roads.asked == []
+
+
+async def test_behind_the_proxy_a_plan_problem_names_the_path_the_client_asked_for(
+    engine: AsyncEngine, clock: FrozenClock, roads: FakeRoads, redis_db: str
+) -> None:
+    await _point(engine, km_south=0)
+    await _station(engine, "GR-A", 4, evse(dc(50, flat("10.00"))))
+    roads.down = True
+    async with _running_client(engine, clock, roads, redis_db, root_path="/api") as c:
+        missing = await c.post(f"/api{PLAN_URL}", json=_plan_body(point="nowhere"))
+        down = await c.post(f"/api{PLAN_URL}", json=_plan_body())
+        invalid = await c.post(f"/api{PLAN_URL}", json=_plan_body(soc_to=1))
+
+    assert [r.status_code for r in (missing, down, invalid)] == [404, 503, 422]
+    assert down.json()["code"] == "routing_unavailable"
+    assert {r.json()["instance"] for r in (missing, down, invalid)} == {f"/api{PLAN_URL}"}
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"lat": ORIGIN_LAT, "lon": ORIGIN_LON},
+        {"point": None},
+        {"point": None, "lat": ORIGIN_LAT},
+        {"point": None, "lon": ORIGIN_LON},
+        {"point": None, "lat": 33.99, "lon": ORIGIN_LON},
+        {"point": None, "lat": ORIGIN_LAT, "lon": 30.01},
+        {"point": "Her Test"},
+        {"point": "-her"},
+        {"point": "h" * 65},
+        {"soc_from": 80, "soc_to": 80},
+        {"soc_from": 80, "soc_to": 20},
+        {"radius_km": 0},
+        {"radius_km": 51},
+        {"limit": 0},
+        {"limit": 21},
+        # The plan weighs time as config/ranking.yaml does and offers public chargers only.
+        {"weights": {"vot_eur_h": 30}},
+        {"sockets": ["T2"]},
+        {"public_only": False},
+    ],
+    ids=lambda changes: ",".join(f"{k}={v}" for k, v in changes.items()),
+)
+async def test_a_plan_request_outside_the_contract_is_a_422_problem(
+    client: AsyncClient, roads: FakeRoads, changes: dict[str, Any]
+) -> None:
+    problem = await _plan_problem(client, 422, **changes)
 
     assert problem["code"] == "validation_failed"
     assert roads.asked == []

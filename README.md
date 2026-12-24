@@ -12,7 +12,7 @@ A fleet picks a handover point, such as an airport or a port, and a car model. i
 ![Every charging network registered in ΜΥΦΑΗ, with station counts and the most powerful chargers in Greece](docs/screenshots/networks.png)
 <sub>The networks section running locally against the real API on 23 December 2026. Station counts come live from ΜΥΦΑΗ (4,343 stations at the 13:34 update), CC BY 4.0.</sub>
 
-> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 is under way: the vehicle catalogue, the handover points and the ranking of chargers on OSRM roads are live. The planner's own endpoint, the handover plan, comes next (Φ4-T4); until then a plan ends in the slip's designed error state. See [Roadmap](#roadmap).
+> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 is under way: the vehicle catalogue, the handover points, the ranking of chargers on OSRM roads and the handover plan are live, so the planner on the home page gives real plans. Route fit comes next. See [Roadmap](#roadmap).
 
 ---
 
@@ -39,8 +39,8 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 |---|---|
 | ![Drivers section with live counts of fast chargers and CCS2 sockets](docs/screenshots/drivers.jpg) | ![Contact form with a required consent checkbox](docs/screenshots/contact.jpg) |
 | **For drivers.** Live counts of stations with chargers of 150 kW or more, stations with DC of 50 kW or more, and CCS2 sockets. | **Enquiries.** A required, unticked consent checkbox, a honeypot and a single-use time token. No third-party captcha. |
-| ![English home page with the planner in its error state](docs/screenshots/home-en.jpg) | ![Approved design mockup of the planner with sample data](docs/screenshots/planner-mockup.jpg) |
-| **English, live, before Φ4-T2.** The planner without its handover points, in its error state, with a retry. | **Approved design mockup (16 Dec 2026), sample data, not live.** This is how the planner looks once Φ4 lands. |
+| ![English charging slip: six chargers near Athens International Airport for a Tesla Model Y, with the drive, connector and charging minutes of each, and a map](docs/screenshots/slip-en.jpg) | ![Approved design mockup of the planner with sample data](docs/screenshots/planner-mockup.jpg) |
+| **English, live (24 Dec 2026).** The plan from Athens Airport for a Tesla Model Y, 20 → 80 %: the six chargers within 15 km that cost least in money and time, each with its drive from the point, connector and charging minutes. | **Approved design mockup (16 Dec 2026), sample data, not live.** The reference the page is built and compared against. |
 
 <p>
   <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="300">
@@ -68,8 +68,14 @@ The UI is bilingual (Greek and English). Unless a caption says otherwise, these 
 - Cleaned on import: motorbikes, microcars, entries the source marks unfinished and impossible consumption figures are left out with a reason; an on-board charger figure above 22 kW, which is the battery size copied into the field, becomes empty rather than a guess ([ADR 0022](docs/adr/0022-vehicle-catalogue.md)).
 - Many models in one call in the order asked, and search by name however it is typed: «ID.3», «id3» and «id 3» find the same car, «τέσλα» finds Tesla.
 
+**Handover planner (M2, Φ4)**
+- 10 handover points (5 airports, the ports of Piraeus and Rafina, Larissa Station in Athens, Syntagma and Glyfada) in [`config/handover_points.yaml`](config/handover_points.yaml), each coordinate taken from an OpenStreetMap element named in the file ([ADR 0025](docs/adr/0025-handover-points.md)).
+- The chargers around a point, or around the driver, are ranked for one car model by a generalized cost: the operator's OCPI price, plus the time until the charge is done (the drive on OSRM roads, the wait, and the charge on that model's curve with losses), with each hour counted as €20 ([ADR 0026](docs/adr/0026-station-ranking.md)). If OSRM does not answer, the plan says so; there is no straight-line fallback.
+- A car without DC figures is offered AC only, and the answer says why. No charging power is ever assumed ([ADR 0024](docs/adr/0024-planner-vehicle-search.md)).
+- The slip shows each station's opening hours as groups of days, such as «Mon–Fri 08:00–21:00 · Sat 08:00–20:00» ([ADR 0027](docs/adr/0027-handover-plan.md)).
+
 **Public API v1 (FastAPI)**
-- Stations, most recently updated first, with keyset pagination and an available-now filter. Also: a compact GeoJSON feed for the map with an optional bounding box and an `ETag`, station detail, tariffs, status history, live status for many stations in one call, national and per-network totals, data freshness and sources. Stations near a point or in a box come in Φ4.
+- Stations, most recently updated first, with keyset pagination and an available-now filter. Also: a compact GeoJSON feed for the map with an optional bounding box and an `ETag`, station detail, tariffs, status history, live status for many stations in one call, national and per-network totals, data freshness and sources. The station list also takes a point and a radius (`near`) or a box (`bbox`).
 - Search by station name, address or city, with or without accents, in Greeklish and by the English names of Greek places: Μυτιλήνη, μυτιληνη, Mytilini and Mytilene find the same stations.
 - At most one SQL statement per request, held by a test that counts them for every operation.
 - Errors are RFC 9457 `problem+json` with a stable `code` field. The committed OpenAPI document generates the web client's TypeScript types. A snapshot test fails if the document drifts from the app.
@@ -143,6 +149,7 @@ All routes live under `/api/v1`. The OpenAPI document is at `/api/v1/openapi.jso
 | POST | `/v1/cost/estimate` | Session cost from the OCPI tariff, line by line |
 | POST | `/v1/stations/rank` | Charging options around a place for one car model, ranked by price, drive, wait and charge time on OSRM roads, with the reason in a sentence ([ADR 0026](docs/adr/0026-station-ranking.md)) |
 | GET | `/v1/handover/points`, `/v1/handover/points/{id}` | Handover points with the chargers around them ([ADR 0025](docs/adr/0025-handover-points.md)) |
+| POST | `/v1/handover/plan` | The ranking from a handover point or the driver's position, with each station's weekly hours and the range the charge adds ([ADR 0027](docs/adr/0027-handover-plan.md)) |
 | GET | `/v1/networks` | Every network with its station count |
 | GET | `/v1/networks/{slug}` | One network: EVSEs by live status, DC stations and top DC power, sockets, tariff coverage |
 | GET | `/v1/vehicles?ids=`, `/v1/vehicles?query=` | Up to 100 car models in the order asked (`ids` repeated once per model, the unknown ones listed), or a search by name |
@@ -197,7 +204,7 @@ make test       # Python unit tests and web tests
 make test-int   # integration tests against the running stack (real Postgres and Redis)
 ```
 
-With the vehicle catalogue (Φ4-T1) that is 233 Python unit tests, 206 integration tests and 199 web tests, all passing ([evidence](docs/evidence/f4-t1/)).
+With the handover plan (Φ4-T4) that is 468 Python unit tests, 317 integration tests and 276 web tests, all passing ([evidence](docs/evidence/f4-t4/)).
 
 - Integration tests run against a separate database (`ilektron_test`) and Redis database 15. A test pins time through an injected clock dependency and never reads the wall clock.
 - A snapshot test of the OpenAPI document catches unintended API changes. `make lint` fails if the generated TypeScript types are stale.
@@ -237,6 +244,8 @@ Every major choice is written down as an [architecture decision record](docs/adr
 - [0021](docs/adr/0021-same-origin-no-cors.md): one origin behind Caddy, so no CORS middleware.
 - [0022](docs/adr/0022-vehicle-catalogue.md): the vehicle catalogue, Open EV Data at a pinned commit plus an extra file of newer models.
 - [0023](docs/adr/0023-vehicle-corrections.md): the makers' own figures over the source's wrong ones, and what counts as an estimated curve.
+- [0026](docs/adr/0026-station-ranking.md): one generalized cost for every charging option, on OSRM roads, with no assumed power.
+- [0027](docs/adr/0027-handover-plan.md): the handover plan, each station's week and the live charging slip.
 
 ## Data sources and licences
 
@@ -258,7 +267,7 @@ Network and car-maker logos belong to their owners. Each one appears only next t
 | Φ1 | ΜΥΦΑΗ ingestion, status collector, staleness rule, stations API | Done |
 | Φ2 | OCPI 2.2.1 tariff engine and cost estimate | Done |
 | Φ3 | Public API v1: summary, networks, search, meta, rate limits, enquiries | Done: 16 operations under `/api/v1` plus the health checks, `problem+json` codes, `ETag` and 304, keyset pagination, generated TypeScript types, search with or without accents and in Greeklish or English, consented enquiries, at most one SQL statement per request ([evidence](docs/evidence/f3-close/)). Stations near a point or in a box moved to Φ4 |
-| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | In progress: done are the vehicle catalogue ([evidence](docs/evidence/f4-t1/)), the handover points ([evidence](docs/evidence/f4-t2/)), and the ranking on OSRM roads with stations near a point or in a box ([evidence](docs/evidence/f4-t3/)); the handover plan next |
+| Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | In progress: done are the vehicle catalogue ([evidence](docs/evidence/f4-t1/)), the handover points ([evidence](docs/evidence/f4-t2/)), the ranking on OSRM roads with stations near a point or in a box ([evidence](docs/evidence/f4-t3/)), and the handover plan with the live charging slip ([evidence](docs/evidence/f4-t4/)); route fit next |
 | Φ5 | Public front end: home page (done), map, station page, network pages | Partly done |
 | Φ6 | Accounts with passkeys and Google sign-in | Planned |
 | Φ7 | Cookie consent and legal pages | Planned |

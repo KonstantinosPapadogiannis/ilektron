@@ -1,4 +1,4 @@
-import { useState, type Ref } from "react";
+import { Fragment, useState, type Ref } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useLocale } from "@/i18n/useLocale";
@@ -6,8 +6,9 @@ import { useHandoverPoints } from "@/lib/api/queries";
 import type { HandoverPlan, PlanOption } from "@/lib/api/types";
 import { vehicleName } from "@/lib/fleet";
 import { formatNumber } from "@/lib/format";
+import { weekGroups, type DayGroup } from "@/lib/hours";
 import { networkLogo } from "@/lib/logos";
-import { directionsUrl, formatDistance, stationName, WIDE_RADIUS_KM } from "@/lib/plan";
+import { directionsUrl, formatDistance, planFailure, stationName, WIDE_RADIUS_KM } from "@/lib/plan";
 import { pointName, type PlanQuery } from "@/lib/planner";
 
 import { SlipMap, type MapSearch } from "./SlipMap";
@@ -27,6 +28,8 @@ interface SlipProps {
   query: PlanQuery | null;
   radiusKm: number;
   plan: HandoverPlan | undefined;
+  /** Why the plan request failed, which the blank slip names. */
+  error: unknown;
   onRetry: () => void;
   /** Asks again for the points or models that did not load. */
   onRetryLists: () => void;
@@ -46,8 +49,8 @@ const Blank = ({ short = false }: { short?: boolean }) => (
   <span className={`${styles.blank} ${short ? styles.blankShort : ""}`} aria-hidden="true" />
 );
 
-/** The charging slip: the plan on a yellow stub, the quickest stops and a map. */
-export function Slip({ ref, phase, query, radiusKm, plan, onRetry, onRetryLists, onWiden }: SlipProps) {
+/** The charging slip: the plan on a yellow stub, the best-value stops and a map. */
+export function Slip({ ref, phase, query, radiusKm, plan, error, onRetry, onRetryLists, onWiden }: SlipProps) {
   const { t } = useTranslation();
   const locale = useLocale();
   const points = useHandoverPoints();
@@ -59,8 +62,9 @@ export function Slip({ ref, phase, query, radiusKm, plan, onRetry, onRetryLists,
 
   const vehicle = query?.vehicle;
   const origin = query?.origin;
+  const fromYou = origin?.kind === "geo";
   const point = origin?.kind === "point" ? points.data?.find((p) => p.id === origin.id) : undefined;
-  const pointLabel = origin?.kind === "geo" ? t("planner.yourLocation") : point ? pointName(point, locale) : null;
+  const pointLabel = fromYou ? t("planner.yourLocation") : point ? pointName(point, locale) : null;
 
   // What the stub says before the plan's numbers are in: shimmer bars while they are computed, blanks otherwise.
   const pending = (short = false) =>
@@ -74,7 +78,7 @@ export function Slip({ ref, phase, query, radiusKm, plan, onRetry, onRetryLists,
   if (phase === "waiting") status = t("slip.waiting");
   else if (phase === "locating") status = t("planner.locating");
   else if (phase === "computing")
-    status = t(origin?.kind === "geo" ? "slip.searchingYou" : "slip.searchingPoint", { km: fmt(radiusKm) });
+    status = t(fromYou ? "slip.searchingYou" : "slip.searchingPoint", { km: fmt(radiusKm) });
   else if (phase === "listsFailed") {
     status = t("slip.blankTitle");
     detail = t("slip.blankText");
@@ -82,21 +86,18 @@ export function Slip({ ref, phase, query, radiusKm, plan, onRetry, onRetryLists,
     action = { label: t("common.retry"), run: onRetryLists };
   } else if (phase === "error" || !shown) {
     status = t("slip.failTitle");
-    detail = t("common.error");
+    detail = t(planFailure(error));
     blank = true;
     action = { label: t("common.retry"), run: onRetry };
   } else if (shown.options.length === 0) {
-    status = t("slip.empty", { km: fmt(radiusKm) });
+    status = t(fromYou ? "slip.emptyYou" : "slip.empty", { km: fmt(radiusKm) });
     if (radiusKm < WIDE_RADIUS_KM) action = { label: t("slip.widen", { km: fmt(WIDE_RADIUS_KM) }), run: onWiden };
-  } else status = t("slip.ready");
+  } else status = t(fromYou ? "slip.readyYou" : "slip.ready");
 
   // While the request is out, the map draws the circle it searches.
+  const center = origin?.kind === "geo" ? origin : point;
   const search: MapSearch | null =
-    phase === "computing" && origin
-      ? origin.kind === "geo"
-        ? { at: [origin.lon, origin.lat], km: radiusKm }
-        : { pointId: origin.id, km: radiusKm }
-      : null;
+    phase === "computing" && center ? { at: [center.lon, center.lat], km: radiusKm } : null;
 
   return (
     <section ref={ref} id="plan" className={`${styles.section} wrap`} aria-labelledby="slip-title" tabIndex={-1}>
@@ -133,14 +134,17 @@ export function Slip({ ref, phase, query, radiusKm, plan, onRetry, onRetryLists,
             <div>
               <dt>{t("slip.range")}</dt>
               <dd>
-                {shown
-                  ? shown.range_added_km != null && t("slip.rangeAdd", { km: fmt(shown.range_added_km) })
-                  : pending(true)}
+                {shown ? t("slip.rangeAdd", { km: fmt(shown.range_added_km) }) : pending(true)}
               </dd>
             </div>
           </dl>
           <p className={styles.note}>
-            {shown && t("slip.note", { count: shown.stations_considered, km: fmt(radiusKm) })}
+            {shown &&
+              t("slip.note", {
+                count: shown.stations_considered,
+                km: fmt(radiusKm),
+                vot: fmt(Number(shown.weights.vot_eur_h), 2),
+              })}
           </p>
         </div>
 
@@ -184,7 +188,7 @@ export function Slip({ ref, phase, query, radiusKm, plan, onRetry, onRetryLists,
                     key={i}
                     option={option}
                     rank={i}
-                    fromPoint={origin?.kind !== "geo"}
+                    fromPoint={!fromYou}
                     active={active === i}
                     onActive={(on) => setActive(on ? i : null)}
                   />
@@ -216,13 +220,13 @@ interface OptionRowProps {
 function OptionRow({ option, rank, fromPoint, active, onActive }: OptionRowProps) {
   const { t } = useTranslation();
   const locale = useLocale();
-  const { station } = option;
-  const name = stationName(station, locale) ?? t("slip.stationFallback");
+  const { station, connector } = option;
+  const name = stationName(station) ?? t("slip.stationFallback");
   const logo = networkLogo(station.brand);
-  const distance = formatDistance(option.distance_m, locale);
-  const city = station.address?.city;
-  const hours = station.opening_hours;
-  const dc = option.current === "DC";
+  const distance = formatDistance(option.drive.metres, locale);
+  const { city, hours } = station;
+  const week = hours && !hours.always ? weekGroups(hours.regular, locale) : [];
+  const dc = connector.current === "DC";
 
   return (
     <li
@@ -266,18 +270,52 @@ function OptionRow({ option, rank, fromPoint, active, onActive }: OptionRowProps
         <p className={styles.tags}>
           {rank === 0 && <span className={`${styles.tag} ${styles.tagPick}`}>{t("slip.pick")}</span>}
           <span className={`${styles.tag} ${dc ? styles.tagDc : ""}`}>
-            {t(`sockets.${option.socket}`, { defaultValue: option.socket })} {option.current}{" "}
-            {formatNumber(option.station_kw, locale)} {t("units.kw")}
+            {t(`sockets.${connector.socket}`, { defaultValue: connector.socket })} {connector.current}{" "}
+            {formatNumber(connector.kw, locale)} {t("units.kw")}
           </span>
-          {hours && (
-            <span className={styles.tag}>{hours === "24/7" ? t("slip.open247") : t("slip.hours", { hours })}</span>
-          )}
-          {station.access === "customers" && <span className={styles.tag}>{t("slip.customers")}</span>}
+          {hours?.always && <span className={styles.tag}>{t("slip.open247")}</span>}
+          {week.length > 0 && <HoursTag groups={week} />}
         </p>
       </div>
       <p className={styles.min}>
-        <b>{formatNumber(option.minutes, locale)}</b> <span>{t("units.min")}</span>
+        <b>{formatNumber(option.charge.minutes, locale)}</b> <span>{t("units.min")}</span>
       </p>
     </li>
+  );
+}
+
+/** Stands in for the week in the translated label, to split it around the groups. */
+const WEEK = "\u0000";
+
+/**
+ * «Ωράριο Δευ–Παρ 08:00–21:00 · Σάβ 09:00–15:00», or «Ωράριο 07:00–23:00» when every day keeps the
+ * same hours. A group of days moves to the next line whole, the «·» after it kept on its line; a group
+ * wider than the line breaks only after a comma, between two periods, never within one or between the
+ * days and their first period.
+ */
+function HoursTag({ groups }: { groups: readonly DayGroup[] }) {
+  const { t } = useTranslation();
+  const [before, after = ""] = t("slip.hours", { hours: WEEK }).split(WEEK);
+  return (
+    <span className={styles.tag}>
+      {before}
+      {groups.map(({ days, periods }, i) => (
+        <Fragment key={days ?? ""}>
+          {i > 0 && " "}
+          <span className={styles.hoursGroup}>
+            {periods.map((period, j) => (
+              <Fragment key={period}>
+                {j > 0 && " "}
+                <span className={styles.unbroken}>
+                  {j === 0 && days ? `${days} ${period}` : period}
+                  {j < periods.length - 1 ? "," : i < groups.length - 1 ? "\u00a0·" : ""}
+                </span>
+              </Fragment>
+            ))}
+          </span>
+        </Fragment>
+      ))}
+      {after}
+    </span>
   );
 }

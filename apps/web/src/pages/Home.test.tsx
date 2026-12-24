@@ -2,10 +2,20 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import i18n from "@/i18n";
-import type { HandoverPlan, HandoverPoint, PlanOption, PlanStation, Vehicle } from "@/lib/api/types";
+import type { HandoverPoint, Vehicle } from "@/lib/api/types";
 import { COMPARE, DEFAULT_VEHICLE } from "@/lib/fleet";
 import { GEO_OPTION } from "@/lib/planner";
-import { never, problem, stubApi, testPoint, testVehicle, vehicleList } from "@/test/api";
+import {
+  never,
+  type OptionChanges,
+  problem,
+  stubApi,
+  testOption,
+  testPlan,
+  testPoint,
+  testVehicle,
+  vehicleList,
+} from "@/test/api";
 import { renderWithProviders } from "@/test/providers";
 
 import { Home } from "./Home";
@@ -46,58 +56,69 @@ const VEHICLES: Vehicle[] = [
   }),
 ];
 
-function option(over: Partial<Omit<PlanOption, "station">> & { station?: Partial<PlanStation> }): PlanOption {
-  const { station, ...rest } = over;
-  return {
-    distance_m: 168,
-    current: "DC",
-    socket: "T2_COMBO",
-    station_kw: 180,
-    minutes: 16,
-    ...rest,
+/** The slip's first row; a test changes what it needs. */
+const option = ({ station, connector, drive, charge, ...over }: OptionChanges = {}) =>
+  testOption({
+    ...over,
     station: {
       name: "ΔΑΑ Στάθμευση μικρής διάρκειας Β",
-      name_en: null,
       brand: "DEI Blue",
-      location: { coordinates: [23.946, 37.9372] },
-      opening_hours: "24/7",
-      address: { city: "Σπάτα" },
-      access: null,
+      city: "Σπάτα",
+      lat: 37.9372,
+      lon: 23.946,
+      hours: { always: true, regular: [] },
       ...station,
     },
-  };
-}
+    connector: { socket: "T2_COMBO", standard: "IEC_62196_T2_COMBO", current: "DC", kw: 180, ...connector },
+    drive: { metres: 168, ...drive },
+    charge: { minutes: 16, ...charge },
+  });
+
+const WEEK = [
+  ...[1, 2, 3, 4, 5].map((weekday) => ({ weekday, begin: "07:00", end: "23:00" })),
+  { weekday: 6, begin: "09:00", end: "13:00" },
+  { weekday: 6, begin: "17:00", end: "20:00" },
+];
 
 // Test data shaped like the reference slip; not live values.
-const PLAN: HandoverPlan = {
-  origin: { id: "ath-airport", lat: 37.9364, lon: 23.9445 },
-  soc_from: 20,
-  soc_to: 80,
+const PLAN = testPlan({
+  origin: { point: "ath-airport", lat: 37.9364, lon: 23.9445 },
   energy_kwh: 45,
   range_added_km: 269,
   stations_considered: 213,
   options: [
-    option({}),
+    option(),
     option({
-      distance_m: 1600,
+      rank: 2,
+      drive: { metres: 1600 },
       station: {
         name: "Shell 118 Αεροδρόμιο",
         brand: "nrg incharge",
-        opening_hours: "Mo-Fr 07:00-23:00",
-        access: "customers",
-        location: { coordinates: [23.928, 37.9295] },
+        hours: { always: false, regular: WEEK },
+        lat: 37.9295,
+        lon: 23.928,
       },
     }),
     option({
-      distance_m: 5420,
-      current: "AC",
-      socket: "T2",
-      station_kw: 22,
-      minutes: 95,
-      station: { name: null, brand: null, opening_hours: null, address: null, location: { coordinates: [23.925, 37.889] } },
+      rank: 3,
+      drive: { metres: 5420 },
+      connector: { socket: "T2", standard: "IEC_62196_T2", current: "AC", kw: 22 },
+      charge: { minutes: 95 },
+      station: { name: null, brand: null, city: "", hours: null, lat: 37.889, lon: 23.925 },
+    }),
+    option({
+      rank: 4,
+      drive: { metres: 4800 },
+      station: {
+        name: "My market Σπάτα",
+        brand: "nrg incharge",
+        hours: { always: false, regular: [1, 2, 3, 4, 5, 6, 7].map((weekday) => ({ weekday, begin: "07:00", end: "23:00" })) },
+        lat: 37.966,
+        lon: 23.9063,
+      },
     }),
   ],
-};
+});
 
 const LISTS = { "/handover/points": POINTS, "/vehicles": vehicleList(VEHICLES) };
 
@@ -145,7 +166,7 @@ it("plans with the defaults as soon as the lists are in and fills the slip", asy
   expect(stub("slip.charge")).toHaveTextContent("20 → 80%");
   expect(stub("slip.energy")).toHaveTextContent("45 kWh");
   expect(stub("slip.range")).toHaveTextContent("+269 χλμ.");
-  expect(within(section).getByText(/^Ελέγξαμε 213 σταθμούς σε ακτίνα 15 χλμ\./)).toBeInTheDocument();
+  expect(within(section).getByText(el("slip.note", { count: 213, km: "15", vot: "20" }))).toBeInTheDocument();
   expect(slipStatus()).toHaveTextContent(el("slip.ready"));
 });
 
@@ -153,7 +174,7 @@ it("prints each option as the mockup does", async () => {
   stubApi({ ...LISTS, "/handover/plan": PLAN });
   renderWithProviders(<Home />);
   await planned();
-  const [first, second, third] = rows() as [HTMLElement, HTMLElement, HTMLElement];
+  const [first, second, third, fourth] = rows() as [HTMLElement, HTMLElement, HTMLElement, HTMLElement];
 
   const logo = within(first).getByRole("img", { name: "DEI Blue" });
   expect(logo).toHaveAttribute("src", "/logos/networks/deiblue.svg");
@@ -176,8 +197,14 @@ it("prints each option as the mockup does", async () => {
   expect(second).toHaveTextContent("Σπάτα, 1,6 χλμ. από το σημείο.");
   expect([...second.querySelectorAll(".tag")].map((tag) => tag.textContent)).toEqual([
     "CCS2 DC 180 kW",
-    el("slip.hours", { hours: "Mo-Fr 07:00-23:00" }),
-    el("slip.customers"),
+    el("slip.hours", { hours: "Δευ–Παρ 07:00–23:00\u00a0· Σάβ 09:00–13:00, 17:00–20:00" }),
+  ]);
+  // A line of the tag breaks after a «·», between two groups of days; inside a group only after a
+  // comma, between two periods, never within a period or between the days and their first one.
+  const groups = [...second.querySelectorAll(".hoursGroup")];
+  expect(groups.map((group) => [...group.querySelectorAll(".unbroken")].map((piece) => piece.textContent))).toEqual([
+    ["Δευ–Παρ 07:00–23:00\u00a0·"],
+    ["Σάβ 09:00–13:00,", "17:00–20:00"],
   ]);
 
   // No name, network, city or hours in the data.
@@ -186,6 +213,12 @@ it("prints each option as the mockup does", async () => {
   expect(third).toHaveTextContent(/^3.*5,4 χλμ\. από το σημείο\./);
   expect([...third.querySelectorAll(".tag")].map((tag) => tag.textContent)).toEqual(["Type 2 AC 22 kW"]);
   expect(third.querySelector(".tagDc")).toBeNull();
+
+  // The same hours every day: the mockup's own tag, without the days.
+  expect([...fourth.querySelectorAll(".tag")].map((tag) => tag.textContent)).toEqual([
+    "CCS2 DC 180 kW",
+    el("slip.hours", { hours: "07:00–23:00" }),
+  ]);
 });
 
 it("shows what it is doing while the plan is worked out, and holds the button", async () => {
@@ -210,7 +243,7 @@ it("says when the plan fails and tries again on request", async () => {
 
   const retry = await within(slip()).findByRole("button", { name: el("common.retry") });
   expect(slipStatus()).toHaveTextContent(el("slip.failTitle"));
-  expect(slipStatus()).toHaveTextContent(el("common.error"));
+  expect(slipStatus()).toHaveTextContent(el("slip.failServer"));
   expect(rows()).toHaveLength(0);
   // Nothing is coming: the empty rows stay still.
   expect(slip().querySelector("article")).toHaveAttribute("aria-busy", "false");
@@ -220,6 +253,18 @@ it("says when the plan fails and tries again on request", async () => {
   await user.click(retry);
   await planned();
   expect(requests).toBe(2);
+});
+
+it.each([
+  ["the roads are not answering", () => problem(503, "routing_unavailable"), "slip.failRouting"],
+  ["the server cannot be reached", () => Promise.reject(new TypeError("Failed to fetch")), "common.error"],
+])("says when %s", async (_, answer, detail) => {
+  stubApi({ ...LISTS, "/handover/plan": answer });
+  renderWithProviders(<Home />);
+
+  await within(slip()).findByRole("button", { name: el("common.retry") });
+  expect(slipStatus()).toHaveTextContent(el("slip.failTitle"));
+  expect(slipStatus()).toHaveTextContent(el(detail));
 });
 
 it("offers a wider search when nothing is in range, and only once", async () => {
@@ -234,7 +279,7 @@ it("offers a wider search when nothing is in range, and only once", async () => 
   await waitFor(() => expect(slipStatus()).toHaveTextContent(el("slip.empty", { km: "40" })));
   expect(planBodies(fetchMock).map((body) => body.radius_km)).toEqual([15, 40]);
   expect(within(slip()).queryByRole("button")).not.toBeInTheDocument();
-  expect(within(slip()).getByText(/^Ελέγξαμε 213 σταθμούς σε ακτίνα 40 χλμ\./)).toBeInTheDocument();
+  expect(within(slip()).getByText(el("slip.note", { count: 213, km: "40", vot: "20" }))).toBeInTheDocument();
 });
 
 it("says the data did not load when the lists fail, without asking for a plan", async () => {
@@ -325,7 +370,23 @@ it("says it is finding the device, then plans from there", async () => {
   expect(planBodies(fetchMock).at(-1)).toMatchObject({ lat: 37.98381, lon: 23.72754 });
   expect(planBodies(fetchMock).at(-1)).not.toHaveProperty("point");
   expect(stub("slip.point")).toHaveTextContent(el("planner.yourLocation"));
+  expect(slipStatus()).toHaveTextContent(el("slip.readyYou"));
   expect(rows()[0]).toHaveTextContent(`170 μ. ${el("slip.fromYou")}.`);
+});
+
+it("says when nothing is in range of the device", async () => {
+  Object.defineProperty(navigator, "geolocation", {
+    value: { getCurrentPosition: (ok: PositionCallback) => ok({ coords: { latitude: 37.98381, longitude: 23.72754 } } as GeolocationPosition) },
+    configurable: true,
+  });
+  stubApi({ ...LISTS, "/handover/plan": testPlan({ ...PLAN, options: [] }) });
+  const user = userEvent.setup();
+  renderWithProviders(<Home />);
+  await waitFor(() => expect(slipStatus()).toHaveTextContent(el("slip.empty", { km: "15" })));
+
+  await user.selectOptions(screen.getByLabelText(el("planner.point")), GEO_OPTION);
+  await user.click(screen.getByRole("button", { name: el("planner.go") }));
+  await waitFor(() => expect(slipStatus()).toHaveTextContent(el("slip.emptyYou", { km: "15" })));
 });
 
 it("lights up the pin of the row under the pointer", async () => {

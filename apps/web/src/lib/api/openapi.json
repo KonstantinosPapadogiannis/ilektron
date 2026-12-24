@@ -978,6 +978,47 @@
         }
       }
     },
+    "/v1/handover/plan": {
+      "post": {
+        "tags": [
+          "handover"
+        ],
+        "summary": "Plan Handover",
+        "operationId": "plan_handover_v1_handover_plan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HandoverPlanOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/enquiries/token": {
       "get": {
         "tags": [
@@ -1810,6 +1851,116 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "HandoverPlanOut": {
+        "properties": {
+          "vehicle": {
+            "$ref": "#/components/schemas/RankVehicleOut"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/PlanOriginOut"
+          },
+          "departure_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Departure At"
+          },
+          "soc_from": {
+            "type": "integer",
+            "title": "Soc From"
+          },
+          "soc_to": {
+            "type": "integer",
+            "title": "Soc To"
+          },
+          "radius_km": {
+            "type": "integer",
+            "title": "Radius Km"
+          },
+          "energy_kwh": {
+            "type": "number",
+            "title": "Energy Kwh",
+            "description": "The energy the battery stores."
+          },
+          "plans": {
+            "$ref": "#/components/schemas/PlansOut"
+          },
+          "weights": {
+            "$ref": "#/components/schemas/WeightsOut"
+          },
+          "stations_considered": {
+            "type": "integer",
+            "title": "Stations Considered"
+          },
+          "excluded": {
+            "$ref": "#/components/schemas/ExcludedOut"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/RankOptionOut"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "explanation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExplanationOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the first two options have known prices and minutes."
+          },
+          "assumptions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "departure_now",
+                "soc_from_at_plug_in",
+                "leaves_when_charged",
+                "reliability_not_priced",
+                "dc_curve_estimated"
+              ]
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "losses": {
+            "$ref": "#/components/schemas/LossesOut"
+          },
+          "road_data": {
+            "$ref": "#/components/schemas/RoadDataOut"
+          },
+          "range_added_km": {
+            "type": "integer",
+            "title": "Range Added Km",
+            "description": "The stored energy at the vehicle's average consumption, rounded down."
+          }
+        },
+        "type": "object",
+        "required": [
+          "vehicle",
+          "origin",
+          "departure_at",
+          "soc_from",
+          "soc_to",
+          "radius_km",
+          "energy_kwh",
+          "plans",
+          "weights",
+          "stations_considered",
+          "excluded",
+          "options",
+          "explanation",
+          "assumptions",
+          "losses",
+          "road_data",
+          "range_added_km"
+        ],
+        "title": "HandoverPlanOut",
+        "description": "The rank from the point: its options and why, on which assumptions, and how far\nthe charge takes the car."
+      },
       "HandoverPointOut": {
         "properties": {
           "id": {
@@ -1893,6 +2044,34 @@
           "status"
         ],
         "title": "Health"
+      },
+      "HoursPeriodOut": {
+        "properties": {
+          "weekday": {
+            "type": "integer",
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Weekday",
+            "description": "ISO weekday: 1 is Monday, 7 is Sunday."
+          },
+          "begin": {
+            "type": "string",
+            "title": "Begin",
+            "description": "Local time, HH:MM."
+          },
+          "end": {
+            "type": "string",
+            "title": "End",
+            "description": "Local time, HH:MM: 23:59 is the end of the day, and an end before the begin runs past midnight."
+          }
+        },
+        "type": "object",
+        "required": [
+          "weekday",
+          "begin",
+          "end"
+        ],
+        "title": "HoursPeriodOut"
       },
       "LocalizedText": {
         "properties": {
@@ -2105,6 +2284,127 @@
           "lon"
         ],
         "title": "OriginOut"
+      },
+      "PlanOriginOut": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "point": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point",
+            "description": "The handover point's id; null for coordinates."
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lon",
+          "point"
+        ],
+        "title": "PlanOriginOut"
+      },
+      "PlanRequest": {
+        "properties": {
+          "vehicle_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Vehicle Id"
+          },
+          "point": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Point",
+            "description": "A handover point's id, e.g. ath-airport."
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 42.0,
+                "minimum": 34.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat",
+            "description": "The origin without a point, WGS84."
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 30.0,
+                "minimum": 19.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon",
+            "description": "The origin without a point, WGS84."
+          },
+          "soc_from": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 0.0,
+            "title": "Soc From",
+            "description": "State of charge at plug-in, % of usable."
+          },
+          "soc_to": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Soc To",
+            "description": "State of charge to charge to."
+          },
+          "radius_km": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Radius Km",
+            "description": "Stations within this distance.",
+            "default": 15
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "description": "Options to return.",
+            "default": 6
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "vehicle_id",
+          "soc_from",
+          "soc_to"
+        ],
+        "title": "PlanRequest",
+        "description": "A plan from a handover point, or from coordinates (the driver's own position): one\nof the two. It weighs time as ``config/ranking.yaml`` does and offers public chargers\nonly; ``POST /v1/stations/rank`` takes other weights, sockets and access."
       },
       "PlansOut": {
         "properties": {
@@ -2642,6 +2942,17 @@
           "lon": {
             "type": "number",
             "title": "Lon"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StationHoursOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the registry gives no week, or one with a period that cannot be read: a day left out of a list of hours reads as a closed day."
           }
         },
         "type": "object",
@@ -2652,7 +2963,8 @@
           "address",
           "city",
           "lat",
-          "lon"
+          "lon",
+          "hours"
         ],
         "title": "RankStationOut"
       },
@@ -2941,6 +3253,30 @@
           "next_cursor"
         ],
         "title": "StationHistoryOut"
+      },
+      "StationHoursOut": {
+        "properties": {
+          "always": {
+            "type": "boolean",
+            "title": "Always",
+            "description": "Open every minute of the week; regular is then empty."
+          },
+          "regular": {
+            "items": {
+              "$ref": "#/components/schemas/HoursPeriodOut"
+            },
+            "type": "array",
+            "title": "Regular",
+            "description": "By weekday, then by time."
+          }
+        },
+        "type": "object",
+        "required": [
+          "always",
+          "regular"
+        ],
+        "title": "StationHoursOut",
+        "description": "The station's week in its own time zone, from the registry's opening_times."
       },
       "StationOut": {
         "properties": {

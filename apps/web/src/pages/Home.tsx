@@ -64,6 +64,7 @@ export function Home() {
         query={query}
         radiusKm={radiusKm}
         plan={plan.data}
+        error={plan.error}
         onRetry={() => void plan.refetch()}
         onRetryLists={() => {
           if (points.isError && !points.data) void points.refetch();

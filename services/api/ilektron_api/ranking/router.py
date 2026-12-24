@@ -1,7 +1,9 @@
-"""``POST /api/v1/stations/rank`` (features.md §M2, ADR 0026).
+"""``POST /api/v1/stations/rank`` (features.md §M2, ADR 0026), and the ranking that
+``POST /api/v1/handover/plan`` runs from a handover point (Φ4-T4).
 
-One statement (ADR 0019) reads the vehicle, the visible locations with a live EVSE within
-the radius, their live connectors and the tariffs those carry. Each EVSE's status is its
+One statement (ADR 0019) reads the vehicle, the origin (the request's coordinates or a
+handover point's), the visible locations with a live EVSE within the radius of it, their
+live connectors and the tariffs those carry. Each EVSE's status is its
 effective status (N1, ``stations.staleness``), as everywhere else on the read path. The
 domain then screens the stations, OSRM gives the roads to the ones worth driving to, in
 one table request, and the domain prices and orders them.
@@ -16,9 +18,11 @@ from __future__ import annotations
 
 import logging
 from collections.abc import AsyncIterator, Mapping, Sequence
+from dataclasses import dataclass
 from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Annotated, Any
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy import text
@@ -26,6 +30,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ilektron_api.clock import Now
 from ilektron_api.domain.ranking.charging import Vehicle, plan_reasons
+from ilektron_api.domain.ranking.hours import WeeklyHours, weekly_hours
 from ilektron_api.domain.ranking.rank import (
     Leg,
     Option,
@@ -45,6 +50,7 @@ from ilektron_api.ranking.schemas import (
     DriveOut,
     ExcludedOut,
     ExplanationOut,
+    HoursPeriodOut,
     LocalizedText,
     LossBandOut,
     LossesOut,
@@ -59,6 +65,7 @@ from ilektron_api.ranking.schemas import (
     RankVehicleOut,
     RoadDataOut,
     SourceOut,
+    StationHoursOut,
     WeightsOut,
 )
 from ilektron_api.stations.router import SOCKET_LABELS
@@ -81,15 +88,16 @@ _CENTS = Decimal("0.01")
 
 # The location set is the home page's (a visible location with a live EVSE); a
 # location's plugs are its live EVSEs' live connectors, each with its current tariffs
-# by position. Without the vehicle the select still returns its one row, empty.
-RANK_SQL = text(
-    """
+# by position. Without the vehicle, or without the point, the select still returns its
+# one row, empty, and says which of the two it lacks.
+_RANK_SQL = """
     WITH origin AS (
-        SELECT ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography AS g
+        {origin}
     ),
     vehicle AS (
-        SELECT v.id, v.brand, v.model, v.variant, v.usable_kwh, v.obc_kw, v.ac_phases,
-               v.ac_ports, v.dc_max_kw, v.dc_ports, v.dc_curve, v.dc_curve_is_default
+        SELECT v.id, v.brand, v.model, v.variant, v.usable_kwh, v.consumption_kwh_100km,
+               v.obc_kw, v.ac_phases, v.ac_ports, v.dc_max_kw, v.dc_ports, v.dc_curve,
+               v.dc_curve_is_default
         FROM vehicles v
         WHERE v.id = :vehicle_id
     ),
@@ -129,14 +137,41 @@ RANK_SQL = text(
         WHERE t.id IN (SELECT unnest(p.tariff_ids) FROM plugs p)
     )
     SELECT
+        (SELECT jsonb_build_object('lat', ST_Y(o.g::geometry), 'lon', ST_X(o.g::geometry))
+         FROM origin o) AS origin,
         (SELECT to_jsonb(v) FROM vehicle v) AS vehicle,
         (SELECT COALESCE(jsonb_agg(to_jsonb(s) ORDER BY s.id), '[]') FROM sites s) AS sites,
         (SELECT COALESCE(jsonb_agg(to_jsonb(p) ORDER BY p.evse_id, p.connector_id), '[]')
          FROM plugs p) AS plugs,
         (SELECT COALESCE(jsonb_object_agg(u.id, to_jsonb(u) - 'id'), '{}') FROM used u)
             AS tariffs
-    """
-)
+"""
+AT_COORDINATES = "SELECT ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography AS g"
+AT_POINT = "SELECT p.geom AS g FROM handover_points p WHERE p.slug = :point"
+RANK_SQL = text(_RANK_SQL.replace("{origin}", AT_COORDINATES))
+RANK_FROM_POINT_SQL = text(_RANK_SQL.replace("{origin}", AT_POINT))
+
+
+@dataclass(frozen=True)
+class Asked:
+    """What a ranking is asked, by either endpoint; a weight left out is the one
+    ``config/ranking.yaml`` sets."""
+
+    vehicle_id: UUID
+    soc_from: int
+    soc_to: int
+    radius_km: int
+    limit: int
+    sockets: frozenset[str] | None = None
+    public_only: bool = True
+    vot_eur_h: Decimal | None = None
+    detour_eur_km: Decimal | None = None
+
+
+@dataclass(frozen=True)
+class Ranked:
+    answer: RankOut
+    consumption_kwh_100km: float
 
 
 async def get_session(request: Request) -> AsyncIterator[AsyncSession]:
@@ -231,10 +266,8 @@ def _tariffs(rows: Mapping[str, Mapping[str, Any]]) -> dict[int, dict[str, Any]]
     return tariffs
 
 
-def _weights(body: RankRequest, config: RankingConfig) -> Weights:
-    asked = body.weights
-    vot = None if asked is None else asked.vot_eur_h
-    detour = None if asked is None else asked.detour_eur_km
+def _weights(asked: Asked, config: RankingConfig) -> Weights:
+    vot, detour = asked.vot_eur_h, asked.detour_eur_km
     return Weights(
         vot_eur_h=config.weights.vot_eur_h if vot is None else vot,
         detour_eur_km=config.weights.detour_eur_km if detour is None else detour,
@@ -243,6 +276,15 @@ def _weights(body: RankRequest, config: RankingConfig) -> Weights:
 
 def _cents(value: Decimal) -> Decimal:
     return value.quantize(_CENTS, rounding=ROUND_HALF_UP)
+
+
+def _hours(week: WeeklyHours | None) -> StationHoursOut | None:
+    if week is None:
+        return None
+    return StationHoursOut(
+        always=week.always,
+        regular=[HoursPeriodOut(weekday=p.weekday, begin=p.begin, end=p.end) for p in week.regular],
+    )
 
 
 def _option(position: int, option: Option) -> RankOptionOut:
@@ -258,6 +300,7 @@ def _option(position: int, option: Option) -> RankOptionOut:
             city=site.city,
             lat=site.lat,
             lon=site.lon,
+            hours=_hours(weekly_hours(site.opening_times)),
         ),
         connector=RankConnectorOut(
             id=plug.connector_id,
@@ -321,47 +364,57 @@ def _losses(config: RankingConfig) -> LossesOut:
     )
 
 
-@router.post("/rank", response_model=RankOut)
-async def rank_stations(
-    body: RankRequest,
-    session: Annotated[AsyncSession, Depends(get_session)],
-    roads: Annotated[RoadRouter, Depends(get_road_router)],
-    config: Annotated[RankingConfig, Depends(get_ranking_config)],
-    now: Now,
-) -> RankOut:
-    params = {
-        "vehicle_id": body.vehicle_id,
-        "lat": body.lat,
-        "lon": body.lon,
-        "radius_m": body.radius_km * 1000.0,
+async def rank_from(
+    session: AsyncSession,
+    roads: RoadRouter,
+    config: RankingConfig,
+    now: datetime,
+    origin: Place | str,
+    asked: Asked,
+) -> Ranked:
+    """The ranking around ``origin``: coordinates, or a handover point's id."""
+    params: dict[str, Any] = {
+        "vehicle_id": asked.vehicle_id,
+        "radius_m": asked.radius_km * 1000.0,
     }
-    row = (await session.execute(RANK_SQL, params)).one()
+    if isinstance(origin, str):
+        statement = RANK_FROM_POINT_SQL
+        params["point"] = origin
+    else:
+        statement = RANK_SQL
+        params.update(lat=origin.lat, lon=origin.lon)
+    row = (await session.execute(statement, params)).one()
     # The roads can take seconds; the pool's connection is not held while they do.
     await session.close()
     v = row.vehicle
     if v is None:
         raise ProblemError(404, "vehicle_not_found", "Vehicle not found")
+    if row.origin is None:
+        raise ProblemError(404, "point_not_found", "Handover point not found")
+    start = (
+        origin
+        if isinstance(origin, Place)
+        else Place(lat=float(row.origin["lat"]), lon=float(row.origin["lon"]))
+    )
 
     vehicle = _vehicle(v)
     query = Query(
         vehicle=vehicle,
-        soc_from=body.soc_from,
-        soc_to=body.soc_to,
+        soc_from=asked.soc_from,
+        soc_to=asked.soc_to,
         departure_at=now,
-        weights=_weights(body, config),
+        weights=_weights(asked, config),
         losses=config.losses.to_losses(),
-        sockets=(
-            None if body.sockets is None else frozenset(SOCKET_STANDARDS[s] for s in body.sockets)
-        ),
-        public_only=body.public_only,
-        limit=body.limit,
+        sockets=asked.sockets,
+        public_only=asked.public_only,
+        limit=asked.limit,
     )
     screened = screen(_sites(row.sites, row.plugs, now), query)
     legs: Mapping[str, Leg | None] = {}
     if screened.candidates:
         stops = {c.site.id: Place(lat=c.site.lat, lon=c.site.lon) for c in screened.candidates}
         try:
-            legs = await roads.legs(Place(lat=body.lat, lon=body.lon), stops)
+            legs = await roads.legs(start, stops)
         except RoadsUnavailable as exc:
             # The message names the failure, never the URL: that carries the origin.
             logger.warning("ranking without roads: %s", exc)
@@ -378,7 +431,7 @@ async def rank_stations(
     if v["dc_curve_is_default"] and reasons["DC"] is None:
         assumptions.append("dc_curve_estimated")
     excluded = ranking.excluded
-    return RankOut(
+    answer = RankOut(
         vehicle=RankVehicleOut(
             id=v["id"],
             brand=v["brand"],
@@ -387,12 +440,12 @@ async def rank_stations(
             usable_kwh=vehicle.usable_kwh,
             dc_curve_is_default=v["dc_curve_is_default"],
         ),
-        origin=OriginOut(lat=body.lat, lon=body.lon),
+        origin=OriginOut(lat=start.lat, lon=start.lon),
         departure_at=now,
-        soc_from=body.soc_from,
-        soc_to=body.soc_to,
-        radius_km=body.radius_km,
-        energy_kwh=round(vehicle.usable_kwh * (body.soc_to - body.soc_from) / 100, 2),
+        soc_from=asked.soc_from,
+        soc_to=asked.soc_to,
+        radius_km=asked.radius_km,
+        energy_kwh=round(vehicle.usable_kwh * (asked.soc_to - asked.soc_from) / 100, 2),
         plans=PlansOut(ac=reasons["AC"], dc=reasons["DC"]),
         weights=WeightsOut(
             vot_eur_h=query.weights.vot_eur_h, detour_eur_km=query.weights.detour_eur_km
@@ -411,3 +464,30 @@ async def rank_stations(
         losses=_losses(config),
         road_data=RoadDataOut.model_validate(config.road_data.model_dump()),
     )
+    return Ranked(answer=answer, consumption_kwh_100km=float(v["consumption_kwh_100km"]))
+
+
+@router.post("/rank", response_model=RankOut)
+async def rank_stations(
+    body: RankRequest,
+    session: Annotated[AsyncSession, Depends(get_session)],
+    roads: Annotated[RoadRouter, Depends(get_road_router)],
+    config: Annotated[RankingConfig, Depends(get_ranking_config)],
+    now: Now,
+) -> RankOut:
+    weights = body.weights
+    asked = Asked(
+        vehicle_id=body.vehicle_id,
+        soc_from=body.soc_from,
+        soc_to=body.soc_to,
+        radius_km=body.radius_km,
+        limit=body.limit,
+        sockets=(
+            None if body.sockets is None else frozenset(SOCKET_STANDARDS[s] for s in body.sockets)
+        ),
+        public_only=body.public_only,
+        vot_eur_h=None if weights is None else weights.vot_eur_h,
+        detour_eur_km=None if weights is None else weights.detour_eur_km,
+    )
+    origin = Place(lat=body.lat, lon=body.lon)
+    return (await rank_from(session, roads, config, now, origin, asked)).answer

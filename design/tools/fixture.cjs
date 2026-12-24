@@ -33,19 +33,46 @@ const NETWORKS = [
 /** A sync run (SyncRunOut) that finished at `finished_at`. */
 const run = (feed, finished_at) => ({ feed, started_at: finished_at, finished_at, outcome: 'ok' });
 
+// One row of the reference slip, open around the clock as it shows; the rest takes neutral values.
+const option = (rank, name, brand, [lon, lat], city, metres, kw, minutes) => ({
+  rank,
+  station: { id: `fixture-${rank}`, name, brand, address: '', city, lat, lon, hours: { always: true, regular: [] } },
+  connector: { id: rank, evse_id: rank, socket: 'T2_COMBO', standard: 'IEC_62196_T2_COMBO', current: 'DC', kw, status: 'AVAILABLE', stale: false },
+  drive: { minutes: 0, metres },
+  wait_minutes: 0,
+  charge: { minutes, kw: 0, kwh_billed: 0, loss: 0 },
+  minutes,
+  arrive_at: new Date().toISOString(),
+  opening: 'open',
+  price: null,
+  money_eur: null,
+  cost_eur: null,
+});
+
 const FIXTURE = {
-  // The reference board's points and counts (design/reference-desktop-full.png), read off the image.
+  // The reference board's points and counts (design/reference-desktop-full.png), read off the image;
+  // each point's kind, place and source are the configured ones (config/handover_points.yaml).
   '/handover/points': [
-    { id: 'ath-airport', name: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»', name_en: 'Athens International Airport', stations: 116, dc_stations: 28, dc_50kw_plus: 17 },
-    { id: 'piraeus-port', name: 'Λιμάνι Πειραιά', name_en: 'Port of Piraeus', stations: 333, dc_stations: 97, dc_50kw_plus: 54 },
-    { id: 'rafina-port', name: 'Λιμάνι Ραφήνας', name_en: 'Port of Rafina', stations: 52, dc_stations: 11, dc_50kw_plus: 5 },
-    { id: 'larissis', name: 'Σταθμός Λαρίσης', name_en: 'Larissa Station', stations: 607, dc_stations: 169, dc_50kw_plus: 98 },
-    { id: 'syntagma', name: 'Σύνταγμα', name_en: 'Syntagma', stations: 590, dc_stations: 164, dc_50kw_plus: 101 },
-    { id: 'glyfada', name: 'Γλυφάδα', name_en: 'Glyfada', stations: 231, dc_stations: 58, dc_50kw_plus: 42 },
-    { id: 'skg-airport', name: 'Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»', name_en: 'Thessaloniki Airport', stations: 124, dc_stations: 41, dc_50kw_plus: 30 },
-    { id: 'her-airport', name: 'Αεροδρόμιο Ηρακλείου', name_en: 'Heraklion Airport', stations: 81, dc_stations: 23, dc_50kw_plus: 17 },
-    { id: 'cha-airport', name: 'Αεροδρόμιο Χανίων', name_en: 'Chania Airport', stations: 20, dc_stations: 5, dc_50kw_plus: 4 },
-    { id: 'rho-airport', name: 'Αεροδρόμιο Ρόδου', name_en: 'Rhodes Airport', stations: 15, dc_stations: 4, dc_50kw_plus: 3 },
+    { id: 'ath-airport', name: 'Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»', name_en: 'Athens International Airport', kind: 'airport', lat: 37.93605, lon: 23.94718,
+      source: 'https://www.openstreetmap.org/way/327797564', stations: 116, dc_stations: 28, dc_50kw_plus: 17 },
+    { id: 'piraeus-port', name: 'Λιμάνι Πειραιά', name_en: 'Port of Piraeus', kind: 'port', lat: 37.94814, lon: 23.64343,
+      source: 'https://www.openstreetmap.org/node/5369377228', stations: 333, dc_stations: 97, dc_50kw_plus: 54 },
+    { id: 'rafina-port', name: 'Λιμάνι Ραφήνας', name_en: 'Port of Rafina', kind: 'port', lat: 38.02249, lon: 24.00962,
+      source: 'https://www.openstreetmap.org/node/13120982188', stations: 52, dc_stations: 11, dc_50kw_plus: 5 },
+    { id: 'larissis', name: 'Σταθμός Λαρίσης', name_en: 'Larissa Station', kind: 'rail', lat: 37.99228, lon: 23.72072,
+      source: 'https://www.openstreetmap.org/node/251083102', stations: 607, dc_stations: 169, dc_50kw_plus: 98 },
+    { id: 'syntagma', name: 'Σύνταγμα', name_en: 'Syntagma', kind: 'city', lat: 37.9755, lon: 23.73567,
+      source: 'https://www.openstreetmap.org/node/5374534510', stations: 590, dc_stations: 164, dc_50kw_plus: 101 },
+    { id: 'glyfada', name: 'Γλυφάδα', name_en: 'Glyfada', kind: 'city', lat: 37.8616, lon: 23.75459,
+      source: 'https://www.openstreetmap.org/node/360320329', stations: 231, dc_stations: 58, dc_50kw_plus: 42 },
+    { id: 'skg-airport', name: 'Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»', name_en: 'Thessaloniki Airport', kind: 'airport', lat: 40.52371, lon: 22.97655,
+      source: 'https://www.openstreetmap.org/node/11830387385', stations: 124, dc_stations: 41, dc_50kw_plus: 30 },
+    { id: 'her-airport', name: 'Αεροδρόμιο Ηρακλείου', name_en: 'Heraklion Airport', kind: 'airport', lat: 35.33707, lon: 25.17396,
+      source: 'https://www.openstreetmap.org/way/6121472', stations: 81, dc_stations: 23, dc_50kw_plus: 17 },
+    { id: 'cha-airport', name: 'Αεροδρόμιο Χανίων', name_en: 'Chania Airport', kind: 'airport', lat: 35.53969, lon: 24.14044,
+      source: 'https://www.openstreetmap.org/way/234278033', stations: 20, dc_stations: 5, dc_50kw_plus: 4 },
+    { id: 'rho-airport', name: 'Αεροδρόμιο Ρόδου', name_en: 'Rhodes Airport', kind: 'airport', lat: 36.40259, lon: 28.09103,
+      source: 'https://www.openstreetmap.org/way/64502243', stations: 15, dc_stations: 4, dc_50kw_plus: 3 },
   ],
   // The reference fleet list's twelve rows and the Dacia its comparison names. Battery, DC power and
   // range are read off the image; the curves follow its sparklines and are set so that the app's
@@ -105,24 +132,34 @@ const FIXTURE = {
     not_before: new Date(Date.now() + 3_000).toISOString(),
     expires_at: new Date(Date.now() + 2 * 3_600_000).toISOString(),
   },
-  // The reference slip; station coordinates are read off the reference map, not surveyed.
+  // The reference slip (design/reference-*.png) as a HandoverPlanOut. Its names, distances, kW, minutes
+  // and totals are read off the image, the station coordinates off its map (not surveyed); the point
+  // is the configured one. What the slip does not show takes neutral values, except the losses and
+  // road data, which are the API's own (POST /v1/handover/plan, 2026-12-24).
   '/handover/plan': {
-    origin: { id: 'ath-airport', lat: 37.9364, lon: 23.9445 },
-    soc_from: 20, soc_to: 80, energy_kwh: 45, range_added_km: 269, stations_considered: 213,
+    vehicle: { id: 'f971d26b-2207-45d1-869b-6721d0b38a9b', brand: 'Tesla', model: 'Model Y', variant: 'Long Range AWD Launch Series', usable_kwh: 75, dc_curve_is_default: false },
+    origin: { point: 'ath-airport', lat: 37.93605, lon: 23.94718 },
+    departure_at: new Date().toISOString(),
+    soc_from: 20, soc_to: 80, radius_km: 15, energy_kwh: 45, range_added_km: 269, stations_considered: 213,
+    plans: { ac: null, dc: null },
+    weights: { vot_eur_h: '20', detour_eur_km: '0' },
+    excluded: { incompatible: 0, out_of_service: 0, restricted: 0, unreachable: 0, closed: 0 },
     options: [
-      { station: { name: 'DEI blue - ΔΑΑ Στάθμευση μικρής διάρκειας Β', brand: 'DEI Blue', location: { coordinates: [23.945, 37.9378] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
-        distance_m: 168, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
-      { station: { name: 'DEI blue - ΔΑΑ Στάθμευση μικρής διάρκειας 1', brand: 'DEI Blue', location: { coordinates: [23.944, 37.9352] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
-        distance_m: 140, current: 'DC', socket: 'T2_COMBO', station_kw: 160, minutes: 18 },
-      { station: { name: 'nrg - Shell 118 Αεροδρόμιο', brand: 'nrg incharge', location: { coordinates: [23.9298, 37.9278] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
-        distance_m: 1600, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
-      { station: { name: 'nrg - AVIN Μαρκόπουλο', brand: 'nrg incharge', location: { coordinates: [23.94, 37.8933] }, opening_hours: '24/7', address: { city: 'Μαρκόπουλο' }, access: null },
-        distance_m: 5420, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
-      { station: { name: 'nrg - My market Σπάτα', brand: 'nrg incharge', location: { coordinates: [23.9063, 37.966] }, opening_hours: '24/7', address: { city: 'Σπάτα' }, access: null },
-        distance_m: 4800, current: 'DC', socket: 'T2_COMBO', station_kw: 150, minutes: 19 },
-      { station: { name: 'nrg - Shell 483', brand: 'nrg incharge', location: { coordinates: [23.8791, 37.8886] }, opening_hours: '24/7', address: { city: 'Κορωπί' }, access: null },
-        distance_m: 8400, current: 'DC', socket: 'T2_COMBO', station_kw: 180, minutes: 16 },
+      option(1, 'DEI blue - ΔΑΑ Στάθμευση μικρής διάρκειας Β', 'DEI Blue', [23.945, 37.9378], 'Σπάτα', 168, 180, 16),
+      option(2, 'DEI blue - ΔΑΑ Στάθμευση μικρής διάρκειας 1', 'DEI Blue', [23.944, 37.9352], 'Σπάτα', 140, 160, 18),
+      option(3, 'nrg - Shell 118 Αεροδρόμιο', 'nrg incharge', [23.9298, 37.9278], 'Σπάτα', 1600, 180, 16),
+      option(4, 'nrg - AVIN Μαρκόπουλο', 'nrg incharge', [23.94, 37.8933], 'Μαρκόπουλο', 5420, 180, 16),
+      option(5, 'nrg - My market Σπάτα', 'nrg incharge', [23.9063, 37.966], 'Σπάτα', 4800, 150, 19),
+      option(6, 'nrg - Shell 483', 'nrg incharge', [23.8791, 37.8886], 'Κορωπί', 8400, 180, 16),
     ],
+    explanation: null,
+    assumptions: [],
+    losses: {
+      ac: [{ from_kw: 0, fraction: 0.242 }, { from_kw: 4.1, fraction: 0.128 }, { from_kw: 11, fraction: 0.07 }],
+      dc: 0.1,
+      source: { title: 'Ladeverluste beim Elektroauto', publisher: 'ADAC', url: 'https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/laden/ladeverluste-elektroauto-studie/', published: '2026-08-06' },
+    },
+    road_data: { source: '© OpenStreetMap contributors, Geofabrik extract greece-latest.osm.pbf', licence: 'ODbL 1.0', licence_url: 'https://opendatacommons.org/licenses/odbl/1-0/', as_of: '2026-12-15T21:21:14Z' },
   },
 };
 

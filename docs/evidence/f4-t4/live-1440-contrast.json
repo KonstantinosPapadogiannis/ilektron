@@ -1,0 +1,67 @@
+{
+ "width": 1440,
+ "path": "/",
+ "fixture": false,
+ "undecided": 62,
+ "missing": [],
+ "pseudo": 59,
+ "blamed": {
+  "._slip_txy1l_1": 59
+ },
+ "underThePseudo": [],
+ "seeThrough": [],
+ "decidedByHand": 59,
+ "belowTheirLevel": [],
+ "lowest": {
+  "text": "λεπτά",
+  "ratio": 7.15,
+  "need": 4.5,
+  "fg": "#55585c",
+  "bg": "#ffffff"
+ },
+ "pairs": [
+  "#423600 on #ffd000 (._stub_txy1l_16): 8.09:1, needs 4.5:1, 5 nodes, 12.5px/500",
+  "#000000 on #ffd000 (._stub_txy1l_16): 14.27:1, needs 4.5:1, 2 nodes, 16.5px/600",
+  "#000000 on #ffffff (._slip_txy1l_1): 21:1, needs 4.5:1, 31 nodes, 21px/700 13px/600 15px/560 13.5px/500 12.5px/500 44px/900",
+  "#000000 on #ffd000 (._tag_txy1l_71): 14.27:1, needs 4.5:1, 1 nodes, 12.5px/500",
+  "#ffffff on #000000 (._tag_txy1l_71): 21:1, needs 4.5:1, 6 nodes, 12.5px/500",
+  "#55585c on #ffffff (._slip_txy1l_1): 7.15:1, needs 4.5:1, 7 nodes, 13px/400 13.5px/400",
+  "#ffffff on #000000 (._pin_txy1l_124): 21:1, needs 4.5:1, 6 nodes, 15px/700",
+  "#000000 on #fcfdfd (._map_txy1l_110): 20.57:1, needs 4.5:1, 1 nodes, 12px/400"
+ ],
+ "other": [
+  {
+   "target": "._mark_etp78_4 > ._i_1mf9z_4",
+   "why": "Element has a 1:1 contrast ratio with the background",
+   "text": "i",
+   "fg": "#000000",
+   "bg": "#ffffff",
+   "ratio": 21,
+   "need": 3,
+   "image": null,
+   "unpainted": true
+  },
+  {
+   "target": "#_r_0_-point",
+   "why": "Element's background color could not be determined due to a background image",
+   "text": "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»Λιμάνι ΠειραιάΛ",
+   "fg": "#000000",
+   "bg": "#ffffff",
+   "ratio": 21,
+   "need": 4.5,
+   "image": "select",
+   "unpainted": false
+  },
+  {
+   "target": "._mark_qcq0h_3 > ._i_1mf9z_4",
+   "why": "Element has a 1:1 contrast ratio with the background",
+   "text": "i",
+   "fg": "#ffffff",
+   "bg": "#000000",
+   "ratio": 21,
+   "need": 3,
+   "image": null,
+   "unpainted": true
+  }
+ ]
+}

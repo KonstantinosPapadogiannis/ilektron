@@ -1,0 +1,1356 @@
+{
+ "width": 1440,
+ "path": "/",
+ "fixture": false,
+ "hold": [],
+ "fail": [],
+ "reduce": false,
+ "height": 9185,
+ "headings": [
+  "H1 Φεύγει στις 14:00από το αεροδρόμιο.Πού φορτίζει μέχρι τότε;",
+  "H2 Φύλλο φόρτισης",
+  "H2 Πού παραδίδετε σήμερα;",
+  "H2 Κάθε μοντέλο φορτίζει αλλιώς",
+  "H2 Όλα τα δίκτυα σε έναν χάρτη",
+  "H3 Οι πιο ισχυροί φορτιστές στην Ελλάδα",
+  "H2 Ο οδηγός ξέρει από πριν πού θα φορτίσει",
+  "H2 Πείτε μας για τον στόλο σας",
+  "H2 Προϊόν",
+  "H2 Για ποιους",
+  "H2 Δεδομένα"
+ ],
+ "landmarks": [
+  "header",
+  "nav",
+  "main#main",
+  "section",
+  "section#plan",
+  "section#points",
+  "section#fleet",
+  "section#networks",
+  "aside",
+  "section#drivers",
+  "section#contact",
+  "footer",
+  "nav"
+ ],
+ "noAlt": [],
+ "under24": [
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model Y Long Range AWD Launch Serie",
+   "w": 333,
+   "h": 21,
+   "spaced": true,
+   "gap": 83.1,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD",
+   "w": 212,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD",
+   "w": 211,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Kia EV6 Long Range 2WD",
+   "w": 178,
+   "h": 21,
+   "spaced": true,
+   "gap": 76.9,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure",
+   "w": 75,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range",
+   "w": 166,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Citroën ë-C4",
+   "w": 39,
+   "h": 21,
+   "spaced": true,
+   "gap": 81.8,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric",
+   "w": 136,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MINI Cooper SE",
+   "w": 87,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volvo EX30 Single Motor Extended Range",
+   "w": 296,
+   "h": 21,
+   "spaced": true,
+   "gap": 116.5,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Škoda Enyaq 85",
+   "w": 76,
+   "h": 21,
+   "spaced": true,
+   "gap": 82.4,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION",
+   "w": 151,
+   "h": 21,
+   "spaced": true,
+   "gap": 49.9,
+   "near": "button[button] Όλα τα μοντέλα (23)"
+  }
+ ],
+ "under44": [
+  {
+   "el": "a ilektron, αρχική",
+   "w": 95,
+   "h": 31
+  },
+  {
+   "el": "a Πλάνο φόρτισης",
+   "w": 118,
+   "h": 35
+  },
+  {
+   "el": "a Σημεία παράδοσης",
+   "w": 138,
+   "h": 35
+  },
+  {
+   "el": "a Μοντέλα στόλου",
+   "w": 120,
+   "h": 35
+  },
+  {
+   "el": "a Δίκτυα",
+   "w": 49,
+   "h": 35
+  },
+  {
+   "el": "a Για οδηγούς",
+   "w": 86,
+   "h": 35
+  },
+  {
+   "el": "button[button] EL",
+   "w": 40,
+   "h": 34
+  },
+  {
+   "el": "button[button] EN",
+   "w": 40,
+   "h": 34
+  },
+  {
+   "el": "button[button] Μεγέθυνση",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "el": "button[button] Σμίκρυνση",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "el": "a © OpenStreetMap",
+   "w": 123,
+   "h": 24
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Λιμάνι Πειραιά",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Λιμάνι Ραφήνας",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Σταθμός Λαρίσης",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Σύνταγμα",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Γλυφάδα",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Αεροδρόμιο Ηρακλείου",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Αεροδρόμιο Χανίων",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Αεροδρόμιο Ρόδου",
+   "w": 74,
+   "h": 38
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model Y Long Range AWD Launch Serie",
+   "w": 333,
+   "h": 21,
+   "spaced": true,
+   "gap": 83.1,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD",
+   "w": 212,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD",
+   "w": 211,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Kia EV6 Long Range 2WD",
+   "w": 178,
+   "h": 21,
+   "spaced": true,
+   "gap": 76.9,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure",
+   "w": 75,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range",
+   "w": 166,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Citroën ë-C4",
+   "w": 39,
+   "h": 21,
+   "spaced": true,
+   "gap": 81.8,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric",
+   "w": 136,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MINI Cooper SE",
+   "w": 87,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volvo EX30 Single Motor Extended Range",
+   "w": 296,
+   "h": 21,
+   "spaced": true,
+   "gap": 116.5,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Škoda Enyaq 85",
+   "w": 76,
+   "h": 21,
+   "spaced": true,
+   "gap": 82.4,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION",
+   "w": 151,
+   "h": 21,
+   "spaced": true,
+   "gap": 49.9,
+   "near": "button[button] Όλα τα μοντέλα (23)"
+  },
+  {
+   "el": "a Πλάνο φόρτισης",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Σημεία παράδοσης",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Μοντέλα στόλου",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Δίκτυα",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Εταιρείες ενοικίασης",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Για οδηγούς",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a ΜΥΦΑΗ",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Open EV Data",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a OpenStreetMap",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Protomaps",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Φωτογραφίες Unsplash",
+   "w": 209,
+   "h": 33
+  }
+ ],
+ "running": [],
+ "overflow": 0,
+ "axe": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": [
+     {
+      "target": "._mark_etp78_4 > ._i_1mf9z_4",
+      "text": "i",
+      "why": "Element has a 1:1 contrast ratio with the background",
+      "data": {
+       "fg": "#ffffff",
+       "bg": "#ffffff",
+       "ratio": 1
+      }
+     },
+     {
+      "target": "#_r_0_-point",
+      "text": "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»Λιμάνι ",
+      "why": "Element's background color could not be determined due to a background image",
+      "data": {
+       "ratio": 0
+      }
+     },
+     {
+      "target": "._facts_txy1l_21 > div:nth-child(1) > dt",
+      "text": "Όχημα",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._facts_txy1l_21 > div:nth-child(2) > dt",
+      "text": "Παράδοση",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._facts_txy1l_21 > div:nth-child(3) > dt",
+      "text": "Φόρτιση",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "div:nth-child(4) > dt",
+      "text": "Ενέργεια",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "div:nth-child(4) > dd",
+      "text": "45 kWh",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "div:nth-child(5) > dt",
+      "text": "Αυτονομία που προστίθεται",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "div:nth-child(5) > dd",
+      "text": "+269 χλμ.",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(1) > ._rank_txy1l_62[aria-hidden=\"true\"]",
+      "text": "1",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._netName_txy1l_67",
+      "text": "ZAP Taxi Club",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(1) > ._info_txy1l_168 > ._name_txy1l_68",
+      "text": "AIA HUB",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(1) > ._info_txy1l_168 > ._meta_txy1l_69 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "Οδηγίες",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._tagPick_txy1l_74",
+      "text": "Προτείνουμε",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(1) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tagDc_txy1l_73._tag_txy1l_71",
+      "text": "CCS2 DC 300 kW",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._tag_txy1l_71:nth-child(3)",
+      "text": "Ανοιχτό 24/7",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(1) > ._min_txy1l_78 > b",
+      "text": "16",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(1) > ._min_txy1l_78 > span",
+      "text": "λεπτά",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(2) > ._rank_txy1l_62[aria-hidden=\"true\"]",
+      "text": "2",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(2) > ._info_txy1l_168 > ._name_txy1l_68",
+      "text": "My market - Σπάτα",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(2) > ._info_txy1l_168 > ._meta_txy1l_69 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "Οδηγίες",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(2) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tagDc_txy1l_73._tag_txy1l_71",
+      "text": "CCS2 DC 150 kW",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(2) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tag_txy1l_71:nth-child(2)",
+      "text": "Ανοιχτό 24/7",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(2) > ._min_txy1l_78 > b",
+      "text": "21",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(2) > ._min_txy1l_78 > span",
+      "text": "λεπτά",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(3) > ._rank_txy1l_62[aria-hidden=\"true\"]",
+      "text": "3",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(3) > ._info_txy1l_168 > ._name_txy1l_68",
+      "text": "Shell 483",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(3) > ._info_txy1l_168 > ._meta_txy1l_69 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "Οδηγίες",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(3) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tagDc_txy1l_73._tag_txy1l_71",
+      "text": "CCS2 DC 180 kW",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(3) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tag_txy1l_71:nth-child(2)",
+      "text": "Ανοιχτό 24/7",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(3) > ._min_txy1l_78 > b",
+      "text": "19",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(3) > ._min_txy1l_78 > span",
+      "text": "λεπτά",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._rank_txy1l_62[aria-hidden=\"true\"]",
+      "text": "4",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._info_txy1l_168 > ._name_txy1l_68",
+      "text": "AIA Shopping Area Factory outlet",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._info_txy1l_168 > ._meta_txy1l_69",
+      "text": "Spata, 4,1 χλμ. από το σημείο. Οδηγίες",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._info_txy1l_168 > ._meta_txy1l_69 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "Οδηγίες",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tagDc_txy1l_73._tag_txy1l_71",
+      "text": "CCS2 DC 480 kW",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tag_txy1l_71:nth-child(2)",
+      "text": "Ανοιχτό 24/7",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._min_txy1l_78 > b",
+      "text": "16",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(4) > ._min_txy1l_78 > span",
+      "text": "λεπτά",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(5) > ._rank_txy1l_62[aria-hidden=\"true\"]",
+      "text": "5",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(5) > ._info_txy1l_168 > ._name_txy1l_68",
+      "text": "AVIN 4100",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(5) > ._info_txy1l_168 > ._meta_txy1l_69 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "Οδηγίες",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(5) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tagDc_txy1l_73._tag_txy1l_71",
+      "text": "CCS2 DC 180 kW",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(5) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tag_txy1l_71:nth-child(2)",
+      "text": "Ανοιχτό 24/7",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(5) > ._min_txy1l_78 > b",
+      "text": "19",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(5) > ._min_txy1l_78 > span",
+      "text": "λεπτά",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(6) > ._rank_txy1l_62[aria-hidden=\"true\"]",
+      "text": "6",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(6) > ._info_txy1l_168 > ._name_txy1l_68",
+      "text": "AIA Short Term 1 Parking B",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(6) > ._info_txy1l_168 > ._meta_txy1l_69 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "Οδηγίες",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(6) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tagDc_txy1l_73._tag_txy1l_71",
+      "text": "CCS2 DC 180 kW",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(6) > ._info_txy1l_168 > ._tags_txy1l_71 > ._tag_txy1l_71:nth-child(2)",
+      "text": "Ανοιχτό 24/7",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(6) > ._min_txy1l_78 > b",
+      "text": "19",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._row_txy1l_56:nth-child(6) > ._min_txy1l_78 > span",
+      "text": "λεπτά",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "span[title=\"AIA HUB · 16 λεπτά\"]",
+      "text": "1",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "span[title=\"My market - Σπάτα · 21 λεπτά\"]",
+      "text": "2",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "span[title=\"Shell 483 · 19 λεπτά\"]",
+      "text": "3",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": ".maplibregl-marker.maplibregl-marker-anchor-center[aria-hidden=\"true\"]:nth-child(7) > ._pinDc_txy1l_130._pin_txy1l_124",
+      "text": "4",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "span[title=\"AVIN 4100 · 19 λεπτά\"]",
+      "text": "5",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": ".maplibregl-marker.maplibregl-marker-anchor-center[aria-hidden=\"true\"]:nth-child(9) > ._pinDc_txy1l_130._pin_txy1l_124",
+      "text": "6",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._credit_txy1l_141 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "© OpenStreetMap",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._mark_qcq0h_3 > ._i_1mf9z_4",
+      "text": "i",
+      "why": "Element has a 1:1 contrast ratio with the background",
+      "data": {
+       "fg": "#000000",
+       "bg": "#000000",
+       "ratio": 1
+      }
+     }
+    ]
+   }
+  ],
+  "passes": 39
+ },
+ "keys": {
+  "stops": 70,
+  "problems": [],
+  "all": [
+   {
+    "el": "a",
+    "name": "Μετάβαση στο πλάνο φόρτισης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 12
+   },
+   {
+    "el": "a",
+    "name": "ilektron, αρχική",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 19
+   },
+   {
+    "el": "a",
+    "name": "Πλάνο φόρτισης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Σημεία παράδοσης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Μοντέλα στόλου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Δίκτυα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Για οδηγούς",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "button[button]",
+    "name": "EL",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 17
+   },
+   {
+    "el": "button[button]",
+    "name": "EN",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 17
+   },
+   {
+    "el": "a",
+    "name": "Ζητήστε παρουσίαση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 11
+   },
+   {
+    "el": "select#_r_0_-point[select-one]",
+    "name": "Σημείο παράδοσης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 643
+   },
+   {
+    "el": "input#_r_0_-car-input[text]",
+    "name": "Όχημα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 643
+   },
+   {
+    "el": "input#_r_0_-from[number]",
+    "name": "Μπαταρία τώρα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 736
+   },
+   {
+    "el": "input#_r_0_-to[number]",
+    "name": "Στόχος",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 736
+   },
+   {
+    "el": "button[submit]",
+    "name": "Βρες φορτιστή",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 736
+   },
+   {
+    "el": "a",
+    "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1064
+   },
+   {
+    "el": "a",
+    "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1221
+   },
+   {
+    "el": "a",
+    "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1347
+   },
+   {
+    "el": "a",
+    "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1452
+   },
+   {
+    "el": "a",
+    "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1578
+   },
+   {
+    "el": "a",
+    "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1704
+   },
+   {
+    "el": "canvas",
+    "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 951
+   },
+   {
+    "el": "button[button]",
+    "name": "Μεγέθυνση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 962
+   },
+   {
+    "el": "button[button]",
+    "name": "Σμίκρυνση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 996
+   },
+   {
+    "el": "a",
+    "name": "© OpenStreetMap",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1753
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Αεροδρόμιο Αθηνών «Ελ. Βενιζέλο",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2529
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Λιμάνι Πειραιά",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2599
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Λιμάνι Ραφήνας",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2666
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Σταθμός Λαρίσης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2733
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Σύνταγμα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2800
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Γλυφάδα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2867
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Αεροδρόμιο Θεσσαλονίκης «Μακεδο",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2937
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Αεροδρόμιο Ηρακλείου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3007
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Αεροδρόμιο Χανίων",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3074
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Αεροδρόμιο Ρόδου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3141
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Tesla Model Y Long Range AWD La",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4066
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Tesla Model 3 Long Range RWD",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4154
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4248
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Kia EV6 Long Range 2WD",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4347
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Volkswagen ID.3 Pure",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4447
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για MG MG4 EV Long Range",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4547
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Citroën ë-C4",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4641
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Jeep Avenger Electric",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4735
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για MINI Cooper SE",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4829
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Volvo EX30 Single Motor Extende",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4923
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Škoda Enyaq 85",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 5022
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 5122
+   },
+   {
+    "el": "button[button]",
+    "name": "Όλα τα μοντέλα (23)",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 5194
+   },
+   {
+    "el": "input#contact-name[text]",
+    "name": "Ονοματεπώνυμο",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7882
+   },
+   {
+    "el": "input#contact-company[text]",
+    "name": "Εταιρεία",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7882
+   },
+   {
+    "el": "input#contact-email[email]",
+    "name": "Email",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7979
+   },
+   {
+    "el": "input#contact-phone[tel]",
+    "name": "Τηλέφωνο (προαιρετικό)",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7979
+   },
+   {
+    "el": "input[radio]",
+    "name": "1–10",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8080
+   },
+   {
+    "el": "textarea#contact-message[textarea]",
+    "name": "Σημεία παράδοσης και ό,τι άλλο θέλετε να ξέρουμε (",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8173
+   },
+   {
+    "el": "input[checkbox]",
+    "name": "Συμφωνώ να κρατήσετε αυτά τα στοιχεία για έως 12 μ",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8318
+   },
+   {
+    "el": "a",
+    "name": "σημείωση απορρήτου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8340
+   },
+   {
+    "el": "button[submit]",
+    "name": "Αποστολή",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8384
+   },
+   {
+    "el": "a",
+    "name": "Πλάνο φόρτισης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8676
+   },
+   {
+    "el": "a",
+    "name": "Σημεία παράδοσης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8709
+   },
+   {
+    "el": "a",
+    "name": "Μοντέλα στόλου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8742
+   },
+   {
+    "el": "a",
+    "name": "Δίκτυα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8776
+   },
+   {
+    "el": "a",
+    "name": "Εταιρείες ενοικίασης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8676
+   },
+   {
+    "el": "a",
+    "name": "Leasing και μακροχρόνια μίσθωση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8709
+   },
+   {
+    "el": "a",
+    "name": "Car sharing και συνδρομή αυτοκινήτου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8766
+   },
+   {
+    "el": "a",
+    "name": "Για οδηγούς",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8822
+   },
+   {
+    "el": "a",
+    "name": "ΜΥΦΑΗ",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8676
+   },
+   {
+    "el": "a",
+    "name": "Open EV Data",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8709
+   },
+   {
+    "el": "a",
+    "name": "OpenStreetMap",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8742
+   },
+   {
+    "el": "a",
+    "name": "Protomaps",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8776
+   },
+   {
+    "el": "a",
+    "name": "Φωτογραφίες Unsplash",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8809
+   }
+  ]
+ },
+ "errors": []
+}

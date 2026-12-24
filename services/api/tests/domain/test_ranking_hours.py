@@ -1,4 +1,5 @@
-"""Whether a station is open for the whole charging window (features.md §M2, ADR 0026).
+"""Whether a station is open for the whole charging window (features.md §M2, ADR 0026),
+and its week as the slip shows it (Φ4-T4).
 
 The shapes are the registry's own (OCPI ``opening_times``): 24/7, weekday periods with
 ``23:59`` as the end of the day, split days, exceptional closings and openings in UTC.
@@ -12,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from ilektron_api.domain.ranking.hours import opening_status
+from ilektron_api.domain.ranking.hours import Period, WeeklyHours, opening_status, weekly_hours
 
 ATHENS = ZoneInfo("Europe/Athens")
 # Monday 21 December 2026; Athens is UTC+2 in winter.
@@ -125,3 +126,94 @@ def test_a_window_must_end_after_it_starts() -> None:
         opening_status(hours, "Europe/Athens", at(0, "11:00"), at(0, "10:00"))
     with pytest.raises(ValueError, match="end"):
         opening_status(hours, "Europe/Athens", at(0, "11:00"), at(0, "11:00"))
+
+
+# --- the week as the slip shows it ------------------------------------------------------
+
+ALWAYS = WeeklyHours(always=True, regular=())
+
+
+def test_a_week_without_regular_hours_is_unknown() -> None:
+    assert weekly_hours(None) is None
+    assert weekly_hours({"twentyfourseven": False, "regular_hours": []}) is None
+    # Exceptional openings are dates, not a week.
+    only_dates = {
+        "twentyfourseven": False,
+        "exceptional_openings": [
+            {"period_begin": "2026-12-26T08:00:00Z", "period_end": "2026-12-26T10:00:00Z"}
+        ],
+    }
+    assert weekly_hours(only_dates) is None
+
+
+def test_a_station_open_all_week_is_always_open_whatever_its_exceptions() -> None:
+    closing = {"period_begin": "2026-12-24T21:00:00Z", "period_end": "2026-12-24T22:00:00Z"}
+    assert weekly_hours({"twentyfourseven": True}) == ALWAYS
+    assert weekly_hours({"twentyfourseven": True, "exceptional_closings": [closing]}) == ALWAYS
+
+
+@pytest.mark.parametrize("end_of_day", ["23:59", "24:00"])
+def test_every_day_from_midnight_to_its_end_is_always_open(end_of_day: str) -> None:
+    # 300 of the 932 visible locations with regular hours (24/12/2026).
+    assert weekly_hours(week("00:00", end_of_day)) == ALWAYS
+
+
+def test_periods_that_cover_the_week_between_them_are_always_open() -> None:
+    hours = week("08:00", "02:00")  # each night runs into the next day, Sunday's into Monday
+    hours["regular_hours"] += [
+        {"weekday": d, "period_begin": "02:00", "period_end": "08:00"} for d in range(1, 8)
+    ]
+    assert weekly_hours(hours) == ALWAYS
+
+
+def test_a_week_with_a_gap_lists_its_periods_by_day_and_time() -> None:
+    hours = {
+        "twentyfourseven": False,
+        "regular_hours": [
+            {"weekday": 6, "period_begin": "08:00", "period_end": "20:00"},
+            {"weekday": 1, "period_begin": "17:00", "period_end": "21:00"},
+            {"weekday": 1, "period_begin": "08:00", "period_end": "14:00"},
+        ],
+    }
+    assert weekly_hours(hours) == WeeklyHours(
+        always=False,
+        regular=(
+            Period(weekday=1, begin="08:00", end="14:00"),
+            Period(weekday=1, begin="17:00", end="21:00"),
+            Period(weekday=6, begin="08:00", end="20:00"),
+        ),
+    )
+
+
+def test_six_whole_days_are_not_always_open() -> None:
+    assert weekly_hours(week("00:00", "23:59", range(1, 7))) == WeeklyHours(
+        always=False, regular=tuple(Period(d, "00:00", "23:59") for d in range(1, 7))
+    )
+
+
+def test_a_night_past_midnight_keeps_its_own_end() -> None:
+    hours = week("18:00", "02:00", range(5, 7))
+    assert weekly_hours(hours) == WeeklyHours(
+        always=False, regular=(Period(5, "18:00", "02:00"), Period(6, "18:00", "02:00"))
+    )
+
+
+@pytest.mark.parametrize(
+    "period",
+    [
+        # Read both ways in the registry (22 periods at 4 locations): closed, or all day.
+        {"weekday": 7, "period_begin": "00:00", "period_end": "00:00"},
+        {"weekday": 7, "period_begin": "8:00", "period_end": "21:00"},
+        {"weekday": 7, "period_begin": "08:00", "period_end": "25:00"},
+        {"weekday": 7, "period_begin": "08:00"},
+        {"weekday": 8, "period_begin": "08:00", "period_end": "21:00"},
+        {"weekday": "7", "period_begin": "08:00", "period_end": "21:00"},
+        "Sundays 08:00-21:00",
+    ],
+    ids=["begins-where-it-ends", "short-hour", "hour-25", "no-end", "weekday-8",
+         "weekday-text", "not-a-period"],
+)  # fmt: skip
+def test_a_week_with_a_period_it_cannot_read_is_unknown(period: object) -> None:
+    hours = week("08:00", "21:00", range(1, 7))
+    hours["regular_hours"].append(period)
+    assert weekly_hours(hours) is None

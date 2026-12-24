@@ -1,0 +1,12 @@
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+237 files already formatted
+uv run mypy
+Success: no issues found in 29 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+# By hand: services/api is outside the mypy of make lint, so the 7 API modules this task adds or changes:
+uv run mypy --strict services/api/ilektron_api/domain/ranking/hours.py services/api/ilektron_api/handover/plan.py services/api/ilektron_api/handover/router.py services/api/ilektron_api/handover/schemas.py services/api/ilektron_api/main.py services/api/ilektron_api/ranking/router.py services/api/ilektron_api/ranking/schemas.py
+Success: no issues found in 7 source files
+exit 0
