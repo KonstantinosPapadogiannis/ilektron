@@ -147,7 +147,7 @@ html:has(.page-map) { scroll-padding-top: 146px; }
 .lhead__count { font-size: 16px; font-weight: 560; }
 .lhead__sort { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .lhead__sort[hidden] { display: none; }
-.lhead__sort .pick { min-height: 36px; padding: 0 28px 0 10px; background-position: right 10px center; }
+.lhead__sort .pick { width: 168px; min-height: 36px; padding: 0 28px 0 10px; background-position: right 10px center; }
 .lnote { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--kerb); }
 .more { width: 100%; margin-top: 8px; }
 .split__map { grid-area: map; position: sticky; top: calc(var(--header-h) + 63px); height: calc(100vh - var(--header-h) - 63px); min-height: 420px; border-left: 2px solid var(--ink); overflow: hidden; }
@@ -298,6 +298,10 @@ html:has(.page-map) { scroll-padding-top: 146px; }
 .wx__advice li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 8px; height: 8px; background: var(--signal); }
 .wx__blank { padding: 12px 14px; border: 1.5px dashed var(--field); border-radius: 8px; font-size: 15px; font-weight: 600; }
 
+/* The sixth link of the header, «Χάρτης», needs a little room below 1280. */
+.nav a, .top__end .btn { white-space: nowrap; }
+@media (max-width: 1279px) { .top__inner { gap: 24px; } .nav { gap: 18px; } .nav a { font-size: 14.5px; } }
+@media (max-width: 1140px) { .nav a:not(.nav__map) { display: none; } }
 @media (max-width: 1100px) {
   /* The live nav hides here; until the mobile menu exists the map keeps its own link. */
   .nav { display: flex; } .nav a:not(.nav__map) { display: none; }

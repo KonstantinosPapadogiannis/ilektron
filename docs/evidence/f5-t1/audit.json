@@ -3,6 +3,383 @@
  "pages": [
   {
    "page": "map",
+   "state": "filtered",
+   "lang": "el",
+   "width": 1440,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background",
+      "#near :: Element's background color could not be determined due to a background image",
+      "#sort :: Element's background color could not be determined due to a background image",
+      "li[data-station=\"GR-B41-S60230\"] > .fig.is-free > b :: Element's background color could not be determined due to a pseudo element",
+      "li[data-station=\"GR-B41-S60230\"] > .fig.is-free > b > em :: Element's background color could not be determined due to a pseudo element",
+      "li[data-station=\"GR-B41-S60453\"] > .fig.is-free > b :: Element's background color could not be determined due to a pseudo element"
+     ]
+    }
+   ],
+   "passes": 30,
+   "stops": [
+    {
+     "what": "a ilektron, αρχική",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Για οδηγούς",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Ζητήστε παρουσίαση",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Ελεύθεροι τώρα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Ισχύςαπό 50 kW",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Βύσμα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Δίκτυο",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Τιμή",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Ανοιχτοί 24/7",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Καθαρισμός",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "select Όλη η ΕλλάδαΣτη θέση μουΑεροδρόμιο Αθηνών «Ελ. Βεν",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "select γρήγοροι πρώταφθηνοί πρώτα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Chargespot - Alesco EKO Komotinis",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς Chargespot - Alesco EKO Komotinis στο",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό Chargespot - Alesco EKO Komotini",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Chargespot - Alesco EKO Litochorou",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς Chargespot - Alesco EKO Litochorou στ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό Chargespot - Alesco EKO Litochor",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a AVIN ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς AVIN ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ στους Χάρτες ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό AVIN ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ στον χάρ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Chargespot - Alesco Artas",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς Chargespot - Alesco Artas στους Χάρτε",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό Chargespot - Alesco Artas στον χ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Chargespot - Alesco Aegean Amfilochias",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς Chargespot - Alesco Aegean Amfilochia",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό Chargespot - Alesco Aegean Amfil",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a AIA Shopping Area Factory outlet",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό AIA Shopping Area Factory outlet",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a AVIN ΠΑΡΑΜΥΘΙΑ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς AVIN ΠΑΡΑΜΥΘΙΑ στους Χάρτες Google",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό AVIN ΠΑΡΑΜΥΘΙΑ στον χάρτη",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Optima bank - Marousi",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς Optima bank - Marousi στους Χάρτες Go",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό Optima bank - Marousi στον χάρτη",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Chrisanthidis Delights - Highway Rest Area",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς Chrisanthidis Delights - Highway Rest",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό Chrisanthidis Delights - Highway",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Factory Outlet",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς Factory Outlet στους Χάρτες Google",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό Factory Outlet στον χάρτη",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a E-Drive Cafe",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς E-Drive Cafe στους Χάρτες Google",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό E-Drive Cafe στον χάρτη",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a NTAKOVANOS POOLS",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Οδηγίες προς NTAKOVANOS POOLS στους Χάρτες Google",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε τον σταθμό NTAKOVANOS POOLS στον χάρτη",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Δείξτε 12 ακόμη",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "canvas Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Μεγέθυνση",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Σμίκρυνση",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a ΜΥΦΑΗ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δεδομένα καιρού: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": [
+    {
+     "text": "OpenStreetMap",
+     "w": 94,
+     "h": 15,
+     "inline": true
+    }
+   ]
+  },
+  {
+   "page": "map",
    "state": "loading",
    "lang": "el",
    "width": 1440,
@@ -554,7 +931,7 @@
   },
   {
    "page": "map",
-   "state": "filtered",
+   "state": "nowhere",
    "lang": "el",
    "width": 1440,
    "violations": [],
@@ -566,13 +943,11 @@
       ".mark__i :: Element has a 1:1 contrast ratio with the background",
       "#near :: Element's background color could not be determined due to a background image",
       "#sort :: Element's background color could not be determined due to a background image",
-      "li[data-station=\"GR-B41-S60230\"] > .fig.is-free > b :: Element's background color could not be determined due to a pseudo element",
-      "li[data-station=\"GR-B41-S60230\"] > .fig.is-free > b > em :: Element's background color could not be determined due to a pseudo element",
-      "li[data-station=\"GR-B41-S60453\"] > .fig.is-free > b :: Element's background color could not be determined due to a pseudo element"
+      ".credit > a :: Element's background color could not be determined because element contains an image node"
      ]
     }
    ],
-   "passes": 30,
+   "passes": 27,
    "stops": [
     {
      "what": "a ilektron, αρχική",
@@ -630,7 +1005,7 @@
      "seen": true
     },
     {
-     "what": "summary Ισχύςαπό 50 kW",
+     "what": "summary Ισχύς",
      "outline": true,
      "seen": true
     },
@@ -655,11 +1030,6 @@
      "seen": true
     },
     {
-     "what": "button Καθαρισμός",
-     "outline": true,
-     "seen": true
-    },
-    {
      "what": "select Όλη η ΕλλάδαΣτη θέση μουΑεροδρόμιο Αθηνών «Ελ. Βεν",
      "outline": true,
      "seen": true
@@ -670,187 +1040,7 @@
      "seen": true
     },
     {
-     "what": "a Chargespot - Alesco EKO Komotinis",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς Chargespot - Alesco EKO Komotinis στο",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό Chargespot - Alesco EKO Komotini",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Chargespot - Alesco EKO Litochorou",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς Chargespot - Alesco EKO Litochorou στ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό Chargespot - Alesco EKO Litochor",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a AVIN ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς AVIN ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ στους Χάρτες ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό AVIN ΑΓΙΟΣ ΚΩΝΣΤΑΝΤΙΝΟΣ στον χάρ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Chargespot - Alesco Artas",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς Chargespot - Alesco Artas στους Χάρτε",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό Chargespot - Alesco Artas στον χ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Chargespot - Alesco Aegean Amfilochias",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς Chargespot - Alesco Aegean Amfilochia",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό Chargespot - Alesco Aegean Amfil",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a AIA Shopping Area Factory outlet",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς AIA Shopping Area Factory outlet στου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό AIA Shopping Area Factory outlet",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a AVIN ΠΑΡΑΜΥΘΙΑ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς AVIN ΠΑΡΑΜΥΘΙΑ στους Χάρτες Google",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό AVIN ΠΑΡΑΜΥΘΙΑ στον χάρτη",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Optima bank - Marousi",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς Optima bank - Marousi στους Χάρτες Go",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό Optima bank - Marousi στον χάρτη",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Chrisanthidis Delights - Highway Rest Area",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς Chrisanthidis Delights - Highway Rest",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό Chrisanthidis Delights - Highway",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Factory Outlet",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς Factory Outlet στους Χάρτες Google",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό Factory Outlet στον χάρτη",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a E-Drive Cafe",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς E-Drive Cafe στους Χάρτες Google",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό E-Drive Cafe στον χάρτη",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a NTAKOVANOS POOLS",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Οδηγίες προς NTAKOVANOS POOLS στους Χάρτες Google",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε τον σταθμό NTAKOVANOS POOLS στον χάρτη",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Δείξτε 12 ακόμη",
+     "what": "button Μεγαλύτερη περιοχή",
      "outline": true,
      "seen": true
     },
@@ -1056,196 +1246,6 @@
     },
     {
      "what": "button Καθαρισμός",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "canvas Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Μεγέθυνση",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Σμίκρυνση",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a ΜΥΦΑΗ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δεδομένα καιρού: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": [
-    {
-     "text": "OpenStreetMap",
-     "w": 94,
-     "h": 15,
-     "inline": true
-    }
-   ]
-  },
-  {
-   "page": "map",
-   "state": "nowhere",
-   "lang": "el",
-   "width": 1440,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background",
-      "#near :: Element's background color could not be determined due to a background image",
-      "#sort :: Element's background color could not be determined due to a background image",
-      ".credit > a :: Element's background color could not be determined because element contains an image node"
-     ]
-    }
-   ],
-   "passes": 27,
-   "stops": [
-    {
-     "what": "a ilektron, αρχική",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Για οδηγούς",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Ζητήστε παρουσίαση",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Ελεύθεροι τώρα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Ισχύς",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Βύσμα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Δίκτυο",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Τιμή",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Ανοιχτοί 24/7",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "select Όλη η ΕλλάδαΣτη θέση μουΑεροδρόμιο Αθηνών «Ελ. Βεν",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "select γρήγοροι πρώταφθηνοί πρώτα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Μεγαλύτερη περιοχή",
      "outline": true,
      "seen": true
     },
@@ -2523,131 +2523,6 @@
   },
   {
    "page": "station",
-   "state": "missing",
-   "lang": "el",
-   "width": 1440,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background"
-     ]
-    }
-   ],
-   "passes": 20,
-   "stops": [
-    {
-     "what": "a ilektron, αρχική",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Για οδηγούς",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Ζητήστε παρουσίαση",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Στον χάρτη",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a ΜΥΦΑΗ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δεδομένα καιρού: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": []
-  },
-  {
-   "page": "station",
    "state": "stale",
    "lang": "el",
    "width": 1440,
@@ -2927,6 +2802,131 @@
     },
     {
      "what": "button Ξαναδοκιμάστε",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a ΜΥΦΑΗ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δεδομένα καιρού: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": []
+  },
+  {
+   "page": "station",
+   "state": "missing",
+   "lang": "el",
+   "width": 1440,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background"
+     ]
+    }
+   ],
+   "passes": 20,
+   "stops": [
+    {
+     "what": "a ilektron, αρχική",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Για οδηγούς",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Ζητήστε παρουσίαση",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Στον χάρτη",
      "outline": true,
      "seen": true
     },
@@ -4021,159 +4021,6 @@
   },
   {
    "page": "point",
-   "state": "loading",
-   "lang": "el",
-   "width": 1440,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background",
-      ".credit > a :: Element's background color could not be determined because element contains an image node"
-     ]
-    }
-   ],
-   "passes": 24,
-   "stops": [
-    {
-     "what": "a ilektron, αρχική",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Για οδηγούς",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Ζητήστε παρουσίαση",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης από εδώ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "canvas Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Μεγέθυνση",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Σμίκρυνση",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a ΜΥΦΑΗ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δεδομένα καιρού: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": [
-    {
-     "text": "OpenStreetMap",
-     "w": 94,
-     "h": 15,
-     "inline": true
-    }
-   ]
-  },
-  {
-   "page": "point",
    "state": "missing",
    "lang": "el",
    "width": 1440,
@@ -4458,6 +4305,159 @@
      "h": 15,
      "inline": true
     },
+    {
+     "text": "OpenStreetMap",
+     "w": 94,
+     "h": 15,
+     "inline": true
+    }
+   ]
+  },
+  {
+   "page": "point",
+   "state": "loading",
+   "lang": "el",
+   "width": 1440,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background",
+      ".credit > a :: Element's background color could not be determined because element contains an image node"
+     ]
+    }
+   ],
+   "passes": 24,
+   "stops": [
+    {
+     "what": "a ilektron, αρχική",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Για οδηγούς",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Ζητήστε παρουσίαση",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης από εδώ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "canvas Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Μεγέθυνση",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Σμίκρυνση",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a ΜΥΦΑΗ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δεδομένα καιρού: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": [
     {
      "text": "OpenStreetMap",
      "w": 94,
@@ -6643,101 +6643,6 @@
   },
   {
    "page": "station",
-   "state": "missing",
-   "lang": "el",
-   "width": 390,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background"
-     ]
-    }
-   ],
-   "passes": 20,
-   "stops": [
-    {
-     "what": "a ilektron, αρχική",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Στον χάρτη",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a ΜΥΦΑΗ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δεδομένα καιρού: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": []
-  },
-  {
-   "page": "station",
    "state": "stale",
    "lang": "el",
    "width": 390,
@@ -6912,6 +6817,101 @@
      "inline": true
     }
    ]
+  },
+  {
+   "page": "station",
+   "state": "missing",
+   "lang": "el",
+   "width": 390,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background"
+     ]
+    }
+   ],
+   "passes": 20,
+   "stops": [
+    {
+     "what": "a ilektron, αρχική",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Στον χάρτη",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a ΜΥΦΑΗ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δεδομένα καιρού: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": []
   },
   {
    "page": "station",
@@ -7931,101 +7931,6 @@
   },
   {
    "page": "point",
-   "state": "missing",
-   "lang": "el",
-   "width": 390,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background"
-     ]
-    }
-   ],
-   "passes": 20,
-   "stops": [
-    {
-     "what": "a ilektron, αρχική",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δείτε όλα τα σημεία",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Χάρτης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Πλάνο φόρτισης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Σημεία παράδοσης",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Μοντέλα στόλου",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δίκτυα",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a ΜΥΦΑΗ",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Δεδομένα καιρού: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": []
-  },
-  {
-   "page": "point",
    "state": "loading",
    "lang": "el",
    "width": 390,
@@ -8285,6 +8190,101 @@
      "inline": true
     }
    ]
+  },
+  {
+   "page": "point",
+   "state": "missing",
+   "lang": "el",
+   "width": 390,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background"
+     ]
+    }
+   ],
+   "passes": 20,
+   "stops": [
+    {
+     "what": "a ilektron, αρχική",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δείτε όλα τα σημεία",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Χάρτης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Πλάνο φόρτισης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Σημεία παράδοσης",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Μοντέλα στόλου",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δίκτυα",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a ΜΥΦΑΗ",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Δεδομένα καιρού: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": []
   },
   {
    "page": "point",
@@ -8799,185 +8799,6 @@
   },
   {
    "page": "map",
-   "state": "loading",
-   "lang": "en",
-   "width": 1440,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background",
-      "#near :: Element's background color could not be determined due to a background image",
-      ".credit > a :: Element's background color could not be determined because element contains an image node"
-     ]
-    }
-   ],
-   "passes": 27,
-   "stops": [
-    {
-     "what": "a ilektron, home",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Charging plan",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Fleet models",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Networks",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a For drivers",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Book a demo",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Free now",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Power",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Plug",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Network",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "summary Price",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Open 24/7",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "select All of GreeceMy locationAthens International Airpo",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "canvas Map: move with the arrow keys, zoom with + and −",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Zoom in",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Zoom out",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Charging plan",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Fleet models",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Networks",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a MYFAH (Greek charge point registry)",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Weather data: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": [
-    {
-     "text": "OpenStreetMap",
-     "w": 94,
-     "h": 15,
-     "inline": true
-    }
-   ]
-  },
-  {
-   "page": "map",
    "state": "filtered",
    "lang": "en",
    "width": 1440,
@@ -9275,6 +9096,185 @@
     },
     {
      "what": "button Show 12 more",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "canvas Map: move with the arrow keys, zoom with + and −",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Zoom in",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Zoom out",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Charging plan",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Fleet models",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Networks",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a MYFAH (Greek charge point registry)",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Weather data: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": [
+    {
+     "text": "OpenStreetMap",
+     "w": 94,
+     "h": 15,
+     "inline": true
+    }
+   ]
+  },
+  {
+   "page": "map",
+   "state": "loading",
+   "lang": "en",
+   "width": 1440,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background",
+      "#near :: Element's background color could not be determined due to a background image",
+      ".credit > a :: Element's background color could not be determined because element contains an image node"
+     ]
+    }
+   ],
+   "passes": 27,
+   "stops": [
+    {
+     "what": "a ilektron, home",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Charging plan",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Fleet models",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Networks",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a For drivers",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Book a demo",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Free now",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Power",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Plug",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Network",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "summary Price",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Open 24/7",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "select All of GreeceMy locationAthens International Airpo",
      "outline": true,
      "seen": true
     },
@@ -11404,7 +11404,7 @@
   },
   {
    "page": "point",
-   "state": "cold",
+   "state": "hot",
    "lang": "en",
    "width": 1440,
    "violations": [],
@@ -11667,7 +11667,7 @@
   },
   {
    "page": "point",
-   "state": "hot",
+   "state": "cold",
    "lang": "en",
    "width": 1440,
    "violations": [],
@@ -12598,131 +12598,6 @@
   },
   {
    "page": "point",
-   "state": "missing",
-   "lang": "en",
-   "width": 1440,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background"
-     ]
-    }
-   ],
-   "passes": 20,
-   "stops": [
-    {
-     "what": "a ilektron, home",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Charging plan",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Fleet models",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Networks",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a For drivers",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Book a demo",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a See all the points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Charging plan",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Fleet models",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Networks",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a MYFAH (Greek charge point registry)",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Weather data: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": []
-  },
-  {
-   "page": "point",
    "state": "empty",
    "lang": "en",
    "width": 1440,
@@ -12889,6 +12764,131 @@
      "inline": true
     }
    ]
+  },
+  {
+   "page": "point",
+   "state": "missing",
+   "lang": "en",
+   "width": 1440,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background"
+     ]
+    }
+   ],
+   "passes": 20,
+   "stops": [
+    {
+     "what": "a ilektron, home",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Charging plan",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Fleet models",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Networks",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a For drivers",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Book a demo",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a See all the points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Charging plan",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Fleet models",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Networks",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a MYFAH (Greek charge point registry)",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Weather data: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": []
   },
   {
    "page": "point",
@@ -14790,96 +14790,6 @@
   },
   {
    "page": "station",
-   "state": "loading",
-   "lang": "en",
-   "width": 390,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background"
-     ]
-    }
-   ],
-   "passes": 21,
-   "stops": [
-    {
-     "what": "a ilektron, home",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Charging plan",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Fleet models",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Networks",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a MYFAH (Greek charge point registry)",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Weather data: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": []
-  },
-  {
-   "page": "station",
    "state": "novat",
    "lang": "en",
    "width": 390,
@@ -15067,7 +14977,7 @@
   },
   {
    "page": "station",
-   "state": "missing",
+   "state": "loading",
    "lang": "en",
    "width": 390,
    "violations": [],
@@ -15080,7 +14990,7 @@
      ]
     }
    ],
-   "passes": 20,
+   "passes": 21,
    "stops": [
     {
      "what": "a ilektron, home",
@@ -15104,11 +15014,6 @@
     },
     {
      "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Open the map",
      "outline": true,
      "seen": true
     },
@@ -15336,6 +15241,101 @@
      "inline": true
     }
    ]
+  },
+  {
+   "page": "station",
+   "state": "missing",
+   "lang": "en",
+   "width": 390,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background"
+     ]
+    }
+   ],
+   "passes": 20,
+   "stops": [
+    {
+     "what": "a ilektron, home",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Open the map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Charging plan",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Fleet models",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Networks",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a MYFAH (Greek charge point registry)",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Weather data: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": []
   },
   {
    "page": "station",
@@ -16355,6 +16355,145 @@
   },
   {
    "page": "point",
+   "state": "empty",
+   "lang": "en",
+   "width": 390,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      ".mark__i :: Element has a 1:1 contrast ratio with the background",
+      ".credit > a :: Element's background color could not be determined because element contains an image node"
+     ]
+    }
+   ],
+   "passes": 25,
+   "stops": [
+    {
+     "what": "a ilektron, home",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EL",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a EN",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Charging plan from here",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a MET Norway",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Wider area",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "canvas Map: move with the arrow keys, zoom with + and −",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Zoom in",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "button Zoom out",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Map",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Charging plan",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Handover points",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Fleet models",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Networks",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a MYFAH (Greek charge point registry)",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a OpenStreetMap",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Protomaps",
+     "outline": true,
+     "seen": true
+    },
+    {
+     "what": "a Weather data: MET Norway",
+     "outline": true,
+     "seen": true
+    }
+   ],
+   "small": [
+    {
+     "text": "MET Norway",
+     "w": 76,
+     "h": 15,
+     "inline": true
+    },
+    {
+     "text": "OpenStreetMap",
+     "w": 94,
+     "h": 15,
+     "inline": true
+    }
+   ]
+  },
+  {
+   "page": "point",
    "state": "missing",
    "lang": "en",
    "width": 390,
@@ -16563,145 +16702,6 @@
     }
    ],
    "small": [
-    {
-     "text": "OpenStreetMap",
-     "w": 94,
-     "h": 15,
-     "inline": true
-    }
-   ]
-  },
-  {
-   "page": "point",
-   "state": "empty",
-   "lang": "en",
-   "width": 390,
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      ".mark__i :: Element has a 1:1 contrast ratio with the background",
-      ".credit > a :: Element's background color could not be determined because element contains an image node"
-     ]
-    }
-   ],
-   "passes": 25,
-   "stops": [
-    {
-     "what": "a ilektron, home",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EL",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a EN",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Charging plan from here",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a MET Norway",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Wider area",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "canvas Map: move with the arrow keys, zoom with + and −",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Zoom in",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "button Zoom out",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Map",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Charging plan",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Handover points",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Fleet models",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Networks",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a MYFAH (Greek charge point registry)",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a OpenStreetMap",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Protomaps",
-     "outline": true,
-     "seen": true
-    },
-    {
-     "what": "a Weather data: MET Norway",
-     "outline": true,
-     "seen": true
-    }
-   ],
-   "small": [
-    {
-     "text": "MET Norway",
-     "w": 76,
-     "h": 15,
-     "inline": true
-    },
     {
      "text": "OpenStreetMap",
      "w": 94,
