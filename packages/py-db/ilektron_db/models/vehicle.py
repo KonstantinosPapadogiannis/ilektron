@@ -39,9 +39,12 @@ SOURCES = ("open-ev-data", "extra")
 # after one space (" volkswagen id 3 pro s"). The API folds the query the same way and
 # matches each of its words from the start of a word, letting it run on across the
 # spaces, so «ID.3», «id 3» and «id3» meet but «id3» does not find «BYD 3» (" bid 3").
+# The maker's spelling of the make follows the catalogue's when they differ (0007):
+# " mercedes mercedes benz eqa 250", so «Mercedes-Benz EQA» is found as the web writes it.
 SEARCH_KEY = (
-    "' ' || btrim(regexp_replace("
-    "search_fold(brand || ' ' || model || ' ' || coalesce(variant, '')), '[^a-z0-9]+', ' ', 'g'))"
+    "' ' || btrim(regexp_replace(search_fold("
+    "brand || coalesce(' ' || nullif(vehicle_brand_name(brand), brand), '')"
+    " || ' ' || model || ' ' || coalesce(variant, '')), '[^a-z0-9]+', ' ', 'g'))"
 )
 
 

@@ -6,8 +6,10 @@ the worker's import is covered by its own tests.
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -26,7 +28,9 @@ TESLA = "f971d26b-2207-45d1-869b-6721d0b38a9b"
 ID3 = "438d036a-66dd-4dd0-8d0c-eeaa4e1e82cb"
 SPRING = "005874fa-8049-4ee7-925c-d46134d024d4"
 BYD3 = "86af5836-55f8-473a-a1dd-aabe159856c0"
+EQA = "00000000-0000-4000-8000-00000000e9a0"
 UNKNOWN = "00000000-0000-4000-8000-0000000000ff"
+FLEET_TS = Path(__file__).resolve().parents[3] / "apps/web/src/lib/fleet.ts"
 CURVE = [{"soc": 0, "kw": 150.0}, {"soc": 50, "kw": 120.0}, {"soc": 100, "kw": 20.0}]
 
 
@@ -65,6 +69,10 @@ async def engine(migrated_db: Settings) -> AsyncIterator[AsyncEngine]:
                 # Its key, " bid 3", holds "id3" across a word start (y folds to i).
                 (uuid.UUID(BYD3), "BYD", "3", None, 2022, 49.9, 16.7,
                  7.0, 1, ["type2"], 80.0, ["ccs"], None, False,
+                 "open-ev-data", "https://example.org/ev-data.json"),
+                # The catalogue writes the make «Mercedes»; the web writes «Mercedes-Benz».
+                (uuid.UUID(EQA), "Mercedes", "EQA", "250", 2021, 66.5, 17.7,
+                 11.0, 3, ["type2"], 100.0, ["ccs"], None, False,
                  "open-ev-data", "https://example.org/ev-data.json"),
             ],
         )  # fmt: skip
@@ -178,6 +186,36 @@ async def test_the_query_finds_a_model_however_it_is_spelt(client: AsyncClient, 
 async def test_the_query_finds_greek_and_folded_spellings(client: AsyncClient, query: str) -> None:
     body = await _list(client, {"query": query})
     assert [v["id"] for v in body["items"]] == [TESLA]
+
+
+@pytest.mark.parametrize("query", ["Mercedes-Benz EQA", "mercedes eqa", "benz eqa", "mercedesbenz"])
+async def test_the_query_finds_the_make_as_its_maker_writes_it(
+    client: AsyncClient, query: str
+) -> None:
+    body = await _list(client, {"query": query})
+    assert [v["id"] for v in body["items"]] == [EQA]
+
+
+def _web_brand_names() -> dict[str, str]:
+    text = FLEET_TS.read_text(encoding="utf-8")
+    block = re.search(r"const BRAND_NAMES\b[^=]*= new Map\(\[(.*?)\]\);", text, re.DOTALL)
+    assert block, f"BRAND_NAMES not found in {FLEET_TS}"
+    return dict(re.findall(r'\["([^"]+)", "([^"]+)"\]', block.group(1)))
+
+
+async def test_the_database_spells_each_make_as_the_web_does(engine: AsyncEngine) -> None:
+    web = _web_brand_names()
+    assert len(web) >= 8
+    async with driver_connection(engine) as conn:
+        rows = await conn.fetch("SELECT brand, name FROM vehicle_brand_names()")
+        assert {r["brand"]: r["name"] for r in rows} == web
+        for brand, name in web.items():
+            assert await conn.fetchval("SELECT vehicle_brand_name($1)", brand) == name
+        assert await conn.fetchval("SELECT vehicle_brand_name('Tesla')") == "Tesla"
+        keys = dict(await conn.fetch("SELECT id::text, search_key FROM vehicles"))
+    # The maker's spelling follows the catalogue's only where the two differ.
+    assert keys[EQA] == " mercedes mercedes benz eqa 250"
+    assert keys[TESLA] == " tesla model i log rage aod"
 
 
 async def test_every_word_has_to_match(client: AsyncClient) -> None:
