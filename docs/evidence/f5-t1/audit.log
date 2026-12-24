@@ -1,0 +1,127 @@
+map ready el 1440: axe 0 (30 pass, 1 to check by eye), 68 stops, 0 without outline, 0 covered, 0 small
+map filtered el 1440: axe 0 (30 pass, 1 to check by eye), 69 stops, 0 without outline, 0 covered, 0 small
+map loading el 1440: axe 0 (27 pass, 1 to check by eye), 30 stops, 0 without outline, 0 covered, 0 small
+map empty el 1440: axe 0 (27 pass, 1 to check by eye), 35 stops, 0 without outline, 0 covered, 0 small
+map nowhere el 1440: axe 0 (27 pass, 1 to check by eye), 32 stops, 0 without outline, 0 covered, 0 small
+map error el 1440: axe 0 (27 pass, 1 to check by eye), 31 stops, 0 without outline, 0 covered, 0 small
+station ready el 1440: axe 0 (32 pass, 1 to check by eye), 40 stops, 0 without outline, 0 covered, 0 small
+station parking el 1440: axe 0 (31 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+station noprice el 1440: axe 0 (32 pass, 1 to check by eye), 37 stops, 0 without outline, 0 covered, 0 small
+station novat el 1440: axe 0 (32 pass, 1 to check by eye), 37 stops, 0 without outline, 0 covered, 0 small
+station stale el 1440: axe 0 (30 pass, 1 to check by eye), 35 stops, 0 without outline, 0 covered, 0 small
+station loading el 1440: axe 0 (21 pass, 1 to check by eye), 20 stops, 0 without outline, 0 covered, 0 small
+station missing el 1440: axe 0 (20 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+station error el 1440: axe 0 (22 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+point cold el 1440: axe 0 (29 pass, 1 to check by eye), 45 stops, 0 without outline, 0 covered, 0 small
+point hot el 1440: axe 0 (29 pass, 1 to check by eye), 45 stops, 0 without outline, 0 covered, 0 small
+point mild el 1440: axe 0 (28 pass, 1 to check by eye), 45 stops, 0 without outline, 0 covered, 0 small
+point unavailable el 1440: axe 0 (27 pass, 1 to check by eye), 44 stops, 0 without outline, 0 covered, 0 small
+point loading el 1440: axe 0 (24 pass, 1 to check by eye), 25 stops, 0 without outline, 0 covered, 0 small
+point empty el 1440: axe 0 (25 pass, 1 to check by eye), 27 stops, 0 without outline, 0 covered, 0 small
+point missing el 1440: axe 0 (20 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+point error el 1440: axe 0 (25 pass, 1 to check by eye), 27 stops, 0 without outline, 0 covered, 0 small
+  keyboard el 1440: ok  a place chosen in «Near» is written in the address and changes the list
+  keyboard el 1440: ok  Enter opens the power filter
+  keyboard el 1440: ok  an arrow chooses 22 kW and the address says so
+  keyboard el 1440: ok  focus stays on the choice
+  keyboard el 1440: ok  a second arrow chooses 50 kW
+  keyboard el 1440: ok  the count is announced (role=status) and changed
+  keyboard el 1440: ok  Esc closes it and focus returns to its button
+  keyboard el 1440: ok  the same address gives the same list
+  keyboard el 1440: ok  «on the map» opens that station’s card from the list
+map ready el 390: axe 0 (28 pass, 1 to check by eye), 56 stops, 0 without outline, 0 covered, 0 small
+map filtered el 390: axe 0 (28 pass, 1 to check by eye), 57 stops, 0 without outline, 0 covered, 0 small
+map loading el 390: axe 0 (26 pass, 1 to check by eye), 18 stops, 0 without outline, 0 covered, 0 small
+map empty el 390: axe 0 (26 pass, 1 to check by eye), 23 stops, 0 without outline, 0 covered, 0 small
+map nowhere el 390: axe 0 (26 pass, 1 to check by eye), 20 stops, 0 without outline, 0 covered, 0 small
+map error el 390: axe 0 (26 pass, 1 to check by eye), 19 stops, 0 without outline, 0 covered, 0 small
+station ready el 390: axe 0 (32 pass, 1 to check by eye), 34 stops, 0 without outline, 0 covered, 0 small
+station parking el 390: axe 0 (31 pass, 1 to check by eye), 33 stops, 0 without outline, 0 covered, 0 small
+station noprice el 390: axe 0 (32 pass, 1 to check by eye), 31 stops, 0 without outline, 0 covered, 0 small
+station novat el 390: axe 0 (32 pass, 1 to check by eye), 31 stops, 0 without outline, 0 covered, 0 small
+station stale el 390: axe 0 (30 pass, 1 to check by eye), 29 stops, 0 without outline, 0 covered, 0 small
+station loading el 390: axe 0 (21 pass, 1 to check by eye), 14 stops, 0 without outline, 0 covered, 0 small
+station missing el 390: axe 0 (20 pass, 1 to check by eye), 15 stops, 0 without outline, 0 covered, 0 small
+station error el 390: axe 0 (22 pass, 1 to check by eye), 15 stops, 0 without outline, 0 covered, 0 small
+point cold el 390: axe 0 (29 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+point hot el 390: axe 0 (29 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+point mild el 390: axe 0 (28 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+point unavailable el 390: axe 0 (27 pass, 1 to check by eye), 38 stops, 0 without outline, 0 covered, 0 small
+point loading el 390: axe 0 (24 pass, 1 to check by eye), 19 stops, 0 without outline, 0 covered, 0 small
+point empty el 390: axe 0 (25 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+point missing el 390: axe 0 (20 pass, 1 to check by eye), 15 stops, 0 without outline, 0 covered, 0 small
+point error el 390: axe 0 (25 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+  keyboard el 390: ok  Enter opens the filter panel
+  keyboard el 390: ok  a place chosen in «Near» is written in the address and changes the list
+  keyboard el 390: ok  Enter opens the power filter
+  keyboard el 390: ok  an arrow chooses 22 kW and the address says so
+  keyboard el 390: ok  focus stays on the choice
+  keyboard el 390: ok  a second arrow chooses 50 kW
+  keyboard el 390: ok  the count is announced (role=status) and changed
+  keyboard el 390: ok  Esc closes it and focus returns to its button
+  keyboard el 390: ok  the same address gives the same list
+  keyboard el 390: ok  «on the map» opens that station’s card from the list
+map ready en 1440: axe 0 (30 pass, 1 to check by eye), 68 stops, 0 without outline, 0 covered, 0 small
+map filtered en 1440: axe 0 (30 pass, 1 to check by eye), 69 stops, 0 without outline, 0 covered, 0 small
+map loading en 1440: axe 0 (27 pass, 1 to check by eye), 30 stops, 0 without outline, 0 covered, 0 small
+map empty en 1440: axe 0 (27 pass, 1 to check by eye), 35 stops, 0 without outline, 0 covered, 0 small
+map nowhere en 1440: axe 0 (27 pass, 1 to check by eye), 32 stops, 0 without outline, 0 covered, 0 small
+map error en 1440: axe 0 (27 pass, 1 to check by eye), 31 stops, 0 without outline, 0 covered, 0 small
+station ready en 1440: axe 0 (32 pass, 1 to check by eye), 40 stops, 0 without outline, 0 covered, 0 small
+station parking en 1440: axe 0 (31 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+station noprice en 1440: axe 0 (32 pass, 1 to check by eye), 37 stops, 0 without outline, 0 covered, 0 small
+station novat en 1440: axe 0 (32 pass, 1 to check by eye), 37 stops, 0 without outline, 0 covered, 0 small
+station stale en 1440: axe 0 (30 pass, 1 to check by eye), 35 stops, 0 without outline, 0 covered, 0 small
+station loading en 1440: axe 0 (21 pass, 1 to check by eye), 20 stops, 0 without outline, 0 covered, 0 small
+station missing en 1440: axe 0 (20 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+station error en 1440: axe 0 (22 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+point cold en 1440: axe 0 (29 pass, 1 to check by eye), 45 stops, 0 without outline, 0 covered, 0 small
+point hot en 1440: axe 0 (29 pass, 1 to check by eye), 45 stops, 0 without outline, 0 covered, 0 small
+point mild en 1440: axe 0 (28 pass, 1 to check by eye), 45 stops, 0 without outline, 0 covered, 0 small
+point unavailable en 1440: axe 0 (27 pass, 1 to check by eye), 44 stops, 0 without outline, 0 covered, 0 small
+point loading en 1440: axe 0 (24 pass, 1 to check by eye), 25 stops, 0 without outline, 0 covered, 0 small
+point empty en 1440: axe 0 (25 pass, 1 to check by eye), 27 stops, 0 without outline, 0 covered, 0 small
+point missing en 1440: axe 0 (20 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+point error en 1440: axe 0 (25 pass, 1 to check by eye), 27 stops, 0 without outline, 0 covered, 0 small
+  keyboard en 1440: ok  a place chosen in «Near» is written in the address and changes the list
+  keyboard en 1440: ok  Enter opens the power filter
+  keyboard en 1440: ok  an arrow chooses 22 kW and the address says so
+  keyboard en 1440: ok  focus stays on the choice
+  keyboard en 1440: ok  a second arrow chooses 50 kW
+  keyboard en 1440: ok  the count is announced (role=status) and changed
+  keyboard en 1440: ok  Esc closes it and focus returns to its button
+  keyboard en 1440: ok  the same address gives the same list
+  keyboard en 1440: ok  «on the map» opens that station’s card from the list
+map ready en 390: axe 0 (28 pass, 1 to check by eye), 56 stops, 0 without outline, 0 covered, 0 small
+map filtered en 390: axe 0 (28 pass, 1 to check by eye), 57 stops, 0 without outline, 0 covered, 0 small
+map loading en 390: axe 0 (26 pass, 1 to check by eye), 18 stops, 0 without outline, 0 covered, 0 small
+map empty en 390: axe 0 (26 pass, 1 to check by eye), 23 stops, 0 without outline, 0 covered, 0 small
+map nowhere en 390: axe 0 (26 pass, 1 to check by eye), 20 stops, 0 without outline, 0 covered, 0 small
+map error en 390: axe 0 (26 pass, 1 to check by eye), 19 stops, 0 without outline, 0 covered, 0 small
+station ready en 390: axe 0 (32 pass, 1 to check by eye), 34 stops, 0 without outline, 0 covered, 0 small
+station parking en 390: axe 0 (31 pass, 1 to check by eye), 33 stops, 0 without outline, 0 covered, 0 small
+station noprice en 390: axe 0 (32 pass, 1 to check by eye), 31 stops, 0 without outline, 0 covered, 0 small
+station novat en 390: axe 0 (32 pass, 1 to check by eye), 31 stops, 0 without outline, 0 covered, 0 small
+station stale en 390: axe 0 (30 pass, 1 to check by eye), 29 stops, 0 without outline, 0 covered, 0 small
+station loading en 390: axe 0 (21 pass, 1 to check by eye), 14 stops, 0 without outline, 0 covered, 0 small
+station missing en 390: axe 0 (20 pass, 1 to check by eye), 15 stops, 0 without outline, 0 covered, 0 small
+station error en 390: axe 0 (22 pass, 1 to check by eye), 15 stops, 0 without outline, 0 covered, 0 small
+point cold en 390: axe 0 (29 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+point hot en 390: axe 0 (29 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+point mild en 390: axe 0 (28 pass, 1 to check by eye), 39 stops, 0 without outline, 0 covered, 0 small
+point unavailable en 390: axe 0 (27 pass, 1 to check by eye), 38 stops, 0 without outline, 0 covered, 0 small
+point loading en 390: axe 0 (24 pass, 1 to check by eye), 19 stops, 0 without outline, 0 covered, 0 small
+point empty en 390: axe 0 (25 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+point missing en 390: axe 0 (20 pass, 1 to check by eye), 15 stops, 0 without outline, 0 covered, 0 small
+point error en 390: axe 0 (25 pass, 1 to check by eye), 21 stops, 0 without outline, 0 covered, 0 small
+  keyboard en 390: ok  Enter opens the filter panel
+  keyboard en 390: ok  a place chosen in «Near» is written in the address and changes the list
+  keyboard en 390: ok  Enter opens the power filter
+  keyboard en 390: ok  an arrow chooses 22 kW and the address says so
+  keyboard en 390: ok  focus stays on the choice
+  keyboard en 390: ok  a second arrow chooses 50 kW
+  keyboard en 390: ok  the count is announced (role=status) and changed
+  keyboard en 390: ok  Esc closes it and focus returns to its button
+  keyboard en 390: ok  the same address gives the same list
+  keyboard en 390: ok  «on the map» opens that station’s card from the list
+no problems

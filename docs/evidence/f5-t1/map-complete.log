@@ -1,0 +1,4 @@
+ok  zoom 5 to 18: 4345 stations at every level, each once (16 marks at zoom 5, 4278 at 18)
+ok  42 pins at zoom 15 in ten places: the tip is at most 0.67 px from the coordinates
+ok  the biggest group of Athens opens in 4 clicks to a list of 3 stations at one spot
+no problems

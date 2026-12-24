@@ -1,0 +1,25 @@
+registry: 4384 stations, 4345 published; API: 4345
+published but not served: 0; served but not published: 0
+compared 4345 positions, furthest apart 0.0 m
+outside 19.3-29.7 E, 34.7-41.8 N: 0
+in water on our basemap: 9, of them over 5 m from the shore: 3
+  72 m, ocean: GR-PPC-Scs40822-L Astir Marina - East Dock 3, Vouliagmeni
+  21 m, ocean: GR-PPC-Scs40823-L Astir Marina - East Dock 2, Vouliagmeni
+  18 m, ocean: GR-PPC-Scs40825-L Astir Marina - East Dock 1, Vouliagmeni
+  3 m, swimming_pool: GR-WAV-S197 Chargespot - Simantro Beach Hotel, Kassandria
+  3 m, swimming_pool: GR-EMU-S1265514339801823263688070-L Ibiscus Corfu Hotel, Greece
+  2 m, swimming_pool: GR-EVZ-S79381 Hotel Almira, Agia Triada
+  2 m, water: GR-HEC-SE015 Lake Vouliagmeni, Vouliagmenh
+  1 m, swimming_pool: GR-NRG-S1160 CAPE KANAPITSA HOTEL & SUITES, ΣΚΙΑΘΟΣ
+  0 m, ocean: GR-PPC-Scs42737-L Mirage Chalkida city resort, Chalkida, Chalkida
+over 60 km from every other station of the same city and of the same postal area, or alone in its city:
+  GR-EVZ-SMC0000315 Ierou Naou Square: «Tragana 300 10, Greece, Tragana 30010», at 38.6191204, 23.1222675; city None km, postal area 104 km
+  GR-EVZ-S79381 Hotel Almira: «Almira Hotel, Arkoudi 270 50, Greece, Agia Triada 57019», at 37.84751, 21.10872; city None km, postal area 327 km
+  GR-PPC-Scs42080-L ROLOI CAFEE, ARGOS: «Stock ABB - Test, Metamorfosi 14452», at 37.649622, 22.729332; city 100 km, postal area 100 km
+  GR-PPC-Scs40832-L VW Kapageridis: «ΔΕΗ blue - ΔΕΘ (private), Athina 15351», at 37.93361, 22.90916; city 62 km, postal area 79 km
+  GR-NRG-S505 Masoutis - Ηρακλείτσα: «ΓΩΝΙΑ ΚΡΗΤΗΣ & ΥΔΡΑΣ, ΗΡΑΚΛΕΙΤΣΑ 63044», at 40.8673269, 24.3121764; city None km, postal area 62 km
+  GR-WAV-S7810 Chargespot - Aegialis Hotel & Spa: «Periferiakos Aegialis-Tholarion, Amorgos 84008», at 36.90863, 25.97434; city None km, postal area 65 km
+  GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd Kokkonis Mercedes Benz: «6ο χιλιόμετρο Σερρών-Θεσσαλονίκης, Σερρών, Λευκώνας 62100», at 35.3326, 25.336047; city None km, postal area 654 km
+  GR-EMU-S3676389434246777059413200-L Hotel Alkyon: «Skiathos Paraliakos, Sporades 24270», at 39.1661529, 23.4929924; city None km, postal area 268 km
+sharing one spot: 54 stations in 27 places
+given with three decimals or fewer (100 m): 17
