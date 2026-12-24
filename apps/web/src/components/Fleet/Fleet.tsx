@@ -8,8 +8,9 @@ import type { Vehicle } from "@/lib/api/types";
 import { chargeMinutes, curveSamples, rangeKm, REFERENCE_SESSION, sparklinePoints } from "@/lib/charging";
 import { brandName, COMPARE, vehicleName } from "@/lib/fleet";
 import { formatNumber } from "@/lib/format";
-import { CAR_TINTS, carLogo, slotMargin, tintFilterId } from "@/lib/logos";
+import { carLogo } from "@/lib/logos";
 
+import { CarLogo } from "../CarLogo/CarLogo";
 import styles from "./Fleet.module.css";
 
 interface FleetProps {
@@ -32,36 +33,19 @@ const GHOSTS = [
 
 interface ModelRow {
   vehicle: Vehicle;
-  /** Minutes and km of range for the reference session. */
-  minutes: number;
+  /** Minutes and km of range for the reference session; no minutes for a model without DC. */
+  minutes: number | null;
   km: number;
 }
 
-/** The models on the reference session, quickest first, as in the mockup. */
+/** The models on the reference session, quickest first, as in the mockup; a model without DC last. */
 const byMinutes = (vehicles: readonly Vehicle[]): ModelRow[] =>
   vehicles
     .map((vehicle) => ({ vehicle, minutes: chargeMinutes(vehicle, from, to, stationKw), km: rangeKm(vehicle, from, to) }))
-    .sort((a, b) => a.minutes - b.minutes);
+    .sort((a, b) => (a.minutes ?? Infinity) - (b.minutes ?? Infinity));
 
 /** Where the curve is read out for screen readers: the reference session's ends and its middle. */
 const CURVE_SOCS = [from, 50, to] as const;
-
-/**
- * The fills for the logos drawn in their maker's colour: each keeps the file's shape (its alpha) and floods
- * it with the colour, so the file itself stays as delivered.
- */
-function LogoTints() {
-  return (
-    <svg className={styles.tints} width="0" height="0" aria-hidden="true">
-      {CAR_TINTS.map((hex) => (
-        <filter key={hex} id={tintFilterId(hex)} colorInterpolationFilters="sRGB">
-          <feFlood floodColor={hex} />
-          <feComposite in2="SourceAlpha" operator="in" />
-        </filter>
-      ))}
-    </svg>
-  );
-}
 
 /** The DC curve on the sparkline scale; dashed when it is an estimate. Screen readers get the kW it shows. */
 function Sparkline({ vehicle }: { vehicle: Vehicle }) {
@@ -93,9 +77,8 @@ function Compare({ vehicles }: { vehicles: readonly Vehicle[] }) {
   const locale = useLocale();
   const [a, b] = COMPARE.map((id) => vehicles.find((v) => v.id === id));
   if (!a || !b || b.dc_max_kw == null) return null;
-  const aMinutes = Math.round(chargeMinutes(a, from, to, stationKw));
-  const bMinutes = Math.round(chargeMinutes(b, from, to, stationKw));
-  if (bMinutes <= aMinutes) return null;
+  const [aMinutes, bMinutes] = [a, b].map((v) => chargeMinutes(v, from, to, stationKw)).map((m) => m && Math.round(m));
+  if (aMinutes == null || bMinutes == null || bMinutes <= aMinutes) return null;
   const fmt = (n: number, digits?: number) => formatNumber(n, locale, digits);
 
   return (
@@ -144,7 +127,6 @@ export function Fleet({ onPlan }: FleetProps) {
 
   return (
     <section className={`wrap ${styles.fleet}`} id="fleet" aria-labelledby="fleet-title">
-      <LogoTints />
       <div className={styles.intro}>
         <figure className={styles.photo}>
           <img
@@ -185,30 +167,12 @@ export function Fleet({ onPlan }: FleetProps) {
 
           <div id={listId} role="rowgroup">
             {shown?.map(({ vehicle: v, minutes, km }) => {
-              const logo = carLogo(v.brand);
               const range = fmt(km);
               return (
                 <div key={v.id} className={styles.row} role="row">
                   <div className={styles.model} role="cell">
-                    {logo ? (
-                      <img
-                        className={[styles.logo, logo.light && styles.light, logo.multiply && styles.multiply]
-                          .filter(Boolean)
-                          .join(" ")}
-                        src={logo.src}
-                        alt=""
-                        style={{
-                          width: logo.w,
-                          height: logo.h,
-                          margin: slotMargin(logo),
-                          filter: logo.tint && `url(#${tintFilterId(logo.tint)})`,
-                        }}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <span className={styles.logo} />
-                    )}
+                    {/* A make with no logo on file keeps an empty slot, so its name lines up with the others. */}
+                    {carLogo(v.brand) ? <CarLogo brand={v.brand} className={styles.logo} /> : <span className={styles.logo} />}
                     <div>
                       <span className={styles.brand}>{brandName(v.brand)}</span>
                       <button
@@ -233,13 +197,20 @@ export function Fleet({ onPlan }: FleetProps) {
                     {v.dc_curve_is_default && <span className={styles.est}>{t("fleet.curveEst")}</span>}
                   </div>
                   <span className={styles.time} role="cell">
-                    <span className="sr-only">{t("fleet.time", { count: Math.round(minutes), km: range })}</span>
-                    <span aria-hidden="true">
-                      <b>{fmt(Math.round(minutes))}</b>
-                      <span className={styles.timeSub}>
-                        {t("units.min")}, {t("slip.rangeAdd", { km: range })}
-                      </span>
-                    </span>
+                    {minutes == null ? (
+                      // No DC: the reference charger cannot charge it, so there are no minutes to give.
+                      <span className={styles.timeSub}>{t("common.acOnly")}</span>
+                    ) : (
+                      <>
+                        <span className="sr-only">{t("fleet.time", { count: Math.round(minutes), km: range })}</span>
+                        <span aria-hidden="true">
+                          <b>{fmt(Math.round(minutes))}</b>
+                          <span className={styles.timeSub}>
+                            {t("units.min")}, {t("slip.rangeAdd", { km: range })}
+                          </span>
+                        </span>
+                      </>
+                    )}
                   </span>
                 </div>
               );

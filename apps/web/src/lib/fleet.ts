@@ -1,5 +1,4 @@
 /** The fleet the home page plans for, ported from the approved mockup (design/mockup-approved/app.js). */
-import type { Locale } from "@/i18n";
 import type { Vehicle } from "@/lib/api/types";
 
 /** Open EV Data UUIDs of the models whose entry was checked against the manufacturer's spec sheet. */
@@ -47,17 +46,4 @@ export function brandName(brand: string): string {
 
 export function vehicleName(v: Pick<Vehicle, "brand" | "model" | "variant">): string {
   return [brandName(v.brand), v.model, v.variant].filter(Boolean).join(" ");
-}
-
-/** Vehicles sorted by full name and grouped by brand as its maker writes it, for the planner's <optgroup>s. */
-export function groupByBrand(vehicles: readonly Vehicle[], locale: Locale): [string, Vehicle[]][] {
-  const groups = new Map<string, Vehicle[]>();
-  const sorted = [...vehicles].sort((a, b) => vehicleName(a).localeCompare(vehicleName(b), locale));
-  for (const v of sorted) {
-    const brand = brandName(v.brand);
-    const list = groups.get(brand);
-    if (list) list.push(v);
-    else groups.set(brand, [v]);
-  }
-  return [...groups];
 }

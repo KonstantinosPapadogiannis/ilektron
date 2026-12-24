@@ -1,0 +1,875 @@
+{
+ "width": 1440,
+ "path": "/",
+ "fixture": false,
+ "hold": [],
+ "fail": [],
+ "reduce": false,
+ "height": 8732,
+ "headings": [
+  "H1 Φεύγει στις 14:00από το αεροδρόμιο.Πού φορτίζει μέχρι τότε;",
+  "H2 Φύλλο φόρτισης",
+  "H2 Πού παραδίδετε σήμερα;",
+  "H2 Κάθε μοντέλο φορτίζει αλλιώς",
+  "H2 Όλα τα δίκτυα σε έναν χάρτη",
+  "H3 Οι πιο ισχυροί φορτιστές στην Ελλάδα",
+  "H2 Ο οδηγός ξέρει από πριν πού θα φορτίσει",
+  "H2 Πείτε μας για τον στόλο σας",
+  "H2 Προϊόν",
+  "H2 Για ποιους",
+  "H2 Δεδομένα"
+ ],
+ "landmarks": [
+  "header",
+  "nav",
+  "main#main",
+  "section",
+  "section#plan",
+  "section#points",
+  "section#fleet",
+  "section#networks",
+  "aside",
+  "section#drivers",
+  "section#contact",
+  "footer",
+  "nav"
+ ],
+ "noAlt": [],
+ "under24": [
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model Y Long Range AWD Launch Serie",
+   "w": 333,
+   "h": 21,
+   "spaced": true,
+   "gap": 83.1,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD",
+   "w": 212,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD",
+   "w": 211,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Kia EV6 Long Range 2WD",
+   "w": 178,
+   "h": 21,
+   "spaced": true,
+   "gap": 76.9,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure",
+   "w": 75,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range",
+   "w": 166,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Citroën ë-C4",
+   "w": 39,
+   "h": 21,
+   "spaced": true,
+   "gap": 81.8,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric",
+   "w": 136,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MINI Cooper SE",
+   "w": 87,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volvo EX30 Single Motor Extended Range",
+   "w": 296,
+   "h": 21,
+   "spaced": true,
+   "gap": 116.5,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Škoda Enyaq 85",
+   "w": 76,
+   "h": 21,
+   "spaced": true,
+   "gap": 82.4,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION",
+   "w": 151,
+   "h": 21,
+   "spaced": true,
+   "gap": 49.9,
+   "near": "button[button] Όλα τα μοντέλα (23)"
+  }
+ ],
+ "under44": [
+  {
+   "el": "a ilektron, αρχική",
+   "w": 95,
+   "h": 31
+  },
+  {
+   "el": "a Πλάνο φόρτισης",
+   "w": 118,
+   "h": 35
+  },
+  {
+   "el": "a Σημεία παράδοσης",
+   "w": 138,
+   "h": 35
+  },
+  {
+   "el": "a Μοντέλα στόλου",
+   "w": 120,
+   "h": 35
+  },
+  {
+   "el": "a Δίκτυα",
+   "w": 49,
+   "h": 35
+  },
+  {
+   "el": "a Για οδηγούς",
+   "w": 86,
+   "h": 35
+  },
+  {
+   "el": "button[button] EL",
+   "w": 40,
+   "h": 34
+  },
+  {
+   "el": "button[button] EN",
+   "w": 40,
+   "h": 34
+  },
+  {
+   "el": "button[button] Ξαναδοκιμάστε",
+   "w": 137,
+   "h": 40
+  },
+  {
+   "el": "button[button] Ξαναδοκιμάστε",
+   "w": 137,
+   "h": 40
+  },
+  {
+   "el": "button[button] Μεγέθυνση",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "el": "button[button] Σμίκρυνση",
+   "w": 34,
+   "h": 34
+  },
+  {
+   "el": "a © OpenStreetMap",
+   "w": 123,
+   "h": 24
+  },
+  {
+   "el": "button[button] Ξαναδοκιμάστε",
+   "w": 137,
+   "h": 40
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model Y Long Range AWD Launch Serie",
+   "w": 333,
+   "h": 21,
+   "spaced": true,
+   "gap": 83.1,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD",
+   "w": 212,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD",
+   "w": 211,
+   "h": 21,
+   "spaced": true,
+   "gap": 70,
+   "near": "button[button] Πλάνο φόρτισης για Tesla Model 3 Long Range RWD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Kia EV6 Long Range 2WD",
+   "w": 178,
+   "h": 21,
+   "spaced": true,
+   "gap": 76.9,
+   "near": "button[button] Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure",
+   "w": 75,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MG MG4 EV Long Range",
+   "w": 166,
+   "h": 21,
+   "spaced": true,
+   "gap": 85.6,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.3 Pure"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Citroën ë-C4",
+   "w": 39,
+   "h": 21,
+   "spaced": true,
+   "gap": 81.8,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric",
+   "w": 136,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για MINI Cooper SE",
+   "w": 87,
+   "h": 21,
+   "spaced": true,
+   "gap": 73.2,
+   "near": "button[button] Πλάνο φόρτισης για Jeep Avenger Electric"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volvo EX30 Single Motor Extended Range",
+   "w": 296,
+   "h": 21,
+   "spaced": true,
+   "gap": 116.5,
+   "near": "button[button] Πλάνο φόρτισης για MINI Cooper SE"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Škoda Enyaq 85",
+   "w": 76,
+   "h": 21,
+   "spaced": true,
+   "gap": 82.4,
+   "near": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION"
+  },
+  {
+   "el": "button[button] Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION",
+   "w": 151,
+   "h": 21,
+   "spaced": true,
+   "gap": 49.9,
+   "near": "button[button] Όλα τα μοντέλα (23)"
+  },
+  {
+   "el": "a Πλάνο φόρτισης",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Σημεία παράδοσης",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Μοντέλα στόλου",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Δίκτυα",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Εταιρείες ενοικίασης",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Για οδηγούς",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a ΜΥΦΑΗ",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Open EV Data",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a OpenStreetMap",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Protomaps",
+   "w": 209,
+   "h": 33
+  },
+  {
+   "el": "a Φωτογραφίες Unsplash",
+   "w": 209,
+   "h": 33
+  }
+ ],
+ "running": [],
+ "overflow": 0,
+ "axe": {
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "nodes": [
+     {
+      "target": "._mark_etp78_4 > ._i_1mf9z_4",
+      "text": "i",
+      "why": "Element has a 1:1 contrast ratio with the background",
+      "data": {
+       "fg": "#ffffff",
+       "bg": "#ffffff",
+       "ratio": 1
+      }
+     },
+     {
+      "target": "._facts_8hwgc_21 > div:nth-child(1) > dt",
+      "text": "Όχημα",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._facts_8hwgc_21 > div:nth-child(2) > dt",
+      "text": "Παράδοση",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._facts_8hwgc_21 > div:nth-child(3) > dt",
+      "text": "Φόρτιση",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "div:nth-child(4) > dt",
+      "text": "Ενέργεια",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "div:nth-child(5) > dt",
+      "text": "Αυτονομία που προστίθεται",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._credit_8hwgc_138 > a[target=\"_blank\"][rel=\"noopener\"]",
+      "text": "© OpenStreetMap",
+      "why": "Element's background color could not be determined due to a pseudo element",
+      "data": {}
+     },
+     {
+      "target": "._mark_qcq0h_3 > ._i_1mf9z_4",
+      "text": "i",
+      "why": "Element has a 1:1 contrast ratio with the background",
+      "data": {
+       "fg": "#000000",
+       "bg": "#000000",
+       "ratio": 1
+      }
+     }
+    ]
+   }
+  ],
+  "passes": 38
+ },
+ "keys": {
+  "stops": 55,
+  "problems": [],
+  "all": [
+   {
+    "el": "a",
+    "name": "Μετάβαση στο πλάνο φόρτισης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 12
+   },
+   {
+    "el": "a",
+    "name": "ilektron, αρχική",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 19
+   },
+   {
+    "el": "a",
+    "name": "Πλάνο φόρτισης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Σημεία παράδοσης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Μοντέλα στόλου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Δίκτυα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "a",
+    "name": "Για οδηγούς",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 16
+   },
+   {
+    "el": "button[button]",
+    "name": "EL",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 17
+   },
+   {
+    "el": "button[button]",
+    "name": "EN",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 17
+   },
+   {
+    "el": "a",
+    "name": "Ζητήστε παρουσίαση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 11
+   },
+   {
+    "el": "input#_r_0_-car-input[text]",
+    "name": "Όχημα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 643
+   },
+   {
+    "el": "input#_r_0_-from[number]",
+    "name": "Μπαταρία τώρα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 736
+   },
+   {
+    "el": "input#_r_0_-to[number]",
+    "name": "Στόχος",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 736
+   },
+   {
+    "el": "button[button]",
+    "name": "Ξαναδοκιμάστε",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 857
+   },
+   {
+    "el": "button[button]",
+    "name": "Ξαναδοκιμάστε",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1129
+   },
+   {
+    "el": "canvas",
+    "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1010
+   },
+   {
+    "el": "button[button]",
+    "name": "Μεγέθυνση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1021
+   },
+   {
+    "el": "button[button]",
+    "name": "Σμίκρυνση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1055
+   },
+   {
+    "el": "a",
+    "name": "© OpenStreetMap",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 1537
+   },
+   {
+    "el": "button[button]",
+    "name": "Ξαναδοκιμάστε",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 2414
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Tesla Model Y Long Range AWD La",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3612
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Tesla Model 3 Long Range RWD",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3701
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Hyundai IONIQ 5 Long Range 2WD",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3795
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Kia EV6 Long Range 2WD",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3894
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Volkswagen ID.3 Pure",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 3994
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για MG MG4 EV Long Range",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4094
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Citroën ë-C4",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4188
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Jeep Avenger Electric",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4282
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για MINI Cooper SE",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4376
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Volvo EX30 Single Motor Extende",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4470
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Škoda Enyaq 85",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4569
+   },
+   {
+    "el": "button[button]",
+    "name": "Πλάνο φόρτισης για Volkswagen ID.4 Pro 4MOTION",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4669
+   },
+   {
+    "el": "button[button]",
+    "name": "Όλα τα μοντέλα (23)",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 4741
+   },
+   {
+    "el": "input#contact-name[text]",
+    "name": "Ονοματεπώνυμο",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7429
+   },
+   {
+    "el": "input#contact-company[text]",
+    "name": "Εταιρεία",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7429
+   },
+   {
+    "el": "input#contact-email[email]",
+    "name": "Email",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7526
+   },
+   {
+    "el": "input#contact-phone[tel]",
+    "name": "Τηλέφωνο (προαιρετικό)",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7526
+   },
+   {
+    "el": "input[radio]",
+    "name": "1–10",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7627
+   },
+   {
+    "el": "textarea#contact-message[textarea]",
+    "name": "Σημεία παράδοσης και ό,τι άλλο θέλετε να ξέρουμε (",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7720
+   },
+   {
+    "el": "input[checkbox]",
+    "name": "Συμφωνώ να κρατήσετε αυτά τα στοιχεία για έως 12 μ",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7865
+   },
+   {
+    "el": "a",
+    "name": "σημείωση απορρήτου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7887
+   },
+   {
+    "el": "button[submit]",
+    "name": "Αποστολή",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 7931
+   },
+   {
+    "el": "a",
+    "name": "Πλάνο φόρτισης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8223
+   },
+   {
+    "el": "a",
+    "name": "Σημεία παράδοσης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8256
+   },
+   {
+    "el": "a",
+    "name": "Μοντέλα στόλου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8289
+   },
+   {
+    "el": "a",
+    "name": "Δίκτυα",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8323
+   },
+   {
+    "el": "a",
+    "name": "Εταιρείες ενοικίασης",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8223
+   },
+   {
+    "el": "a",
+    "name": "Leasing και μακροχρόνια μίσθωση",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8256
+   },
+   {
+    "el": "a",
+    "name": "Car sharing και συνδρομή αυτοκινήτου",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8313
+   },
+   {
+    "el": "a",
+    "name": "Για οδηγούς",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8369
+   },
+   {
+    "el": "a",
+    "name": "ΜΥΦΑΗ",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8223
+   },
+   {
+    "el": "a",
+    "name": "Open EV Data",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8256
+   },
+   {
+    "el": "a",
+    "name": "OpenStreetMap",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8289
+   },
+   {
+    "el": "a",
+    "name": "Protomaps",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8323
+   },
+   {
+    "el": "a",
+    "name": "Φωτογραφίες Unsplash",
+    "onScreen": true,
+    "ring": true,
+    "covered": null,
+    "y": 8356
+   }
+  ]
+ },
+ "errors": []
+}

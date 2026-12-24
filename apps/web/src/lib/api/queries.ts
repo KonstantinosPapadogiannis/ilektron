@@ -2,9 +2,21 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tansta
 
 import { FLEET } from "@/lib/fleet";
 import { BOARD_RADIUS_KM } from "@/lib/plan";
+import { SEARCH_LIMIT } from "@/lib/vehicleSearch";
 
 import { ApiError, apiGet, apiPost } from "./client";
-import type { EnquiryForm, EnquiryToken, HandoverPlan, HandoverPoint, Meta, Network, PlanRequest, StationsSummary, VehicleList } from "./types";
+import type {
+  EnquiryForm,
+  EnquiryToken,
+  HandoverPlan,
+  HandoverPoint,
+  Meta,
+  Network,
+  PlanRequest,
+  StationsSummary,
+  Vehicle,
+  VehicleList,
+} from "./types";
 
 /** The points with the board's charger counts: one request feeds the planner, the slip and the board. */
 export function useHandoverPoints() {
@@ -21,6 +33,29 @@ export function useFleetVehicles() {
     queryKey: ["vehicles", FLEET],
     queryFn: async ({ signal }) =>
       (await apiGet<VehicleList>(`/vehicles?${new URLSearchParams(FLEET.map((id) => ["ids", id]))}`, signal)).items,
+  });
+}
+
+/**
+ * The catalogue's matches for `query`, one more than the planner shows, so it knows there are more; idle
+ * while the query is empty. Not retried: the reader is typing, and the failure offers its own retry.
+ */
+export function useVehicleSearch(query: string) {
+  return useQuery({
+    queryKey: ["vehicles", "search", query],
+    queryFn: ({ signal }) =>
+      apiGet<VehicleList>(`/vehicles?${new URLSearchParams({ query, limit: String(SEARCH_LIMIT + 1) })}`, signal),
+    enabled: query !== "",
+    retry: false,
+  });
+}
+
+/** One model by its id, for a plan asked for with a model the page has not loaded. */
+export function fetchVehicle(client: QueryClient, id: string): Promise<Vehicle> {
+  return client.fetchQuery({
+    queryKey: ["vehicles", "id", id],
+    queryFn: ({ signal }) => apiGet<Vehicle>(`/vehicles/${encodeURIComponent(id)}`, signal),
+    staleTime: Infinity,
   });
 }
 

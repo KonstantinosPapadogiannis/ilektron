@@ -125,10 +125,16 @@ export const CAR_SLOT = { w: 56, h: 32 } as const;
 /**
  * The CSS margin that keeps a logo's box to CAR_SLOT: negative where the box is larger, so the file's own
  * transparent margin overflows the slot, centred, and the row keeps its height. The mark stays in the slot.
+ * With `scale`, the box is already scaled and so is the slot: the planner's list draws logos at 0.72.
  */
-export function slotMargin({ w, h }: Pick<CarLogoEntry, "w" | "h">): string {
-  const margin = (slot: number, size: number) => Math.min(0, (slot - size) / 2);
+export function slotMargin({ w, h }: Pick<CarLogoEntry, "w" | "h">, scale = 1): string {
+  const margin = (slot: number, size: number) => Math.round(Math.min(0, (slot * scale - size) / 2) * 100) / 100;
   return `${margin(CAR_SLOT.h, h)}px ${margin(CAR_SLOT.w, w)}px`;
+}
+
+/** A logo's box drawn at `scale`, to the whole pixel; at 1 the box as measured. */
+export function scaledBox({ w, h }: Pick<CarLogoEntry, "w" | "h">, scale = 1): { w: number; h: number } {
+  return scale === 1 ? { w, h } : { w: Math.round(w * scale), h: Math.round(h * scale) };
 }
 
 export type CarMake = keyof typeof CAR_LOGOS;
@@ -185,7 +191,7 @@ export function carLogo(brand: string | null | undefined): CarLogo | null {
   return { src: `${import.meta.env.BASE_URL}logos/cars/${file}`, ...look };
 }
 
-/** The id of the SVG filter that fills a logo with a tint colour; the fleet table renders the filters. */
+/** The id of the SVG filter that fills a logo with a tint colour; LogoTints renders the filters, once a page. */
 export const tintFilterId = (hex: string) => `car-tint-${hex.slice(1).toLowerCase()}`;
 
 /** Every tint colour in CAR_LOGOS, once. */

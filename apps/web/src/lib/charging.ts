@@ -22,8 +22,6 @@ export interface ChargingProfile {
 
 /** Ceiling of the sparkline's y axis. */
 export const CURVE_MAX_KW = 250;
-/** Assumed DC power when a model has neither a curve nor a max DC figure. */
-export const DEFAULT_DC_KW = 50;
 /** Floor that keeps a zero-power curve point from producing an infinite time. */
 export const MIN_CHARGE_KW = 1;
 /** The comparison used in the fleet section: 20→80% on a 150 kW charger. */
@@ -46,13 +44,24 @@ export function curveKw(curve: readonly CurvePoint[] | null | undefined, soc: nu
   return curve[curve.length - 1]!.kw;
 }
 
+type CurveSource = Pick<ChargingProfile, "dc_max_kw" | "dc_curve">;
+
 /**
- * Minutes to charge from `from`% to `to`% on a charger of `stationKw`.
- * Integrates in 1% SoC steps, sampling the curve at each step's midpoint and
- * capping it by the charger's power.
+ * Whether the model takes DC at all: it has a curve or a max DC figure. In the catalogue a model without
+ * either has no DC port either (34 rows, Renault Zoe and smart EQ among them): it charges on AC only.
  */
-export function chargeMinutes(v: ChargingProfile, from: number, to: number, stationKw: number): number {
-  const fallback = v.dc_max_kw || DEFAULT_DC_KW;
+export function hasDc(v: CurveSource): boolean {
+  return Boolean(v.dc_curve?.length) || v.dc_max_kw != null;
+}
+
+/**
+ * Minutes to charge from `from`% to `to`% on a DC charger of `stationKw`; null for a model without DC,
+ * which that charger cannot charge. Integrates in 1% SoC steps, sampling the curve at each step's
+ * midpoint and capping it by the charger's power.
+ */
+export function chargeMinutes(v: ChargingProfile, from: number, to: number, stationKw: number): number | null {
+  if (!hasDc(v)) return null;
+  const fallback = v.dc_max_kw ?? 0;
   let minutes = 0;
   for (let soc = from; soc < to; ) {
     const step = Math.min(1, to - soc);
@@ -80,8 +89,6 @@ export interface Sparkline {
   dashed: boolean;
 }
 
-type CurveSource = Pick<ChargingProfile, "dc_max_kw" | "dc_curve">;
-
 /** The curve the sparkline draws: the model's own, else flat at its max DC power, else flat at 0. */
 function drawnCurve(v: CurveSource): CurvePoint[] {
   const flat = v.dc_max_kw ?? 0;
@@ -94,7 +101,7 @@ export function sparklinePoints(v: CurveSource & Pick<ChargingProfile, "dc_curve
   const curve = drawnCurve(v);
   const pts: string[] = [];
   for (let soc = 0; soc <= 100; soc += socStep) {
-    const kw = curveKw(curve, soc, v.dc_max_kw || DEFAULT_DC_KW);
+    const kw = curveKw(curve, soc, 0);
     const x = (soc / 100) * w;
     const y = h - (Math.min(kw, CURVE_MAX_KW) / CURVE_MAX_KW) * h;
     pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
@@ -105,7 +112,7 @@ export function sparklinePoints(v: CurveSource & Pick<ChargingProfile, "dc_curve
 
 /** The sparkline in words: the whole kW it draws at each SoC level, unclipped. Null for a model without DC. */
 export function curveSamples(v: CurveSource, socs: readonly number[]): number[] | null {
-  if (!v.dc_curve?.length && v.dc_max_kw == null) return null;
+  if (!hasDc(v)) return null;
   const curve = drawnCurve(v);
-  return socs.map((soc) => Math.round(curveKw(curve, soc, v.dc_max_kw || DEFAULT_DC_KW)));
+  return socs.map((soc) => Math.round(curveKw(curve, soc, 0)));
 }

@@ -1,6 +1,4 @@
-import { testVehicle } from "@/test/api";
-
-import { brandName, groupByBrand, vehicleName } from "./fleet";
+import { brandName, vehicleName } from "./fleet";
 
 describe("brandName", () => {
   it("writes the makes as their makers write them", () => {
@@ -25,19 +23,5 @@ describe("vehicleName", () => {
   it("joins the make, as its maker writes it, the model and the variant", () => {
     expect(vehicleName({ brand: "Mercedes", model: "EQA", variant: "250+" })).toBe("Mercedes-Benz EQA 250+");
     expect(vehicleName({ brand: "Citroën", model: "e-C4", variant: null })).toBe("Citroën e-C4");
-  });
-});
-
-describe("groupByBrand", () => {
-  it("groups the models under their make as its maker writes it, sorted by full name", () => {
-    const v = (id: string, brand: string, model: string) => testVehicle({ id, brand, model });
-    const vehicles = [v("enyaq", "Skoda", "Enyaq"), v("one", "smart", "#1"), v("cooper", "Mini", "Cooper E"), v("elroq", "Skoda", "Elroq"), v("eqa", "Mercedes", "EQA")];
-
-    expect(groupByBrand(vehicles, "el").map(([brand, list]) => [brand, list.map((x) => x.id)])).toEqual([
-      ["Mercedes-Benz", ["eqa"]],
-      ["MINI", ["cooper"]],
-      ["Škoda", ["elroq", "enyaq"]],
-      ["smart", ["one"]],
-    ]);
   });
 });

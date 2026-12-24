@@ -1,10 +1,13 @@
-import { useEffect, useId, useImperativeHandle, useRef, useState, type FormEvent, type Ref } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type FormEvent, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 import { useLocale } from "@/i18n/useLocale";
-import { useFleetVehicles, useHandoverPoints } from "@/lib/api/queries";
-import { DEFAULT_VEHICLE, groupByBrand, vehicleName } from "@/lib/fleet";
+import { fetchVehicle, useFleetVehicles, useHandoverPoints } from "@/lib/api/queries";
+import type { Vehicle } from "@/lib/api/types";
+import { hasDc } from "@/lib/charging";
+import { DEFAULT_VEHICLE, vehicleName } from "@/lib/fleet";
 import {
   checkSoc,
   DEFAULT_POINT,
@@ -19,9 +22,11 @@ import {
   type PlanQuery,
   type SocCheck,
 } from "@/lib/planner";
+import { estimated, isChecked } from "@/lib/vehicleSearch";
 import forms from "@/styles/forms.module.css";
 
 import styles from "./Planner.module.css";
+import { VehicleSearch } from "./VehicleSearch";
 
 type Message = "planner.errSoc" | "planner.errSocRange" | "planner.errGeo" | "planner.errGeoOut";
 
@@ -47,7 +52,8 @@ export type PlanTrigger = "auto" | "user";
 /** What other sections may change before planning, e.g. a point on the board or a model in the fleet. */
 export interface PlanChange {
   point?: string;
-  vehicle?: string;
+  /** A model by its id, or the whole model; either may be from outside the fleet. */
+  vehicle?: string | Vehicle;
 }
 
 export interface PlannerHandle {
@@ -69,11 +75,18 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
   const { t } = useTranslation();
   const locale = useLocale();
   const id = useId();
+  const client = useQueryClient();
   const points = useHandoverPoints();
   const vehicles = useFleetVehicles();
+  // The checked models in name order, as the vehicle field lists them.
+  const fleet = useMemo(
+    () => vehicles.data && [...vehicles.data].sort((a, b) => vehicleName(a).localeCompare(vehicleName(b), locale)),
+    [vehicles.data, locale],
+  );
 
   const [pointChoice, setPointChoice] = useState("");
-  const [vehicleChoice, setVehicleChoice] = useState("");
+  // Any model in the catalogue; until one is chosen, the default among the checked ones.
+  const [vehicleChoice, setVehicleChoice] = useState<Vehicle | null>(null);
   const [from, setFrom] = useState(String(SOC.from.initial));
   const [to, setTo] = useState(String(SOC.to.initial));
   const [message, setMessage] = useState<Message | null>(null);
@@ -85,7 +98,7 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
   // "My location" is offered once the points are in, as in the mockup.
   const pointIds = points.data ? [...points.data.map((p) => p.id), GEO_OPTION] : [];
   const point = pick(pointChoice, pointIds, DEFAULT_POINT);
-  const vehicle = pick(vehicleChoice, vehicles.data?.map((v) => v.id) ?? [], DEFAULT_VEHICLE);
+  const vehicle = vehicleChoice ?? fleet?.find((v) => v.id === DEFAULT_VEHICLE) ?? fleet?.[0] ?? null;
   const soc = checkSoc(parseSoc(from), parseSoc(to));
 
   // A failed refetch keeps the data it already had, so only a query with nothing to show counts as failed.
@@ -100,7 +113,19 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
 
   const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
+  const chosenId = `${id}-chosen`;
   const describedBy = (invalid: boolean) => (invalid ? `${errorId} ${hintId}` : hintId);
+
+  // What the hint says about the chosen model, when it is not one of ours or cannot take DC.
+  const chosenNote = vehicle
+    ? [
+        !isChecked(vehicle) && t("planner.search.unchecked", { name: vehicleName(vehicle) }),
+        !isChecked(vehicle) && estimated(vehicle) && t("planner.search.estimated"),
+        !hasDc(vehicle) && t("planner.search.noDc"),
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : "";
 
   function retry() {
     if (pointsFailed) void points.refetch();
@@ -135,11 +160,16 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
     const user = trigger === "user";
     // A plan the user asked for puts its message on the page at once, so the focus can move to it.
     const say = (next: Message | null) => (user ? flushSync(() => setMessage(next)) : setMessage(next));
-    // A change that is not offered (yet) is ignored rather than planned with something else.
+    // A point that is not offered (yet), or a model the API does not know, is ignored rather than
+    // planned with something else.
     const chosenPoint = change.point && pointIds.includes(change.point) ? change.point : point;
-    const chosenVehicle = change.vehicle && vehicles.data?.some((v) => v.id === change.vehicle) ? change.vehicle : vehicle;
+    const asked = change.vehicle;
+    let chosenVehicle = typeof asked === "object" ? asked : asked ? (fleet?.find((v) => v.id === asked) ?? null) : null;
+    // A model outside the checked ones, named by its id, comes from the API; it waits only for that.
+    if (typeof asked === "string" && !chosenVehicle) chosenVehicle = await fetchVehicle(client, asked).catch(() => null);
+    chosenVehicle ??= vehicle;
     if (chosenPoint !== point) setPointChoice(chosenPoint);
-    if (chosenVehicle !== vehicle) setVehicleChoice(chosenVehicle);
+    if (chosenVehicle && chosenVehicle.id !== vehicle?.id) setVehicleChoice(chosenVehicle);
 
     const invalid = socMessage(soc);
     say(invalid);
@@ -148,7 +178,7 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
       return;
     }
 
-    const rest = { vehicleId: chosenVehicle, socFrom: parseSoc(from), socTo: parseSoc(to) };
+    const rest = { vehicle: chosenVehicle, socFrom: parseSoc(from), socTo: parseSoc(to) };
     if (chosenPoint !== GEO_OPTION) {
       onPlan?.({ origin: { kind: "point", id: chosenPoint }, ...rest }, trigger);
       return;
@@ -213,33 +243,16 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
         </select>
       </div>
 
-      <div className={`${forms.field} ${styles.car}`}>
-        <label htmlFor={`${id}-car`}>{t("planner.car")}</label>
-        <select
-          id={`${id}-car`}
-          name="vehicle"
-          required
-          disabled={!vehicles.data}
-          aria-busy={vehicles.isPending}
-          aria-describedby={vehiclesFailed ? errorId : undefined}
-          className={vehiclesFailed ? styles.off : undefined}
-          value={vehicle}
-          onChange={(e) => setVehicleChoice(e.target.value)}
-        >
-          {vehicles.isPending && <option value="">{t("planner.loadingCars")}</option>}
-          {vehiclesFailed && <option value="">{t("planner.notLoaded")}</option>}
-          {vehicles.data &&
-            groupByBrand(vehicles.data, locale).map(([brand, list]) => (
-              <optgroup key={brand} label={brand}>
-                {list.map((v) => (
-                  <option key={v.id} value={v.id}>
-                    {vehicleName(v)}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-        </select>
-      </div>
+      <VehicleSearch
+        id={`${id}-car`}
+        className={`${styles.car} ${vehiclesFailed ? styles.off : ""}`}
+        fleet={fleet}
+        pending={vehicles.isPending}
+        failed={vehiclesFailed}
+        value={vehicle}
+        onChange={setVehicleChoice}
+        describedBy={[vehiclesFailed && errorId, chosenNote && chosenId].filter(Boolean).join(" ") || undefined}
+      />
 
       <div className={`${forms.field} ${styles.from}`}>
         <label htmlFor={`${id}-from`}>{t("planner.from")}</label>
@@ -281,9 +294,14 @@ export function Planner({ ref, onPlan, autoPlan = false, busy = false, onLocatin
         </div>
       </div>
 
-      <p className={styles.hint} id={hintId}>
-        {t("planner.socHint")}
-      </p>
+      <div className={styles.hint}>
+        <p id={hintId}>{t("planner.socHint")}</p>
+        {chosenNote && (
+          <p id={chosenId} className={styles.chosen}>
+            {chosenNote}
+          </p>
+        )}
+      </div>
       {/* One live region from the start, so a message that appears in it is announced. */}
       <div className={`${styles.error} ${showFail ? styles.fail : ""}`}>
         {showFail && (

@@ -1,0 +1,10 @@
+/*
+ * A car maker's logo in its own box (CAR_LOGOS), centred in the slot of whoever draws it. global.css caps
+ * every image at its container's width, which would shrink a box wider than the slot, mark and all: the
+ * cap is lifted here, and slotMargin() keeps the box to the slot instead.
+ */
+.logo { object-fit: contain; max-width: none; }
+.light { filter: brightness(0); }
+.multiply { mix-blend-mode: multiply; }
+/* The fills are referred to by id; the SVG that holds them takes no room. */
+.tints { position: absolute; }

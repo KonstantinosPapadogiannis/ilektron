@@ -1,4 +1,5 @@
 import type { PlanStation } from "@/lib/api/types";
+import { testVehicle } from "@/test/api";
 
 import { directionsUrl, formatDistance, planRequest, plotPoints, stationName } from "./plan";
 
@@ -14,7 +15,7 @@ const station = (over: Partial<PlanStation> = {}): PlanStation => ({
 });
 
 describe("planRequest", () => {
-  const rest = { vehicleId: "v1", socFrom: 20, socTo: 80 };
+  const rest = { vehicle: testVehicle({ id: "v1", brand: "Test", model: "One" }), socFrom: 20, socTo: 80 };
 
   it("sends the point's slug", () => {
     expect(planRequest({ origin: { kind: "point", id: "ath-airport" }, ...rest }, 15)).toEqual({

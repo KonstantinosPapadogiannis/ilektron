@@ -14,7 +14,7 @@ export const PLAN_LIMIT = 6;
 
 export function planRequest(query: PlanQuery, radiusKm: number): PlanRequest {
   const base = {
-    vehicle_id: query.vehicleId,
+    vehicle_id: query.vehicle.id,
     soc_from: query.socFrom,
     soc_to: query.socTo,
     radius_km: radiusKm,

@@ -300,7 +300,7 @@ it("plans the model picked in the fleet list and brings the slip into view", asy
   await planned();
   expect(planBodies(fetchMock).at(-1)).toMatchObject({ vehicle_id: COMPARE[1], point: "ath-airport" });
   // The form shows the model the slip is for.
-  expect(screen.getByLabelText(el("planner.car"))).toHaveValue(COMPARE[1]);
+  expect(screen.getByRole("combobox", { name: el("planner.car") })).toHaveValue("Dacia Spring Electric 45");
   expect(stub("slip.car")).toHaveTextContent("Dacia Spring Electric 45");
 });
 

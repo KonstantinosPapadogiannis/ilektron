@@ -1,0 +1,31 @@
+$ make lint   (api-types-check runs first and prints nothing when schema.d.ts is current)
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+199 files already formatted
+uv run mypy
+Success: no issues found in 28 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+exit 0   (make lint)
+
+$ pnpm --dir apps/web build   (tsc --noEmit && vite build; the font and asset lines are cut)
+$ tsc --noEmit && vite build
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 150 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                   0.83 kB │ gzip:   0.51 kB
+dist/assets/maplibre-gl-worker-Cz3vIE41.mjs                                     524.62 kB
+dist/assets/index-auKAyjSb.css                                                   55.91 kB │ gzip:  11.15 kB
+dist/assets/basemap-Do8bDHir.css                                                 71.24 kB │ gzip:  10.25 kB
+dist/assets/index-04TWul6x.js                                                   460.51 kB │ gzip: 146.81 kB
+dist/assets/basemap-Xndfl-DV.js                                               1,157.46 kB │ gzip: 317.78 kB
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 543ms
+exit 0   (build)

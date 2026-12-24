@@ -34,8 +34,8 @@ function vehicle(
 }
 
 // Test data, not live values. On the reference session (20→80% on 150 kW) a flat curve takes
-// 36 × kWh / kW minutes: 12 for the smart, 16.7 for the Citroën, 43.2 for the XPENG, which has
-// no DC figure here and falls back to 50 kW. They arrive slowest first and are listed quickest first.
+// 36 × kWh / kW minutes: 12 for the smart, 16.7 for the Citroën. The XPENG has no DC here, so no
+// minutes: it is listed after every model that has them. They arrive slowest first and are listed quickest first.
 const XPENG = vehicle("t-xpeng", ["XPENG", "G6", "RWD"], 60, 20, null);
 const CITROEN = vehicle("t-c4", ["Citroën", "e-C4", null], 46.3, 15, 100);
 const SMART = vehicle("t-smart", ["smart", "#1", "Pure"], 40, 12, 120, {
@@ -112,13 +112,14 @@ it("lists the models quickest first, with their figures, curves and minutes", as
   expect(within(citroen).queryByText(el("fleet.curveEst"))).not.toBeInTheDocument();
   expect(within(citroen).getByText("17 λεπτά, +185 χλμ. αυτονομία")).toBeInTheDocument();
 
-  // No DC figure: a dash, and the 50 kW the model assumes.
+  // No DC: a dash for the figure, and no minutes on a DC charger, only that it charges on AC.
   expect(xpeng.querySelector("img")).toHaveAttribute("src", "/logos/cars/xpeng.svg");
   expect(cells(xpeng)[2]).toHaveTextContent(/^–$/);
   // Its curve lies on the baseline and says nothing the dash has not said.
   expect(xpeng.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   expect(within(xpeng).queryByRole("img")).not.toBeInTheDocument();
-  expect(within(xpeng).getByText("43 λεπτά, +180 χλμ. αυτονομία")).toBeInTheDocument();
+  expect(cells(xpeng)[4]).toHaveTextContent(/^μόνο AC$/);
+  expect(within(xpeng).queryByText(/λεπτά/)).not.toBeInTheDocument();
 
   // Few models: nothing to unfold, and without the two compared models no comparison.
   expect(within(section()).queryByRole("button", { name: /μοντέλα/ })).not.toBeInTheDocument();
@@ -160,11 +161,8 @@ it("draws each logo in its own box, a white one dark, one on white multiplied an
   expect(slot("Sono").tagName).toBe("SPAN");
   expect(slot("Sono")).toBeEmptyDOMElement();
 
-  // The fill a tinted logo refers to is in the section, once, and out of the accessibility tree.
-  const fills = section().querySelectorAll("filter#car-tint-002c5f > feFlood");
-  expect(fills).toHaveLength(1);
-  expect(fills[0]).toHaveAttribute("flood-color", "#002C5F");
-  expect(fills[0]!.closest("svg")).toHaveAttribute("aria-hidden", "true");
+  // The fill a tinted logo refers to is drawn once for the page, by the layout (CarLogo.test.tsx).
+  expect(section().querySelector("filter")).toBeNull();
 });
 
 it("writes each make as its maker writes it, where the data spells it otherwise", async () => {

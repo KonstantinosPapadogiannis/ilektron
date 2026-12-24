@@ -1,0 +1,495 @@
+{
+ "width": 390,
+ "page": "/en",
+ "states": {
+  "closed": {
+   "aria": {
+    "value": "Tesla Model Y Long Range AWD Launch Series",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "browse": {
+   "aria": {
+    "value": "Tesla Model Y Long Range AWD Launch Series",
+    "expanded": "true",
+    "activedescendant": "Citroënë-C4202446.3kWh100kW DC",
+    "options": 23,
+    "groups": [
+     "Checked by us"
+    ],
+    "status": "23 models.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "._prompt_1a0v9_26",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "kona": {
+   "aria": {
+    "value": "kona",
+    "expanded": "true",
+    "activedescendant": "HyundaiKona Electric 39 kWh2019estimated curve39.2kWh55kW DC",
+    "options": 10,
+    "groups": [
+     "Checked by us",
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "10 models.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#_r_0_-car-o-b9e7c949-6ebd-4dc4-99f1-407805f8bb88 > ._name_1a0v9_46 > ._brand_1a0v9_47",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "audi": {
+   "aria": {
+    "value": "audi",
+    "expanded": "true",
+    "activedescendant": "AudiQ4 Sportback 55 e-tron quattro2023estimated curve77kWh175kW DC",
+    "options": 21,
+    "groups": [
+     "Checked by us",
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "21 models. Showing the first 20. Type more to narrow the list.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "audi-end": {
+   "aria": {
+    "value": "audi",
+    "expanded": "true",
+    "activedescendant": "AudiQ4 Sportback 55 e-tron quattro2023estimated curve77kWh175kW DC",
+    "options": 21,
+    "groups": [
+     "Checked by us",
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "21 models. Showing the first 20. Type more to narrow the list.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#_r_0_-car-o-f813b472-d164-41b9-b599-a8347f04adce > ._name_1a0v9_46 > ._meta_1a0v9_55 > ._est_1a0v9_57",
+       "#_r_0_-car-o-a35202cb-3209-44e9-9974-e306a408dea9 > ._name_1a0v9_46 > ._brand_1a0v9_47",
+       "#_r_0_-car-o-a35202cb-3209-44e9-9974-e306a408dea9 > ._name_1a0v9_46 > ._model_1a0v9_48"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "nologo": {
+   "aria": {
+    "value": "sono",
+    "expanded": "true",
+    "activedescendant": null,
+    "options": 1,
+    "groups": [
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "1 model.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "#_r_0_-car-g-catalogue",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 21
+   }
+  },
+  "opel": {
+   "aria": {
+    "value": "opel",
+    "expanded": "true",
+    "activedescendant": null,
+    "options": 20,
+    "groups": [
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "20 models. Showing the first 20. Type more to narrow the list.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "vinfast": {
+   "aria": {
+    "value": "vinfast",
+    "expanded": "true",
+    "activedescendant": null,
+    "options": 4,
+    "groups": [
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "4 models.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "multiply": {
+   "aria": {
+    "value": "porsche",
+    "expanded": "true",
+    "activedescendant": "PorscheMacan 4 Electric2024estimated curve95kWh270kW DC",
+    "options": 20,
+    "groups": [
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "20 models. Showing the first 20. Type more to narrow the list.",
+    "busy": "false",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "none": {
+   "aria": {
+    "value": "ioniq 9",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "No model matches “ioniq 9”.",
+    "busy": "false",
+    "note": "No model matches “ioniq 9”.We search the make, model and version as Open EV Data writes them. Try fewer words. Some models are missing from the catalogue.",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "._note_1a0v9_72 > p",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "loading": {
+   "aria": {
+    "value": "ioniq",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "Searching…",
+    "busy": "true",
+    "note": "",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "error": {
+   "aria": {
+    "value": "ioniq 5",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "The search didn’t go through.",
+    "busy": "false",
+    "note": "The search didn’t go through.Your vehicle stays as it was: Tesla Model Y Long Range AWD Launch Series.Try again",
+    "chosen": ""
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "._note_1a0v9_72 > p",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "chosen": {
+   "aria": {
+    "value": "Hyundai Kona Electric 39 kWh",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "",
+    "busy": "false",
+    "note": "",
+    "chosen": "The Hyundai Kona Electric 39 kWh comes from the Open EV Data catalogue and hasn’t been checked by us. Its charging curve is an estimate, so the minutes are approximate."
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  },
+  "nodc": {
+   "aria": {
+    "value": "zoe",
+    "expanded": "true",
+    "activedescendant": "RenaultZoe Q210201322kWhAC only",
+    "options": 11,
+    "groups": [
+     "Open EV Data catalogue, not checked by us"
+    ],
+    "status": "11 models.",
+    "busy": "false",
+    "note": "",
+    "chosen": "The Hyundai Kona Electric 39 kWh comes from the Open EV Data catalogue and hasn’t been checked by us. Its charging curve is an estimate, so the minutes are approximate."
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point",
+       "label[for=\"_r_0_-from\"]",
+       "#_r_0_-from",
+       "label[for=\"_r_0_-to\"]"
+      ]
+     }
+    ],
+    "passes": 22
+   }
+  },
+  "nodc-chosen": {
+   "aria": {
+    "value": "Renault Zoe Q210",
+    "expanded": "false",
+    "activedescendant": null,
+    "options": 0,
+    "groups": [],
+    "status": "",
+    "busy": "false",
+    "note": "",
+    "chosen": "The Renault Zoe Q210 comes from the Open EV Data catalogue and hasn’t been checked by us. It has no fast (DC) charging: it charges on AC chargers only."
+   },
+   "axe": {
+    "violations": [],
+    "incomplete": [
+     {
+      "id": "color-contrast",
+      "nodes": [
+       "#_r_0_-point"
+      ]
+     }
+    ],
+    "passes": 18
+   }
+  }
+ },
+ "keys": {
+  "tabIn": "vehicle",
+  "selectedOnFocus": true,
+  "tabOut": "soc_from",
+  "escape": {
+   "expanded": "false",
+   "value": "Tesla Model Y Long Range AWD Launch Series"
+  },
+  "retry": {
+   "focused": true,
+   "name": "Try again",
+   "open": true,
+   "back": true
+  },
+  "enter": {
+   "picked": "HyundaiKona Electric 39 kWh2020estimated curve39.2kWh55kW DC",
+   "value": "Hyundai Kona Electric 39 kWh"
+  },
+  "nodc": {
+   "rows": 11,
+   "index": 0,
+   "text": [
+    "AC only",
+    "AC only",
+    "AC only",
+    "46kW DC",
+    "AC only",
+    "46kW DC",
+    "46kW DC",
+    "AC only",
+    "AC only",
+    "AC only",
+    "AC only"
+   ],
+   "picked": "RenaultZoe Q210201322kWhAC only",
+   "value": "Renault Zoe Q210"
+  }
+ },
+ "queries": [
+  "live kona limit=21",
+  "live audi limit=21",
+  "live sono limit=21",
+  "live opel limit=21",
+  "live vinfast limit=21",
+  "live porsche limit=21",
+  "live ioniq 9 limit=21",
+  "hold ioniq limit=21",
+  "fail ioniq 5 limit=21",
+  "live kona 39 limit=21",
+  "live zoe limit=21"
+ ],
+ "errors": [
+  "404 /api/v1/handover/plan",
+  "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "500 /api/v1/vehicles?query=ioniq+5&limit=21",
+  "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+ ]
+}

@@ -56,7 +56,25 @@
     "failPoints": "The handover points didn’t load.",
     "failCars": "The car models didn’t load.",
     "failBoth": "The handover points and car models didn’t load.",
-    "failWhy": "Without them no plan can be worked out."
+    "failWhy": "Without them no plan can be worked out.",
+    "search": {
+      "help": "Type a make or model. Use the up and down arrows to move through the list and Enter to choose.",
+      "prompt": "Type a make or model to search the whole catalogue.",
+      "checked": "Checked by us",
+      "catalogue": "Open EV Data catalogue, not checked by us",
+      "dc": "kW DC",
+      "more": "Showing the first {{count}}. Type more to narrow the list.",
+      "count_one": "1 model.",
+      "count_other": "{{count}} models.",
+      "searching": "Searching…",
+      "none": "No model matches “{{query}}”.",
+      "noneWhy": "We search the make, model and version as Open EV Data writes them. Try fewer words. Some models are missing from the catalogue.",
+      "fail": "The search didn’t go through.",
+      "failWhy": "Your vehicle stays as it was: {{name}}.",
+      "unchecked": "The {{name}} comes from the Open EV Data catalogue and hasn’t been checked by us.",
+      "estimated": "Its charging curve is an estimate, so the minutes are approximate.",
+      "noDc": "It has no fast (DC) charging: it charges on AC chargers only."
+    }
   },
   "hero": {
     "photoAlt": "Two people at a car park charger, one plugging the cable into a white Peugeot e-208",

@@ -4,6 +4,7 @@ import {
   chargeMinutes,
   curveKw,
   curveSamples,
+  hasDc,
   rangeKm,
   sparklinePoints,
   type ChargingProfile,
@@ -66,8 +67,13 @@ describe("chargeMinutes", () => {
     expect(chargeMinutes(flat(60, 100), 20, 80, 50)).toBeCloseTo(43.2, 10);
   });
 
-  it("assumes 50 kW when the model has no DC data", () => {
-    expect(chargeMinutes(flat(50, null), 20, 80, 150)).toBeCloseTo(36, 10);
+  it("has no minutes for a model without DC, rather than assuming a power", () => {
+    expect(chargeMinutes(flat(50, null), 20, 80, 150)).toBeNull();
+  });
+
+  it("charges on the curve alone when the max DC figure is missing", () => {
+    const v: ChargingProfile = { ...flat(60, null), dc_curve: [{ soc: 0, kw: 100 }, { soc: 100, kw: 100 }] };
+    expect(chargeMinutes(v, 20, 80, 150)).toBeCloseTo(21.6, 10);
   });
 
   it("never drops below 1 kW", () => {
@@ -99,6 +105,13 @@ describe("chargeMinutes", () => {
     expect(chargeMinutes(curved, 80, 80, 150)).toBe(0);
     expect(chargeMinutes(curved, 90, 80, 150)).toBe(0);
   });
+});
+
+it("hasDc: a curve or a max DC figure; neither means AC only", () => {
+  expect(hasDc({ dc_max_kw: 100, dc_curve: null })).toBe(true);
+  expect(hasDc({ dc_max_kw: null, dc_curve: [{ soc: 0, kw: 50 }] })).toBe(true);
+  expect(hasDc({ dc_max_kw: null, dc_curve: [] })).toBe(false);
+  expect(hasDc({ dc_max_kw: null, dc_curve: null })).toBe(false);
 });
 
 describe("rangeKm", () => {

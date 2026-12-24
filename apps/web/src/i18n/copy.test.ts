@@ -281,6 +281,37 @@ describe("ΜΥΦΑΗ texts (decision N4)", () => {
   });
 });
 
+describe("planner search copy (mockup-planner-search, 2026-12-24)", () => {
+  const searchJs = readFileSync(resolve(mockupDir, "../mockup-planner-search/combobox.js"), "utf8");
+  const start = searchJs.indexOf("const TEXT = {");
+  const literal = searchJs.slice(searchJs.indexOf("{", start), searchJs.indexOf("\n  };", start) + 4);
+  const TEXT = new Function(`return (${literal});`)() as Record<"el" | "en", Record<string, string>>;
+  /** Texts the field shares with the rest of the page, under their own keys. */
+  const SHARED: Record<string, string> = { label: "planner.car", est: "fleet.curveEst", retry: "common.retry" };
+  /** The mockup's {{name}} style placeholders, filled the same way on both sides. */
+  const VARS = { count: 20, query: "zoe", name: "Renault Zoe R110" };
+
+  it.each(["el", "en"] as const)("matches the mockup’s TEXT.%s word for word", (lang) => {
+    const t = lang === "el" ? tEl : tEn;
+    const fill = (s: string) => s.replace(/\{\{(\w+)\}\}/g, (_, n: keyof typeof VARS) => String(VARS[n]));
+    for (const [key, value] of Object.entries(TEXT[lang])) {
+      if (key === "count_one" || key === "count_other") continue;
+      expect(t(SHARED[key] ?? `planner.search.${key}`, VARS), key).toBe(fill(value));
+    }
+    expect(t("planner.search.count", { count: 1 })).toBe(TEXT[lang].count_one);
+    expect(t("planner.search.count", { count: 7 })).toBe(TEXT[lang].count_other?.replace("{{count}}", "7"));
+  });
+
+  it("has every key of the field, and only the no-DC line besides (approved 2026-12-24)", () => {
+    const ours = Object.keys(el.planner.search).map((k) => k.replace(/_(one|other)$/, ""));
+    const mockup = Object.keys(TEXT.el).filter((k) => !SHARED[k]).map((k) => k.replace(/_(one|other)$/, ""));
+    expect([...new Set(ours)].sort()).toEqual([...new Set([...mockup, "noDc"])].sort());
+    expect(tEl("planner.search.noDc")).toBe("Δεν έχει γρήγορη φόρτιση (DC): φορτίζει μόνο σε φορτιστές AC.");
+    expect(tEn("planner.search.noDc")).toBe("It has no fast (DC) charging: it charges on AC chargers only.");
+    expect([tEl("common.acOnly"), tEn("common.acOnly")]).toEqual(["μόνο AC", "AC only"]);
+  });
+});
+
 describe("locales", () => {
   const keys = (o: object, prefix = ""): string[] =>
     Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? keys(v as object, `${prefix}${k}.`) : [`${prefix}${k}`]));

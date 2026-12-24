@@ -12,8 +12,8 @@
 .field select:hover, .field input:hover, .field textarea:hover { border-color: var(--ink); }
 .field select:focus-visible, .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
 .field [aria-invalid="true"] { border-color: var(--error); }
-/* Not in the mockup: a select stays disabled when its options failed to load. */
-.field select:disabled { border-color: var(--line); background-color: var(--asphalt); cursor: not-allowed; }
+/* Not in the mockup: a list stays disabled when its options failed to load. */
+.field select:disabled, .field input:disabled { border-color: var(--line); background-color: var(--asphalt); cursor: not-allowed; }
 .field textarea { padding: 12px 14px; resize: vertical; min-height: 110px; line-height: 1.5; }
 .opt { font-weight: 400; }
 .error { font-size: 13.5px; color: var(--error); font-weight: 500; }

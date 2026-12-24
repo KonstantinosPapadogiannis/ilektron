@@ -9,6 +9,8 @@
 .to { grid-area: to; }
 .go { grid-area: go; min-height: 50px; font-size: 16px; }
 .hint { grid-area: hint; font-size: 13.5px; color: var(--kerb); }
+/* A model from the catalogue, or one without DC, says so under the hint, in ink. */
+.chosen { margin-top: 6px; color: var(--ink); }
 .error { grid-area: error; font-size: 14px; font-weight: 500; color: var(--error); }
 .planner label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -23,13 +25,15 @@
 .planner .small { min-height: 40px; padding: 0 14px; font-size: 14px; border-width: 1.5px; }
 
 /* A list on its way says so, with the sweep the slip rows use. */
-.planner select:disabled[aria-busy="true"] {
+.planner select:disabled[aria-busy="true"],
+.planner input:disabled[aria-busy="true"] {
   color: var(--kerb); border-color: var(--line); cursor: progress;
   background: var(--white) linear-gradient(90deg, transparent, #f0f1f2, transparent) 0 0 / 50% 100% no-repeat;
   animation: global(shimmer) 1.4s linear infinite;
 }
 /* A list that did not arrive is drawn as a blank, dashed like the slip's perforation. */
-.planner select.off:disabled {
+.planner select.off:disabled,
+.planner .off input:disabled {
   color: var(--kerb); border-style: dashed; border-color: var(--field); background-color: var(--white); background-image: none;
 }
 

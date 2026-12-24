@@ -13,6 +13,7 @@ import {
   brandKey,
   carLogo,
   networkLogo,
+  scaledBox,
   slotMargin,
   tintFilterId,
   type CarLogoEntry,
@@ -125,6 +126,13 @@ describe("carLogo", () => {
       // The margin box: the box itself where it fits the slot, the slot where it does not.
       expect([e.w + 2 * x, e.h + 2 * y], key).toEqual([Math.min(e.w, CAR_SLOT.w), Math.min(e.h, CAR_SLOT.h)]);
     }
+  });
+
+  it("scales a box and the slot together, as the planner's list draws them at 0.72", () => {
+    expect(scaledBox(CAR_LOGOS.porsche, 0.72)).toEqual({ w: 34, h: 34 });
+    expect(slotMargin(scaledBox(CAR_LOGOS.porsche, 0.72), 0.72)).toBe("-5.48px 0px");
+    expect(slotMargin(scaledBox(CAR_LOGOS.subaru, 0.72), 0.72)).toBe("0px -2.84px");
+    expect(scaledBox(CAR_LOGOS.hyundai)).toEqual({ w: 42, h: 21.5 });
   });
 
   it("has a file for every make, named after it, and no other file", () => {

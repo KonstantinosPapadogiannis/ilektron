@@ -1,0 +1,44 @@
+## 1440 el: built (headless) against docs/evidence/f4-car-logos-all/search/1440-*
+closed     AE      0 at 2%,      0 at 10%   where -
+browse     AE   1369 at 2%,   1129 at 10%   where 48x444+458+566
+kona       AE    514 at 2%,    514 at 10%   where 60x636+454+376
+audi       AE      0 at 2%,      0 at 10%   where -
+audi-end   AE      0 at 2%,      0 at 10%   where -
+nologo     AE      0 at 2%,      0 at 10%   where -
+opel       AE   2182 at 2%,   2182 at 10%   where 46x596+462+360
+vinfast    AE      0 at 2%,      0 at 10%   where -
+multiply   AE      0 at 2%,      0 at 10%   where -
+none       AE      0 at 2%,      0 at 10%   where -
+loading    AE      0 at 2%,      0 at 10%   where -
+error      AE      0 at 2%,      0 at 10%   where -
+chosen     AE      0 at 2%,      0 at 10%   where -
+
+## 390 el: built (headless) against docs/evidence/f4-car-logos-all/search/390-*
+closed     AE      0 at 2%,      0 at 10%   where -
+browse     AE   1435 at 2%,   1207 at 10%   where 44x204+118+873
+kona       AE    508 at 2%,    508 at 10%   where 60x466+110+571
+audi       AE      0 at 2%,      0 at 10%   where -
+audi-end   AE      0 at 2%,      0 at 10%   where -
+nologo     AE      0 at 2%,      0 at 10%   where -
+opel       AE   1152 at 2%,   1152 at 10%   where 46x566+118+591
+vinfast    AE      0 at 2%,      0 at 10%   where -
+multiply   AE      0 at 2%,      0 at 10%   where -
+none       AE    622 at 2%,      0 at 10%   where 414x230+31+30
+loading    AE      0 at 2%,      0 at 10%   where -
+error      AE      0 at 2%,      0 at 10%   where -
+chosen     AE      0 at 2%,      0 at 10%   where -
+
+## 1440 en: built (headless) against design/mockup-planner-search/1440-en-*
+closed     AE      0 at 2%,      0 at 10%   where -
+browse     AE   9353 at 2%,   8512 at 10%   where 788x614+458+436
+kona       AE  20686 at 2%,  19057 at 10%   where 792x638+454+376
+audi       AE  28429 at 2%,  26641 at 10%   where 702x648+544+366
+audi-end   AE  28591 at 2%,  26656 at 10%   where 685x635+561+355
+nologo     size 1408x1048 against 1408x596
+opel       AE  20657 at 2%,  19583 at 10%   where 788x620+458+360
+vinfast    size 1408x1048 against 1408x900
+multiply   no approved shot (design/mockup-planner-search/1440-en-multiply.png)
+none       AE   2515 at 2%,   2336 at 10%   where 147x143+749+167
+loading    AE      0 at 2%,      0 at 10%   where -
+error      AE      0 at 2%,      0 at 10%   where -
+chosen     AE   6717 at 2%,   6371 at 10%   where 846x26+274+552

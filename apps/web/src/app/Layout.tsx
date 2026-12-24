@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Outlet, useLocation } from "react-router-dom";
 
+import { LogoTints } from "@/components/CarLogo/CarLogo";
 import { SiteFooter } from "@/components/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader/SiteHeader";
 import { homePath, type Locale } from "@/i18n";
@@ -31,6 +32,8 @@ export function Layout({ lang }: { lang: Locale }) {
         <Outlet />
       </main>
       <SiteFooter />
+      {/* The fills the tinted car logos refer to, for the planner's list and the fleet table alike. */}
+      <LogoTints />
     </>
   );
 }

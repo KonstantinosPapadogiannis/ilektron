@@ -1,6 +1,6 @@
 /** Planner rules, ported from the approved mockup (design/mockup-approved/app.js). */
 import type { Locale } from "@/i18n";
-import type { HandoverPoint } from "@/lib/api/types";
+import type { HandoverPoint, Vehicle } from "@/lib/api/types";
 
 /** The point the planner starts on, as in the mockup. */
 export const DEFAULT_POINT = "ath-airport";
@@ -78,10 +78,10 @@ export function roundCoord(n: number): number {
 
 export type PlanOrigin = { kind: "point"; id: string } | ({ kind: "geo" } & LatLon);
 
-/** What the planner hands over for POST /handover/plan. */
+/** What the planner hands over for POST /handover/plan: the whole vehicle, which may be from outside the fleet. */
 export interface PlanQuery {
   origin: PlanOrigin;
-  vehicleId: string;
+  vehicle: Vehicle;
   socFrom: number;
   socTo: number;
 }

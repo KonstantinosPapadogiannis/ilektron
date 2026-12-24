@@ -22,17 +22,16 @@ const POINTS: HandoverPoint[] = [
   { id: "ath-airport", name: "Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»", name_en: "Athens International Airport", ...NO_COUNTS },
 ];
 
-/** The planner reads only the names; the charging fields matter from the slip on. */
-function vehicle(id: string, brand: string, model: string, variant: string | null = null): Vehicle {
-  return testVehicle({ id, brand, model, variant });
+/** Test data, not live values: the planner reads the names, and DC for its hint. */
+function vehicle(id: string, brand: string, model: string, variant: string | null = null, over: Partial<Vehicle> = {}): Vehicle {
+  return testVehicle({ id, brand, model, variant, dc_max_kw: 100, ...over });
 }
 
-const VEHICLES: Vehicle[] = [
-  vehicle(DEFAULT_VEHICLE, "Tesla", "Model Y", "Long Range AWD"),
-  vehicle("test-peugeot", "Peugeot", "e-208"),
-  vehicle("test-kona", "Hyundai", "Kona Electric", "64 kWh"),
-  vehicle("test-ioniq", "Hyundai", "Ioniq 5"),
-];
+// Ids of the checked models, so the field lists them as checked; their names are the tests' own.
+const [, PEUGEOT_ID, KONA_ID, IONIQ_ID] = FLEET;
+const TESLA = vehicle(DEFAULT_VEHICLE, "Tesla", "Model Y", "Long Range AWD");
+const KONA = vehicle(KONA_ID, "Hyundai", "Kona Electric", "64 kWh");
+const VEHICLES: Vehicle[] = [TESLA, vehicle(PEUGEOT_ID, "Peugeot", "e-208"), KONA, vehicle(IONIQ_ID, "Hyundai", "Ioniq 5")];
 
 const LOADED = { "/handover/points": POINTS, "/vehicles": vehicleList(VEHICLES) };
 
@@ -47,7 +46,7 @@ const GO_NAMES = [el("planner.go"), el("slip.computing"), el("planner.locating")
 function fields() {
   return {
     point: screen.getByLabelText<HTMLSelectElement>(el("planner.point")),
-    car: screen.getByLabelText<HTMLSelectElement>(el("planner.car")),
+    car: screen.getByRole<HTMLInputElement>("combobox", { name: el("planner.car") }),
     from: screen.getByLabelText<HTMLInputElement>(el("planner.from")),
     to: screen.getByLabelText<HTMLInputElement>(el("planner.to")),
     // The submit button names what it is doing while it works.
@@ -58,7 +57,7 @@ function fields() {
 
 async function loaded() {
   await screen.findByRole("option", { name: "Λιμάνι Πειραιά" });
-  await screen.findByRole("option", { name: "Tesla Model Y Long Range AWD" });
+  await waitFor(() => expect(fields().car).toHaveValue("Tesla Model Y Long Range AWD"));
   return fields();
 }
 
@@ -77,8 +76,10 @@ it("shows what is loading until the points and models arrive", () => {
   renderPlanner();
   const { point, car, go, alert } = fields();
   expect(point).toHaveDisplayValue(el("planner.loadingPoints"));
-  expect(car).toHaveDisplayValue(el("planner.loadingCars"));
+  expect(car).toHaveValue("");
+  expect(car).toHaveAttribute("placeholder", el("planner.loadingCars"));
   expect(point).toBeDisabled();
+  expect(car).toBeDisabled();
   expect(point).toHaveAttribute("aria-busy", "true");
   expect(car).toHaveAttribute("aria-busy", "true");
   // Nothing to plan with yet.
@@ -87,7 +88,7 @@ it("shows what is loading until the points and models arrive", () => {
   expect(screen.queryByRole("button", { name: el("common.retry") })).not.toBeInTheDocument();
 });
 
-it("starts on the airport and the mockup's model, with the fleet grouped by brand", async () => {
+it("starts on the airport and the mockup's model", async () => {
   const fetchMock = stubApi(LOADED);
   renderPlanner();
   const { point, car } = await loaded();
@@ -99,16 +100,9 @@ it("starts on the airport and the mockup's model, with the fleet grouped by bran
     el("planner.myLocation"),
   ]);
 
-  expect(car).toHaveValue(DEFAULT_VEHICLE);
-  const groups = [...car.querySelectorAll("optgroup")].map((g) => [
-    g.label,
-    [...g.querySelectorAll("option")].map((o) => o.textContent),
-  ]);
-  expect(groups).toEqual([
-    ["Hyundai", ["Hyundai Ioniq 5", "Hyundai Kona Electric 64 kWh"]],
-    ["Peugeot", ["Peugeot e-208"]],
-    ["Tesla", ["Tesla Model Y Long Range AWD"]],
-  ]);
+  // The model is one of ours with DC, so the hint has nothing to add about it.
+  expect(car).toHaveValue("Tesla Model Y Long Range AWD");
+  expect(car).toHaveAccessibleDescription(el("planner.search.help"));
 
   // The whole fleet comes in one request, one `ids` per model.
   const vehicleUrls = fetchMock.mock.calls.map(([url]) => String(url)).filter((url) => url.startsWith("/api/v1/vehicles"));
@@ -138,8 +132,8 @@ it("says when a list fails to load and retries only that list", async () => {
   expect(point).toBeDisabled();
   expect(point).toHaveDisplayValue(el("planner.notLoaded"));
   expect(point).toHaveAttribute("aria-describedby", alert.id);
-  expect(car).not.toHaveAttribute("aria-describedby");
-  await waitFor(() => expect(car).toHaveValue(DEFAULT_VEHICLE));
+  await waitFor(() => expect(car).toHaveValue("Tesla Model Y Long Range AWD"));
+  expect(car).toHaveAccessibleDescription(el("planner.search.help"));
   expect(car).toBeEnabled();
 
   await user.click(retry);
@@ -194,7 +188,7 @@ it("plans from the chosen point", async () => {
   await user.type(from, "35");
   await user.click(go);
   expect(onPlan).toHaveBeenCalledExactlyOnceWith(
-    { origin: { kind: "point", id: "pir-port" }, vehicleId: DEFAULT_VEHICLE, socFrom: 35, socTo: 80 },
+    { origin: { kind: "point", id: "pir-port" }, vehicle: TESLA, socFrom: 35, socTo: 80 },
     "user",
   );
 });
@@ -223,7 +217,7 @@ it("plans from the device's location, rounded to five decimals", async () => {
   await user.click(go);
   await waitFor(() => expect(onPlan).toHaveBeenCalledOnce());
   expect(onPlan).toHaveBeenCalledWith(
-    { origin: { kind: "geo", lat: 37.98381, lon: 23.72754 }, vehicleId: DEFAULT_VEHICLE, socFrom: 20, socTo: 80 },
+    { origin: { kind: "geo", lat: 37.98381, lon: 23.72754 }, vehicle: TESLA, socFrom: 20, socTo: 80 },
     "user",
   );
 });
@@ -281,13 +275,13 @@ it("plans once with the defaults when asked to, as soon as both lists are in", a
   const user = userEvent.setup();
   renderWithProviders(<Planner autoPlan onPlan={onPlan} />);
 
-  await screen.findByRole("option", { name: "Tesla Model Y Long Range AWD" });
+  await waitFor(() => expect(fields().car).toHaveValue("Tesla Model Y Long Range AWD"));
   expect(onPlan).not.toHaveBeenCalled();
 
   await act(async () => points(POINTS));
   await waitFor(() => expect(onPlan).toHaveBeenCalledOnce());
   expect(onPlan).toHaveBeenCalledWith(
-    { origin: { kind: "point", id: "ath-airport" }, vehicleId: DEFAULT_VEHICLE, socFrom: 20, socTo: 80 },
+    { origin: { kind: "point", id: "ath-airport" }, vehicle: TESLA, socFrom: 20, socTo: 80 },
     "auto",
   );
 
@@ -311,11 +305,11 @@ it("lets other sections choose a point or a model and plan with it", async () =>
   renderWithProviders(<Planner ref={ref} onPlan={onPlan} />);
   const { point, car } = await loaded();
 
-  act(() => ref.current?.plan({ point: "pir-port", vehicle: "test-kona" }));
+  act(() => ref.current?.plan({ point: "pir-port", vehicle: KONA_ID }));
   expect(point).toHaveValue("pir-port");
-  expect(car).toHaveValue("test-kona");
+  expect(car).toHaveValue("Hyundai Kona Electric 64 kWh");
   expect(onPlan).toHaveBeenCalledExactlyOnceWith(
-    { origin: { kind: "point", id: "pir-port" }, vehicleId: "test-kona", socFrom: 20, socTo: 80 },
+    { origin: { kind: "point", id: "pir-port" }, vehicle: KONA, socFrom: 20, socTo: 80 },
     "user",
   );
 
@@ -323,6 +317,44 @@ it("lets other sections choose a point or a model and plan with it", async () =>
   act(() => ref.current?.plan({ point: "nowhere" }));
   expect(point).toHaveValue("pir-port");
   expect(onPlan).toHaveBeenLastCalledWith(expect.objectContaining({ origin: { kind: "point", id: "pir-port" } }), "user");
+});
+
+it("plans with a model from outside the fleet, given whole or by its id, and says it is not one of ours", async () => {
+  const ZOE = vehicle("cat-zoe", "Renault", "Zoe", "R110", { dc_max_kw: null });
+  const EQA = vehicle("cat-eqa", "Mercedes", "EQA", "250", { dc_curve: null });
+  const fetchMock = stubApi({ ...LOADED, "/vehicles/cat-eqa": EQA });
+  const ref = createRef<PlannerHandle>();
+  const onPlan = vi.fn<(query: PlanQuery, trigger: string) => void>();
+  renderWithProviders(<Planner ref={ref} onPlan={onPlan} />);
+  const { car } = await loaded();
+
+  // Given whole, as the vehicle field gives it: planned at once. It has no DC, and the hint says so.
+  act(() => ref.current?.plan({ vehicle: ZOE }));
+  expect(car).toHaveValue("Renault Zoe R110");
+  expect(onPlan).toHaveBeenLastCalledWith(expect.objectContaining({ vehicle: ZOE }), "user");
+  const zoeNote = `${el("planner.search.unchecked", { name: "Renault Zoe R110" })} ${el("planner.search.noDc")}`;
+  expect(screen.getByText(zoeNote)).toBeInTheDocument();
+  expect(car).toHaveAccessibleDescription(`${el("planner.search.help")} ${zoeNote}`);
+
+  // By its id: fetched first. Its curve is made from its max DC figure, so its minutes are estimates.
+  await act(async () => ref.current?.plan({ vehicle: "cat-eqa" }));
+  await waitFor(() => expect(onPlan).toHaveBeenLastCalledWith(expect.objectContaining({ vehicle: EQA }), "user"));
+  expect(car).toHaveValue("Mercedes-Benz EQA 250");
+  expect(fetchMock.mock.calls.map(([url]) => String(url))).toContain("/api/v1/vehicles/cat-eqa");
+  expect(
+    screen.getByText(
+      `${el("planner.search.unchecked", { name: "Mercedes-Benz EQA 250" })} ${el("planner.search.estimated")}`,
+    ),
+  ).toBeInTheDocument();
+
+  // An id the API does not know is ignored, not swapped for another.
+  await act(async () => ref.current?.plan({ vehicle: "nothing" }));
+  await waitFor(() => expect(onPlan).toHaveBeenCalledTimes(3));
+  expect(onPlan).toHaveBeenLastCalledWith(expect.objectContaining({ vehicle: EQA }), "user");
+
+  // Back on one of ours with DC: nothing to add.
+  act(() => ref.current?.plan({ vehicle: KONA_ID }));
+  expect(car).toHaveAccessibleDescription(el("planner.search.help"));
 });
 
 describe("a plan asked for from another section that cannot go ahead", () => {
@@ -364,7 +396,7 @@ describe("a plan asked for from another section that cannot go ahead", () => {
 
     act(() => ref.current?.plan({ point: "pir-port" }));
     expect(fields().point).toHaveFocus();
-    expect(fields().car).toHaveDisplayValue(el("planner.loadingCars"));
+    expect(fields().car).toHaveAttribute("placeholder", el("planner.loadingCars"));
   });
 
   it("moves the focus to the point when the location fails", async () => {
@@ -377,7 +409,7 @@ describe("a plan asked for from another section that cannot go ahead", () => {
     await user.selectOptions(point, GEO_OPTION);
     await user.tab();
 
-    await act(async () => ref.current?.plan({ vehicle: "test-kona" }));
+    await act(async () => ref.current?.plan({ vehicle: KONA_ID }));
     await waitFor(() => expect(point).toHaveFocus());
     expect(fields().alert).toHaveTextContent(el("planner.errGeo"));
   });

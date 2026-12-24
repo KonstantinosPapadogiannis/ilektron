@@ -2,7 +2,7 @@ import { useState, type Ref } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useLocale } from "@/i18n/useLocale";
-import { useFleetVehicles, useHandoverPoints } from "@/lib/api/queries";
+import { useHandoverPoints } from "@/lib/api/queries";
 import type { HandoverPlan, PlanOption } from "@/lib/api/types";
 import { vehicleName } from "@/lib/fleet";
 import { formatNumber } from "@/lib/format";
@@ -51,14 +51,13 @@ export function Slip({ ref, phase, query, radiusKm, plan, onRetry, onRetryLists,
   const { t } = useTranslation();
   const locale = useLocale();
   const points = useHandoverPoints();
-  const vehicles = useFleetVehicles();
   const [active, setActive] = useState<number | null>(null);
 
   const busy = phase === "waiting" || phase === "locating" || phase === "computing";
   const shown = phase === "done" ? plan : undefined;
   const fmt = (n: number, digits = 0) => formatNumber(n, locale, digits);
 
-  const vehicle = query && vehicles.data?.find((v) => v.id === query.vehicleId);
+  const vehicle = query?.vehicle;
   const origin = query?.origin;
   const point = origin?.kind === "point" ? points.data?.find((p) => p.id === origin.id) : undefined;
   const pointLabel = origin?.kind === "geo" ? t("planner.yourLocation") : point ? pointName(point, locale) : null;
