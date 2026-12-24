@@ -12,6 +12,7 @@ import { directionsUrl, formatDistance, planFailure, stationName, WIDE_RADIUS_KM
 import { pointName, type PlanQuery } from "@/lib/planner";
 
 import { SlipMap, type MapSearch } from "./SlipMap";
+import { SlipWeather } from "./SlipWeather";
 import styles from "./Slip.module.css";
 
 /**
@@ -138,6 +139,8 @@ export function Slip({ ref, phase, query, radiusKm, plan, error, onRetry, onRetr
               </dd>
             </div>
           </dl>
+          {/* The forecast is at station 1, so a plan without options has none to print. */}
+          {shown && shown.options.length > 0 && <SlipWeather weather={shown.weather} today={shown.departure_at} />}
           <p className={styles.note}>
             {shown &&
               t("slip.note", {

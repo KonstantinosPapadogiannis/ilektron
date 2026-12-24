@@ -1,12 +1,14 @@
 # README screenshots
 
-Captured on 24 December 2026 at about 20:55 (Athens time) from the dev stack on
+Captured on 24 December 2026 at about 22:07 (Athens time) from the dev stack on
 `http://localhost:8740`, by [`design/tools/shot-readme.cjs`](../../design/tools/shot-readme.cjs)
 (Playwright, Chromium with SwiftShader so the MapLibre basemap draws). Nothing in them is staged:
 
-- station counts, statuses and power come from ΜΥΦΑΗ (the 20:52 update showed 4,345 stations), CC BY 4.0;
+- station counts, statuses and power come from ΜΥΦΑΗ (the 22:02 update showed 4,345 stations), CC BY 4.0;
 - the charging slip is the plan the page makes on load: Tesla Model Y Long Range AWD Launch Series
   from Athens International Airport, 20 → 80 %, ranked on OSRM roads;
+- the forecast on the slip is MET Norway's Locationforecast for station 1, credited as its
+  [terms](https://api.met.no/doc/License) ask;
 - the fleet figures and curves come from the vehicle catalogue (Open EV Data plus the makers' sheets);
 - the basemap is © OpenStreetMap contributors (ODbL), drawn from the Protomaps extract.
 
@@ -36,3 +38,9 @@ convert "$out/api-docs.png" -strip -crop 1440x506+0+0 +repage -define png:compre
 ```
 
 Every file stays under the 1 MB limit of the pre-commit hook.
+
+The set was shot again once the weather badge joined the slip (Φ4β-T3). Twelve files came out
+byte for byte the same as the first set, taken at 20:55. Six changed: `home-slip.jpg`,
+`en-slip.jpg`, `mobile-plan.jpg` and `home-full.jpg` gained the badge, and `home-networks.png`
+and `mobile-networks.jpg` show the newer ΜΥΦΑΗ stamp. The plan ranked the same six chargers in
+the same order both times.

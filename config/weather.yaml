@@ -4,12 +4,12 @@
 # stops it.
 
 # The bands are a product choice, not a measurement: no maker publishes a charge curve
-# per temperature (plan §6, point 25). Proposed in the plan on 2026-12-24; they are
-# approved together with the badge's mockup (Φ4β-T2), and until then `limits_status`
-# stays `pending`.
+# per temperature (plan §6, point 25). Proposed in the plan on 2026-12-24 and approved by
+# the owner on 2026-12-24 with the badge's mockup (Φ4β-T3). They apply to the whole degree
+# the badge shows (halves away from zero), so 34.5 °C, shown as 35 °C, is hot.
 cold_max_c: 5     # at or below: cold
 hot_min_c: 35     # at or above: hot
-limits_status: pending
+limits_status: approved
 
 # MET Norway Locationforecast 2.0, `compact` (plan §1.6, terms checked 2026-12-24).
 source:

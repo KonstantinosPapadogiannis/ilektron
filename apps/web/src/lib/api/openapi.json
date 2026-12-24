@@ -4492,7 +4492,8 @@
                 "type": "null"
               }
             ],
-            "title": "Band"
+            "title": "Band",
+            "description": "The band of temp_c in whole degrees, halves away from zero, as shown."
           },
           "advice": {
             "items": {

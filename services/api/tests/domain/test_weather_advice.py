@@ -29,15 +29,23 @@ def _hourly(start: datetime, hours: int, temp: float = 10.0) -> list[Step]:
     [
         (-3.0, "cold"),
         (5.0, "cold"),
-        (5.1, "mild"),
+        (5.4, "cold"),  # shown as 5 °C
+        (5.5, "mild"),  # shown as 6 °C
         (20.0, "mild"),
-        (34.9, "mild"),
+        (34.4, "mild"),  # shown as 34 °C
+        (34.5, "hot"),  # shown as 35 °C: halves go away from zero, not to the even 34
         (35.0, "hot"),
         (41.0, "hot"),
     ],
 )
-def test_band_limits_are_inclusive(temp: float, band: str) -> None:
+def test_band_limits_are_inclusive_on_the_shown_degree(temp: float, band: str) -> None:
     assert band_of(temp, LIMITS) == band
+
+
+def test_a_negative_half_rounds_away_from_zero() -> None:
+    limits = Limits(cold_max_c=-3, hot_min_c=35, horizon=LIMITS.horizon, max_gap=LIMITS.max_gap)
+    assert band_of(-2.5, limits) == "cold"  # shown as -3 °C, not -2 °C
+    assert band_of(-2.4, limits) == "mild"
 
 
 def test_advice_keys_per_band() -> None:
@@ -46,7 +54,7 @@ def test_advice_keys_per_band() -> None:
         "weather.advice.cold.cabin",
         "weather.advice.cold.slower",
     )
-    assert ADVICE["hot"] == ("weather.advice.hot.cabin",)
+    assert ADVICE["hot"] == ("weather.advice.hot.cabin", "weather.advice.hot.slower")
     assert ADVICE["mild"] == ()
 
 
@@ -87,6 +95,12 @@ def test_weather_at_reads_the_step_and_bands_it() -> None:
     assert w.forecast_updated_at == datetime(2026, 12, 24, 17, 14, 58, tzinfo=UTC)
     assert w.band == "cold"
     assert w.advice == ADVICE["cold"]
+
+
+def test_weather_keeps_the_reading_and_bands_the_shown_degree() -> None:
+    w = weather_at(_forecast(4.4), NOW + timedelta(minutes=20), NOW, LIMITS)
+    assert w.temp_c == pytest.approx(5.4)  # the 18:00 step, as MET gives it
+    assert w.band == "cold"  # shown as 5 °C, at the limit
 
 
 def test_weather_beyond_the_horizon_is_nothing() -> None:

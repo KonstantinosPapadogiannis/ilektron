@@ -367,6 +367,6 @@ async def test_the_weather_is_at_the_first_stop_when_the_car_gets_there(
     assert weather["status"] == "ok"
     assert weather["at"] == "2026-12-17T10:00:00Z"  # B is reached at 12:20 Athens
     assert weather["band"] == "hot"
-    assert weather["advice"] == ["weather.advice.hot.cabin"]
+    assert weather["advice"] == ["weather.advice.hot.cabin", "weather.advice.hot.slower"]
     assert plain.pop("weather")["status"] == "unavailable"
     assert answer == plain  # stage 1 changes no figure

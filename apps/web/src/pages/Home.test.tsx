@@ -267,6 +267,48 @@ it.each([
   expect(slipStatus()).toHaveTextContent(el(detail));
 });
 
+it("prints the forecast at station 1 on the stub, under the facts and above the note", async () => {
+  // Test data: MET's step for station 1's cell on 29/12 06:00 UTC (docs/evidence/phi4b-weather-t2), on PLAN.
+  const weather = {
+    ...PLAN.weather,
+    status: "ok" as const,
+    temp_c: 1.9,
+    at: "2026-12-29T06:00:00Z",
+    forecast_updated_at: "2026-12-24T17:14:59Z",
+    band: "cold" as const,
+    advice: ["weather.advice.cold.precondition", "weather.advice.cold.cabin", "weather.advice.cold.slower"],
+  };
+  stubApi({ ...LISTS, "/handover/plan": { ...PLAN, weather } });
+  renderWithProviders(<Home />);
+
+  const badge = await within(slip()).findByRole("region", { name: el("weather.label.slip") });
+  const facts = slip().querySelector("dl");
+  const note = within(slip()).getByText(el("slip.note", { count: 213, km: "15", vot: "20" }));
+  expect(badge.previousElementSibling).toBe(facts);
+  expect(badge.nextElementSibling).toBe(note);
+  expect(within(badge).getByRole("img", { name: el("weather.band.cold") })).toBeInTheDocument();
+  expect(within(badge).getAllByRole("listitem")).toHaveLength(2);
+});
+
+it("says on the stub when the forecast is unavailable", async () => {
+  stubApi({ ...LISTS, "/handover/plan": PLAN });
+  renderWithProviders(<Home />);
+  await planned();
+
+  const badge = within(slip()).getByRole("region", { name: el("weather.label.slip") });
+  expect(badge).toHaveTextContent(el("weather.unavailable.title"));
+});
+
+it("prints no forecast while the plan is out, or when no charger is in range", async () => {
+  stubApi({ ...LISTS, "/handover/plan": { ...PLAN, options: [] } });
+  renderWithProviders(<Home />);
+  expect(within(slip()).queryByRole("region", { name: el("weather.label.slip") })).not.toBeInTheDocument();
+
+  // There is no station 1 to forecast for.
+  await within(slip()).findByRole("button", { name: el("slip.widen", { km: "40" }) });
+  expect(within(slip()).queryByRole("region", { name: el("weather.label.slip") })).not.toBeInTheDocument();
+});
+
 it("offers a wider search when nothing is in range, and only once", async () => {
   const fetchMock = stubApi({ ...LISTS, "/handover/plan": { ...PLAN, options: [] } });
   const user = userEvent.setup();

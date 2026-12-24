@@ -36,6 +36,8 @@ export type PlanRequest = Schemas["PlanRequest"];
 export type HandoverPlan = Schemas["HandoverPlanOut"];
 /** One charger on the slip, best first: its station, connector, drive, charge and price. */
 export type PlanOption = Schemas["RankOptionOut"];
+/** The forecast where and when the plan charges (M19, ADR 0029); it changes no time or cost. */
+export type Weather = Schemas["WeatherOut"];
 export type PlanStation = Schemas["RankStationOut"];
 /** A station's week: always open, its periods, or null when the registry's week cannot be read. */
 export type StationHours = Schemas["StationHoursOut"];

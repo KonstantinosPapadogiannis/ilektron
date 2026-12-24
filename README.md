@@ -12,7 +12,7 @@ A fleet picks a handover point, such as an airport or a port, and a car model. i
 ![The ilektron home page in Greek: the headline (in the site's English «Handover at 14:00 at the airport. Where does it charge first?»), the planner with a handover point, a car model and the battery now and at handover, and a sticker with the live count of 4,345 charging stations from ΜΥΦΑΗ](docs/screenshots/home-fold.jpg)
 <sub>The first screen of the home page, in Greek at 1440 px, running locally on 24 December 2026. The planner asks for a handover point, a car model, the battery now and the target. The sticker counts every station in ΜΥΦΑΗ at that moment (4,345, CC BY 4.0). Photo: Unsplash.</sub>
 
-> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 is done too: the vehicle catalogue, the handover points, the ranking of chargers on OSRM roads, the handover plan behind the planner on the home page, and the route fit (M3) in the API. Φ4β has started: the plan and the fit now carry the forecast at the charge from MET Norway, and the mockup of the badge that shows it is ready for review. See [Roadmap](#roadmap).
+> **Status: in active development.** The data pipeline, the OCPI tariff engine and the public API v1 run end to end (Φ0 to Φ3 are done). Φ4 is done too: the vehicle catalogue, the handover points, the ranking of chargers on OSRM roads, the handover plan behind the planner on the home page, and the route fit (M3) in the API. In Φ4β, the plan and the fit carry the forecast at the charge from MET Norway, and the live slip shows it as a badge, with advice for the cold and the heat. See [Roadmap](#roadmap).
 
 ---
 
@@ -33,16 +33,16 @@ A fleet picks a handover point, such as an airport or a port, and a car model. i
 
 ## Screenshots
 
-The home page from top to bottom, in the order a visitor scrolls it. The shots were taken from the running stack on 24 December 2026 at about 20:55 Athens time. Each one is in Greek at 1440 px unless its caption says otherwise. Nothing is staged:
-- station counts, statuses and power are ΜΥΦΑΗ data from the 20:52 update;
-- the plan is the one the page computes on load;
+The home page from top to bottom, in the order a visitor scrolls it. The shots were taken from the running stack on 24 December 2026 at about 22:07 Athens time. Each one is in Greek at 1440 px unless its caption says otherwise. Nothing is staged:
+- station counts, statuses and power are ΜΥΦΑΗ data from the 22:02 update;
+- the plan is the one the page computes on load, and its forecast comes from MET Norway;
 - the car figures come from the vehicle catalogue.
 
 The design follows the mockup approved on 16 December 2026. How the shots were made, and how to make them again, is in [`docs/screenshots/README.md`](docs/screenshots/README.md).
 
 ### 1. Charging slip
 
-![Charging slip: a yellow summary card for a Tesla Model Y Long Range AWD Launch Series handed over at Athens International Airport, charging 20 → 80 %, 45 kWh, +269 km; six ranked chargers with network logo, distance from the point, connector, power, opening hours and charging minutes; and a map with the six numbered stops](docs/screenshots/home-slip.jpg)
+![Charging slip: a yellow summary card for a Tesla Model Y Long Range AWD Launch Series handed over at Athens International Airport, charging 20 → 80 %, 45 kWh, +269 km, with the forecast at station 1 below it (11 °C at 22:00, forecast issued 19:14, weather data from MET Norway); six ranked chargers with network logo, distance from the point, connector, power, opening hours and charging minutes; and a map with the six numbered stops](docs/screenshots/home-slip.jpg)
 
 The answer to the planner, worked out when the page loads. In this shot the car is a Tesla Model Y Long Range AWD Launch Series, handed over at Athens International Airport and charged from 20 % to 80 %. That is 45 kWh, or about 269 km of range.
 
@@ -54,6 +54,8 @@ The slip checked 203 stations within 15 km and lists the six that cost least. Ea
 - the charging minutes.
 
 The top pick here is a 300 kW CCS2 charger 3.2 km from the point, at 16 minutes. Stations that do not show as free right now, or that publish no price, go to the bottom of the list. The map numbers the same six stops.
+
+Under the summary is the forecast at the first station for the time the car gets there: 11 °C at 22:00, from a forecast MET Norway issued at 19:14. At that temperature the slip gives no advice. When the degree shown is 5 °C or lower, or 35 °C or higher, a panel says that charging may take longer and that the minutes on the slip don't account for the cold or the heat. It then lists what to do before the handover: warm or cool the cabin while the car is plugged in, and in the cold, set the station in the car's navigation so the battery warms up on the way, if the model supports it.
 
 ### 2. Handover points
 
@@ -73,7 +75,7 @@ Each row shows the battery, the maximum DC power, the DC curve and the result. A
 
 ### 4. Charging networks
 
-![Every network on one map: the largest charging networks in Greece by station count, with official logos and bars (DEI Blue 1,055, nrg 894, Protergia 502, Joltie 428, Blink 307 and more), the 30 smaller networks listed by name, a data stamp «ΜΥΦΑΗ data, last updated 24 December 2026, 20:52, 4,345 stations», and the five most powerful chargers in Greece at 500 kW](docs/screenshots/home-networks.png)
+![Every network on one map: the largest charging networks in Greece by station count, with official logos and bars (DEI Blue 1,055, nrg 894, Protergia 502, Joltie 428, Blink 307 and more), the 30 smaller networks listed by name, a data stamp «ΜΥΦΑΗ data, last updated 24 December 2026, 22:02, 4,345 stations», and the five most powerful chargers in Greece at 500 kW](docs/screenshots/home-networks.png)
 
 Every network registered in ΜΥΦΑΗ, by number of stations. The twelve largest have a bar each, and the 30 smaller ones are listed by name below. The stamp gives the time of the last ΜΥΦΑΗ update and the national total. On the left are the most powerful chargers in Greece right now, at 500 kW each.
 
@@ -109,7 +111,7 @@ There is also a reminder that a charger's status is what its operator last repor
 
 | | |
 |---|---|
-| ![The first screen in English: «Handover at 14:00 at the airport. Where does it charge first?», the planner with Athens International Airport and a Tesla Model Y, and the sticker «4,345 charging stations across Greece, live from MYFAH»](docs/screenshots/en-fold.jpg) | ![The charging slip in English, with the same six chargers near Athens International Airport, «Our pick» on the first, and place names on the map in both Latin and Greek script](docs/screenshots/en-slip.jpg) |
+| ![The first screen in English: «Handover at 14:00 at the airport. Where does it charge first?», the planner with Athens International Airport and a Tesla Model Y, and the sticker «4,345 charging stations across Greece, live from MYFAH»](docs/screenshots/en-fold.jpg) | ![The charging slip in English, with the forecast at station 1 under the summary, the same six chargers near Athens International Airport, «Our pick» on the first, and place names on the map in both Latin and Greek script](docs/screenshots/en-slip.jpg) |
 | **First screen.** Every string comes from the i18n files, and `/en` serves the English page. | **The same plan in English.** Units and numbers follow the language (3.2 km, €20), and the basemap labels places in both scripts. |
 
 ### On a phone
@@ -118,8 +120,8 @@ The same page at 390 px wide (one phone screen each, at 2× pixel density).
 
 | | | |
 |---|---|---|
-| <img src="docs/screenshots/mobile-fold.jpg" alt="Phone: the header with the language switch, the photo with the 4,345 stations sticker, and the headline" width="250"> | <img src="docs/screenshots/mobile-plan.jpg" alt="Phone: the charging slip, with the yellow summary on top and the first ranked charger below it" width="250"> | <img src="docs/screenshots/mobile-map.jpg" alt="Phone: the last ranked charger and the map of the six stops" width="250"> |
-| **First screen.** The photo and sticker move above the headline. | **Slip.** The summary sits above the list. | **Map.** It comes after the list. |
+| <img src="docs/screenshots/mobile-fold.jpg" alt="Phone: the header with the language switch, the photo with the 4,345 stations sticker, and the headline" width="250"> | <img src="docs/screenshots/mobile-plan.jpg" alt="Phone: the charging slip, with the yellow summary on top, the forecast at station 1 under it, and the first ranked charger below" width="250"> | <img src="docs/screenshots/mobile-map.jpg" alt="Phone: the last ranked charger and the map of the six stops" width="250"> |
+| **First screen.** The photo and sticker move above the headline. | **Slip.** The summary and the forecast sit above the list. | **Map.** It comes after the list. |
 | <img src="docs/screenshots/mobile-points.jpg" alt="Phone: the handover points board on black, with chargers per point and a Plan button" width="250"> | <img src="docs/screenshots/mobile-fleet.jpg" alt="Phone: fleet rows with maker logo, DC curve and minutes for 20 to 80 percent" width="250"> | <img src="docs/screenshots/mobile-networks.jpg" alt="Phone: the networks section with the data stamp and the top of the network table" width="250"> |
 | **Handover points.** Only the chargers column stays at this width. | **Fleet.** Each row keeps its curve and its minutes. | **Networks.** The stamp comes before the table. |
 
@@ -161,8 +163,9 @@ The same page at 390 px wide (one phone screen each, at 2× pixel density).
 - A route that needs a ferry, such as Piraeus to Heraklion, ends at the port, with a note that the ferry and the drive after it are not counted. The endpoint has no screen yet; that needs an approved mockup.
 
 **Weather at the charge (M19 stage 1, Φ4β)**
-- The plan and the fit carry the forecast air temperature where and when the car charges. In the plan that is the first option at its arrival time; in the fit, the first stop. The source is MET Norway Locationforecast 2.0, credited as «Data from MET Norway».
-- It is qualitative only: a cold or hot band with advice, such as preconditioning the battery before a cold DC charge. No charging time or price changes, because no maker publishes a curve per temperature. The band limits (5 °C and 35 °C) are a product choice awaiting approval, and the answer says so ([ADR 0029](docs/adr/0029-weather-at-the-charge.md)).
+- The plan and the fit carry the forecast air temperature where and when the car charges. In the plan that is the first option at its arrival time; in the fit, the first stop. The source is MET Norway Locationforecast 2.0. The API credits it as «Data from MET Norway» and the badge as «Weather data: MET Norway».
+- It is qualitative only: a cold or hot band with advice, such as preconditioning the battery before a cold DC charge. No charging time or price changes, because no maker publishes a curve per temperature. The band limits, 5 °C and 35 °C, were approved on 24 December 2026. They apply to the whole degree the badge shows, rounded half away from zero, so 34.5 °C shows as 35 °C and counts as hot ([ADR 0029](docs/adr/0029-weather-at-the-charge.md)).
+- The live slip shows the forecast as a badge under its summary. The badge gives the temperature at station 1 with its time, when MET issued the forecast, and the credit, linked to MET's licence, with no logo. In the cold or the heat, a panel adds the advice. When MET does not answer, a dashed box says that the forecast is unavailable and that the plan does not depend on it. The badge follows the approved mockup in [`design/mockup-weather/`](design/mockup-weather/) ([evidence](docs/evidence/phi4b-weather-t3/)).
 - MET's terms are kept:
   - the coordinates are rounded to about 1 km;
   - `Expires` and `If-Modified-Since` are honoured, with a cache in Redis;
@@ -304,7 +307,7 @@ make test       # Python unit tests and web tests
 make test-int   # integration tests against the running stack (real Postgres and Redis)
 ```
 
-With the weather API (Φ4β-T1) that is 529 Python unit tests, 342 integration tests and 276 web tests, all passing ([evidence](docs/evidence/phi4b-weather/)).
+With the weather badge on the slip (Φ4β-T3) that is 534 Python unit tests, 342 integration tests and 304 web tests, all passing ([evidence](docs/evidence/phi4b-weather-t3/)).
 
 - Integration tests run against a separate database (`ilektron_test`) and Redis database 15. A test pins time through an injected clock dependency and never reads the wall clock.
 - A snapshot test of the OpenAPI document catches unintended API changes. `make lint` fails if the generated TypeScript types are stale.
@@ -350,7 +353,7 @@ Every major choice is written down as an [architecture decision record](docs/adr
 - [0026](docs/adr/0026-station-ranking.md): one generalized cost for every charging option, on OSRM roads, with no assumed power.
 - [0027](docs/adr/0027-handover-plan.md): the handover plan, each station's week and the live charging slip.
 - [0028](docs/adr/0028-itinerary-fit.md): the route fit, stops in a 3 km AFIR corridor, and a ferry that ends the route at the port.
-- [0029](docs/adr/0029-weather-at-the-charge.md): the forecast at the charge from MET Norway, qualitative only, within MET's terms.
+- [0029](docs/adr/0029-weather-at-the-charge.md): the forecast at the charge from MET Norway, qualitative only, within MET's terms, and its badge on the slip.
 
 ## Data sources and licences
 
@@ -374,7 +377,7 @@ Network and car-maker logos belong to their owners. Each one appears only next t
 | Φ2 | OCPI 2.2.1 tariff engine and cost estimate | Done |
 | Φ3 | Public API v1: summary, networks, search, meta, rate limits, enquiries | Done: 16 operations under `/api/v1` plus the health checks, `problem+json` codes, `ETag` and 304, keyset pagination, generated TypeScript types, search with or without accents and in Greeklish or English, consented enquiries, at most one SQL statement per request ([evidence](docs/evidence/f3-close/)). Stations near a point or in a box moved to Φ4 |
 | Φ4 | Vehicles, OSRM travel times, handover ranking, route fit; stations near a point or in a box | Done: the vehicle catalogue ([evidence](docs/evidence/f4-t1/)), the handover points ([evidence](docs/evidence/f4-t2/)), the ranking on OSRM roads with stations near a point or in a box ([evidence](docs/evidence/f4-t3/)), the handover plan with the live charging slip ([evidence](docs/evidence/f4-t4/)) and the route fit in the API ([evidence](docs/evidence/f4-t5/)) |
-| Φ4β | Weather at the charge (M19), qualitative first | In progress: the forecast from MET Norway in the plan and the fit is done ([evidence](docs/evidence/phi4b-weather/)); the mockup of the weather badge on the slip is ready for review ([`design/mockup-weather/`](design/mockup-weather/)), and the badge is built once it is approved |
+| Φ4β | Weather at the charge (M19), qualitative first | Stage 1 is live on the slip: the forecast from MET Norway in the plan and the fit ([evidence](docs/evidence/phi4b-weather/)), the badge's mockup, approved on 24 December 2026 ([`design/mockup-weather/`](design/mockup-weather/)), and the badge on the live slip ([evidence](docs/evidence/phi4b-weather-t3/)). Still to come: the badge on the handover point's page, with that page in Φ5, and the «sample» label for a stored forecast, with the offline mode. Stage 2, which would change charging times and consumption, waits for research into published fleet data |
 | Φ5 | Public front end: home page (done), map, station page, network pages | Partly done |
 | Φ6 | Accounts with passkeys and Google sign-in | Planned |
 | Φ7 | Cookie consent and legal pages | Planned |

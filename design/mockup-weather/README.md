@@ -65,6 +65,9 @@ slower), hot gives (cabin).
 
 ## Copy (for approval)
 
+Approved as it stands on 24/12/2026. In the app `weather.slipTimes` is `weather.slipTimes.cold`,
+next to the heat's own line (decision 5).
+
 | Key | el | en |
 |---|---|---|
 | `weather.label.slip` | Πρόγνωση στον σταθμό 1 | Forecast at station 1 |
@@ -83,7 +86,7 @@ slower), hot gives (cabin).
 | `weather.beyondHorizon` (not drawn, see 6) | Η πρόγνωση φτάνει ως 9 ημέρες μπροστά. | Forecasts reach 9 days ahead. |
 | `weather.sample` (offline mode, see 7) | δείγμα | sample |
 
-## Open decisions (the owner answers these before T3)
+## Open decisions (answered on 24/12/2026, see the end)
 
 1. **Band limits:** cold ≤ 5 °C, hot ≥ 35 °C (`config/weather.yaml`, `limits_status: pending`).
    No maker publishes a charge curve per temperature, and none of the five products studied
@@ -104,3 +107,20 @@ slower), hot gives (cabin).
    stored answer.
 8. **On mobile** the forecast comes before the list, like the whole stub. The alternative is to
    move it below the list on mobile only.
+
+### The answers (24/12/2026), built in Φ4β-T3
+
+1. Approved: `limits_status: approved`.
+2. Approved: the band is that of the whole degree shown, halves away from zero.
+3. Approved.
+4. With the page, in Φ5, as the T3 task said.
+5. Yes, in the words above, with the slip's line for the heat as well: «Οι χρόνοι φόρτισης στο
+   φύλλο δεν λαμβάνουν υπόψη τη ζέστη.» / "The charging times on this slip don’t account for the
+   heat." The statement comes first, the cabin advice after it as an action.
+6. Not asked; kept as proposed. Should the API answer `beyond_horizon`, the badge draws the
+   dashed box with `weather.beyondHorizon` between the title and the text.
+7. Not asked; kept as proposed: with the offline mode.
+8. Before the list, as drawn.
+
+The badge: `apps/web/src/components/Slip/SlipWeather.tsx`; evidence in
+`docs/evidence/phi4b-weather-t3/`.

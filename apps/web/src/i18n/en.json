@@ -122,6 +122,38 @@
     "mapScrollMac": "Hold ⌘ and scroll to zoom the map.",
     "mapTouch": "Use two fingers to move the map."
   },
+  "weather": {
+    "label": {
+      "slip": "Forecast at station 1"
+    },
+    "today": "at {{time}}",
+    "issued": "Forecast issued {{time}}",
+    "source": "Weather data: <credit>{{name}}</credit>",
+    "band": {
+      "cold": "Cold",
+      "hot": "Hot"
+    },
+    "advice": {
+      "cold": {
+        "precondition": "Set the station as the destination in the car’s navigation so the battery warms up before you arrive, if the model supports it.",
+        "cabin": "Warm up the cabin while the car is still plugged in, before the handover.",
+        "slower": "In the cold, charging may take longer."
+      },
+      "hot": {
+        "cabin": "Cool the cabin while the car is still plugged in, before the handover.",
+        "slower": "In the heat, charging may take longer."
+      }
+    },
+    "slipTimes": {
+      "cold": "The charging times on this slip don’t account for the cold.",
+      "hot": "The charging times on this slip don’t account for the heat."
+    },
+    "unavailable": {
+      "title": "Weather forecast unavailable",
+      "text": "The plan’s times and costs don’t depend on it."
+    },
+    "beyondHorizon": "Forecasts reach 9 days ahead."
+  },
   "sockets": {
     "T2": "Type 2",
     "T2_COMBO": "CCS2",

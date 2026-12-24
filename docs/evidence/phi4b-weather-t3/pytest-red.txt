@@ -1,0 +1,54 @@
+..F...F..FF....F...F                                                     [100%]
+=================================== FAILURES ===================================
+_________ test_band_limits_are_inclusive_on_the_shown_degree[5.4-cold] _________
+services/api/tests/domain/test_weather_advice.py:42: in test_band_limits_are_inclusive_on_the_shown_degree
+    assert band_of(temp, LIMITS) == band
+E   AssertionError: assert 'mild' == 'cold'
+E
+E     - cold
+E     + mild
+_________ test_band_limits_are_inclusive_on_the_shown_degree[34.5-hot] _________
+services/api/tests/domain/test_weather_advice.py:42: in test_band_limits_are_inclusive_on_the_shown_degree
+    assert band_of(temp, LIMITS) == band
+E   AssertionError: assert 'mild' == 'hot'
+E
+E     - hot
+E     + mild
+__________________ test_a_negative_half_rounds_away_from_zero __________________
+services/api/tests/domain/test_weather_advice.py:47: in test_a_negative_half_rounds_away_from_zero
+    assert band_of(-2.5, limits) == "cold"  # shown as −3 °C, not −2 °C
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'mild' == 'cold'
+E
+E     - cold
+E     + mild
+__________________________ test_advice_keys_per_band ___________________________
+services/api/tests/domain/test_weather_advice.py:57: in test_advice_keys_per_band
+    assert ADVICE["hot"] == ("weather.advice.hot.cabin", "weather.advice.hot.slower")
+E   AssertionError: assert ('weather.advice.hot.cabin',) == ('weather.adv...e.hot.slower')
+E
+E     Right contains one more item: 'weather.advice.hot.slower'
+E     Use -v to get more diff
+__________ test_weather_keeps_the_reading_and_bands_the_shown_degree ___________
+services/api/tests/domain/test_weather_advice.py:103: in test_weather_keeps_the_reading_and_bands_the_shown_degree
+    assert w.band == "cold"  # shown as 5 °C, at the limit
+    ^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 'mild' == 'cold'
+E
+E     - cold
+E     + mild
+__________ test_the_repo_file_holds_the_limits_approved_on_2026_12_24 __________
+services/api/tests/weather/test_weather_config.py:16: in test_the_repo_file_holds_the_limits_approved_on_2026_12_24
+    assert config.limits_status == "approved"
+E   AssertionError: assert 'pending' == 'approved'
+E
+E     - approved
+E     + pending
+=========================== short test summary info ============================
+FAILED services/api/tests/domain/test_weather_advice.py::test_band_limits_are_inclusive_on_the_shown_degree[5.4-cold]
+FAILED services/api/tests/domain/test_weather_advice.py::test_band_limits_are_inclusive_on_the_shown_degree[34.5-hot]
+FAILED services/api/tests/domain/test_weather_advice.py::test_a_negative_half_rounds_away_from_zero
+FAILED services/api/tests/domain/test_weather_advice.py::test_advice_keys_per_band
+FAILED services/api/tests/domain/test_weather_advice.py::test_weather_keeps_the_reading_and_bands_the_shown_degree
+FAILED services/api/tests/weather/test_weather_config.py::test_the_repo_file_holds_the_limits_approved_on_2026_12_24
+6 failed, 14 passed in 0.09s

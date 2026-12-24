@@ -1,0 +1,22 @@
+# design/mockup-weather re-shot on 2026-12-24 with T2's own tool (node design/tools/shot-weather.cjs <dir>, default chromium.launch()),
+# twice, compared with docs/evidence/phi4b-weather-t2 by ImageMagick (compare -metric AE: pixels that differ).
+# The mockup's page is unchanged since fafdfa2: git diff --stat fafdfa2 -- design/mockup-weather/index.html
+# design/mockup-weather/weather.js design/mockup-weather/weather.css is empty (only its README records the answers).
+weather-cold-el-1440.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-cold-el-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-cold-en-1440.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-cold-en-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-hot-el-1440.png T2-vs-run1 AE=12362 run1-vs-run2 AE=0
+weather-hot-el-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-hot-en-1440.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-hot-en-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-mild-el-1440.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-mild-el-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-mild-en-1440.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-mild-en-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-unavailable-el-1440.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-unavailable-el-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-unavailable-en-1440.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+weather-unavailable-en-390.png T2-vs-run1 AE=0 run1-vs-run2 AE=0
+# weather-hot-el-1440.png differs only in glyph antialiasing (same words on the same lines, checked by eye):
+#   AE at fuzz 10% 2309, at 50% 1127; PSNR 35.4004 dB

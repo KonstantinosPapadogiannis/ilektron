@@ -1055,7 +1055,7 @@ async def test_the_plan_gives_the_weather_at_the_first_station_when_the_car_gets
         "weather.advice.cold.cabin",
         "weather.advice.cold.slower",
     ]
-    assert weather["limits_status"] == "pending"
+    assert weather["limits_status"] == "approved"
     assert weather["source"] == {
         "name": "MET Norway",
         "attribution": "Data from MET Norway",

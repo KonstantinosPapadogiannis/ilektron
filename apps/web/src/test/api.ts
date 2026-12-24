@@ -147,7 +147,7 @@ export function testPlan(over: Partial<HandoverPlan> = {}): HandoverPlan {
       forecast_updated_at: null,
       band: null,
       advice: [],
-      limits_status: "pending",
+      limits_status: "approved",
       source: { name: "MET Norway", attribution: "Data from MET Norway", license_url: "https://api.met.no/doc/License" },
     },
     ...over,

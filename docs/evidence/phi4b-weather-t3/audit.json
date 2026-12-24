@@ -1,0 +1,3725 @@
+[
+ {
+  "state": "mild",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 39,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(0, 0, 0, 0.74)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 8.1,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 11 °C στις 20:00\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "mild",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 39,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 11 °C στις 20:00\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "mild",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 39,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(0, 0, 0, 0.74)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 8.1,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": [
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    }
+   ]
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 11 °C at 20:00\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "mild",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 39,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 11 °C at 20:00\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "cold",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 40,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(255, 255, 255, 0.8)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 13.08,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": [
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    }
+   ]
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - img \"Κρύο\"\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 2 °C Τρί 29/12, 08:00\n  - paragraph: Με χαμηλή θερμοκρασία η φόρτιση μπορεί να αργήσει. Οι χρόνοι φόρτισης στο φύλλο δεν λαμβάνουν υπόψη το κρύο.\n  - list:\n    - listitem: Βάλτε τον σταθμό στην πλοήγηση του αυτοκινήτου, ώστε να ζεσταθεί η μπαταρία πριν φτάσετε, αν το μοντέλο το υποστηρίζει.\n    - listitem: Προθερμάνετε την καμπίνα όσο το αυτοκίνητο είναι ακόμη στον φορτιστή, πριν την παράδοση.\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "cold",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 40,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - img \"Κρύο\"\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 2 °C Τρί 29/12, 08:00\n  - paragraph: Με χαμηλή θερμοκρασία η φόρτιση μπορεί να αργήσει. Οι χρόνοι φόρτισης στο φύλλο δεν λαμβάνουν υπόψη το κρύο.\n  - list:\n    - listitem: Βάλτε τον σταθμό στην πλοήγηση του αυτοκινήτου, ώστε να ζεσταθεί η μπαταρία πριν φτάσετε, αν το μοντέλο το υποστηρίζει.\n    - listitem: Προθερμάνετε την καμπίνα όσο το αυτοκίνητο είναι ακόμη στον φορτιστή, πριν την παράδοση.\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "cold",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 40,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(255, 255, 255, 0.8)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 13.08,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": [
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    }
+   ]
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - img \"Cold\"\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 2 °C Tue 29 Dec, 08:00\n  - paragraph: In the cold, charging may take longer. The charging times on this slip don’t account for the cold.\n  - list:\n    - listitem: Set the station as the destination in the car’s navigation so the battery warms up before you arrive, if the model supports it.\n    - listitem: Warm up the cabin while the car is still plugged in, before the handover.\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "cold",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 40,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - img \"Cold\"\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 2 °C Tue 29 Dec, 08:00\n  - paragraph: In the cold, charging may take longer. The charging times on this slip don’t account for the cold.\n  - list:\n    - listitem: Set the station as the destination in the car’s navigation so the battery warms up before you arrive, if the model supports it.\n    - listitem: Warm up the cabin while the car is still plugged in, before the handover.\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "hot",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 40,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(255, 255, 255, 0.8)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 13.08,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": [
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    }
+   ]
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - img \"Ζέστη\"\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 41 °C στις 20:00\n  - paragraph: Με υψηλή θερμοκρασία η φόρτιση μπορεί να αργήσει. Οι χρόνοι φόρτισης στο φύλλο δεν λαμβάνουν υπόψη τη ζέστη.\n  - list:\n    - listitem: Δροσίστε την καμπίνα όσο το αυτοκίνητο είναι ακόμη στον φορτιστή, πριν την παράδοση.\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "hot",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 40,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - img \"Ζέστη\"\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 41 °C στις 20:00\n  - paragraph: Με υψηλή θερμοκρασία η φόρτιση μπορεί να αργήσει. Οι χρόνοι φόρτισης στο φύλλο δεν λαμβάνουν υπόψη τη ζέστη.\n  - list:\n    - listitem: Δροσίστε την καμπίνα όσο το αυτοκίνητο είναι ακόμη στον φορτιστή, πριν την παράδοση.\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "hot",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 40,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(255, 255, 255, 0.8)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 13.08,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(255, 255, 255)",
+     "bg": "rgb(0, 0, 0)",
+     "ratio": 21,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": [
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    }
+   ]
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - img \"Hot\"\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 41 °C at 20:00\n  - paragraph: In the heat, charging may take longer. The charging times on this slip don’t account for the heat.\n  - list:\n    - listitem: Cool the cabin while the car is still plugged in, before the handover.\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "hot",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 40,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - img \"Hot\"\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 41 °C at 20:00\n  - paragraph: In the heat, charging may take longer. The charging times on this slip don’t account for the heat.\n  - list:\n    - listitem: Cool the cabin while the car is still plugged in, before the handover.\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "unavailable",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 39,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(0, 0, 0, 0.74)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 8.1,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": null,
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: Πρόγνωση καιρού μη διαθέσιμη\n  - paragraph: Οι χρόνοι και το κόστος του πλάνου δεν εξαρτώνται από αυτήν.",
+  "errors": []
+ },
+ {
+  "state": "unavailable",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 39,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": null,
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: Πρόγνωση καιρού μη διαθέσιμη\n  - paragraph: Οι χρόνοι και το κόστος του πλάνου δεν εξαρτώνται από αυτήν.",
+  "errors": []
+ },
+ {
+  "state": "unavailable",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 39,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(0, 0, 0, 0.74)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 8.1,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": [
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    }
+   ]
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": null,
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: Weather forecast unavailable\n  - paragraph: The plan’s times and costs don’t depend on it.",
+  "errors": []
+ },
+ {
+  "state": "unavailable",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 39,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": null,
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: Weather forecast unavailable\n  - paragraph: The plan’s times and costs don’t depend on it.",
+  "errors": []
+ },
+ {
+  "state": "live",
+  "lang": "el",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 39,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(0, 0, 0, 0.74)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 8.1,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 11 °C στις 22:00\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "live",
+  "lang": "el",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 39,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA HUB στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς My market - Σπάτα στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς Shell 483 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Shopping Area Factory outlet στου",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AVIN 4100 στους Χάρτες Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Οδηγίες προς AIA Short Term 1 Parking B στους Χάρτ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Χάρτης: μετακίνηση με τα βέλη, ζουμ με + και −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Μεγέθυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Σμίκρυνση",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Φύλλο φόρτισης",
+   "H3 Πρόγνωση στον σταθμό 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Πρόγνωση στον σταθμό 1\":\n  - heading \"Πρόγνωση στον σταθμό 1\" [level=3]\n  - paragraph: 11 °C στις 22:00\n  - paragraph:\n    - text: \"Έκδοση πρόγνωσης: 19:14 Δεδομένα καιρού:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "live",
+  "lang": "en",
+  "width": 1440,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "nodes": [
+      {
+       "target": "#slip-weather-label",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._temp_1gnc1_9",
+       "why": "pseudoContent",
+       "expected": "3:1"
+      },
+      {
+       "target": "._when_1gnc1_10",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(1)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "._src_1gnc1_11 > span:nth-child(3)",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      },
+      {
+       "target": "a[href$=\"License\"]",
+       "why": "pseudoContent",
+       "expected": "4.5:1"
+      }
+     ]
+    }
+   ],
+   "passes": 39,
+   "byHand": [
+    {
+     "target": "#slip-weather-label",
+     "fg": "rgba(0, 0, 0, 0.74)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 8.1,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._temp_1gnc1_9",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "3:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._when_1gnc1_10",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(1)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "._src_1gnc1_11 > span:nth-child(3)",
+     "fg": "rgba(0, 0, 0, 0.78)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 9.18,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    },
+    {
+     "target": "a[href$=\"License\"]",
+     "fg": "rgb(0, 0, 0)",
+     "bg": "rgb(255, 208, 0)",
+     "ratio": 14.27,
+     "expected": "4.5:1",
+     "pass": true,
+     "holesOver": []
+    }
+   ]
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": [
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": "header",
+     "hidden": false
+    }
+   ]
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 11 °C at 22:00\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ },
+ {
+  "state": "live",
+  "lang": "en",
+  "width": 390,
+  "axe": {
+   "version": "4.14.0",
+   "violations": [],
+   "incomplete": [],
+   "passes": 39,
+   "byHand": []
+  },
+  "keys": {
+   "all": [
+    {
+     "el": "a",
+     "name": "MET Norway",
+     "inPlan": true,
+     "inBadge": true,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA HUB in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to My market - Σπάτα in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to Shell 483 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Shopping Area Factory outlet in ",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AVIN 4100 in Google Maps",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "Directions to AIA Short Term 1 Parking B in Google",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "canvas",
+     "name": "Map: move with the arrow keys, zoom with + and −",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom in",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "button",
+     "name": "Zoom out",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    },
+    {
+     "el": "a",
+     "name": "© OpenStreetMap",
+     "inPlan": true,
+     "inBadge": false,
+     "onScreen": true,
+     "ring": true,
+     "covered": null,
+     "hidden": false
+    }
+   ],
+   "problems": [],
+   "covered": []
+  },
+  "badge": true,
+  "headings": [
+   "H2 Charging slip",
+   "H3 Forecast at station 1"
+  ],
+  "link": {
+   "text": "MET Norway",
+   "href": "https://api.met.no/doc/License",
+   "target": "_blank",
+   "rel": "noopener",
+   "w": 76,
+   "h": 15,
+   "inline": true,
+   "ring": "solid 3px rgb(0, 0, 0)",
+   "behind": "rgb(255, 208, 0)",
+   "ringContrast": 14.27
+  },
+  "motion": [],
+  "aria": "- region \"Forecast at station 1\":\n  - heading \"Forecast at station 1\" [level=3]\n  - paragraph: 11 °C at 22:00\n  - paragraph:\n    - text: \"Forecast issued 19:14 Weather data:\"\n    - link \"MET Norway\":\n      - /url: https://api.met.no/doc/License",
+  "errors": []
+ }
+]

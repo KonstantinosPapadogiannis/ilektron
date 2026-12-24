@@ -1796,7 +1796,10 @@ export interface components {
              * @description When MET issued the forecast.
              */
             forecast_updated_at: string | null;
-            /** Band */
+            /**
+             * Band
+             * @description The band of temp_c in whole degrees, halves away from zero, as shown.
+             */
             band: ("cold" | "mild" | "hot") | null;
             /**
              * Advice

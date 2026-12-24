@@ -29,6 +29,10 @@ const COPY_EN = mockupObject<Record<string, string>>("COPY_EN");
 
 const squash = (s: string) => s.replace(/\s+/g, " ").trim();
 
+/** Every key of a locale object, dotted. */
+const keys = (o: object, prefix = ""): string[] =>
+  Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? keys(v as object, `${prefix}${k}.`) : [`${prefix}${k}`]));
+
 /** Mockup data-i18n key → our key and the values that reproduce the mockup's hard-coded numbers. */
 const STATIC: Record<string, [string, Record<string, unknown>?]> = {
   skip: ["home.skipToPlan"],
@@ -365,10 +369,58 @@ describe("planner search copy (mockup-planner-search, 2026-12-24)", () => {
   });
 });
 
-describe("locales", () => {
-  const keys = (o: object, prefix = ""): string[] =>
-    Object.entries(o).flatMap(([k, v]) => (typeof v === "object" ? keys(v as object, `${prefix}${k}.`) : [`${prefix}${k}`]));
+describe("weather copy (M19, approved 2026-12-24)", () => {
+  const weatherJs = readFileSync(resolve(mockupDir, "../mockup-weather/weather.js"), "utf8");
+  const start = weatherJs.indexOf("const T = {");
+  const literal = weatherJs.slice(weatherJs.indexOf("{", start), weatherJs.indexOf("\n};", start) + 2);
+  const T = new Function(`return (${literal});`)() as Record<"el" | "en", Record<string, string>>;
+  /** The mockup's one slip line for the cold is one of two now, with the heat's. */
+  const RENAMED: Record<string, string> = { "weather.slipTimes": "weather.slipTimes.cold" };
+  /** Approved too, for the point page in Φ5; «δείγμα» (weather.sample) comes with the offline mode. */
+  const LATER = ["weather.label.point"];
+  /** Approved with the mockup's decisions 5 and 6, and not drawn in it. */
+  const EXTRA: [string, string, string][] = [
+    ["weather.advice.hot.slower", "Με υψηλή θερμοκρασία η φόρτιση μπορεί να αργήσει.", "In the heat, charging may take longer."],
+    [
+      "weather.slipTimes.hot",
+      "Οι χρόνοι φόρτισης στο φύλλο δεν λαμβάνουν υπόψη τη ζέστη.",
+      "The charging times on this slip don’t account for the heat.",
+    ],
+    ["weather.beyondHorizon", "Η πρόγνωση φτάνει ως 9 ημέρες μπροστά.", "Forecasts reach 9 days ahead."],
+  ];
+  const drawn = Object.keys(T.el).filter((k) => k.startsWith("weather.") && !LATER.includes(k));
+  const noTags = (s: string) => s.replace(/<\/?\w+>/g, "");
 
+  it.each(["el", "en"] as const)("matches the mockup’s T.%s word for word", (lang) => {
+    const t = lang === "el" ? tEl : tEn;
+    for (const key of drawn) {
+      const value = T[lang][key]!;
+      if (key === "weather.source") {
+        // The mockup prints the source's name as its own link after this text.
+        expect(noTags(t(key, { name: "MET Norway" })), key).toBe(`${value}MET Norway`);
+      } else {
+        expect(t(RENAMED[key] ?? key, { time: "20:00" }), key).toBe(value.replace("{{time}}", "20:00"));
+      }
+    }
+  });
+
+  it.each(EXTRA)("prints %s as approved", (key, greek, english) => {
+    expect(tEl(key)).toBe(greek);
+    expect(tEn(key)).toBe(english);
+  });
+
+  it("has the mockup’s texts and the approved ones, and nothing else", () => {
+    const expected = [...drawn.map((k) => RENAMED[k] ?? k), ...EXTRA.map(([key]) => key)];
+    expect(keys(el.weather, "weather.").sort()).toEqual(expected.sort());
+  });
+
+  it("keeps the source’s name in a tag, for the link to the licence", () => {
+    expect(el.weather.source).toMatch(/<credit>\{\{name\}\}<\/credit>$/);
+    expect(en.weather.source).toMatch(/<credit>\{\{name\}\}<\/credit>$/);
+  });
+});
+
+describe("locales", () => {
   it("el and en have the same keys", () => {
     expect(keys(en).sort()).toEqual(keys(el).sort());
   });

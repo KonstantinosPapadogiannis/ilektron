@@ -1,8 +1,9 @@
 """The temperature at a charge, its band and the advice (M19 stage 1, ADR 0029).
 
 Stage 1 is qualitative: nothing here changes a charge time, a cost or a consumption.
-The band limits are a product choice (``config/weather.yaml``), and the advice is given
-as i18n keys, so the words live with the rest of the UI's copy.
+The band limits are a product choice (``config/weather.yaml``), applied to the whole
+degree the badge shows, and the advice is given as i18n keys, so the words live with the
+rest of the UI's copy.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Literal
 
 Band = Literal["cold", "mild", "hot"]
@@ -23,7 +25,8 @@ ADVICE: dict[Band, tuple[str, ...]] = {
         "weather.advice.cold.cabin",
         "weather.advice.cold.slower",
     ),
-    "hot": ("weather.advice.hot.cabin",),
+    # "slower" comes last in both bands: the badge states it, then lists the actions.
+    "hot": ("weather.advice.hot.cabin", "weather.advice.hot.slower"),
     "mild": (),
 }
 
@@ -58,10 +61,17 @@ class Weather:
     advice: tuple[str, ...] = ()
 
 
+def shown_degrees(temp_c: float) -> int:
+    """Whole degrees as the badge shows them: halves away from zero (``round`` goes to even)."""
+    return int(Decimal(str(temp_c)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
 def band_of(temp_c: float, limits: Limits) -> Band:
-    if temp_c <= limits.cold_max_c:
+    """The band of the degree the badge shows, so 34.5 °C, shown as 35 °C, reads as hot."""
+    shown = shown_degrees(temp_c)
+    if shown <= limits.cold_max_c:
         return "cold"
-    if temp_c >= limits.hot_min_c:
+    if shown >= limits.hot_min_c:
         return "hot"
     return "mild"
 
