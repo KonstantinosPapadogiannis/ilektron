@@ -54,7 +54,11 @@ Approved on 24/12/2026:
 | Genesis | 5 | Done: 7 rows corrected, 3 copies hidden |
 | BMW | 14 | Done: 32 rows corrected, 17 copies hidden |
 | Mini | 5 | Done: 9 rows corrected, 4 copies hidden |
-| Volvo 13, Polestar 11, Renault 11, Ford 10, MG 10, the other 23 brands | 125 | Not started |
+| Renault | 11 | Done: 25 rows corrected (12 of them without DC), 23 copies hidden |
+| Dacia | 3 | Done: 5 rows corrected, 2 copies hidden |
+| Nissan | 5 | Done: 18 rows corrected, 14 copies hidden |
+| Mitsubishi | 0 | Done: 3 rows corrected, no copies |
+| Volvo 13, Polestar 11, Ford 10, MG 10, the other 21 brands | 106 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -400,3 +404,38 @@ hyundai.news. Hyundai Austria's Kona sheet is gone from its site; the archived c
 
 **Refused or gone:** the i7 page of BMW Germany and the first Cooper SE release; archived copies are
 used. One hidden row was not a kW = kWh copy: `01c7b5f8`, the i3 94 Ah again.
+
+## Renault, Dacia, Nissan, Mitsubishi
+
+- **Twelve Renaults have no DC charging at all.** The source gave them up to 150 kW. They are the Zoe
+  before the facelift (Q210, R240, R90, Q90 and the R110 Z.E. 40 of 2018), the Twingo Electric, the
+  Kangoo Z.E. 33 and the Renault 5 "five" with 95 hp. Renault says so itself: the first CCS on a Zoe
+  came with the Z.E. 50 (German release of 15/01/2020), and the 5 "five" is listed with rapid
+  charging "indisponible" (Renault Belgium). Their DC power is now empty.
+- The Zoe Q210 and Q90 charge at 43 kW AC. The importer keeps at most 22 kW for the on-board charger,
+  so 22 is stored, with a note.
+- **Measured curves of the source that stay:** the Zoe R110 Z.E. 40, R110 and R135 Z.E. 50 of 2019,
+  the Leaf 24 and 30 kWh, the e-NV200 24 and 40 kWh. They agree with the official time.
+- **Measured curves that go:** the Leaf 40 kWh (35 minutes, while Nissan says about 60 from 20 to 80
+  per cent) and the Dacia Spring of 2021 (34 kW and 18 per cent too fast; Dacia says 30 kW).
+- The Dacia Spring takes 6.6 kW AC, not 11. DC is an option in many markets.
+- `1c13fba9` was a "Kangoo ZE 2011" with 33 kWh. That battery came in 2017. `daa3573d`, the e-NV200
+  with 40 kWh, belongs to 2018, not 2014.
+- The Leaf e+ needs 45 minutes on a 100 kW CHAdeMO charger and 90 on the usual 50 kW one.
+
+**Not confirmed:**
+
+| What | Rows |
+|---|---|
+| Usable kWh of the Leaf 24 and 30 kWh and the e-NV200 24 kWh: 22 and 28 come from other rows of the source; Nissan publishes the whole battery | Leaf, e-NV200 |
+| Usable kWh of the Kangoo Z.E. 33 (31) and of the i-MiEV (14.5, whole battery 16) | `1c13fba9`, i-MiEV |
+| Time of the Megane EV40: Renault gives no per cent, only 150 km of 300 in 27 minutes; the curve uses 0 to 50 in 27 | Megane EV40 |
+| Window of the Ariya: 20 to 80 per cent in the German brochure, 0 to 80 for the same minutes in the Swiss list | Ariya |
+| Usable kWh of the e-NV200 40 kWh: 37 or 38 | `daa3573d` |
+| AC power by market: the Ariya 2WD has 7.4 kW as standard in the UK; the Scenic 11 or 22 | Ariya, Scenic |
+
+**Refused or gone:** the Megane FAQ and the R5 page of Renault Ireland (404), the first Irish R5 data
+sheet and the Swiss Zoe price list (410). `nissannews.com` gives only its menus and
+`mitsubishi-motors.com` did not answer. Hidden rows that were not kW = kWh copies: `f86de6eb`,
+`0df343c3`, `fdd890a5`, `5d224876`, `3a5aec49`, `19cbc943`, `46e4f46b`, `30b30afb`, `e47a090c`,
+`5de7571c`, `d7947cd1`, `3b649ae3`, `a3b8ef1d`, `74f2c3a5`, `2644bfd3`, `018ec1b8`.

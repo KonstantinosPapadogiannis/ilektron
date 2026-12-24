@@ -6020,3 +6020,712 @@ corrections:
   # "se all4" 2024, 64.6 kWh, 64.6 kW
   9e09fe3e-f22f-4e01-bfac-682911c25d28:
     duplicate_of: 47b3546c-5bae-444a-bd7a-5a0739520f4a
+  # --- Renault ---
+  # "Zoe / Q 210" 2013, 22 kWh, 150 kW
+  9666138c-1d24-4fa8-9083-0ffba09ab1ef:
+    model: Zoe
+    variant: Q210
+    usable_kwh: 22
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020. The car takes 43 kW of alternating current; 22 kW is the most this
+      field holds.
+  # "Zoe / Q210" 2013, 23.3 kWh, 100 kW
+  f86de6eb-6e47-4d87-8dfc-6a512118561e:
+    duplicate_of: 9666138c-1d24-4fa8-9083-0ffba09ab1ef
+  # "Zoe Q210" 2013, 23.3 kWh, 43 kW
+  0df343c3-719e-479a-905e-d2f7f723b287:
+    duplicate_of: 9666138c-1d24-4fa8-9083-0ffba09ab1ef
+  # "Zoe / R 240" 2015, 22 kWh, 150 kW
+  b3fd3e84-4dd4-4ac0-914f-3c3c582fc600:
+    model: Zoe
+    variant: R240
+    usable_kwh: 22
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020.
+  # "Zoe / R240" 2015, 23.3 kWh, 23.3 kW
+  09f87767-b93d-4f7a-a957-e5b4a1b07a45:
+    duplicate_of: b3fd3e84-4dd4-4ac0-914f-3c3c582fc600
+  # "Zoe R90 / Entry" 2017, 23.3 kWh, 100 kW
+  37378681-ea22-48bc-a376-1c3d9ba304ca:
+    model: Zoe
+    variant: R90 22 kWh
+    usable_kwh: 22
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020. 22 kWh is what Renault calls the useful energy of the first battery.
+      (press kit of 2018).
+  # "Zoe R90 Entry" 2017, 23.3 kWh, 150 kW
+  fdd890a5-96fd-4640-82dd-57f851c650cf:
+    duplicate_of: 37378681-ea22-48bc-a376-1c3d9ba304ca
+  # "Zoe / Q90" 2017, 41 kWh, 100 kW
+  a38c9b3b-ae0a-4e53-a5e5-502380ca60ec:
+    model: Zoe
+    variant: Q90 ZE40
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020. The car takes 43 kW of alternating current; 22 kW is the most this
+      field holds.
+  # "Zoe / R90" 2017, 41 kWh, 100 kW
+  65359747-ec05-47f0-95cf-06e1e8f2b04f:
+    model: Zoe
+    variant: R90 ZE40
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020.
+  # "Zoe R110" 2018, 41 kWh, 150 kW
+  91413796-1642-47d9-b3e8-407b52d842d7:
+    model: Zoe
+    variant: R110 ZE40
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020.
+  # "Zoe / R110" 2018, 41 kWh, 41 kW
+  748de479-af53-4598-bf8b-8fd40f82396f:
+    duplicate_of: 91413796-1642-47d9-b3e8-407b52d842d7
+  # "q90" 2018, 41 kWh, 41 kW
+  11828f12-d7df-41a9-9b58-9367de77c5f0:
+    model: Zoe
+    variant: Q90 ZE40
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020. The car takes 43 kW of alternating current; 22 kW is the most this
+      field holds.
+  # "r90" 2018, 41 kWh, 41 kW
+  96627666-aa94-4f54-b62b-bdd22ae9bc9a:
+    model: Zoe
+    variant: R90 ZE40
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://presse.renault.de/neuer-renault-zoe-langstreckentauglich-wie-nie-durch-neues-ccs-ladesystem/?lang=deu
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the Zoe got its first CCS socket, as an option, with the facelift
+      of 2019/2020.
+  # "Zoe ZE40 R110" 2019, 41 kWh, 45 kW
+  5d224876-e1ac-4eaf-ae79-fb5db90c22cc:
+    duplicate_of: c53b5947-23a3-420c-9798-f3846732e41a
+  # "ze40 r110" 2019, 41 kWh, 41 kW
+  b9c44745-45c7-4645-8cb2-73963b24af34:
+    duplicate_of: c53b5947-23a3-420c-9798-f3846732e41a
+  # "Zoe ZE50 R110" 2019, 52 kWh, 46 kW
+  3a5aec49-6b1c-49ad-9291-f14a78091b97:
+    duplicate_of: de3a8751-00c9-46d1-9e7a-ad830835c6a7
+  # "ze50 r110" 2019, 52 kWh, 52 kW
+  c6a4e887-c335-4e6e-9346-b9c6640ed11d:
+    duplicate_of: de3a8751-00c9-46d1-9e7a-ad830835c6a7
+  # "Zoe ZE50 R135" 2019, 52 kWh, 46 kW
+  19cbc943-5149-407a-be9c-73c19aaf198c:
+    duplicate_of: 5079c683-69ba-44b3-b8c8-d31fa00c97a1
+  # "ze50 r135" 2019, 52 kWh, 52 kW
+  323d844a-6845-426d-9afd-96b22c7c71f6:
+    duplicate_of: 5079c683-69ba-44b3-b8c8-d31fa00c97a1
+  # "Twingo Electric" 2020, 21.3 kWh, 150 kW
+  32024ea9-ff23-4abd-a13b-7f2732d81bfc:
+    usable_kwh: 21.4
+    obc_kw: 22
+    dc_max_kw: null
+    source_url: https://media.renault.at/949/article/2077
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: up to 22 kW of alternating current only. 21.4 kWh is the net
+      capacity.
+  # "Twingo Z.E. / 22 kWh" 2020, 21.3 kWh, 150 kW
+  46e4f46b-09d3-4beb-8649-f7a7f670bb45:
+    duplicate_of: 32024ea9-ff23-4abd-a13b-7f2732d81bfc
+  # "electric" 2020, 21.3 kWh, 21.3 kW
+  84abba88-8c4e-468e-852e-675d09d30497:
+    duplicate_of: 32024ea9-ff23-4abd-a13b-7f2732d81bfc
+  # "Kangoo Maxi ZE 33" 2017, 31 kWh, 150 kW
+  20f77b9c-5fea-41a2-b1c7-55d630bfc993:
+    model: Kangoo Maxi Z.E. 33
+    variant: null
+    obc_kw: 7
+    dc_max_kw: null
+    source_url: https://www.press.renault.co.uk/assets/documents/original/17935-RE37517KangooZEPressKitV1.pdf
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: one 7 kW single-phase charger, six hours for a full charge.
+  # "Kangoo Maxi ZE / 33" 2017, 31 kWh, 31 kW
+  2491b711-0440-4a1a-ba06-2db17fe33b64:
+    duplicate_of: 20f77b9c-5fea-41a2-b1c7-55d630bfc993
+  # "Kangoo ZE" 2011, 33 kWh, 150 kW
+  1c13fba9-2c09-4be1-b5c6-aecd2b253afb:
+    model: Kangoo Z.E. 33
+    variant: null
+    release_year: 2017
+    usable_kwh: 31
+    obc_kw: 7
+    dc_max_kw: null
+    source_url: https://www.press.renault.co.uk/assets/documents/original/17935-RE37517KangooZEPressKitV1.pdf
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: one 7 kW single-phase charger, six hours for a full charge. The
+      van of 2011 had 22 kWh; the 33 kWh and the 7 kW charger of this row came in 2017.
+      31 kWh is the usable part in the row of the Maxi with the same battery.
+  # "Kangoo E-Tech Electric" 2022, 45 kWh, 80 kW
+  7330268f-f92e-402f-b401-ac78f37b6516:
+    model: Kangoo E-Tech electric
+    variant: null
+    obc_kw: 22
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 40}
+    source_url: https://cdn.group.renault.com/ren/ie/transversal-assets/brochures/vans-ebrochures/KANGOO-eBrochure.pdf.asset.pdf/f72e8bf6e3.pdf
+    retrieved: 2026-12-24
+    notes: >
+      20 to 80 per cent in 40 minutes at an 80 kW point. The van with DC charging has
+      the 22 kW charger too.
+  # "e-tech electric" 2022, 45 kWh, 45 kW
+  5836781f-5412-4b04-955c-4a2cb4f0d32d:
+    duplicate_of: 7330268f-f92e-402f-b401-ac78f37b6516
+  # "Kangoo Grand E-Tech Electric" 2024, 45 kWh, 80 kW
+  79da8e71-f1fb-49d4-bbd9-0734a9388ab9:
+    model: Grand Kangoo E-Tech electric
+    variant: null
+    obc_kw: 22
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 40}
+    source_url: https://cdn.group.renault.com/ren/ie/transversal-assets/brochures/vans-ebrochures/KANGOO-eBrochure.pdf.asset.pdf/f72e8bf6e3.pdf
+    retrieved: 2026-12-24
+    notes: >
+      20 to 80 per cent in 40 minutes at an 80 kW point. The van with DC charging has
+      the 22 kW charger too. The Grand Kangoo has the same battery and 80 kW.
+  # "grand e-tech electric" 2024, 45 kWh, 45 kW
+  f4a87894-a919-4b16-995a-ec48a7da7dce:
+    duplicate_of: 79da8e71-f1fb-49d4-bbd9-0734a9388ab9
+  # "Megane E-Tech EV40 130hp" 2022, 40 kWh, 85 kW
+  86bc7a35-f05f-4ba1-b02a-502f8132abae:
+    model: Megane E-Tech
+    variant: EV40 130hp
+    obc_kw: 22
+    dc_max_kw: 85
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 50, minutes: 27}
+    source_url: https://cdn.group.renault.com/ren/fr/pro/brochures/Brochure_Mobile_MEGANE_E-TECH_BCB_INTERACTIF.pdf.asset.pdf/31669320c8.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Renault gives no time in per cent for this battery (its Dutch list says "not known
+      yet"). The French brochure gives 150 km, half of the 300 km of range, in 27
+      minutes, counted from an empty battery: the same table needs 1 h 15 for all 300
+      km.
+  # "Megane E-Tech / EV40" 2022, 40 kWh, 85 kW
+  30b30afb-9b70-7256-bf6e-cff89866b987:
+    duplicate_of: 86bc7a35-f05f-4ba1-b02a-502f8132abae
+  # "e-tech ev40 130hp" 2022, 40 kWh, 40 kW
+  ec967c25-7eaf-4eb7-b829-690ed0870e3f:
+    duplicate_of: 86bc7a35-f05f-4ba1-b02a-502f8132abae
+  # "e-tech ev60 130hp" 2022, 60 kWh, 60 kW
+  05ce5fff-af21-4f9d-8a78-dd39b7e058b2:
+    model: Megane E-Tech
+    variant: EV60 130hp
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 32}
+    source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/prijzenarchief/megane/megane-e-tech-electric-prijslijst-juni24.pdf
+    retrieved: 2026-12-24
+  # "e-tech ev60 220hp" 2022, 60 kWh, 60 kW
+  41a62864-722c-4ed2-9a9d-bd3caf40c4bc:
+    model: Megane E-Tech
+    variant: EV60 220hp
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 32}
+    source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/prijzenarchief/megane/megane-e-tech-electric-prijslijst-juni24.pdf
+    retrieved: 2026-12-24
+  # "Megane E-Tech / EV60" 2022, 60 kWh, 130 kW
+  e47a090c-609b-dbc8-657c-15a518ad9ae4:
+    duplicate_of: 41a62864-722c-4ed2-9a9d-bd3caf40c4bc
+  # "Megane E-Tech EV60 130hp" 2025, 60 kWh, 129 kW
+  468bac3a-0cc5-4fc8-bd76-e635897463cb:
+    model: Megane E-Tech
+    variant: EV60 130hp
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 32}
+    source_url: https://cdn.group.renault.com/ren/ie/brochures/megane-brochure.pdf.asset.pdf/d6d6d1461f.pdf
+    retrieved: 2026-12-24
+  # "Megane E-Tech EV60 220hp" 2025, 60 kWh, 129 kW
+  9883b3d1-55f8-4dd3-be76-b09f69ee3ab5:
+    model: Megane E-Tech
+    variant: EV60 220hp
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 32}
+    source_url: https://cdn.group.renault.com/ren/ie/brochures/megane-brochure.pdf.asset.pdf/d6d6d1461f.pdf
+    retrieved: 2026-12-24
+  # "4 E-Tech 40kWh 120hp" 2025, 40 kWh, 80 kW
+  f1987e38-6616-4fe8-bdbd-6135f954caac:
+    model: "4 E-Tech"
+    variant: "40 kWh 120hp"
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 31}
+    source_url: https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf.asset.pdf/1792134466139.pdf
+    retrieved: 2026-12-24
+  # "4 E-Tech 52kWh 150hp" 2025, 52 kWh, 100 kW
+  af7b1ae7-fe86-4548-9219-bad34dbcae86:
+    model: "4 E-Tech"
+    variant: "52 kWh 150hp"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 30}
+    source_url: https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf.asset.pdf/1792134466139.pdf
+    retrieved: 2026-12-24
+  # "5 E-Tech / 40kWh 120hp" 2025, 40 kWh, 80 kW
+  b1309023-ddeb-4642-acd3-ba6ab546bf5f:
+    model: "5 E-Tech"
+    variant: "40 kWh 120hp"
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 30}
+    source_url: https://www.press.renault.co.uk/releases/3121
+    retrieved: 2026-12-24
+  # "5 E-Tech / 52kWh 150hp" 2025, 52 kWh, 100 kW
+  db068f42-0987-4d3f-8858-4735b2d38dc4:
+    model: "5 E-Tech"
+    variant: "52 kWh 150hp"
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 30}
+    source_url: https://www.press.renault.co.uk/releases/3121
+    retrieved: 2026-12-24
+  # "5 E-Tech / 40kWh 95hp" 2025, 40 kWh, 80 kW
+  53cae930-8a60-40cb-8062-3fd1f4fdd078:
+    model: "5 E-Tech"
+    variant: "40 kWh 95hp"
+    dc_max_kw: null
+    source_url: https://media.renault.ch/fr/article/22003
+    retrieved: 2026-12-24
+    notes: >
+      No DC charging: the 95 hp car is the "five", sold with an 11 kW AC charger only.
+      Renault Belgium says so in words: rapid charging is not available on the five.
+  # "Scenic E-Tech EV60 170hp" 2023, 60 kWh, 130 kW
+  884da45a-5607-46e3-9974-d3d57cb15194:
+    model: Scenic E-Tech
+    variant: EV60 170hp
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 32}
+    source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/prijzenarchief/scenic/scenic-prijslijst-januari25.pdf
+    retrieved: 2026-12-24
+  # "Scenic / E-Tech EV60 170pk Comfort Range" 2023, 60 kWh, 130 kW
+  5de7571c-a9e6-2847-9920-014a123f980b:
+    duplicate_of: 884da45a-5607-46e3-9974-d3d57cb15194
+  # "e-tech ev60 170hp" 2023, 60 kWh, 60 kW
+  206c5f4e-5c56-4771-ada7-9114084dfa59:
+    duplicate_of: 884da45a-5607-46e3-9974-d3d57cb15194
+  # "Scenic E-Tech EV87 220hp" 2023, 87 kWh, 150 kW
+  b122370e-85a7-44c2-9531-9bec0a8f85f2:
+    model: Scenic E-Tech
+    variant: EV87 220hp
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 37}
+    source_url: https://cdn.group.renault.com/ren/ch/renault-new-cars/brochures/Renault_Scenic_Electric_BR_f.pdf.asset.pdf/f2f974f26b.pdf
+    retrieved: 2026-12-24
+    notes: >
+      150 kW from the same brochure; 37 minutes also in the Irish one.
+  # "Scenic / E-Tech EV87 220pk Long Range" 2023, 87 kWh, 150 kW
+  d7947cd1-916b-f90e-eae1-9274a2ce9b54:
+    duplicate_of: b122370e-85a7-44c2-9531-9bec0a8f85f2
+  # "e-tech ev87 220hp" 2023, 87 kWh, 87 kW
+  743a943b-4182-4abd-a677-8446b835a7c5:
+    duplicate_of: b122370e-85a7-44c2-9531-9bec0a8f85f2
+  # --- Dacia ---
+  # "Spring Electric" 2021, 26.8 kWh, 34 kW
+  db0f0c27-ec80-7479-a5ff-ca8fef1adb1b:
+    usable_kwh: 26.8
+    obc_kw: 6.6
+    dc_max_kw: 30
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www.press.dacia.co.uk/releases/457
+    retrieved: 2026-12-24
+    notes: >
+      26.8 kWh useful capacity, single-phase AC up to 6.6 kW, DC up to 30 kW (an option
+      in many markets) and 20 to 80 per cent in 45 minutes.
+  # "electric" 2021, 25 kWh, 25 kW
+  e341009f-9b2f-4532-98d1-d9bf7d1ff713:
+    duplicate_of: db0f0c27-ec80-7479-a5ff-ca8fef1adb1b
+  # "electric 45" 2022, 25 kWh, 25 kW
+  d9cae4fe-0a67-4d21-abee-b5837ef733d8:
+    model: Spring Electric 45
+    variant: null
+    usable_kwh: 26.8
+    obc_kw: 6.6
+    dc_max_kw: 30
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www.press.dacia.co.uk/releases/457
+    retrieved: 2026-12-24
+    notes: >
+      26.8 kWh useful capacity, single-phase AC up to 6.6 kW, DC up to 30 kW (an option
+      in many markets) and 20 to 80 per cent in 45 minutes.
+  # "Spring Electric 65 Extreme" 2023, 25 kWh, 34 kW
+  5d75ebdb-c8e6-454e-80d3-ffc6fcf40f78:
+    usable_kwh: 26.8
+    obc_kw: 6.6
+    dc_max_kw: 30
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www.press.dacia.co.uk/releases/457
+    retrieved: 2026-12-24
+    notes: >
+      26.8 kWh useful capacity, single-phase AC up to 6.6 kW, DC up to 30 kW (an option
+      in many markets) and 20 to 80 per cent in 45 minutes.
+  # "electric 65 extreme" 2023, 25 kWh, 25 kW
+  344f3ae2-b3b1-4083-bacb-97efafe2ba84:
+    duplicate_of: 5d75ebdb-c8e6-454e-80d3-ffc6fcf40f78
+  # "Spring Electric 45" 2024, 25 kWh, 34 kW
+  005874fa-8049-4ee7-925c-d46134d024d4:
+    usable_kwh: 26.8
+    obc_kw: 6.6
+    dc_max_kw: 30
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www.press.dacia.co.uk/releases/457
+    retrieved: 2026-12-24
+    notes: >
+      26.8 kWh useful capacity, single-phase AC up to 6.6 kW, DC up to 30 kW (an option
+      in many markets) and 20 to 80 per cent in 45 minutes.
+  # "Spring Electric 65" 2024, 25 kWh, 34 kW
+  f5735245-a0a5-427e-97cf-ae091ae0c870:
+    usable_kwh: 26.8
+    obc_kw: 6.6
+    dc_max_kw: 30
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www.press.dacia.co.uk/releases/457
+    retrieved: 2026-12-24
+    notes: >
+      26.8 kWh useful capacity, single-phase AC up to 6.6 kW, DC up to 30 kW (an option
+      in many markets) and 20 to 80 per cent in 45 minutes.
+  # --- Nissan ---
+  # "Leaf / 24 kWh" 2011, 24 kWh, 46 kW
+  dc7d163b-29bc-45cf-8156-60eb3e3b1294:
+    usable_kwh: 22
+    obc_kw: 3.3
+    source_url: https://www.nissan-cdn.net/content/dam/Nissan/palestine/brochure/Nissan_Leaf.pdf
+    retrieved: 2026-12-24
+    notes: >
+      CHAdeMO port for 50 kW chargers, an option. The measured curve of the source fits
+      the official half hour to 80 per cent. Nissan gives the whole battery; 22 kWh is
+      the usable part in the other rows of the source. AC 3.3 kW, 6.6 kW as an option.
+  # "Leaf / 24 kWh 6,6 kW-AC" 2011, 24 kWh, 46 kW
+  3b649ae3-935b-425b-b5d6-75c549b96d40:
+    duplicate_of: dc7d163b-29bc-45cf-8156-60eb3e3b1294
+  # "Leaf 24 / kWh" 2013, 22 kWh, 100 kW
+  294fb510-34b8-49be-8cf8-419d1557585a:
+    model: Leaf
+    variant: "24 kWh"
+    obc_kw: 3.3
+    dc_max_kw: 46
+    dc_curve_basis: twin
+    dc_curve_from: dc7d163b-29bc-45cf-8156-60eb3e3b1294
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.nissan-cdn.net/content/dam/Nissan/palestine/brochure/Nissan_Leaf.pdf
+    retrieved: 2026-12-24
+    notes: >
+      CHAdeMO port for 50 kW chargers, an option; about half an hour to 80 per cent. AC
+      3.3 kW, 6.6 kW as an option.
+  # "Leaf / 30 kWh" 2015, 30 kWh, 47 kW
+  83ec0576-bfb8-400a-9af9-483b2684673c:
+    usable_kwh: 28
+    obc_kw: 3.3
+    source_url: https://www.nissan-cdn.net/content/dam/Nissan/palestine/brochure/Nissan_Leaf.pdf
+    retrieved: 2026-12-24
+    notes: >
+      CHAdeMO port for 50 kW chargers, an option. The measured curve of the source fits
+      the official half hour to 80 per cent. Nissan gives the whole battery; 28 kWh is
+      the usable part in the other rows of the source. AC 3.3 kW, 6.6 kW as an option.
+  # "Leaf 30 / kWh" 2015, 28 kWh, 100 kW
+  a3b8ef1d-66e5-4527-8af4-7196012fc86f:
+    duplicate_of: 83ec0576-bfb8-400a-9af9-483b2684673c
+  # "Leaf / 30 kWh 6,6 kW-AC" 2015, 30 kWh, 47 kW
+  74f2c3a5-f78f-459a-823a-dfc0a21e5aeb:
+    duplicate_of: 83ec0576-bfb8-400a-9af9-483b2684673c
+  # "Leaf / 40 kWh" 2018, 38 kWh, 45 kW
+  77028f96-eb9b-4c65-b452-c92011b1fc1c:
+    usable_kwh: 39
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 60}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/malta/brochures/Nissan_Leaf%20_Brochure.pdf
+    retrieved: 2026-12-24
+    notes: >
+      About 60 minutes at a 50 kW CHAdeMO charger; 39 kWh is the figure of the later
+      brochures for the same battery. The measured curve of the source (35 minutes) is
+      much faster than the official time.
+  # "Leaf" 2018, 39 kWh, 39 kW
+  df0bb489-c292-4039-8407-5929d234a8ab:
+    duplicate_of: 77028f96-eb9b-4c65-b452-c92011b1fc1c
+  # "Leaf / e+ 62 kWh" 2019, 62 kWh, 100 kW
+  78b14a0f-5c62-4885-95ef-2e3f81197260:
+    model: Leaf
+    variant: e+ 62 kWh
+    usable_kwh: 59
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/LEA0173_Nissan_Next_LEAF%20eSpecs_v7.pdf
+    retrieved: 2026-12-24
+    notes: >
+      100 kW and 45 minutes at a 100 kW CHAdeMO charger, from the Australian sheet; at a
+      50 kW charger Nissan gives 90 minutes. Nissan's later brochures give 59 kWh for
+      the battery first sold as 62 kWh.
+  # "e+" 2019, 59 kWh, 59 kW
+  d3631ffd-f675-4ddd-8a1f-2bcf653f2ee5:
+    duplicate_of: 78b14a0f-5c62-4885-95ef-2e3f81197260
+  # "Leaf e+" 2022, 59 kWh, 46 kW
+  95e18b3b-c48a-4209-ac9d-134393aa313c:
+    model: Leaf
+    variant: e+ 59 kWh
+    obc_kw: 6.6
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 45}
+    source_url: https://www-asia.nissan-cdn.net/content/dam/Nissan/AU/Files/Brochures/Models/Specsheet/LEA0173_Nissan_Next_LEAF%20eSpecs_v7.pdf
+    retrieved: 2026-12-24
+    notes: >
+      100 kW and 45 minutes at a 100 kW CHAdeMO charger, from the Australian sheet; at a
+      50 kW charger Nissan gives 90 minutes. Nissan's later brochures give 59 kWh for
+      the battery first sold as 62 kWh.
+  # "e+" 2022, 59 kWh, 59 kW
+  5c16af25-386e-4232-a78e-dde7471a5d10:
+    duplicate_of: 95e18b3b-c48a-4209-ac9d-134393aa313c
+  # "e-NV 200 / 24 kWh" 2014, 24 kWh, 46 kW
+  86290f48-f554-4db5-bd35-4a8b7828689a:
+    model: e-NV200
+    variant: "24 kWh"
+    usable_kwh: 22
+    obc_kw: 3.6
+    source_url: https://www.nissan-cdn.net/content/dam/Nissan/fr/brochures/Brochures-vehicules/Brochure-e-NV200-01042016.pdf
+    retrieved: 2026-12-24
+    notes: >
+      80 per cent in less than 30 minutes; the measured curve of the source fits. Nissan
+      gives the whole battery; 22 kWh is the usable part in the other rows of the
+      source. AC 3.6 kW, 6.6 kW as an option.
+  # "e-NV 200 / 24 kWh 6,6 kW-AC" 2014, 24 kWh, 46 kW
+  2644bfd3-a593-4276-bb1f-c8965e33797e:
+    duplicate_of: 86290f48-f554-4db5-bd35-4a8b7828689a
+  # "e-NV200 / Evalia" 2014, 22 kWh, 100 kW
+  7b889dac-4cda-4435-a414-b7965de5c9d7:
+    model: e-NV200 Evalia
+    variant: "24 kWh"
+    obc_kw: 3.6
+    dc_max_kw: 46
+    dc_curve_basis: twin
+    dc_curve_from: 86290f48-f554-4db5-bd35-4a8b7828689a
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://www.nissan-cdn.net/content/dam/Nissan/fr/brochures/Brochures-vehicules/Brochure-e-NV200-01042016.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The brochure is the van's; the Evalia has the same battery and charger.
+  # "e-NV 200 / 40 kWh" 2014, 38 kWh, 45 kW
+  daa3573d-60ea-4c7a-8048-79c575e3db4c:
+    model: e-NV200
+    variant: "40 kWh"
+    release_year: 2018
+    source_url: https://www.nissan.at/content/dam/Nissan/at/brochures/nutzfahrzeuge/e-nv200-broschuere-preisliste.pdf
+    retrieved: 2026-12-24
+    notes: >
+      0 to 80 per cent in about 40 to 60 minutes at up to 50 kW; the measured curve of
+      the source needs 44. The Dutch brochure gives about 60 minutes from 20 per cent.
+      The 40 kWh battery came with the model of 2018.
+  # "e-NV200 Evalia" 2018, 37 kWh, 46 kW
+  c83ca112-e008-4329-9739-72f8e3a61245:
+    model: e-NV200 Evalia
+    variant: "40 kWh"
+    obc_kw: 6.6
+    dc_max_kw: 45
+    dc_curve_basis: twin
+    dc_curve_from: daa3573d-60ea-4c7a-8048-79c575e3db4c
+    source_url: https://www.nissan.at/content/dam/Nissan/at/brochures/nutzfahrzeuge/e-nv200-broschuere-preisliste.pdf
+    retrieved: 2026-12-24
+    notes: >
+      0 to 80 per cent in about 40 to 60 minutes at up to 50 kW; the measured curve of
+      the source needs 44. The Dutch brochure gives about 60 minutes from 20 per cent.
+  # "e-NV200 / Evalia" 2018, 37 kWh, 37 kW
+  18310c77-6bf8-4724-8d89-dd10bafb430d:
+    duplicate_of: c83ca112-e008-4329-9739-72f8e3a61245
+  # "Townstar EV Passenger" 2023, 45 kWh, 80 kW
+  38b06018-71f0-4ad9-9fc1-480b1b3cf345:
+    obc_kw: 22
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 37}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Townstar-Kombi/townstar-ev-kombi-preisliste.pdf
+    retrieved: 2026-12-24
+  # "ev passenger" 2023, 45 kWh, 45 kW
+  a7772da3-50d2-4c51-987a-f71670abd7d1:
+    duplicate_of: 38b06018-71f0-4ad9-9fc1-480b1b3cf345
+  # "Townstar EV Passenger L2" 2024, 45 kWh, 80 kW
+  30d073cd-6b7d-458e-9832-c24ee6cd146a:
+    obc_kw: 22
+    dc_max_kw: 80
+    dc_curve_basis: fitted
+    charge_time: {from: 15, to: 80, minutes: 37}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Townstar-Kombi/townstar-ev-kombi-preisliste.pdf
+    retrieved: 2026-12-24
+  # "Ariya / 63kWh" 2022, 63 kWh, 130 kW
+  603af6f7-121b-7063-c143-af9d62ca960b:
+    model: Ariya
+    variant: "63 kWh"
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 35}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Ariya/ariya-broschuere.pdf
+    retrieved: 2026-12-24
+    notes: >
+      AC 22 kW and DC 130 kW in the table of the German brochure; 20 to 80 per cent in
+      about 35 minutes.
+  # "63kwh" 2022, 63 kWh, 63 kW
+  b2b28b58-9624-49a0-8f1d-7af7d2119240:
+    duplicate_of: 603af6f7-121b-7063-c143-af9d62ca960b
+  # "Ariya / 87kWh" 2022, 87 kWh, 130 kW
+  2839152f-e855-705a-2e79-976d57e572b1:
+    model: Ariya
+    variant: "87 kWh"
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 40}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Ariya/ariya-broschuere.pdf
+    retrieved: 2026-12-24
+    notes: >
+      AC 22 kW and DC 130 kW in the table of the German brochure; 20 to 80 per cent in
+      about 40 minutes.
+  # "87kwh" 2022, 87 kWh, 87 kW
+  be610dfc-609c-4e40-9231-132dc0945f21:
+    duplicate_of: 2839152f-e855-705a-2e79-976d57e572b1
+  # "Ariya / e-4ORCE 87kWh" 2022, 87 kWh, 130 kW
+  e4d03d93-517b-4c0b-1e6a-52fd74accf3e:
+    model: Ariya
+    variant: e-4ORCE 87 kWh 225 kW
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 40}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Ariya/ariya-broschuere.pdf
+    retrieved: 2026-12-24
+    notes: >
+      AC 22 kW and DC 130 kW in the table of the German brochure; 20 to 80 per cent in
+      about 40 minutes.
+  # "Ariya e-4ORCE 87kWh - 225 kW" 2022, 87 kWh, 130 kW
+  018ec1b8-025e-408d-923a-4a6972091ed4:
+    duplicate_of: e4d03d93-517b-4c0b-1e6a-52fd74accf3e
+  # "e-4orce / 87kwh-225kw" 2022, 87 kWh, 87 kW
+  5c03d7f6-6deb-4289-87ab-9d3a49751955:
+    duplicate_of: e4d03d93-517b-4c0b-1e6a-52fd74accf3e
+  # "Ariya / e-4ORCE 87kWh Performance" 2022, 87 kWh, 130 kW
+  1241ed45-6289-0c6d-9093-4ab9da6ca608:
+    model: Ariya
+    variant: e-4ORCE 87 kWh 290 kW
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 40}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Ariya/ariya-broschuere.pdf
+    retrieved: 2026-12-24
+    notes: >
+      AC 22 kW and DC 130 kW in the table of the German brochure; 20 to 80 per cent in
+      about 40 minutes.
+  # "Ariya e-4ORCE 87kWh - 290 kW" 2023, 87 kWh, 130 kW
+  75d7a9d6-6076-4f1f-87af-8ee6a6354a9e:
+    model: Ariya
+    variant: e-4ORCE 87 kWh 290 kW
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 40}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Ariya/ariya-broschuere.pdf
+    retrieved: 2026-12-24
+    notes: >
+      AC 22 kW and DC 130 kW in the table of the German brochure; 20 to 80 per cent in
+      about 40 minutes.
+  # "e-4orce / 87kwh-290kw" 2023, 87 kWh, 87 kW
+  ab85bf5a-1ffe-413d-858a-e329142cb0b4:
+    duplicate_of: 75d7a9d6-6076-4f1f-87af-8ee6a6354a9e
+  # "Ariya e-4ORCE 87kWh - 320 kW Nismo" 2024, 87 kWh, 130 kW
+  7a95ba58-d482-4dee-b4d8-854dc76b65ae:
+    model: Ariya
+    variant: NISMO e-4ORCE 87 kWh 320 kW
+    obc_kw: 22
+    dc_max_kw: 130
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 40}
+    source_url: https://www-europe.nissan-cdn.net/content/dam/Nissan/de/Pricelists_and_Brochures/Ariya/ariya-broschuere.pdf
+    retrieved: 2026-12-24
+    notes: >
+      AC 22 kW and DC 130 kW in the table of the German brochure; 20 to 80 per cent in
+      about 40 minutes.
+  # --- Mitsubishi ---
+  # "i-Miev" 2010, 14.5 kWh, 50 kW
+  2c7abcf4-0ba0-4feb-9e9b-b47661072feb:
+    model: i-MiEV
+    variant: null
+    obc_kw: 3
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.mitsubishicars.com/en-US/releases/release-64b02acab45f68df0f4919204b06fc88-mitsubishi-motors-to-bring-new-generation-ev-i-miev-to-market
+    retrieved: 2026-12-24
+    notes: >
+      About 30 minutes to 80 per cent at a 50 kW quick charger; 15 A at 200 V, about 3
+      kW, for normal charging. The release gives the whole battery, 16 kWh.
+  # "i-MiEV" 2011, 14.5 kWh, 100 kW
+  188b8e39-7454-408d-9d1a-ed59b83df498:
+    obc_kw: 3
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.mitsubishicars.com/en-US/releases/release-64b02acab45f68df0f4919204b06fc88-mitsubishi-motors-to-bring-new-generation-ev-i-miev-to-market
+    retrieved: 2026-12-24
+    notes: >
+      About 30 minutes to 80 per cent at a 50 kW quick charger; 15 A at 200 V, about 3
+      kW, for normal charging. The release gives the whole battery, 16 kWh.
+  # "i-MiEV" 2015, 14.5 kWh, 100 kW
+  88bd6f91-c32a-4a54-b6f3-fec006c60ac6:
+    obc_kw: 3
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.mitsubishicars.com/en-US/releases/release-64b02acab45f68df0f4919204b06fc88-mitsubishi-motors-to-bring-new-generation-ev-i-miev-to-market
+    retrieved: 2026-12-24
+    notes: >
+      About 30 minutes to 80 per cent at a 50 kW quick charger; 15 A at 200 V, about 3
+      kW, for normal charging. The release gives the whole battery, 16 kWh.
