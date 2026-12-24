@@ -24,25 +24,50 @@
   const DEFAULT_VEHICLE = "f971d26b-2207-45d1-869b-6721d0b38a9b";
   const LIMIT = 20;
 
-  // fleet.ts BRAND_NAMES, plus the two spellings this mockup proposes (README, "Brand names").
+  // fleet.ts BRAND_NAMES.
   const BRAND_NAMES = new Map([
-    ["Skoda", "Škoda"], ["Mercedes", "Mercedes-Benz"], ["Mini", "MINI"],
-    ["Opel / Vauxhall", "Opel"], ["Vinfast", "VinFast"],
+    ["Skoda", "Škoda"], ["Mercedes", "Mercedes-Benz"], ["Mini", "MINI"], ["Maxus", "MAXUS"], ["Omoda", "OMODA"],
+    ["Opel / Vauxhall", "Opel"], ["Vinfast", "VinFast"], ["Voyah", "VOYAH"],
   ]);
   // logos.ts CAR_LOGOS: the fleet table's sizes, drawn here at 0.72 to fit a 40 px slot.
   const CAR_LOGOS = {
-    bmw: { file: "bmw.svg", w: 30, h: 31 }, volkswagen: { file: "volkswagen.png", w: 30, h: 30 },
-    kia: { file: "kia.svg", w: 56, h: 13 }, hyundai: { file: "hyundai.svg", tint: "#002C5F", w: 42, h: 21.5 },
-    peugeot: { file: "peugeot.png", w: 38, h: 38 }, mg: { file: "mg.svg", w: 30, h: 30 },
-    skoda: { file: "skoda.svg", tint: "#0E3A2F", w: 56, h: 7.5 }, renault: { file: "renault.svg", w: 24.5, h: 32 },
-    dacia: { file: "dacia.png", w: 30, h: 30 }, toyota: { file: "toyota.svg", w: 37.5, h: 37.5 },
-    jeep: { file: "jeep.png", light: true, w: 47.5, h: 19 }, mercedes: { file: "mercedes.svg", light: true, w: 31, h: 30 },
-    audi: { file: "audi.svg", light: true, w: 51, h: 17.5 }, mini: { file: "mini.svg", w: 45.5, h: 21 },
-    smart: { file: "smart.svg", w: 38.5, h: 38.5 }, citroen: { file: "citroen.png", w: 26, h: 32 },
-    tesla: { file: "tesla.svg", w: 30, h: 30 }, volvo: { file: "volvo.svg", w: 30, h: 30 },
-    opel: { file: "opel.svg", w: 38, h: 38 }, polestar: { file: "polestar.svg", w: 30, h: 30 },
-    nissan: { file: "nissan.svg", w: 33, h: 33 }, ford: { file: "ford.svg", w: 49, h: 49 },
-    fiat: { file: "fiat.svg", w: 30, h: 30 },
+    abarth: { file: "abarth.png", w: 30.5, h: 30.5 }, alfa: { file: "alfa.png", w: 36.5, h: 30.5 },
+    alpine: { file: "alpine.png", light: true, w: 42.5, h: 21.5 },
+    audi: { file: "audi.svg", light: true, w: 51, h: 17.5 }, bmw: { file: "bmw.svg", w: 30, h: 31 },
+    byd: { file: "byd.svg", light: true, w: 56.5, h: 19 }, cadillac: { file: "cadillac.svg", w: 48, h: 19 },
+    chevrolet: { file: "chevrolet.svg", w: 56, h: 56 }, citroen: { file: "citroen.png", w: 26, h: 32 },
+    cupra: { file: "cupra.svg", light: true, w: 60, h: 10 }, dacia: { file: "dacia.png", w: 30, h: 30 },
+    dongfeng: { file: "dongfeng.png", light: true, w: 56, h: 8 }, ds: { file: "ds.png", light: true, w: 69, h: 19 },
+    elaris: { file: "elaris.svg", w: 56, h: 12.5 }, fiat: { file: "fiat.png", w: 36.5, h: 28 },
+    fisker: { file: "fisker.svg", w: 35.5, h: 35.5 }, ford: { file: "ford.svg", w: 48.5, h: 19.5 },
+    genesis: { file: "genesis.svg", w: 57, h: 11.5 }, gwm: { file: "gwm.png", w: 64.5, h: 17.5 },
+    honda: { file: "honda.png", w: 58, h: 11.5 }, hongqi: { file: "hongqi.png", w: 35, h: 31 },
+    hyundai: { file: "hyundai.svg", tint: "#002C5F", w: 42, h: 21.5 }, jaguar: { file: "jaguar.svg", w: 56.5, h: 7 },
+    jeep: { file: "jeep.png", light: true, w: 47.5, h: 19 }, kgm: { file: "kgm.svg", w: 56, h: 9 },
+    kia: { file: "kia.svg", w: 56, h: 13 }, lancia: { file: "lancia.png", w: 30, h: 30 },
+    leapmotor: { file: "leapmotor.png", w: 35.5, h: 35.5 }, lexus: { file: "lexus.svg", w: 35.5, h: 25.5 },
+    lotus: { file: "lotus.svg", w: 56, h: 12.5 }, lucid: { file: "lucid.svg", light: true, w: 45, h: 20.5 },
+    man: { file: "man.webp", w: 40, h: 23 }, maserati: { file: "maserati.svg", light: true, w: 24, h: 33 },
+    maxus: { file: "maxus.png", light: true, w: 39.5, h: 32 },
+    mazda: { file: "mazda.svg", light: true, w: 33, h: 27 },
+    mercedes: { file: "mercedes.svg", light: true, w: 31, h: 30 }, mg: { file: "mg.svg", w: 30, h: 30 },
+    mini: { file: "mini.svg", w: 45.5, h: 21 }, mitsubishi: { file: "mitsubishi.svg", w: 32.5, h: 28 },
+    nio: { file: "nio.svg", light: true, w: 31, h: 29 },
+    nissan: { file: "nissan.png", multiply: true, w: 39.5, h: 39.5 }, omoda: { file: "omoda.png", w: 56, h: 7 },
+    opel: { file: "opel.svg", w: 32, h: 28 }, ora: { file: "ora.png", light: true, w: 44, h: 20.5 },
+    peugeot: { file: "peugeot.png", multiply: true, w: 38, h: 38 },
+    polestar: { file: "polestar.svg", w: 56, h: 13.5 },
+    porsche: { file: "porsche.png", multiply: true, w: 47.5, h: 47.5 },
+    renault: { file: "renault.svg", w: 24.5, h: 32 }, seat: { file: "seat.svg", w: 31.5, h: 31 },
+    skoda: { file: "skoda.svg", tint: "#0E3A2F", w: 56, h: 7.5 }, skywell: { file: "skywell.svg", w: 56, h: 10 },
+    smart: { file: "smart.svg", multiply: true, w: 38.5, h: 38.5 }, ssangyong: { file: "ssangyong.svg", w: 56, h: 9 },
+    subaru: { file: "subaru.webp", multiply: true, w: 64.5, h: 17.5 },
+    tesla: { file: "tesla.svg", light: true, w: 48, h: 48 }, toyota: { file: "toyota.svg", w: 37.5, h: 37.5 },
+    vinfast: { file: "vinfast.webp", w: 56, h: 11 },
+    volkswagen: { file: "volkswagen.png", multiply: true, w: 30, h: 30 },
+    volvo: { file: "volvo.svg", light: true, w: 30, h: 30 }, voyah: { file: "voyah.png", w: 56, h: 16 },
+    xpeng: { file: "xpeng.svg", light: true, w: 56.5, h: 7.5 },
+    zeekr: { file: "zeekr.svg", light: true, w: 56, h: 7 },
   };
   const SCALE = 0.72;
 
@@ -153,8 +178,12 @@
   function logo(v) {
     const e = CAR_LOGOS[brandKey(brandName(v.brand))];
     if (!e) return "";
-    const filter = e.tint ? ` style="filter:url(#car-tint-${e.tint.slice(1).toLowerCase()})"` : "";
-    return `<img src="/logos/cars/${e.file}" alt="" width="${Math.round(e.w * SCALE)}" height="${Math.round(e.h * SCALE)}"${e.light ? ' class="light"' : ""}${filter}>`;
+    const w = Math.round(e.w * SCALE), h = Math.round(e.h * SCALE);
+    // logos.ts slotMargin at this scale: a box larger than the 56 x 32 slot keeps to it by negative margins.
+    const margin = (slot, size) => +Math.min(0, (slot * SCALE - size) / 2).toFixed(2);
+    const style = [`margin:${margin(32, h)}px ${margin(56, w)}px`, e.tint && `filter:url(#car-tint-${e.tint.slice(1).toLowerCase()})`];
+    const cls = e.light ? ' class="light"' : e.multiply ? ' class="multiply"' : "";
+    return `<img src="/logos/cars/${e.file}" alt="" width="${w}" height="${h}"${cls} style="${style.filter(Boolean).join(";")}">`;
   }
   function option(v) {
     const meta = [v.release_year ? `<span>${v.release_year}</span>` : "", estimated(v) ? `<span class="ps-est">${esc(t("est"))}</span>` : ""].join("");

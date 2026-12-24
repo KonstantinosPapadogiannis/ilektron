@@ -7,48 +7,48 @@
    "key": "volvo",
    "file": "design/mockup-car-logos-all/logos/volvo.svg",
    "intrinsic": {
-    "w": 104,
-    "h": 8
+    "w": 16,
+    "h": 16
    },
    "mark": {
-    "fx": 0.991,
-    "fy": 1,
-    "cx": 0.496,
+    "fx": 0.993,
+    "fy": 0.993,
+    "cx": 0.5,
     "cy": 0.5,
-    "aspect": 12.886,
-    "ink": 0.324
+    "aspect": 1,
+    "ink": 0.266
    },
    "shown": {
-    "w": 56,
-    "h": 4.3
+    "w": 30,
+    "h": 30
    },
    "box": {
-    "w": 56.5,
-    "h": 4.5
+    "w": 30,
+    "h": 30
    }
   },
   {
    "key": "porsche",
-   "file": "design/mockup-car-logos-all/logos/porsche.svg",
+   "file": "design/mockup-car-logos-all/logos/porsche.png",
    "intrinsic": {
-    "w": 234,
-    "h": 17
+    "w": 180,
+    "h": 180
    },
    "mark": {
-    "fx": 1,
-    "fy": 0.966,
-    "cx": 0.5,
-    "cy": 0.517,
-    "aspect": 14.256,
-    "ink": 0.498
+    "fx": 0.504,
+    "fy": 0.671,
+    "cx": 0.501,
+    "cy": 0.501,
+    "aspect": 0.75,
+    "ink": 0.823
    },
    "shown": {
-    "w": 56,
-    "h": 3.9
+    "w": 24,
+    "h": 32
    },
    "box": {
-    "w": 56,
-    "h": 4
+    "w": 47.5,
+    "h": 47.5
    }
   },
   {
@@ -101,26 +101,26 @@
   },
   {
    "key": "nissan",
-   "file": "design/mockup-car-logos-all/logos/nissan.svg",
+   "file": "design/mockup-car-logos-all/logos/nissan.png",
    "intrinsic": {
-    "w": 124,
-    "h": 14
+    "w": 152,
+    "h": 152
    },
    "mark": {
-    "fx": 1,
-    "fy": 1,
+    "fx": 0.835,
+    "fy": 0.69,
     "cx": 0.5,
     "cy": 0.5,
-    "aspect": 8.857,
-    "ink": 0.398
+    "aspect": 1.21,
+    "ink": 0.226
    },
    "shown": {
-    "w": 56,
-    "h": 6.3
+    "w": 33,
+    "h": 27.3
    },
    "box": {
-    "w": 56,
-    "h": 6.5
+    "w": 39.5,
+    "h": 39.5
    }
   },
   {
@@ -391,24 +391,24 @@
    "key": "lucid",
    "file": "design/mockup-car-logos-all/logos/lucid.svg",
    "intrinsic": {
-    "w": 140,
-    "h": 8
+    "w": 33,
+    "h": 15
    },
    "mark": {
-    "fx": 0.995,
-    "fy": 0.957,
-    "cx": 0.5,
+    "fx": 0.984,
+    "fy": 0.995,
+    "cx": 0.499,
     "cy": 0.5,
-    "aspect": 18.204,
-    "ink": 0.325
+    "aspect": 2.176,
+    "ink": 0.604
    },
    "shown": {
-    "w": 56,
-    "h": 3.1
+    "w": 44.3,
+    "h": 20.3
    },
    "box": {
-    "w": 56.5,
-    "h": 3
+    "w": 45,
+    "h": 20.5
    }
   },
   {
@@ -557,26 +557,26 @@
   },
   {
    "key": "leapmotor",
-   "file": "design/mockup-car-logos-all/logos/leapmotor.svg",
+   "file": "design/mockup-car-logos-all/logos/leapmotor.png",
    "intrinsic": {
-    "w": 187,
-    "h": 20
+    "w": 175,
+    "h": 175
    },
    "mark": {
-    "fx": 1,
-    "fy": 1,
+    "fx": 0.787,
+    "fy": 0.901,
     "cx": 0.5,
-    "cy": 0.5,
-    "aspect": 9.35,
-    "ink": 0.271
+    "cy": 0.501,
+    "aspect": 0.874,
+    "ink": 0.534
    },
    "shown": {
-    "w": 56,
-    "h": 6
+    "w": 28,
+    "h": 32
    },
    "box": {
-    "w": 56,
-    "h": 6
+    "w": 35.5,
+    "h": 35.5
    }
   },
   {
@@ -823,24 +823,24 @@
    "key": "maxus",
    "file": "design/mockup-car-logos-all/logos/maxus.png",
    "intrinsic": {
-    "w": 316,
+    "w": 158,
     "h": 128
    },
    "mark": {
-    "fx": 0.999,
-    "fy": 1,
-    "cx": 0.499,
-    "cy": 0.5,
-    "aspect": 2.466,
-    "ink": 0.205
+    "fx": 0.948,
+    "fy": 0.747,
+    "cx": 0.522,
+    "cy": 0.519,
+    "aspect": 1.566,
+    "ink": 0.346
    },
    "shown": {
-    "w": 47.1,
-    "h": 19.1
+    "w": 37.5,
+    "h": 24
    },
    "box": {
-    "w": 47,
-    "h": 19
+    "w": 39.5,
+    "h": 32
    }
   },
   {
@@ -869,26 +869,26 @@
   },
   {
    "key": "lancia",
-   "file": "design/mockup-car-logos-all/logos/lancia.jpg",
+   "file": "design/mockup-car-logos-all/logos/lancia.png",
    "intrinsic": {
-    "w": 1080,
-    "h": 519
+    "w": 132,
+    "h": 134
    },
    "mark": {
-    "fx": 0.943,
-    "fy": 0.203,
+    "fx": 1,
+    "fy": 1,
     "cx": 0.5,
-    "cy": 0.505,
-    "aspect": 9.655,
-    "ink": 0.254
+    "cy": 0.5,
+    "aspect": 0.985,
+    "ink": 0.226
    },
    "shown": {
-    "w": 56,
-    "h": 5.8
+    "w": 29.8,
+    "h": 30.2
    },
    "box": {
-    "w": 59.5,
-    "h": 28.5
+    "w": 30,
+    "h": 30
    }
   },
   {
@@ -1447,24 +1447,48 @@
    "key": "citroen",
    "file": "design/mockup-car-logos-all/logos/citroen.png",
    "intrinsic": {
-    "w": 858,
-    "h": 558
+    "w": 318,
+    "h": 394
    },
    "mark": {
-    "fx": 0.623,
-    "fy": 0.935,
+    "fx": 1,
+    "fy": 1,
     "cx": 0.5,
     "cy": 0.5,
-    "aspect": 1.024,
-    "ink": 0.202
+    "aspect": 0.807,
+    "ink": 0.355
    },
    "shown": {
-    "w": 30.4,
-    "h": 29.6
+    "w": 25.8,
+    "h": 32
    },
    "box": {
-    "w": 49,
-    "h": 31.5
+    "w": 26,
+    "h": 32
+   }
+  },
+  {
+   "key": "tesla",
+   "file": "design/mockup-car-logos-all/logos/tesla.svg",
+   "intrinsic": {
+    "w": 160,
+    "h": 160
+   },
+   "mark": {
+    "fx": 0.625,
+    "fy": 0.623,
+    "cx": 0.5,
+    "cy": 0.5,
+    "aspect": 1.004,
+    "ink": 0.257
+   },
+   "shown": {
+    "w": 30.1,
+    "h": 29.9
+   },
+   "box": {
+    "w": 48,
+    "h": 48
    }
   }
  ]

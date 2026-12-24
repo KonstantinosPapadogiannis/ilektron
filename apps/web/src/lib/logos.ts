@@ -34,47 +34,102 @@ export type NetworkSlug = keyof typeof NET_LOGOS;
 
 export interface CarLogoEntry {
   file: string;
-  /** White original: render with `filter: brightness(0)` on white. */
+  /** White, or coloured by the page or the reader's colour scheme: render with `filter: brightness(0)`. */
   light?: true;
+  /** Drawn on opaque white: render with `mix-blend-mode: multiply`, so the white takes the colour behind it. */
+  multiply?: true;
   /** No colour of its own, or white: render filled with the maker's colour (sRGB hex). */
   tint?: string;
   /**
    * The <img> box in CSS px. Every mark gets the same visual area (about 30 × 30, at most 56 × 32), and the
-   * box keeps the file's own margin around it: measured by design/tools/logo-bounds.cjs.
+   * box keeps the file's own margin around it: measured by design/tools/logo-bounds.cjs. Where that margin
+   * is wide the box is larger than CAR_SLOT; slotMargin() keeps it to the slot.
    */
   w: number;
   h: number;
 }
 
 /**
- * Keyed by brandKey(). The maker's own file where we have one, kept as delivered (Citroën's emblem is cut
- * from its file, see LOGOS.md); tesla, volvo, opel, polestar, nissan, ford and fiat are still simple-icons files.
+ * Keyed by brandKey(). Each make's own file from its maker's site, as delivered but for five edits (Škoda,
+ * Citroën, MAXUS, Polestar, Mitsubishi) and SsangYong, which is KGM's file: see LOGOS.md. Sono and e.GO
+ * have none and show their name alone. Boxes from design/mockup-car-logos-all/bounds.json.
  */
 export const CAR_LOGOS = {
-  bmw: { file: "bmw.svg", w: 30, h: 31 },
-  volkswagen: { file: "volkswagen.png", w: 30, h: 30 },
-  kia: { file: "kia.svg", w: 56, h: 13 },
-  hyundai: { file: "hyundai.svg", tint: "#002C5F", w: 42, h: 21.5 },
-  peugeot: { file: "peugeot.png", w: 38, h: 38 },
-  mg: { file: "mg.svg", w: 30, h: 30 },
-  skoda: { file: "skoda.svg", tint: "#0E3A2F", w: 56, h: 7.5 },
-  renault: { file: "renault.svg", w: 24.5, h: 32 },
-  dacia: { file: "dacia.png", w: 30, h: 30 },
-  toyota: { file: "toyota.svg", w: 37.5, h: 37.5 },
-  jeep: { file: "jeep.png", light: true, w: 47.5, h: 19 },
-  mercedes: { file: "mercedes.svg", light: true, w: 31, h: 30 },
+  abarth: { file: "abarth.png", w: 30.5, h: 30.5 },
+  alfa: { file: "alfa.png", w: 36.5, h: 30.5 },
+  alpine: { file: "alpine.png", light: true, w: 42.5, h: 21.5 },
   audi: { file: "audi.svg", light: true, w: 51, h: 17.5 },
-  mini: { file: "mini.svg", w: 45.5, h: 21 },
-  smart: { file: "smart.svg", w: 38.5, h: 38.5 },
+  bmw: { file: "bmw.svg", w: 30, h: 31 },
+  byd: { file: "byd.svg", light: true, w: 56.5, h: 19 },
+  cadillac: { file: "cadillac.svg", w: 48, h: 19 },
+  chevrolet: { file: "chevrolet.svg", w: 56, h: 56 },
   citroen: { file: "citroen.png", w: 26, h: 32 },
-  tesla: { file: "tesla.svg", w: 30, h: 30 },
-  volvo: { file: "volvo.svg", w: 30, h: 30 },
-  opel: { file: "opel.svg", w: 38, h: 38 },
-  polestar: { file: "polestar.svg", w: 30, h: 30 },
-  nissan: { file: "nissan.svg", w: 33, h: 33 },
-  ford: { file: "ford.svg", w: 49, h: 49 },
-  fiat: { file: "fiat.svg", w: 30, h: 30 },
+  cupra: { file: "cupra.svg", light: true, w: 60, h: 10 },
+  dacia: { file: "dacia.png", w: 30, h: 30 },
+  dongfeng: { file: "dongfeng.png", light: true, w: 56, h: 8 },
+  ds: { file: "ds.png", light: true, w: 69, h: 19 },
+  elaris: { file: "elaris.svg", w: 56, h: 12.5 },
+  fiat: { file: "fiat.png", w: 36.5, h: 28 },
+  fisker: { file: "fisker.svg", w: 35.5, h: 35.5 },
+  ford: { file: "ford.svg", w: 48.5, h: 19.5 },
+  genesis: { file: "genesis.svg", w: 57, h: 11.5 },
+  gwm: { file: "gwm.png", w: 64.5, h: 17.5 },
+  honda: { file: "honda.png", w: 58, h: 11.5 },
+  hongqi: { file: "hongqi.png", w: 35, h: 31 },
+  hyundai: { file: "hyundai.svg", tint: "#002C5F", w: 42, h: 21.5 },
+  jaguar: { file: "jaguar.svg", w: 56.5, h: 7 },
+  jeep: { file: "jeep.png", light: true, w: 47.5, h: 19 },
+  kgm: { file: "kgm.svg", w: 56, h: 9 },
+  kia: { file: "kia.svg", w: 56, h: 13 },
+  lancia: { file: "lancia.png", w: 30, h: 30 },
+  leapmotor: { file: "leapmotor.png", w: 35.5, h: 35.5 },
+  lexus: { file: "lexus.svg", w: 35.5, h: 25.5 },
+  lotus: { file: "lotus.svg", w: 56, h: 12.5 },
+  lucid: { file: "lucid.svg", light: true, w: 45, h: 20.5 },
+  man: { file: "man.webp", w: 40, h: 23 },
+  maserati: { file: "maserati.svg", light: true, w: 24, h: 33 },
+  maxus: { file: "maxus.png", light: true, w: 39.5, h: 32 },
+  mazda: { file: "mazda.svg", light: true, w: 33, h: 27 },
+  mercedes: { file: "mercedes.svg", light: true, w: 31, h: 30 },
+  mg: { file: "mg.svg", w: 30, h: 30 },
+  mini: { file: "mini.svg", w: 45.5, h: 21 },
+  mitsubishi: { file: "mitsubishi.svg", w: 32.5, h: 28 },
+  nio: { file: "nio.svg", light: true, w: 31, h: 29 },
+  nissan: { file: "nissan.png", multiply: true, w: 39.5, h: 39.5 },
+  omoda: { file: "omoda.png", w: 56, h: 7 },
+  opel: { file: "opel.svg", w: 32, h: 28 },
+  ora: { file: "ora.png", light: true, w: 44, h: 20.5 },
+  peugeot: { file: "peugeot.png", multiply: true, w: 38, h: 38 },
+  polestar: { file: "polestar.svg", w: 56, h: 13.5 },
+  porsche: { file: "porsche.png", multiply: true, w: 47.5, h: 47.5 },
+  renault: { file: "renault.svg", w: 24.5, h: 32 },
+  seat: { file: "seat.svg", w: 31.5, h: 31 },
+  skoda: { file: "skoda.svg", tint: "#0E3A2F", w: 56, h: 7.5 },
+  skywell: { file: "skywell.svg", w: 56, h: 10 },
+  smart: { file: "smart.svg", multiply: true, w: 38.5, h: 38.5 },
+  ssangyong: { file: "ssangyong.svg", w: 56, h: 9 },
+  subaru: { file: "subaru.webp", multiply: true, w: 64.5, h: 17.5 },
+  tesla: { file: "tesla.svg", light: true, w: 48, h: 48 },
+  toyota: { file: "toyota.svg", w: 37.5, h: 37.5 },
+  vinfast: { file: "vinfast.webp", w: 56, h: 11 },
+  volkswagen: { file: "volkswagen.png", multiply: true, w: 30, h: 30 },
+  volvo: { file: "volvo.svg", light: true, w: 30, h: 30 },
+  voyah: { file: "voyah.png", w: 56, h: 16 },
+  xpeng: { file: "xpeng.svg", light: true, w: 56.5, h: 7.5 },
+  zeekr: { file: "zeekr.svg", light: true, w: 56, h: 7 },
 } as const satisfies Record<string, CarLogoEntry>;
+
+/** The logo slot in CSS px: as wide as the widest mark and as tall as the tallest. */
+export const CAR_SLOT = { w: 56, h: 32 } as const;
+
+/**
+ * The CSS margin that keeps a logo's box to CAR_SLOT: negative where the box is larger, so the file's own
+ * transparent margin overflows the slot, centred, and the row keeps its height. The mark stays in the slot.
+ */
+export function slotMargin({ w, h }: Pick<CarLogoEntry, "w" | "h">): string {
+  const margin = (slot: number, size: number) => Math.min(0, (slot - size) / 2);
+  return `${margin(CAR_SLOT.h, h)}px ${margin(CAR_SLOT.w, w)}px`;
+}
 
 export type CarMake = keyof typeof CAR_LOGOS;
 

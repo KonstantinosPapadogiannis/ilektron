@@ -7,10 +7,15 @@ describe("brandName", () => {
     expect(brandName("Skoda")).toBe("Škoda");
     expect(brandName("Mercedes")).toBe("Mercedes-Benz");
     expect(brandName("Mini")).toBe("MINI");
+    expect(brandName("Maxus")).toBe("MAXUS");
+    expect(brandName("Omoda")).toBe("OMODA");
+    expect(brandName("Opel / Vauxhall")).toBe("Opel");
+    expect(brandName("Vinfast")).toBe("VinFast");
+    expect(brandName("Voyah")).toBe("VOYAH");
   });
 
   it("leaves every other make as the data spells it", () => {
-    for (const make of ["smart", "Citroën", "Tesla", "BMW", "Škoda", "skoda", "constructor", ""]) {
+    for (const make of ["smart", "Citroën", "Tesla", "BMW", "CUPRA", "XPENG", "Opel", "Škoda", "skoda", "constructor", ""]) {
       expect(brandName(make)).toBe(make);
     }
   });

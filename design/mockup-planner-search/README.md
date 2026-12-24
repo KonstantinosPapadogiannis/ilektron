@@ -40,10 +40,11 @@ The files are named `<width>[-en]-<state>.png`. Each run also writes a report to
 | `browse` | the 23 checked models, under a prompt line | Down three times on the empty field: the list opens and the third row is active |
 | `kona` | both groups: checked first, then the catalogue | type «kona», then move to the second catalogue row |
 | `audi`, `audi-end` | more than 20 matches: the first 20, with a line saying so | type «audi»; the second shot scrolls the list to its end |
-| `nologo` | a make with no logo file (CUPRA) | type «cupra» |
+| `nologo` | a make with no logo file (CUPRA when approved; Sono since Task B) | type «sono» |
 | `opel` | «Opel / Vauxhall» written as Opel, and the source's names | type «opel» |
 | `vinfast` | the spelling VinFast | type «vinfast» |
-| `none` | nothing matches | type «corsa» |
+| `multiply` | a file drawn with `mix-blend-mode: multiply` on the active row: its white takes the row's yellow (Task B) | type «porsche», then press Down |
+| `none` | nothing matches (the IONIQ 9 is not in the catalogue; «corsa» when approved) | type «ioniq 9» |
 | `loading` | the first answer is on its way | type «ioniq» while the answer is held |
 | `error` | the search failed with a 500 | type «ioniq 5» |
 | `chosen` | a catalogue model chosen with the keyboard | type «kona 39», press Down, then Enter |
@@ -187,6 +188,11 @@ are no initials and no generic car glyph, because either would read as a logo.
 This step adds no logo files. Opel, Polestar, Nissan, Ford and Fiat are still simple-icons
 (question 5). Tesla and Volvo are waiting for the press-kit files.
 
+Update 2026-12-24 (Task B, `design/mockup-car-logos-all/`): `combobox.js` now carries the makers'
+own files for 62 makes, with their sizes, and the five spellings (Opel, VinFast, MAXUS, VOYAH,
+OMODA), as `logos.ts` and `fleet.ts` do. Sono and e.GO Mobile are the only makes left without a
+logo, so the `nologo` state types «sono». The shots in this folder are the approved ones, from before.
+
 ## What the data shows
 
 1. **1C rows: DC kW equal to usable kWh.**
@@ -211,7 +217,9 @@ This step adds no logo files. Opel, Polestar, Nissan, Ford and Fiat are still si
    - 18 of the 19 «Opel / Vauxhall» rows have no model name at all: «life m» 50kwh, «combi l»
      75kwh, «electric», «54kwh». Ampera-e is the only proper one.
    - The source marks Corsa-e and Mokka-e `"status": "pending", "error": "empty model name"`. The
-     importer leaves them out, so «corsa» finds nothing (`none`).
+     importer leaves them out, so «corsa» found nothing (`none`). Task A (d521986) then named four
+     of the nameless Opel rows from Opel's and Vauxhall's releases: two Corsa Electric, a Mokka-e
+     and a Mokka Electric. «corsa» and «mokka» now find 2 each, so the `none` shot types «ioniq 9».
 3. **The 12 extra rows have no curve and no year.** In this mockup they are marked as estimated
    (question 8). Without a curve, the planner charges them at `dc_max_kw` (T3).
 4. **Search and display names differ.** `search_key` is built from the make as the table stores

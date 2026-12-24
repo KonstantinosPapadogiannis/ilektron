@@ -26,12 +26,18 @@ export const COMPARE = [DEFAULT_VEHICLE, "005874fa-8049-4ee7-925c-d46134d024d4"]
 
 /**
  * Makes as their makers write them, where Open EV Data spells them otherwise. The database keeps the
- * source's spelling; the page shows these. smart is lowercase as smart writes it.
+ * source's spelling; the page shows these. smart is lowercase as smart writes it, and Opel / Vauxhall
+ * is Opel, the name it is sold under in Greece. Recorded in design/mockup-car-logos-all/logos.json.
  */
 const BRAND_NAMES: ReadonlyMap<string, string> = new Map([
   ["Skoda", "Škoda"],
   ["Mercedes", "Mercedes-Benz"],
   ["Mini", "MINI"],
+  ["Maxus", "MAXUS"],
+  ["Omoda", "OMODA"],
+  ["Opel / Vauxhall", "Opel"],
+  ["Vinfast", "VinFast"],
+  ["Voyah", "VOYAH"],
 ]);
 
 /** A make as its maker writes it: "Skoda" → "Škoda". */

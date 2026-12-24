@@ -1,0 +1,17 @@
+$ uv run pytest -m "not integration" -q --tb=short
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 68%]
+........................................................................ [ 91%]
+...........................                                              [100%]
+315 passed, 209 deselected in 3.97s
+
+$ cd apps/web && npx vitest run
+
+ RUN  v5.1.2 /home/papadooo/Documents/Ilektron/apps/web
+
+
+ Test Files  18 passed (18)
+      Tests  210 passed (210)
+   Start at  11:27:20
+   Duration  4.34s (environment 47%, tests 27%, import 10%, setup 9%, transform 6%, worker 1%)

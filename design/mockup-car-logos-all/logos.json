@@ -5,10 +5,11 @@
    "key": "volvo",
    "brand": "Volvo",
    "file": "volvo.svg",
-   "treatment": "none",
-   "source": "https://www.volvocars.com/static/shared/images/volvo-spread-wordmark.svg",
+   "treatment": "light",
+   "source": "https://www.volvocars.com/static/shared/images/favicons/favicon-16x16.v2.svg",
    "page": "https://www.volvocars.com/gr/",
    "note_fetch": "bytes the visible page loaded",
+   "note": "the iron mark with VOLVO across it, volvocars.com's own favicon. Its fill is black and white under prefers-color-scheme: dark, so it is drawn black. The spread wordmark would be 4.3 px tall in the slot. The PNG favicons answer 403",
    "db": [
     "Volvo"
    ],
@@ -19,11 +20,12 @@
   {
    "key": "porsche",
    "brand": "Porsche",
-   "file": "porsche.svg",
-   "treatment": "none",
-   "source": "https://newsroom.porsche.com/en.html",
-   "page": "https://newsroom.porsche.com/en.html",
-   "dom": true,
+   "file": "porsche.png",
+   "treatment": "multiply",
+   "source": "https://cdn.ui.porsche.com/porsche-design-system/meta-icons/apple-touch-icon-180x180.bdf11cc.png",
+   "page": "https://www.porsche.com/international/",
+   "note_fetch": "fetched in the visible browser's own session (200)",
+   "note": "the crest, porsche.com's touch icon, 180 x 180, on white. The header shows only the wordmark, which would be 3.9 px tall in the slot",
    "db": [
     "Porsche"
    ],
@@ -64,10 +66,12 @@
   {
    "key": "nissan",
    "brand": "Nissan",
-   "file": "nissan.svg",
-   "treatment": "none",
-   "source": "https://libs-europe.nissan-cdn.net/etc/designs/pace-omni-nav/ui-build/assets/images/nissan-next-logo-text.svg",
+   "file": "nissan.png",
+   "treatment": "multiply",
+   "source": "https://www.nissan.gr/etc/designs/nissan_next_v4/26.12.30.NISSAN-22/common-assets/img/favicon/favicon_152x152.png",
    "page": "https://www.nissan.gr/",
+   "note_fetch": "fetched in the visible browser's own session (200)",
+   "note": "the emblem with NISSAN across it, nissan.gr's favicon, 152 x 152, on white. The header's wordmark would be 6.3 px tall in the slot; the 256 px .ico is a grey, jagged copy",
    "db": [
     "Nissan"
    ],
@@ -247,6 +251,7 @@
    "source": "https://lucidmotors.com/",
    "page": "https://lucidmotors.com/",
    "dom": true,
+   "note": "the bear drawn beside the wordmark in the lucidmotors.com header (aria-label brand-bear), white. The wordmark would be 3.1 px tall in the slot",
    "db": [
     "Lucid"
    ],
@@ -346,10 +351,12 @@
   {
    "key": "leapmotor",
    "brand": "Leapmotor",
-   "file": "leapmotor.svg",
-   "treatment": "light",
-   "source": "https://www.leapmotor.net/images/default-source/b10/logo-white.svg?sfvrsn=c8a44e07_39",
+   "file": "leapmotor.png",
+   "treatment": "none",
+   "source": "https://www.leapmotor.net/icon.png?6b0f65bde82dda19",
    "page": "https://www.leapmotor.net/",
+   "note_fetch": "bytes the visible page loaded",
+   "note": "the LP emblem, leapmotor.net's icon, 175 x 175, on transparent. The header's wordmark would be 6.0 px tall in the slot",
    "db": [
     "Leapmotor"
    ],
@@ -511,6 +518,7 @@
    "treatment": "light",
    "source": "https://en.saicmaxus.com/pc/static/img/header/logo.png",
    "page": "https://en.saicmaxus.com/index.shtml",
+   "edit": "cut to its own half, x 158 to 316 (158 x 128), pixels unchanged: the header file is the SAIC MOTOR | MAXUS lockup",
    "db": [
     "Maxus"
    ],
@@ -536,12 +544,12 @@
   {
    "key": "lancia",
    "brand": "Lancia",
-   "file": "lancia.jpg",
-   "treatment": "multiply",
-   "source": "https://www.lancia.com/content/dam/lancia2023/cross/header/logo-rect.jpg",
+   "file": "lancia.png",
+   "treatment": "none",
+   "source": "https://www.lancia.com/content/dam/lancia2023/master/favicons/favicon.png",
    "page": "https://www.lancia.com/",
    "note_fetch": "bytes the visible page loaded",
-   "note": "the header itself shows this JPEG on white",
+   "note": "the shield with the L, lancia.com's favicon, 132 x 134, on transparent. The header's wordmark JPEG would be 5.8 px tall in the slot. The touch and android icons answer 403",
    "db": [
     "Lancia"
    ],
@@ -684,9 +692,9 @@
    "key": "volkswagen",
    "brand": "Volkswagen",
    "file": "volkswagen.png",
-   "treatment": "none",
+   "treatment": "multiply",
    "source": "https://www.volkswagen.de/etc.clientlibs/clientlibs/vwa-ngw18/ngw18-frontend/apps/resources/statics/favicons/apple-touch-icon.png",
-   "note": "volkswagen.de touch icon, 180 x 180, blue roundel on white",
+   "note": "volkswagen.de touch icon, 180 x 180, blue roundel on white; drawn with multiply, so the white takes the row's colour",
    "approved": "2026-12-23",
    "db": [
     "Volkswagen"
@@ -716,10 +724,7 @@
    "brand": "Hyundai",
    "file": "hyundai.svg",
    "treatment": "tint",
-   "tint": "#002C5F",
-   "white": true,
    "source": "https://www.hyundai.com/etc.clientlibs/hyundai-wwn3/clientlibs/main/resources/img/hyundai-logo.svg",
-   "tintSource": "https://www.hyundai.news/newsroom/etc.clientlibs/newsroom/clientlibs/main/resources/img/logo.svg",
    "note": "emblem only, white (hyundai.com footer); drawn in #002C5F, the fill of the newsroom's colour lockup",
    "approved": "2026-12-23",
    "db": [
@@ -727,15 +732,18 @@
    ],
    "vehicles": 25,
    "sample": "INSTER Long Range",
-   "name": "Hyundai"
+   "name": "Hyundai",
+   "tint": "#002C5F",
+   "white": true,
+   "tintSource": "https://www.hyundai.news/newsroom/etc.clientlibs/newsroom/clientlibs/main/resources/img/logo.svg"
   },
   {
    "key": "peugeot",
    "brand": "Peugeot",
    "file": "peugeot.png",
-   "treatment": "none",
+   "treatment": "multiply",
    "source": "https://www.peugeot.com/etc/designs/peugeot/favicon.png",
-   "note": "peugeot.com touch icon, 180 x 180, black lion shield on white",
+   "note": "peugeot.com touch icon, 180 x 180, black lion shield on white; drawn with multiply, so the white takes the row's colour",
    "approved": "2026-12-23",
    "db": [
     "Peugeot"
@@ -765,10 +773,8 @@
    "brand": "Škoda",
    "file": "skoda.svg",
    "treatment": "tint",
-   "tint": "#0E3A2F",
    "source": "https://www.skoda-auto.com/",
    "dom": true,
-   "tintSource": "https://www.skoda-auto.com/",
    "note": "header SVG saved from the page (the same on skoda.gr), xmlns added so it stands alone; no fill of its own, the site paints it rgb(14, 58, 47)",
    "approved": "2026-12-23",
    "db": [
@@ -776,7 +782,9 @@
    ],
    "vehicles": 29,
    "sample": "CITIGOe iV CCS",
-   "name": "Škoda"
+   "name": "Škoda",
+   "tint": "#0E3A2F",
+   "tintSource": "https://www.skoda-auto.com/"
   },
   {
    "key": "renault",
@@ -801,16 +809,16 @@
    "treatment": "none",
    "source": "https://www.dacia.gr/images/apple-touch-icon.png",
    "note": "dacia.gr touch icon, 180 x 180, the white Link emblem on khaki",
-   "alt": "dacia-wordmark.svg",
-   "altSource": "https://www.dacia.gr/",
-   "altNote": "header wordmark saved from the page, fill #000",
    "approved": "2026-12-23",
    "db": [
     "Dacia"
    ],
    "vehicles": 5,
    "sample": "Spring Electric",
-   "name": "Dacia"
+   "name": "Dacia",
+   "alt": "dacia-wordmark.svg",
+   "altSource": "https://www.dacia.gr/",
+   "altNote": "header wordmark saved from the page, fill #000"
   },
   {
    "key": "toyota",
@@ -892,9 +900,9 @@
    "key": "smart",
    "brand": "smart",
    "file": "smart.svg",
-   "treatment": "none",
+   "treatment": "multiply",
    "source": "https://gd-gr.smart.com/__app__/website/005507f/assets/favicon-light.svg",
-   "note": "smart.com (Greece) favicon, the emblem in #141413 on a white disc",
+   "note": "smart.com (Greece) favicon, the emblem in #141413 on a white disc; drawn with multiply, so the disc takes the row's colour",
    "approved": "2026-12-23",
    "db": [
     "smart"
@@ -908,23 +916,26 @@
    "brand": "Citroën",
    "file": "citroen.png",
    "treatment": "none",
-   "source": "https://www.citroen.gr/content/dam/citroen/master/b2c/home/logo/logo858x558.PNG",
-   "note": "citroen.gr header, the emblem over the name",
+   "source": "https://www.citroen.com/content/dam/citroen/master/b2c/home/logo/logo858x558.PNG",
+   "note": "citroen.com header lockup, the emblem over the name, 858 x 558; citroen.gr serves the same pixels but answers 403 since 2026-12-23",
    "approved": "2026-12-23",
    "db": [
     "Citroën"
    ],
    "vehicles": 30,
    "sample": "C-Zero",
-   "name": "Citroën"
+   "name": "Citroën",
+   "edit": "the emblem, cut along the edge of its transparent pixels above the name: 318 x 394 from (270, 19), pixels unchanged (LOGOS.md, approved 2026-12-23 in design/mockup-fleet-1b/)"
   },
   {
    "key": "tesla",
    "brand": "Tesla",
-   "file": null,
-   "treatment": "none",
-   "source": null,
-   "note": "waiting for the owner: tesla.com answers Access Denied",
+   "file": "tesla.svg",
+   "treatment": "light",
+   "source": "https://developer.tesla.com/",
+   "page": "https://developer.tesla.com/",
+   "dom": true,
+   "note": "tesla.com answers Access Denied and shop.tesla.com, ir.tesla.com 403. The T is drawn inline on developer.tesla.com (tds-icon-logo, viewBox 0 0 160 160), the same paths as the tds-icon-logo symbol on tesla.cn and service.tesla.com; its fill is currentColor, so it is drawn black",
    "db": [
     "Tesla"
    ],

@@ -8,7 +8,7 @@ import type { Vehicle } from "@/lib/api/types";
 import { chargeMinutes, curveSamples, rangeKm, REFERENCE_SESSION, sparklinePoints } from "@/lib/charging";
 import { brandName, COMPARE, vehicleName } from "@/lib/fleet";
 import { formatNumber } from "@/lib/format";
-import { CAR_TINTS, carLogo, tintFilterId } from "@/lib/logos";
+import { CAR_TINTS, carLogo, slotMargin, tintFilterId } from "@/lib/logos";
 
 import styles from "./Fleet.module.css";
 
@@ -192,10 +192,17 @@ export function Fleet({ onPlan }: FleetProps) {
                   <div className={styles.model} role="cell">
                     {logo ? (
                       <img
-                        className={`${styles.logo} ${logo.light ? styles.light : ""}`}
+                        className={[styles.logo, logo.light && styles.light, logo.multiply && styles.multiply]
+                          .filter(Boolean)
+                          .join(" ")}
                         src={logo.src}
                         alt=""
-                        style={{ width: logo.w, height: logo.h, filter: logo.tint && `url(#${tintFilterId(logo.tint)})` }}
+                        style={{
+                          width: logo.w,
+                          height: logo.h,
+                          margin: slotMargin(logo),
+                          filter: logo.tint && `url(#${tintFilterId(logo.tint)})`,
+                        }}
                         loading="lazy"
                         decoding="async"
                       />

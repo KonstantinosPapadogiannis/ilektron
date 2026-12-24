@@ -34,9 +34,9 @@ function vehicle(
 }
 
 // Test data, not live values. On the reference session (20→80% on 150 kW) a flat curve takes
-// 36 × kWh / kW minutes: 12 for the smart, 16.7 for the Citroën, 43.2 for the Xpeng, which has
-// no DC figure and falls back to 50 kW. They arrive slowest first and are listed quickest first.
-const XPENG = vehicle("t-xpeng", ["Xpeng", "G6", "RWD"], 60, 20, null);
+// 36 × kWh / kW minutes: 12 for the smart, 16.7 for the Citroën, 43.2 for the XPENG, which has
+// no DC figure here and falls back to 50 kW. They arrive slowest first and are listed quickest first.
+const XPENG = vehicle("t-xpeng", ["XPENG", "G6", "RWD"], 60, 20, null);
 const CITROEN = vehicle("t-c4", ["Citroën", "e-C4", null], 46.3, 15, 100);
 const SMART = vehicle("t-smart", ["smart", "#1", "Pure"], 40, 12, 120, {
   points: [
@@ -112,8 +112,8 @@ it("lists the models quickest first, with their figures, curves and minutes", as
   expect(within(citroen).queryByText(el("fleet.curveEst"))).not.toBeInTheDocument();
   expect(within(citroen).getByText("17 λεπτά, +185 χλμ. αυτονομία")).toBeInTheDocument();
 
-  // No logo for the make, no DC figure: an empty slot and a dash, and the 50 kW the model assumes.
-  expect(xpeng.querySelector("img")).toBeNull();
+  // No DC figure: a dash, and the 50 kW the model assumes.
+  expect(xpeng.querySelector("img")).toHaveAttribute("src", "/logos/cars/xpeng.svg");
   expect(cells(xpeng)[2]).toHaveTextContent(/^–$/);
   // Its curve lies on the baseline and says nothing the dash has not said.
   expect(xpeng.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
@@ -129,21 +129,36 @@ it("lists the models quickest first, with their figures, curves and minutes", as
   expect(onPlan).toHaveBeenCalledWith("t-c4");
 });
 
-it("draws each logo in its own box, a white one dark and an uncoloured one in its maker's colour", async () => {
+it("draws each logo in its own box, a white one dark, one on white multiplied and an uncoloured one in its maker's colour", async () => {
   const HYUNDAI = vehicle("t-ioniq5", ["Hyundai", "Ioniq 5", null], 74, 17, 230);
   const AUDI = vehicle("t-q4", ["Audi", "Q4 e-tron", null], 77, 18, 175);
-  stubApi({ "/vehicles": vehicleList([HYUNDAI, AUDI, CITROEN]) });
+  const PORSCHE = vehicle("t-taycan", ["Porsche", "Taycan", null], 89, 20, 270);
+  const SONO = vehicle("t-sion", ["Sono", "Sion", null], 47, 18, 75);
+  stubApi({ "/vehicles": vehicleList([HYUNDAI, AUDI, CITROEN, PORSCHE, SONO]) });
   renderWithProviders(<Fleet onPlan={vi.fn()} />);
-  await loaded(3);
-  const logo = (brand: string) => rows().find((r) => within(r).queryByText(brand))!.querySelector("img")!;
-  const look = (img: HTMLImageElement) => ({ width: img.style.width, height: img.style.height, filter: img.style.filter });
+  await loaded(5);
+  const slot = (brand: string) => rows().find((r) => within(r).queryByText(brand))!.querySelector(".logo")!;
+  const logo = (brand: string) => slot(brand) as HTMLImageElement;
+  const look = (img: HTMLImageElement) => ({
+    width: img.style.width,
+    height: img.style.height,
+    margin: img.style.margin,
+    filter: img.style.filter,
+  });
 
   expect(logo("Hyundai")).toHaveAttribute("src", "/logos/cars/hyundai.svg");
-  expect(look(logo("Hyundai"))).toEqual({ width: "42px", height: "21.5px", filter: 'url("#car-tint-002c5f")' });
+  expect(look(logo("Hyundai"))).toEqual({ width: "42px", height: "21.5px", margin: "0px", filter: 'url("#car-tint-002c5f")' });
   expect(logo("Audi")).toHaveClass("logo", "light");
-  expect(look(logo("Audi"))).toEqual({ width: "51px", height: "17.5px", filter: "" });
+  expect(look(logo("Audi"))).toEqual({ width: "51px", height: "17.5px", margin: "0px", filter: "" });
   expect(logo("Citroën")).not.toHaveClass("light");
-  expect(look(logo("Citroën"))).toEqual({ width: "26px", height: "32px", filter: "" });
+  expect(look(logo("Citroën"))).toEqual({ width: "26px", height: "32px", margin: "0px", filter: "" });
+  // The crest is drawn on white: multiplied, and its box, wider than the slot is tall, kept to the slot.
+  expect(logo("Porsche")).toHaveAttribute("src", "/logos/cars/porsche.png");
+  expect(logo("Porsche")).toHaveClass("logo", "multiply");
+  expect(look(logo("Porsche"))).toEqual({ width: "47.5px", height: "47.5px", margin: "-7.75px 0px", filter: "" });
+  // A make with no logo on file keeps an empty slot, so its name lines up with the others.
+  expect(slot("Sono").tagName).toBe("SPAN");
+  expect(slot("Sono")).toBeEmptyDOMElement();
 
   // The fill a tinted logo refers to is in the section, once, and out of the accessibility tree.
   const fills = section().querySelectorAll("filter#car-tint-002c5f > feFlood");

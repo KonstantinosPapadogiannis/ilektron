@@ -8,8 +8,9 @@
 //      and active (the signal fill), as design/mockup-planner-search/combobox.css draws them;
 //   3. a source row: the file as delivered, its size, how sharp it is at the size shown, the
 //      treatment, any edit to the file, the source and the sha256.
-// "light" files are drawn black, "tint" files in their colour, "multiply" files (a raster on white)
-// are multiplied into the page, so their white is the page's own colour.
+// "light" files are drawn black (white files, and files whose colour is left to the page or to the
+// reader's colour scheme), "tint" files in their colour, "multiply" files (a raster on white) are
+// multiplied into the page, so their white is the page's own colour.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -48,7 +49,7 @@ const sharp = (m) => {
   return `<span class="${n < 3 ? 'warn' : ''}">${n.toFixed(1)} px per CSS px</span>`;
 };
 const host = (url) => { try { return new URL(url).host; } catch { return ''; } };
-const what = (m) => ({ light: 'white file, drawn black', tint: `drawn ${m.tint}`, multiply: 'on white, multiplied into the page', none: 'as delivered' })[m.treatment];
+const what = (m) => ({ light: 'drawn black', tint: `drawn ${m.tint}`, multiply: 'on white, multiplied into the page', none: 'as delivered' })[m.treatment];
 
 const fleetRows = sorted.map((m) => `<div class="frow"><span class="fslot">${img(m)}</span><span><span class="fbrand">${esc(m.name)}</span><span class="fname">${esc(m.name)} ${esc(m.sample)}</span></span><span class="fcount">${m.vehicles}</span></div>`).join('');
 const opt1 = (m, active) => `<div class="ps-opt${active ? ' is-active' : ''}"><span class="ps-logo">${img(m, SEARCH)}</span><span><span class="ps-brand">${esc(m.name)}</span><span class="ps-name">${esc(m.sample)}</span></span></div>`;
@@ -59,7 +60,7 @@ const srcRows = sorted.map((m) => {
   const spelled = m.db.filter((b) => b !== m.name);
   return `<tr>
     <th scope="row">${esc(m.name)}${spelled.length ? `<small>table: ${esc(spelled.join(', '))}</small>` : ''}</th>
-    <td>${m.file ? `<span class="file${m.treatment === 'light' ? ' file--dark' : ''}"><img src="logos/${esc(m.file)}" alt=""></span>` : '<span class="none">no file</span>'}</td>
+    <td>${m.file ? `<span class="file${m.treatment === 'light' ? ' file--grey' : ''}"><img src="logos/${esc(m.file)}" alt=""></span>` : '<span class="none">no file</span>'}</td>
     <td>${r ? `${r.intrinsic.w} × ${r.intrinsic.h}` : ''}<br>${sharp(m)}</td>
     <td>${m.file ? esc(what(m)) : ''}${m.edit ? `<br><b>edited:</b> ${esc(m.edit)}` : ''}</td>
     <td class="src">${m.source ? `<b>${esc(host(m.source))}</b><br><span>${esc(m.dom ? 'drawn in the page, saved from it' : decodeURIComponent(new URL(m.source).pathname.split('/').pop()))}</span>` : ''}${m.note ? `<br><span class="note">${esc(m.note)}</span>` : ''}${m.approved ? `<br><span>approved ${esc(m.approved)}</span>` : ''}</td>
@@ -100,7 +101,8 @@ const html = `<!doctype html>
   td, tbody th { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
   .file { display: grid; place-items: center; width: 140px; height: 64px; border: 1px solid var(--line); border-radius: 6px; }
   .file img { max-width: 124px; max-height: 52px; }
-  .file--dark { background: var(--ink); border-color: var(--ink); }
+  .file img[src$=".svg"] { width: 124px; height: 52px; object-fit: contain; } /* a vector's own size is arbitrary: drawn to the tile */
+  .file--grey { background: #8c9196; border-color: #8c9196; } /* white and black files both show on it */
   .none, .note { color: var(--kerb); }
   .warn { color: #a33a00; font-weight: 600; }
   .src { color: var(--kerb); max-width: 420px; overflow-wrap: anywhere; line-height: 1.35; }

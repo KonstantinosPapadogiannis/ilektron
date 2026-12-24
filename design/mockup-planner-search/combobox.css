@@ -49,8 +49,10 @@
 /* Where the arrow keys are: the planner's yellow, the colour of the go button. */
 .ps-opt.is-active { background: var(--signal); }
 .ps-logo { display: grid; place-items: center; width: 40px; height: 30px; }
-.ps-logo img { object-fit: contain; }
+/* The page caps every image at its container's width; a box wider than the slot keeps its size. */
+.ps-logo img { object-fit: contain; max-width: none; }
 .ps-logo img.light { filter: brightness(0); }
+.ps-logo img.multiply { mix-blend-mode: multiply; }
 .ps-name { min-width: 0; }
 .ps-brand { display: block; font-size: 12.5px; line-height: 1.3; color: var(--kerb); }
 .ps-model { display: block; font-size: 15px; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }

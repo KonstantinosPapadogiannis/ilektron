@@ -142,13 +142,17 @@ const MOCKUP = path.join(__dirname, '..', 'mockup-planner-search');
   await shot('audi');
   await p.evaluate(() => { const s = document.querySelector('#ps-list'); s.scrollTop = s.scrollHeight; });
   await shot('audi-end');
-  await type('cupra');
+  await type('sono'); // CUPRA had no file when this mockup was approved; since Task B only Sono and e.GO have none
   await shot('nologo');
   await type('opel');
   await shot('opel');
   await type('vinfast');
   await shot('vinfast');
-  await type('corsa');
+  // Task B: on the active row's yellow, the white of a file drawn with multiply takes the row's colour.
+  await type('porsche');
+  await down(1);
+  await shot('multiply');
+  await type('ioniq 9'); // «corsa» found nothing when approved; Task A named two Opel rows Corsa Electric
   await shot('none');
 
   search = 'hold';

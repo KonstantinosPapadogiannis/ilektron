@@ -11,7 +11,7 @@
 // aspect a gets sqrt(area^2 * a) by sqrt(area^2 / a) CSS px, capped at max-w by max-h, and the <img>
 // box is that size divided by the share the mark fills of its file, so the file's own margin is kept.
 // Makes listed without a file (none found yet) are left out. Raster files of any type the browser
-// decodes (png, webp, jpg) are sized from their pixels; a "multiply" file is a raster on white, drawn as is.
+// decodes (png, webp, jpg) are sized from their pixels; a "multiply" file (a raster or SVG on white) is drawn as is.
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('/home/papadooo/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');

@@ -1,0 +1,196 @@
+## 1. every file in public/logos/cars, served through Caddy, against its LOGOS.md hash
+  abarth.png       200 image/png        63a5153c1c0d818b  LOGOS.md match  same as on disk
+  alfa.png         200 image/png        e2aafca89f7b1968  LOGOS.md match  same as on disk
+  alpine.png       200 image/png        b0e53cef867d7863  LOGOS.md match  same as on disk
+  audi.svg         200 image/svg+xml    0dbd99e789070a2c  LOGOS.md match  same as on disk
+  bmw.svg          200 image/svg+xml    8cd81000c450d260  LOGOS.md match  same as on disk
+  byd.svg          200 image/svg+xml    fb2cd129a0716a13  LOGOS.md match  same as on disk
+  cadillac.svg     200 image/svg+xml    07a1557d6abbbac8  LOGOS.md match  same as on disk
+  chevrolet.svg    200 image/svg+xml    8d76de09866d93ed  LOGOS.md match  same as on disk
+  citroen.png      200 image/png        fa3b5490760d7e21  LOGOS.md match  same as on disk
+  cupra.svg        200 image/svg+xml    eb34516390f20511  LOGOS.md match  same as on disk
+  dacia.png        200 image/png        b570938e998e387d  LOGOS.md match  same as on disk
+  dongfeng.png     200 image/png        c9ff8250f3f24b1e  LOGOS.md match  same as on disk
+  ds.png           200 image/png        99b62dc5d959e7d3  LOGOS.md match  same as on disk
+  elaris.svg       200 image/svg+xml    df7e30c1973d5475  LOGOS.md match  same as on disk
+  fiat.png         200 image/png        e08448054a2d80f5  LOGOS.md match  same as on disk
+  fisker.svg       200 image/svg+xml    636d688357c5a29a  LOGOS.md match  same as on disk
+  ford.svg         200 image/svg+xml    9ed73cd8791085b9  LOGOS.md match  same as on disk
+  genesis.svg      200 image/svg+xml    538a1875c736e291  LOGOS.md match  same as on disk
+  gwm.png          200 image/png        38593a2fef228d72  LOGOS.md match  same as on disk
+  honda.png        200 image/png        83e99d78528de8a5  LOGOS.md match  same as on disk
+  hongqi.png       200 image/png        2f4b650f3ec25c5a  LOGOS.md match  same as on disk
+  hyundai.svg      200 image/svg+xml    9e4c90927a1269b0  LOGOS.md match  same as on disk
+  jaguar.svg       200 image/svg+xml    7371086083ca00c4  LOGOS.md match  same as on disk
+  jeep.png         200 image/png        573d01beb1decb68  LOGOS.md match  same as on disk
+  kgm.svg          200 image/svg+xml    59a2f7a10a2866c0  LOGOS.md match  same as on disk
+  kia.svg          200 image/svg+xml    9aef4f416e606fcc  LOGOS.md match  same as on disk
+  lancia.png       200 image/png        63f75323860444da  LOGOS.md match  same as on disk
+  leapmotor.png    200 image/png        822232ae22a582d6  LOGOS.md match  same as on disk
+  lexus.svg        200 image/svg+xml    760be970419e6684  LOGOS.md match  same as on disk
+  lotus.svg        200 image/svg+xml    8d4d14809422f13e  LOGOS.md match  same as on disk
+  lucid.svg        200 image/svg+xml    4be7fe4555a3d60c  LOGOS.md match  same as on disk
+  man.webp         200 image/webp       2b69db83be677d1b  LOGOS.md match  same as on disk
+  maserati.svg     200 image/svg+xml    d617ee2ded8d3704  LOGOS.md match  same as on disk
+  maxus.png        200 image/png        f3f33e823b8fc680  LOGOS.md match  same as on disk
+  mazda.svg        200 image/svg+xml    c9be4a5bfb8eba76  LOGOS.md match  same as on disk
+  mercedes.svg     200 image/svg+xml    be9f132184cf1164  LOGOS.md match  same as on disk
+  mg.svg           200 image/svg+xml    29ffb5602bb1e27a  LOGOS.md match  same as on disk
+  mini.svg         200 image/svg+xml    ea346222466008d7  LOGOS.md match  same as on disk
+  mitsubishi.svg   200 image/svg+xml    4b26ec938066b1c4  LOGOS.md match  same as on disk
+  nio.svg          200 image/svg+xml    3a6a38e9bf1cafcd  LOGOS.md match  same as on disk
+  nissan.png       200 image/png        308ad4be298c596f  LOGOS.md match  same as on disk
+  omoda.png        200 image/png        3f94d50c44f47081  LOGOS.md match  same as on disk
+  opel.svg         200 image/svg+xml    ef6483699f18087c  LOGOS.md match  same as on disk
+  ora.png          200 image/png        534e1e90bea4b929  LOGOS.md match  same as on disk
+  peugeot.png      200 image/png        35c22e1f0cbb11da  LOGOS.md match  same as on disk
+  polestar.svg     200 image/svg+xml    33efc01aeae3da59  LOGOS.md match  same as on disk
+  porsche.png      200 image/png        63cc20049201b0be  LOGOS.md match  same as on disk
+  renault.svg      200 image/svg+xml    62a4626a9a83fd1d  LOGOS.md match  same as on disk
+  seat.svg         200 image/svg+xml    c41bce829ffe78c4  LOGOS.md match  same as on disk
+  skoda.svg        200 image/svg+xml    340ccd0aac02bd19  LOGOS.md match  same as on disk
+  skywell.svg      200 image/svg+xml    615d5d7ec2b8045a  LOGOS.md match  same as on disk
+  smart.svg        200 image/svg+xml    eb1835bae8448e5f  LOGOS.md match  same as on disk
+  ssangyong.svg    200 image/svg+xml    59a2f7a10a2866c0  LOGOS.md match  same as on disk
+  subaru.webp      200 image/webp       526de66ba04bdd43  LOGOS.md match  same as on disk
+  tesla.svg        200 image/svg+xml    d954abcbfd5ef468  LOGOS.md match  same as on disk
+  toyota.svg       200 image/svg+xml    eba5cdfae0572f31  LOGOS.md match  same as on disk
+  vinfast.webp     200 image/webp       289c560852f4eacd  LOGOS.md match  same as on disk
+  volkswagen.png   200 image/png        d897ec2534af9d26  LOGOS.md match  same as on disk
+  volvo.svg        200 image/svg+xml    77e842c3c8f673bf  LOGOS.md match  same as on disk
+  voyah.png        200 image/png        d8dc5406c0ec39c1  LOGOS.md match  same as on disk
+  xpeng.svg        200 image/svg+xml    664eafc0ddc4bbe9  LOGOS.md match  same as on disk
+  zeekr.svg        200 image/svg+xml    ffa0c47b85d788b5  LOGOS.md match  same as on disk
+  62 files: 37 SVG, 22 PNG, 3 WebP; 0 not as recorded
+
+## 2. public/logos/cars against the approved mockup's files (design/mockup-car-logos-all/logos)
+  62 files in public, 62 in the mockup; in one only: none; identical: 62
+
+## 3. one vehicle of each make, from the dev database through the API
+  /api/v1/vehicles?ids=… (200): 65 vehicles, 65 makes as the database spells them, 64 makes in logos.json; spellings logos.json does not know: none
+
+## 4. the page as it is: the fleet's 23 models, every model listed
+  1440 px: 23 rows, 18 makes; horizontal overflow 0 px; failed requests: /api/v1/handover/points (404); cancelled by the first of StrictMode's two mounts: 6
+  makes on the page: Audi, BMW, Citroën, Dacia, Hyundai, Jeep, Kia, MG, MINI, Mercedes-Benz, Peugeot, Renault, Tesla, Toyota, Volkswagen, Volvo, smart, Škoda
+  tint filters in the section: #car-tint-002c5f flood #002C5F (svg aria-hidden=true), #car-tint-0e3a2f flood #0E3A2F (svg aria-hidden=true)
+  23 rows checked against logos.json and bounds.json (name, file, box, margin, look, alt): all as recorded
+  the logo in the layout: at most 32 px tall (the slot is 32); the names beside it: 46.0469 to 46.0469 px
+    rows 99.59 px tall: 19, names 46.05 px, tallest cell curve 66.59 px (curve with its estimate note)
+    rows 88.39 px tall:  4, names 46.05 px, tallest cell time 55.39 px
+  multiplied logos: the share of pure white (#FFFFFF) in the box, over the rows. The page behind the table is rgb(255, 255, 255); then the rows are painted --signal (#ffd000), the search list's active fill:
+    volkswagen.png   page drawn 39 %, blend off 39 %   signal drawn 0 %, blend off 39 %
+    peugeot.png      page drawn 43 %, blend off 45 %   signal drawn 0 %, blend off 45 %
+    smart.svg        page drawn 61 %, blend off 61 %   signal drawn 0 %, blend off 34 %
+  → live-1440-fleet.png 1320 x 3158
+  390 px: 23 rows, 18 makes; horizontal overflow 0 px; failed requests: /api/v1/handover/points (404); cancelled by the first of StrictMode's two mounts: 6
+  makes on the page: Audi, BMW, Citroën, Dacia, Hyundai, Jeep, Kia, MG, MINI, Mercedes-Benz, Peugeot, Renault, Tesla, Toyota, Volkswagen, Volvo, smart, Škoda
+  tint filters in the section: #car-tint-002c5f flood #002C5F (svg aria-hidden=true), #car-tint-0e3a2f flood #0E3A2F (svg aria-hidden=true)
+  23 rows checked against logos.json and bounds.json (name, file, box, margin, look, alt): all as recorded
+  the logo in the layout: at most 32 px tall (the slot is 32); the names beside it: 46.0469 to 67.2969 px
+    rows 153.64 px tall: 18, names 46.05 px, tallest cell curve 66.59 px (curve with its estimate note)
+    rows 142.44 px tall:  3, names 46.05 px, tallest cell time 55.39 px: Tesla Model 3 Long Range RWD, Citroën ë-C4, MINI Cooper SE
+    rows 163.69 px tall:  1, names 67.3 px, tallest cell model 67.3 px: Tesla Model Y Long Range AWD Launch Series
+    rows 174.89 px tall:  1, names 67.3 px, tallest cell model 67.3 px: Volvo EX30 Single Motor Extended Range
+  multiplied logos: the share of pure white (#FFFFFF) in the box, over the rows. The page behind the table is rgb(255, 255, 255); then the rows are painted --signal (#ffd000), the search list's active fill:
+    volkswagen.png   page drawn 39 %, blend off 39 %   signal drawn 0 %, blend off 39 %
+    peugeot.png      page drawn 43 %, blend off 45 %   signal drawn 0 %, blend off 45 %
+    smart.svg        page drawn 61 %, blend off 61 %   signal drawn 0 %, blend off 34 %
+  → live-390-fleet.png 390 x 4531
+
+## 5. every make: the fleet's request answered with the 65 vehicles of §3, every model listed
+  1440 px: 65 rows, 64 makes; horizontal overflow 0 px; failed requests: /api/v1/handover/points (404); cancelled by the first of StrictMode's two mounts: 6
+  tint filters in the section: #car-tint-002c5f flood #002C5F (svg aria-hidden=true), #car-tint-0e3a2f flood #0E3A2F (svg aria-hidden=true)
+    Lancia                                       lancia.png       box 30 x 30     margin 0px          as delivered                ink most #000000 (14 px), darkest #000000
+    Hyundai                                      hyundai.svg      box 42 x 21.5   margin 0px          url("#car-tint-002c5f")     ink most #002C5F (249 px), darkest #002C5F
+    Mazda                                        mazda.svg        box 33 x 27     margin 0px          brightness(0)               ink most #000000 (152 px), darkest #000000
+    Genesis                                      genesis.svg      box 57 x 11.5   margin 0px -0.5px   as delivered                ink most #000000 (133 px), darkest #000000
+    Alpine                                       alpine.png       box 42.5 x 21.5 margin 0px          brightness(0)               ink most #000000 (164 px), darkest #000000
+    XPENG                                        xpeng.svg        box 56.5 x 7.5  margin 0px -0.25px  brightness(0)               ink most #3F3F3F (20 px), darkest #000000
+    smart                                        smart.svg        box 38.5 x 38.5 margin -3.25px 0px  multiply                    ink most #141413 (385 px), darkest #141413
+    Sono                                         no logo: its name alone, beside an empty slot
+    Porsche                                      porsche.png      box 47.5 x 47.5 margin -7.75px 0px  multiply                    ink most #020301 (11 px), darkest #010100
+    Jeep                                         jeep.png         box 47.5 x 19   margin 0px          brightness(0)               ink most #000000 (220 px), darkest #000000
+    Alfa Romeo                                   alfa.png         box 36.5 x 30.5 margin 0px          as delivered                ink most #030304 (73 px), darkest #030304
+    CUPRA                                        cupra.svg        box 60 x 10     margin 0px -2px     brightness(0)               ink most #000000 (45 px), darkest #000000
+    Škoda           (database: Skoda)            skoda.svg        box 56 x 7.5    margin 0px          url("#car-tint-0e3a2f")     ink most #0E3A2F (92 px), darkest #0E3A2F
+    KGM                                          kgm.svg          box 56 x 9      margin 0px          as delivered                ink most #000000 (184 px), darkest #000000
+    Volkswagen                                   volkswagen.png   box 30 x 30     margin 0px          multiply                    ink most #001E50 (31 px), darkest #001E50
+    Kia                                          kia.svg          box 56 x 13     margin 0px          as delivered                ink most #05141F (257 px), darkest #05141F
+    Cadillac                                     cadillac.svg     box 48 x 19     margin 0px          as delivered                ink most #000000 (189 px), darkest #000000
+    Fisker                                       fisker.svg       box 35.5 x 35.5 margin -1.75px 0px  as delivered                ink most #131313 (183 px), darkest #131313
+    Mitsubishi                                   mitsubishi.svg   box 32.5 x 28   margin 0px          as delivered                ink most #ED0000 (218 px), darkest #ED0000
+    MINI            (database: Mini)             mini.svg         box 45.5 x 21   margin 0px          as delivered                ink most #3F3F3F (86 px), darkest #000000
+    Lotus                                        lotus.svg        box 56 x 12.5   margin 0px          as delivered                ink most #000000 (89 px), darkest #000000
+    Audi                                         audi.svg         box 51 x 17.5   margin 0px          brightness(0)               ink most #000000 (188 px), darkest #000000
+    Abarth                                       abarth.png       box 30.5 x 30.5 margin 0px          as delivered                ink most #000000 (4 px), darkest #000000
+    Lexus                                        lexus.svg        box 35.5 x 25.5 margin 0px          as delivered                ink most #00140B (196 px), darkest #00140B
+    Dongfeng                                     dongfeng.png     box 56 x 8      margin 0px          brightness(0)               ink most #A9A9A9 (18 px), darkest #010101
+    Peugeot                                      peugeot.png      box 38 x 38     margin -3px 0px     multiply                    ink most #000000 (145 px), darkest #000000
+    DS                                           ds.png           box 69 x 19     margin 0px -6.5px   brightness(0)               ink most #565656 (6 px), darkest #000000
+    Zeekr                                        zeekr.svg        box 56 x 7      margin 0px          brightness(0)               ink most #000000 (42 px), darkest #000000
+    Opel                                         opel.svg         box 32 x 28     margin 0px          as delivered                ink most #000000 (32 px), darkest #000000
+    Lucid                                        lucid.svg        box 45 x 20.5   margin 0px          brightness(0)               ink most #000000 (430 px), darkest #000000
+    Maserati                                     maserati.svg     box 24 x 33     margin -0.5px 0px   brightness(0)               ink most #000000 (54 px), darkest #000000
+    Polestar                                     polestar.svg     box 56 x 13.5   margin 0px          as delivered                ink most #000000 (80 px), darkest #000000
+    Volvo                                        volvo.svg        box 30 x 30     margin 0px          brightness(0)               ink most #000000 (97 px), darkest #000000
+    Subaru                                       subaru.webp      box 64.5 x 17.5 margin 0px -4.25px  multiply                    ink most #7F7C7B (6 px), darkest #0C2953
+    Mercedes-Benz   (database: Mercedes)         mercedes.svg     box 31 x 30     margin 0px          brightness(0)               ink most #000000 (93 px), darkest #000000
+    OMODA           (database: Omoda)            omoda.png        box 56 x 7      margin 0px          as delivered                ink most #303030 (18 px), darkest #000000
+    Hongqi                                       hongqi.png       box 35 x 31     margin 0px          as delivered                ink most #BCBBBA (5 px), darkest #281907
+    BMW                                          bmw.svg          box 30 x 31     margin 0px          as delivered                ink most #0066B1 (103 px), darkest #0066B1
+    SsangYong                                    ssangyong.svg    box 56 x 9      margin 0px          as delivered                ink most #000000 (207 px), darkest #000000
+    Leapmotor                                    leapmotor.png    box 35.5 x 35.5 margin -1.75px 0px  as delivered                ink most #000000 (341 px), darkest #000000
+    MAN                                          man.webp         box 40 x 23     margin 0px          as delivered                ink most #000000 (41 px), darkest #000000
+    BYD                                          byd.svg          box 56.5 x 19   margin 0px -0.25px  brightness(0)               ink most #000000 (124 px), darkest #000000
+    Citroën                                      citroen.png      box 26 x 32     margin 0px          as delivered                ink most #383635 (76 px), darkest #373534
+    Fiat                                         fiat.png         box 36.5 x 28   margin 0px          as delivered                ink most #29A4DD (112 px), darkest #E51B20
+    Opel            (database: Opel / Vauxhall)  opel.svg         box 32 x 28     margin 0px          as delivered                ink most #000000 (32 px), darkest #000000
+    Toyota                                       toyota.svg       box 37.5 x 37.5 margin -2.75px 0px  as delivered                ink most #000000 (220 px), darkest #000000
+    MG                                           mg.svg           box 30 x 30     margin 0px          as delivered                ink most #000000 (63 px), darkest #000000
+    Renault                                      renault.svg      box 24.5 x 32   margin 0px          as delivered                ink most #000000 (119 px), darkest #000000
+    NIO                                          nio.svg          box 31 x 29     margin 0px          brightness(0)               ink most #000000 (429 px), darkest #000000
+    e.GO Mobile                                  no logo: its name alone, beside an empty slot
+    ORA                                          ora.png          box 44 x 20.5   margin 0px          brightness(0)               ink most #4F4F4F (8 px), darkest #000000
+    Nissan                                       nissan.png       box 39.5 x 39.5 margin -3.75px 0px  multiply                    ink most #000000 (10 px), darkest #000000
+    GWM                                          gwm.png          box 64.5 x 17.5 margin 0px -4.25px  as delivered                ink most #E60000 (16 px), darkest #E60000
+    Honda                                        honda.png        box 58 x 11.5   margin 0px -1px     as delivered                ink most #CC0000 (42 px), darkest #CC0000
+    VinFast         (database: Vinfast)          vinfast.webp     box 56 x 11     margin 0px          as delivered                ink most #BFBFBF (6 px), darkest #000000
+    VOYAH           (database: Voyah)            voyah.png        box 56 x 16     margin 0px          as delivered                ink most #262626 (11 px), darkest #262626
+    Ford                                         ford.svg         box 48.5 x 19.5 margin 0px          as delivered                ink most #00095B (270 px), darkest #00095B
+    SEAT                                         seat.svg         box 31.5 x 31   margin 0px          as delivered                ink most #000000 (533 px), darkest #000000
+    Jaguar                                       jaguar.svg       box 56.5 x 7    margin 0px -0.25px  as delivered                ink most #000000 (12 px), darkest #000000
+    MAXUS           (database: Maxus)            maxus.png        box 39.5 x 32   margin 0px          brightness(0)               ink most #000000 (55 px), darkest #000000
+    Skywell                                      skywell.svg      box 56 x 10     margin 0px          as delivered                ink most #51BFF6 (21 px), darkest #19ABF4
+    Elaris                                       elaris.svg       box 56 x 12.5   margin 0px          as delivered                ink most #FCBD0B (155 px), darkest #FCBD0B
+    Dacia                                        dacia.png        box 30 x 30     margin 0px          as delivered                ink most #646B51 (728 px), darkest #636A50
+    Tesla                                        tesla.svg        box 48 x 48     margin -8px 0px     brightness(0)               ink most #000000 (142 px), darkest #000000
+    Chevrolet                                    chevrolet.svg    box 56 x 56     margin -12px 0px    as delivered                ink most #76777A (50 px), darkest #757679
+  65 rows checked against logos.json and bounds.json (name, file, box, margin, look, alt): all as recorded
+  the logo in the layout: at most 32 px tall (the slot is 32); the names beside it: 46.0469 to 46.0469 px
+    rows 99.59 px tall: 59, names 46.05 px, tallest cell curve 66.59 px (curve with its estimate note)
+    rows 88.39 px tall:  6, names 46.05 px, tallest cell time 55.39 px
+  without a logo: Sono 99.5938 px, e.GO Mobile 99.5938 px; rows with a logo and names as tall: 88.39, 99.59 px
+  multiplied logos: the share of pure white (#FFFFFF) in the box, over the rows. The page behind the table is rgb(255, 255, 255); then the rows are painted --signal (#ffd000), the search list's active fill:
+    smart.svg        page drawn 61 %, blend off 61 %   signal drawn 0 %, blend off 34 %
+    porsche.png      page drawn 69 %, blend off 69 %   signal drawn 0 %, blend off 69 %
+    volkswagen.png   page drawn 35 %, blend off 39 %   signal drawn 0 %, blend off 39 %
+    peugeot.png      page drawn 43 %, blend off 45 %   signal drawn 0 %, blend off 45 %
+    subaru.webp      page drawn 68 %, blend off 68 %   signal drawn 0 %, blend off 68 %
+    nissan.png       page drawn 79 %, blend off 79 %   signal drawn 0 %, blend off 79 %
+  → live-1440-all-makes.png 1224 x 6441
+  390 px: 65 rows, 64 makes; horizontal overflow 0 px; failed requests: /api/v1/handover/points (404); cancelled by the first of StrictMode's two mounts: 6
+  tint filters in the section: #car-tint-002c5f flood #002C5F (svg aria-hidden=true), #car-tint-0e3a2f flood #0E3A2F (svg aria-hidden=true)
+  65 rows checked against logos.json and bounds.json (name, file, box, margin, look, alt): all as recorded
+  the logo in the layout: at most 32 px tall (the slot is 32); the names beside it: 46.0469 to 67.2969 px
+    rows 153.64 px tall: 58, names 46.05 px, tallest cell curve 66.59 px (curve with its estimate note)
+    rows 142.44 px tall:  6, names 46.05 px, tallest cell time 55.39 px
+    rows 174.89 px tall:  1, names 67.3 px, tallest cell model 67.3 px: Ford Mustang Mach-E Extended Range AWD
+  without a logo: Sono 153.641 px, e.GO Mobile 153.641 px; rows with a logo and names as tall: 142.44, 153.64 px
+  multiplied logos: the share of pure white (#FFFFFF) in the box, over the rows. The page behind the table is rgb(255, 255, 255); then the rows are painted --signal (#ffd000), the search list's active fill:
+    smart.svg        page drawn 61 %, blend off 61 %   signal drawn 0 %, blend off 34 %
+    porsche.png      page drawn 69 %, blend off 69 %   signal drawn 0 %, blend off 69 %
+    volkswagen.png   page drawn 35 %, blend off 39 %   signal drawn 0 %, blend off 39 %
+    peugeot.png      page drawn 43 %, blend off 45 %   signal drawn 0 %, blend off 45 %
+    subaru.webp      page drawn 64 %, blend off 64 %   signal drawn 0 %, blend off 64 %
+    nissan.png       page drawn 79 %, blend off 79 %   signal drawn 0 %, blend off 79 %
+  → live-390-all-makes.png 358 x 9941
