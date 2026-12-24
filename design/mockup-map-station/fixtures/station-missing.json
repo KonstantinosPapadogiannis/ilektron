@@ -1,0 +1,1 @@
+{"request":"GET /v1/stations/no-such-station","sent":null,"status":404,"body":{"type":"about:blank","title":"Station not found","status":404,"code":"not_found","instance":"/v1/stations/no-such-station"}}

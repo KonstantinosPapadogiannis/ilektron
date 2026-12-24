@@ -1,0 +1,8 @@
+{
+  "checked": "2026-12-24",
+  "how": "design/tools/check-positions.py: the declared position is far from every other station of the same city and postal area, and the rest of the address was read by eye",
+  "stations": {
+    "GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd": "address on the Serres–Thessaloniki road, 62100; position in Heraklion, Crete, 654 km from the nearest station of that postal area",
+    "GR-PPC-Scs40832-L": "city Athens, 15351; position on the coast of Corinth, 79 km from the nearest station of that postal area"
+  }
+}

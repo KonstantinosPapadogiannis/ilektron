@@ -1,0 +1,1 @@
+{"request":"GET /v1/sync/status","sent":null,"status":200,"body":{"latest":[{"feed":"dynamic","started_at":"2026-12-24T21:17:33.004934Z","finished_at":"2026-12-24T21:17:34.841450Z","outcome":"ok"},{"feed":"static","started_at":"2026-12-24T21:17:28.808527Z","finished_at":"2026-12-24T21:17:32.949232Z","outcome":"ok"}]}}

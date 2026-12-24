@@ -1,0 +1,1 @@
+{"request":"GET /v1/handover/points/ath-airport","sent":null,"status":200,"body":{"id":"ath-airport","name":"Αεροδρόμιο Αθηνών «Ελ. Βενιζέλος»","name_en":"Athens International Airport","kind":"airport","lat":37.93605,"lon":23.94718,"source":"https://www.openstreetmap.org/way/327797564","stations":111,"dc_stations":30,"dc_50kw_plus":18}}

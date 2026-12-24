@@ -1,0 +1,21 @@
+{
+  "now": "2026-12-24T17:53:39Z",
+  "states": {
+    "mild": {
+      "note": "η πραγματική πρόγνωση MET του plan-1 (docs/evidence/phi4b-weather/plan-1.json), για το κελί 37.93, 23.93.",
+      "weather": {"status": "ok", "temp_c": 11.0, "at": "2026-12-24T18:00:00Z", "forecast_updated_at": "2026-12-24T17:14:59Z", "band": "mild", "advice": [], "limits_status": "approved", "source": {"name": "MET Norway", "attribution": "Data from MET Norway", "license_url": "https://api.met.no/doc/License"}}
+    },
+    "cold": {
+      "note": "η πραγματική πρόγνωση MET για το κελί 37.93, 23.93 στις 29/12 06:00 UTC, 1,9 °C (docs/evidence/phi4b-weather-t2/met-steps-37.93-23.93.json).",
+      "weather": {"status": "ok", "temp_c": 1.9, "at": "2026-12-29T06:00:00Z", "forecast_updated_at": "2026-12-24T17:14:59Z", "band": "cold", "advice": ["weather.advice.cold.precondition", "weather.advice.cold.cabin", "weather.advice.cold.slower"], "limits_status": "approved", "source": {"name": "MET Norway", "attribution": "Data from MET Norway", "license_url": "https://api.met.no/doc/License"}}
+    },
+    "hot": {
+      "note": "ΤΙΜΗ ΔΟΚΙΜΗΣ, 41 °C από τα unit tests. Τον Δεκέμβριο δεν υπάρχει τέτοια πρόγνωση στην Ελλάδα.",
+      "weather": {"status": "ok", "temp_c": 41.0, "at": "2026-12-24T18:00:00Z", "forecast_updated_at": "2026-12-24T17:14:59Z", "band": "hot", "advice": ["weather.advice.hot.cabin", "weather.advice.hot.slower"], "limits_status": "approved", "source": {"name": "MET Norway", "attribution": "Data from MET Norway", "license_url": "https://api.met.no/doc/License"}}
+    },
+    "unavailable": {
+      "note": "status \"unavailable\", όπως όταν το MET δεν απαντά.",
+      "weather": {"status": "unavailable", "temp_c": null, "at": null, "forecast_updated_at": null, "band": null, "advice": [], "limits_status": "approved", "source": {"name": "MET Norway", "attribution": "Data from MET Norway", "license_url": "https://api.met.no/doc/License"}}
+    }
+  }
+}
