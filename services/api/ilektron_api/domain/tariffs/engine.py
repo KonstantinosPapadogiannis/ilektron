@@ -24,7 +24,8 @@ from ilektron_api.domain.tariffs.restrictions import TariffElementRule
 from ilektron_api.domain.tariffs.vat import is_high_vat_energy, normalize_vat
 
 _CENTS = Decimal("0.01")
-_MINUTE = Decimal("1") / 60
+_SECONDS_PER_MINUTE = 60
+_SECONDS_PER_HOUR = Decimal(3600)
 
 
 @dataclass
@@ -89,6 +90,9 @@ def _price_time_like_dimension(
     start_at: datetime,
     total_minutes: int,
 ) -> ComponentAmount | None:
+    """Price ``TIME`` or ``PARKING_TIME``. OCPI defines both as "defined in hours,
+    step_size multiplier: 1 second" (TariffDimensionType), so a price is per hour and
+    the step rounds whole seconds (ADR 0013)."""
     periods = _split_into_periods(elements, component_type, start_at, total_minutes)
     if not periods:
         return None
@@ -97,18 +101,22 @@ def _price_time_like_dimension(
     billing_component = _component(billing_element, component_type)
     vat_rate = normalize_vat(billing_component.get("vat"))
 
-    raw_minutes = sum((p.minutes for p in periods), Decimal("0"))
-    billed_minutes = _round_dimension_total(
-        raw_minutes, billing_component.get("step_size"), _MINUTE
+    raw_seconds = sum((p.minutes for p in periods), Decimal("0")) * _SECONDS_PER_MINUTE
+    billed_seconds = _round_dimension_total(
+        raw_seconds, billing_component.get("step_size"), Decimal("1")
     )
-    extra_minutes = billed_minutes - raw_minutes
+    extra_seconds = billed_seconds - raw_seconds
 
-    amount = Decimal("0")
+    # Sum price x seconds and divide by 3600 once, so a run of periods adds no
+    # rounding of its own before the final amount.
+    price_seconds = Decimal("0")
     for period in periods:
         component = _component(period.element, component_type)
-        price = Decimal(component["price"])
-        minutes = period.minutes + (extra_minutes if period is periods[-1] else Decimal("0"))
-        amount += minutes * price
+        seconds = period.minutes * _SECONDS_PER_MINUTE
+        if period is periods[-1]:
+            seconds += extra_seconds
+        price_seconds += seconds * Decimal(component["price"])
+    amount = price_seconds / _SECONDS_PER_HOUR
 
     return ComponentAmount(
         type=component_type, amount=amount, vat_rate=vat_rate, vat_declared=vat_rate is not None
