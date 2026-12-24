@@ -12,6 +12,7 @@ Hyundai, Kia, Genesis 1065     12                0         201        852       
 BMW, Mini               1044     12                0         175        830        181        33
 Renault .. Mitsubishi   1005     12                0         147        781        179        45
 Volvo .. Zeekr           982     12                0         117        761        176        45
+Ford .. Honda            954     12                0          70        722        186        46
 
 Audi: 38 rows corrected, 31 copies deleted (85 -> 54 rows).
 Mercedes: 75 rows corrected, 17 copies deleted (92 -> 75 rows), 5 of them without DC.
@@ -43,3 +44,10 @@ Volvo: 31 rows corrected, 12 copies deleted (44 -> 32 rows), 1 row still without
 Polestar: 12 rows corrected, 7 copies deleted (21 -> 14 rows).
 Lotus: 6 rows corrected, 1 copy deleted (7 -> 6 rows).
 Zeekr: 8 rows corrected, 3 copies deleted (11 -> 8 rows).
+Ford: 32 rows corrected, 3 copies deleted (35 -> 32 rows), 1 of them without DC.
+MG: 17 rows corrected, 16 copies deleted (34 -> 18 rows).
+Maxus: 1 row corrected, 1 copy deleted (3 -> 2 rows), 1 row still without a confirmed power.
+Toyota: 19 rows corrected, 6 copies deleted (28 -> 22 rows, 3 of them from the extra file).
+Lexus: 5 rows corrected, 1 copy deleted (6 -> 5 rows).
+Subaru: 1 row corrected, 1 copy deleted (2 -> 1 row).
+Honda: 2 rows corrected, no copies (2 rows).

@@ -7399,3 +7399,957 @@ corrections:
     retrieved: 2026-12-24
     notes: >
       Up to 480 kW; the time is the one of the release at a 360 kW charger.
+  # --- Ford ---
+  # "mach-e sr rwd" 2021, 68 kWh, 68 kW
+  5f539340-fd07-4203-bda3-173677ba3ffc:
+    model: Mustang Mach-E
+    variant: Standard Range RWD
+    dc_max_kw: 115
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://web.archive.org/web/20220626080149/https://media.ford.com/content/dam/fordmedia/Europe/en/2020/12/Mach-E_AWD/Ford_Mustang_Mach-E_2020_TechSpecs_EU.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Archived copy: media.ford.com is retired and no longer serves its files.
+  # "mach-e sr / awd" 2021, 68 kWh, 68 kW
+  461ed07d-7797-44a9-bf85-222c89cc1951:
+    model: Mustang Mach-E
+    variant: Standard Range AWD
+    dc_max_kw: 115
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://web.archive.org/web/20220626080149/https://media.ford.com/content/dam/fordmedia/Europe/en/2020/12/Mach-E_AWD/Ford_Mustang_Mach-E_2020_TechSpecs_EU.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Archived copy: media.ford.com is retired and no longer serves its files.
+  # "mach-e er rwd" 2021, 88 kWh, 88 kW
+  af570127-584a-4fc1-92e1-21193a2d35ab:
+    model: Mustang Mach-E
+    variant: Extended Range RWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://web.archive.org/web/20220626080149/https://media.ford.com/content/dam/fordmedia/Europe/en/2020/12/Mach-E_AWD/Ford_Mustang_Mach-E_2020_TechSpecs_EU.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Archived copy: media.ford.com is retired and no longer serves its files.
+  # "mach-e er / awd" 2021, 88 kWh, 88 kW
+  82087c97-f3d1-468c-b2ea-27e7493f96ca:
+    model: Mustang Mach-E
+    variant: Extended Range AWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://web.archive.org/web/20220626080149/https://media.ford.com/content/dam/fordmedia/Europe/en/2020/12/Mach-E_AWD/Ford_Mustang_Mach-E_2020_TechSpecs_EU.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Archived copy: media.ford.com is retired and no longer serves its files.
+  # "mach-e / gt" 2021, 88 kWh, 88 kW
+  0dea0d5c-e3f8-452a-82bf-040192377e48:
+    model: Mustang Mach-E
+    variant: GT
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+    notes: >
+      From the price list of model year 2023; the GT's figures are those of the Extended
+      Range.
+  # "Mustang Mach e / RWD 75,7 kWh" 2022, 70 kWh, 113 kW
+  f44095b1-b4b0-430b-a88f-257a164d9dfd:
+    model: Mustang Mach-E
+    variant: Standard Range RWD
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The measured curve of the source stays: it agrees with the official 115 kW and 38
+      minutes.
+  # "mach-e sr rwd" 2022, 70 kWh, 70 kW
+  44f84bb1-bec5-4325-b6b6-529470ed83e5:
+    duplicate_of: f44095b1-b4b0-430b-a88f-257a164d9dfd
+  # "Mustang Mach e / AWD 75,7 kWh" 2022, 70 kWh, 113 kW
+  b93051f8-a4c4-488f-9862-6c92a8ab7f11:
+    model: Mustang Mach-E
+    variant: Standard Range AWD
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The measured curve of the source stays: it agrees with the official 115 kW and 38
+      minutes.
+  # "mach-e sr / awd" 2022, 70 kWh, 70 kW
+  db418315-2af5-4759-bce0-f7c72d824358:
+    duplicate_of: b93051f8-a4c4-488f-9862-6c92a8ab7f11
+  # "Mustang Mach e / RWD 98,8 kWh" 2022, 88 kWh, 148 kW
+  b1aa6457-c0af-458d-96dc-178ad1977e47:
+    model: Mustang Mach-E
+    variant: Extended Range RWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://web.archive.org/web/20220626080149/https://media.ford.com/content/dam/fordmedia/Europe/en/2020/12/Mach-E_AWD/Ford_Mustang_Mach-E_2020_TechSpecs_EU.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Archived copy: media.ford.com is retired and no longer serves its files. The curve
+      of the source took 30 minutes from 10 to 80 per cent; Ford gives 45.
+  # "Mustang Mach e / AWD 98,8 kWh" 2022, 88 kWh, 148 kW
+  4d84c2e6-2902-4086-aa87-f3852a42d15d:
+    model: Mustang Mach-E
+    variant: Extended Range AWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://web.archive.org/web/20220626080149/https://media.ford.com/content/dam/fordmedia/Europe/en/2020/12/Mach-E_AWD/Ford_Mustang_Mach-E_2020_TechSpecs_EU.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Archived copy: media.ford.com is retired and no longer serves its files. The curve
+      of the source took 30 minutes from 10 to 80 per cent; Ford gives 45.
+  # "Mustang Mach e / GT" 2022, 88 kWh, 148 kW
+  2a41f004-7fe8-4dfe-8e6c-57691c9b6283:
+    model: Mustang Mach-E
+    variant: GT
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The curve of the source took 30 minutes from 10 to 80 per cent; Ford gives 45.
+  # "mach-e er rwd" 2022, 91 kWh, 91 kW
+  353cc2c7-1056-4e4e-8fda-3b469e8d0396:
+    model: Mustang Mach-E
+    variant: Extended Range RWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+  # "mach-e er / awd" 2022, 91 kWh, 91 kW
+  b8cc2f75-d429-48cf-9a68-5c7719f9b9b8:
+    model: Mustang Mach-E
+    variant: Extended Range AWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+  # "mach-e / gt" 2022, 91 kWh, 91 kW
+  9cbae0bd-03f9-43d4-890a-9ebaa181b5f6:
+    model: Mustang Mach-E
+    variant: GT
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+  # "mach-e er rwd" 2023, 91 kWh, 91 kW
+  0ac9b968-b840-498c-a534-0f830d7f2154:
+    model: Mustang Mach-E
+    variant: Extended Range RWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+  # "mach-e er / awd" 2023, 91 kWh, 91 kW
+  60a17d14-46db-40d8-a7b3-4fae36afd526:
+    model: Mustang Mach-E
+    variant: Extended Range AWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+  # "mach-e / gt" 2023, 91 kWh, 91 kW
+  a5a98ff7-7ab6-40e7-a1e5-4271127d63c3:
+    model: Mustang Mach-E
+    variant: GT
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+  # "mach-e sr rwd" 2023, 72.6 kWh, 72.6 kW
+  74e95b1f-f019-466f-b5a4-24a4920013af:
+    model: Mustang Mach-E
+    variant: Standard Range RWD
+    dc_max_kw: 115
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives 70 kWh usable for the first Standard Range battery; the 72.6
+      kWh of the source are kept.
+  # "mach-e sr / awd" 2023, 72.6 kWh, 72.6 kW
+  20a4cd2b-abf4-4218-a3b0-0ca2095cf4ee:
+    model: Mustang Mach-E
+    variant: Standard Range AWD
+    dc_max_kw: 115
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://www.ford.pl/content/dam/guxeu/pl/pl_pl/documents/price-list/cars/PL-ford-Mustang_Mach-E_MY2023.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The price list gives 70 kWh usable for the first Standard Range battery; the 72.6
+      kWh of the source are kept.
+  # "Mustang Mach-E SR RWD" 2024, 72.6 kWh, 150 kW
+  13eb81e6-536c-42e5-b996-ad41cf948d25:
+    model: Mustang Mach-E
+    variant: Standard Range RWD
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://www.ford.at/content/dam/guxeu/at/de_at/documents/technical-data/TD-ford-CX727-mach-e.pdf
+    retrieved: 2026-12-24
+    notes: >
+      From the sheet of model year 2025, 73 kWh usable; no sheet of model year 2024 was
+      found for this battery.
+  # "Mustang Mach-E SR AWD" 2024, 72.6 kWh, 150 kW
+  00ad1272-18a0-443e-a38f-fb7021270ff1:
+    model: Mustang Mach-E
+    variant: Standard Range AWD
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 32}
+    source_url: https://www.ford.at/content/dam/guxeu/at/de_at/documents/technical-data/TD-ford-CX727-mach-e.pdf
+    retrieved: 2026-12-24
+    notes: >
+      From the sheet of model year 2025, 73 kWh usable; no sheet of model year 2024 was
+      found for this battery.
+  # "Mustang Mach-E ER RWD" 2024, 91 kWh, 150 kW
+  654b8a0f-80f9-4577-8349-95d87169882e:
+    model: Mustang Mach-E
+    variant: Extended Range RWD
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36.2}
+    source_url: https://www.de.ford.ch/content/dam/guxeu/ch/de_ch/documents/feature-pdfs/PDF-Technische_Daten_Mustang_Mach_E_Rally_MY24.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Ford gives 88 kWh usable for the Extended Range in this sheet and 91 for the
+      Rally; the 91 kWh of the source are kept.
+  # "Mustang Mach-E ER AWD" 2024, 91 kWh, 150 kW
+  cb06741d-b006-45bf-bd46-d8780e553150:
+    model: Mustang Mach-E
+    variant: Extended Range AWD
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36.2}
+    source_url: https://www.de.ford.ch/content/dam/guxeu/ch/de_ch/documents/feature-pdfs/PDF-Technische_Daten_Mustang_Mach_E_Rally_MY24.pdf
+    retrieved: 2026-12-24
+    notes: >
+      Ford gives 88 kWh usable for the Extended Range in this sheet and 91 for the
+      Rally; the 91 kWh of the source are kept.
+  # "Mustang Mach-E Rally" 2024, 91 kWh, 150 kW
+  f7429e36-b03b-4589-8230-2604748bb25c:
+    model: Mustang Mach-E
+    variant: Rally
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 36.2}
+    source_url: https://www.de.ford.ch/content/dam/guxeu/ch/de_ch/documents/feature-pdfs/PDF-Technische_Daten_Mustang_Mach_E_Rally_MY24.pdf
+    retrieved: 2026-12-24
+  # "Capri Standard Range RWD" 2024, 52 kWh, 145 kW
+  2549345e-fdf2-43e4-ba96-1f7643100056:
+    model: Capri
+    variant: Standard Range RWD
+    dc_max_kw: 145
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 25}
+    source_url: https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2025/tech-specs/2025%20Go%20Electric%20Capri%20factsheet%20ENG.pdf
+    retrieved: 2026-12-24
+  # "Capri Extended Range RWD" 2024, 77 kWh, 135 kW
+  a85ff817-5358-4092-928e-b5518e64a30d:
+    model: Capri
+    variant: Extended Range RWD
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2025/tech-specs/2025%20Go%20Electric%20Capri%20factsheet%20ENG.pdf
+    retrieved: 2026-12-24
+  # "Capri Extended Range AWD" 2024, 79 kWh, 185 kW
+  cfcc8774-9626-454b-a3c8-3c009ad240ce:
+    model: Capri
+    variant: Extended Range AWD
+    dc_max_kw: 185
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2025/tech-specs/2025%20Go%20Electric%20Capri%20factsheet%20ENG.pdf
+    retrieved: 2026-12-24
+  # "Explorer Standard Range RWD" 2024, 52 kWh, 145 kW
+  99e0abb4-782c-4a54-bd3e-5f287aed0afb:
+    model: Explorer
+    variant: Standard Range RWD
+    dc_max_kw: 145
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 25}
+    source_url: https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2025/tech-specs/2025%20Go%20Electric%20Explorer%20factsheet%20ENG.pdf
+    retrieved: 2026-12-24
+  # "Explorer Extended Range RWD" 2024, 77 kWh, 135 kW
+  d44abee9-5e05-4438-984c-d35bbab84c1b:
+    model: Explorer
+    variant: Extended Range RWD
+    dc_max_kw: 135
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2025/tech-specs/2025%20Go%20Electric%20Explorer%20factsheet%20ENG.pdf
+    retrieved: 2026-12-24
+  # "Explorer Extended Range AWD" 2024, 79 kWh, 185 kW
+  b075897d-5450-4749-9db8-2e62e014bcd1:
+    model: Explorer
+    variant: Extended Range AWD
+    dc_max_kw: 185
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2025/tech-specs/2025%20Go%20Electric%20Explorer%20factsheet%20ENG.pdf
+    retrieved: 2026-12-24
+  # "Puma Gen-E" 2024, 43.6 kWh, 100 kW
+  1f679d9e-ca47-4cb0-b86f-f9f96dbddb29:
+    usable_kwh: 43
+    dc_max_kw: 100
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 23.2}
+    source_url: https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2025/tech-specs/2025%20Go%20Electric%20Puma%20Gen-E%20factsheet%20ENG.pdf
+    retrieved: 2026-12-24
+  # "Focus electric" 2013, 23 kWh, 150 kW
+  6cd5ba89-6523-4bca-9423-ea92227a8b8d:
+    model: Focus Electric
+    variant: null
+    usable_kwh: 19.6
+    dc_max_kw: null
+    source_url: https://web.archive.org/web/20210916102641/https://media.ford.com/content/fordmedia/feu/en/news/2015/12/10/ford-investing--4-5-billion-in-electrified-vehicle-solutions--re0.html
+    retrieved: 2026-12-24
+    notes: >
+      Ford announces DC fast charging as all-new for the car of 2017, so the first one
+      has none. Archived copy: media.ford.com is retired and no longer serves its files.
+      23 kWh is the whole battery; the usable part is that of the source's other row.
+  # "Focus Electric" 2013, 19.6 kWh, 150 kW
+  95f31d11-6317-41d4-a144-695223ec9ca0:
+    duplicate_of: 6cd5ba89-6523-4bca-9423-ea92227a8b8d
+  # "Focus electric" 2017, 33.5 kWh, 50 kW
+  c0a26929-1157-4fb4-a999-4f172df9cad7:
+    model: Focus Electric
+    variant: null
+    source_url: https://www.fordservicecontent.com/Ford_Content/Catalog/owner_information/2017-Ford-Focus-Electric-Owners-Manual-version-1_EN-US_10_2016.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The manual gives 32 minutes from 0 to 80 per cent on direct current, which is what
+      50 kW need for this battery.
+  # --- MG ---
+  # "MG4 EV / Standard Range" 2022, 50.8 kWh, 117 kW
+  c9ee14b6-1c4d-1286-dfba-037b02df7033:
+    model: MG4 EV
+    variant: Standard Range
+    dc_max_kw: 88
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 37}
+    source_url: https://cdn.mgmotor.eu/images/model/brochure/MG4-WEB-Broschuere-2.24-AT-WEB-Preise.pdf
+    retrieved: 2026-12-24
+    notes: >
+      From the brochure of February 2024.
+  # "MG4 Electric 51 kWh" 2022, 50.8 kWh, 87 kW
+  19a3be79-6ca9-46b2-a2ac-293240a3b386:
+    duplicate_of: c9ee14b6-1c4d-1286-dfba-037b02df7033
+  # "electric / 51kwh" 2022, 50.8 kWh, 50.8 kW
+  6769d8d3-cb35-4622-92c2-c28a84788d83:
+    duplicate_of: c9ee14b6-1c4d-1286-dfba-037b02df7033
+  # "MG4 EV / Long Range" 2022, 61.7 kWh, 135 kW
+  3eeb9402-b4af-2db7-6c0a-93490753db61:
+    model: MG4 EV
+    variant: Long Range
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://cdn.mgmotor.eu/images/model/brochure/MG4-WEB-Broschuere-2.24-AT-WEB-Preise.pdf
+    retrieved: 2026-12-24
+    notes: >
+      From the brochure of February 2024.
+  # "electric / 64kwh" 2022, 61.7 kWh, 61.7 kW
+  192a394b-488c-4691-9038-1ba8d6ef97c1:
+    duplicate_of: 3eeb9402-b4af-2db7-6c0a-93490753db61
+  # "MG4 Electric 64 kWh" 2022, 64 kWh, 142 kW
+  648346fc-eb7e-42d2-93d9-0b99f6c1bc6e:
+    duplicate_of: 3eeb9402-b4af-2db7-6c0a-93490753db61
+  # "MG4 EV / XPOWER" 2023, 61.7 kWh, 140 kW
+  7216348a-c522-65d8-6240-6d70af08a832:
+    model: MG4 EV
+    variant: XPOWER
+    dc_max_kw: 140
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 26}
+    source_url: https://cdn.mgmotor.eu/images/model/brochure/MG4-WEB-Broschuere-2.24-AT-WEB-Preise.pdf
+    retrieved: 2026-12-24
+    notes: >
+      From the brochure of February 2024. A later French brochure gives 30 minutes.
+  # "MG4 Electric XPOWER" 2023, 61.7 kWh, 142 kW
+  87057bdd-66f2-45fc-9124-336ec415b5f2:
+    duplicate_of: 7216348a-c522-65d8-6240-6d70af08a832
+  # "electric xpower" 2023, 61.7 kWh, 61.7 kW
+  888fed05-ae54-448e-bfe2-4728eba4eb7c:
+    duplicate_of: 7216348a-c522-65d8-6240-6d70af08a832
+  # "MG4 EV / 77 kWh" 2023, 74.4 kWh, 144 kW
+  1027bba7-b3fe-c11c-2af6-afba3eb1b378:
+    model: MG4 EV
+    variant: Extended Range
+    dc_max_kw: 144
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://cdn.mgmotor.eu/images/model/brochure/MG4-WEB-Broschuere-2.24-AT-WEB-Preise.pdf
+    retrieved: 2026-12-24
+    notes: >
+      From the brochure of February 2024.
+  # "MG4 Electric 77 kWh" 2023, 74.4 kWh, 144 kW
+  10efce79-8b44-48c8-a4d2-5653c27fb1d8:
+    duplicate_of: 1027bba7-b3fe-c11c-2af6-afba3eb1b378
+  # "electric / 77kwh" 2023, 74.4 kWh, 74.4 kW
+  217df19b-646d-4c56-a8ee-ed4b17aeaee8:
+    duplicate_of: 1027bba7-b3fe-c11c-2af6-afba3eb1b378
+  # "ev" 2020, 48.8 kWh, 48.8 kW
+  08d4c0ba-59fe-43eb-a64d-8f7f3e6a272c:
+    duplicate_of: c1fda7bf-9307-03c9-86c1-0350de0994cb
+  # "MG5 Electric Standard Range" 2022, 46 kWh, 63 kW
+  a6d64e17-2175-45c9-92a9-28e153f6a6ff:
+    model: MG5 Electric
+    variant: Standard Range
+    obc_kw: 11
+    dc_max_kw: 87
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 40}
+    source_url: https://news.mgmotor.eu/press/new-mg5-electric-worlds-first-all-electric-station-wagon/
+    retrieved: 2026-12-24
+  # "electric standard range" 2022, 46 kWh, 46 kW
+  ae6d3bcb-c598-4fad-8675-becf7c87e2d4:
+    duplicate_of: a6d64e17-2175-45c9-92a9-28e153f6a6ff
+  # "MG5 Electric Long Range" 2022, 57.4 kWh, 87 kW
+  309b3ac7-47b3-4642-a9b3-092e936b321f:
+    model: MG5 Electric
+    variant: Long Range
+    obc_kw: 11
+    dc_max_kw: 87
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 40}
+    source_url: https://news.mgmotor.eu/press/new-mg5-electric-worlds-first-all-electric-station-wagon/
+    retrieved: 2026-12-24
+  # "electric long range" 2022, 57.4 kWh, 57.4 kW
+  65d3550e-1040-4c9c-9915-7b7d9b93b9b7:
+    duplicate_of: 309b3ac7-47b3-4642-a9b3-092e936b321f
+  # "MG5 EV / Long Range" 2022, 57 kWh, 80 kW
+  188ee036-2a8a-92df-a3da-c4b17e50b3ab:
+    duplicate_of: 309b3ac7-47b3-4642-a9b3-092e936b321f
+  # "ev long range" 2020, 57.4 kWh, 57.4 kW
+  e129a076-6118-4ca2-87e1-4b21a6d71a90:
+    model: MG5 EV
+    variant: Long Range
+    release_year: 2021
+    dc_max_kw: 87
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 40}
+    source_url: https://www.mg.co.uk/media-centre/press-releases/mg5-ev-goes-even-further-offer-value-money
+    retrieved: 2026-12-24
+    notes: >
+      40 minutes to 80 per cent at a 100 kW charger, in the release of July 2021. It
+      gives no peak; 87 kW is that of the same battery in the release of the European
+      car.
+  # "ev" 2019, 42.5 kWh, 42.5 kW
+  4d83b382-e3c6-405f-b1e1-8194e12005a6:
+    model: ZS EV
+    variant: null
+    obc_kw: 6.6
+    dc_max_kw: 50
+    dc_curve_basis: scaled
+    source_url: https://www.mgmotor.eu/media-centre/press-releases/mg-zs-ev-the-first-truly-affordable-electric-b-segment-suv
+    retrieved: 2026-12-24
+    notes: >
+      40 minutes from 0 to 80 per cent at a fast charger. MG publishes no peak; 50 kW is
+      the charger of its Indian release and what those 40 minutes need. 7.5 hours of
+      alternating current.
+  # "ZS EV / Standard Range" 2020, 48 kWh, 80 kW
+  8b0195b6-5318-46d9-a6fd-1b5f75e8b495:
+    model: ZS EV
+    variant: Standard Range
+    release_year: 2021
+    source_url: https://news.mgmotor.eu/press/2021-mg-zs-ev-renewed-design-longer-range-and-more-technology/
+    retrieved: 2026-12-24
+    notes: >
+      This battery came with the renewed car of 2021. The release gives no kW and no
+      time for it, so the curve of the source stays.
+  # "ev standard range" 2021, 49 kWh, 49 kW
+  eb366418-9b18-40e0-aa6b-0b2757e49b9e:
+    duplicate_of: 8b0195b6-5318-46d9-a6fd-1b5f75e8b495
+  # "ZS EV / Long Range" 2020, 68.3 kWh, 76 kW
+  567edd8d-f8de-8c8e-c3ed-6f46598a2393:
+    model: ZS EV
+    variant: Long Range
+    release_year: 2021
+    obc_kw: 7
+    dc_max_kw: 76
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 42}
+    source_url: https://www.mg.co.uk/media-centre/press-releases/prices-and-specification-announced-refreshed-mg-zs-ev
+    retrieved: 2026-12-24
+    notes: >
+      The British car: 76 kW and 7 kW of alternating current. MG Europe gives 92 kW and
+      11 kW.
+  # "ev long range" 2021, 68.3 kWh, 68.3 kW
+  8b6ed245-6212-490d-9ec7-5929db917a3e:
+    duplicate_of: 567edd8d-f8de-8c8e-c3ed-6f46598a2393
+  # "ZS EV" 2022, 69.9 kWh, 94 kW
+  7da9d7cf-332c-fea0-2876-fb81f47933b2:
+    model: ZS EV
+    variant: Long Range
+    source_url: https://news.mgmotor.eu/press/2021-mg-zs-ev-renewed-design-longer-range-and-more-technology/
+    retrieved: 2026-12-24
+    notes: >
+      The European car. The measured curve of the source stays: it agrees with the
+      official 92 kW and 40 minutes from 5 to 80 per cent.
+  # "Marvel R" 2021, 65 kWh, 94 kW
+  933da078-3837-2c26-4827-113279f07952:
+    model: Marvel R
+    variant: null
+    dc_max_kw: 92
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 43}
+    source_url: https://news.mgmotor.eu/press/sales-new-mg-marvel-r-electric-starts-today/
+    retrieved: 2026-12-24
+  # "r" 2021, 70 kWh, 70 kW
+  375e2c9e-f726-46ad-8fcc-3e3b6e5c5051:
+    duplicate_of: 933da078-3837-2c26-4827-113279f07952
+  # "Marvel R / Performance" 2021, 65 kWh, 94 kW
+  7d16f3cc-37cb-344a-cfd7-a08f4fc596f0:
+    model: Marvel R
+    variant: Performance
+    dc_max_kw: 92
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 43}
+    source_url: https://news.mgmotor.eu/press/sales-new-mg-marvel-r-electric-starts-today/
+    retrieved: 2026-12-24
+  # "r / performance" 2021, 70 kWh, 70 kW
+  81a7fdab-42ab-4bc6-81e0-8219c94e6a4e:
+    duplicate_of: 7d16f3cc-37cb-344a-cfd7-a08f4fc596f0
+  # "MGS5  EV 49 kWh" 2025, 49 kWh, 120 kW
+  4e806985-4c53-4eb2-b37c-3915bf38918b:
+    model: MGS5 EV
+    variant: "49 kWh"
+    usable_kwh: 47.1
+    obc_kw: 7
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 24}
+    source_url: https://cdn.mgmotor.eu/files/EU-Brochure-MGS5EV-Sept-2025_compressed.pdf
+    retrieved: 2026-12-24
+  # "MGS5  EV 64 kWh" 2025, 64 kWh, 139 kW
+  0dcbac8d-3ae2-4af3-891d-f510e49afac5:
+    model: MGS5 EV
+    variant: "64 kWh"
+    usable_kwh: 62.1
+    dc_max_kw: 139
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 28}
+    source_url: https://cdn.mgmotor.eu/files/EU-Brochure-MGS5EV-Sept-2025_compressed.pdf
+    retrieved: 2026-12-24
+  # "Cyberster GT" 2024, 74.4 kWh, 144 kW
+  be4b4e93-f47a-49a5-97d3-d223c8a9fe70:
+    model: Cyberster
+    variant: GT
+    usable_kwh: 74.4
+    dc_max_kw: 144
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://cdn.mgmotor.eu/files/MG-Brochure-Cyberster_Digital_2025_updated_compressed.pdf
+    retrieved: 2026-12-24
+  # "Cyberster Trophy" 2024, 77 kWh, 144 kW
+  d1ebdb9f-3f87-4eb3-bca9-9f70a0d6bf31:
+    model: Cyberster
+    variant: Trophy
+    usable_kwh: 74.4
+    dc_max_kw: 144
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 38}
+    source_url: https://cdn.mgmotor.eu/files/MG-Brochure-Cyberster_Digital_2025_updated_compressed.pdf
+    retrieved: 2026-12-24
+  # --- Maxus ---
+  # "MIFA 9" 2023, 84 kWh, 114 kW
+  4e85d3a2-4416-4411-bbed-ca40f1321633:
+    dc_max_kw: 120
+    dc_curve_basis: fitted
+    charge_time: {from: 5, to: 80, minutes: 50}
+    source_url: https://en.saicmaxus.com/car/mifa9.shtml
+    retrieved: 2026-12-24
+    notes: >
+      The page gives the whole battery, 90 kWh.
+  # "9" 2023, 84 kWh, 84 kW
+  a8549660-3a6d-4546-b2ee-4f0be154d762:
+    duplicate_of: 4e85d3a2-4416-4411-bbed-ca40f1321633
+  # --- Toyota ---
+  # "bZ4X AWD" 2022, 64 kWh, 147 kW
+  32d73f44-3116-4fa0-ae7e-1067116094e5:
+    model: bZ4X
+    variant: AWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/250812-bZ4X-press-pack.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The British press packs give 30 minutes in July 2023, 45 in August 2023 and 35 in
+      August 2025, all for this battery; the latest is used.
+  # "awd" 2022, 64 kWh, 64 kW
+  9f98dfa5-8326-4dd4-b625-0cd1881fa8cf:
+    duplicate_of: 32d73f44-3116-4fa0-ae7e-1067116094e5
+  # "fwd" 2022, 64 kWh, 64 kW
+  0ba6ae1c-ac18-4795-bd22-6b1042dfc19c:
+    model: bZ4X
+    variant: FWD
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 35}
+    source_url: https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/250812-bZ4X-press-pack.pdf
+    retrieved: 2026-12-24
+    notes: >
+      The British press packs give 30 minutes in July 2023, 45 in August 2023 and 35 in
+      August 2025, all for this battery; the latest is used.
+  # "PROACE Shuttle L 50 kWh" 2021, 50 kWh, 101 kW
+  1a013921-4fc3-4826-9c8f-b5822ca98bb7:
+    model: Proace Verso Electric
+    variant: Shuttle L 50 kWh
+    usable_kwh: 46.3
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery. The 11 kW
+      charger is an option.
+  # "shuttle l / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  a5a2bf01-c9fc-4422-845b-c46e94d701db:
+    duplicate_of: 1a013921-4fc3-4826-9c8f-b5822ca98bb7
+  # "PROACE Shuttle M 50 kWh" 2021, 50 kWh, 101 kW
+  8322a6d5-60f0-4ff3-b18d-a6375bcf0649:
+    model: Proace Verso Electric
+    variant: Shuttle M 50 kWh
+    usable_kwh: 46.3
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery. The 11 kW
+      charger is an option.
+  # "shuttle m / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  fba30b68-0215-4605-91c9-ac7d1013e582:
+    duplicate_of: 8322a6d5-60f0-4ff3-b18d-a6375bcf0649
+  # "PROACE Verso L 50 kWh" 2021, 50 kWh, 101 kW
+  a08c3a34-ff8d-4485-a237-a3b1ec021bc1:
+    model: Proace Verso Electric
+    variant: L 50 kWh
+    usable_kwh: 46.3
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery. The 11 kW
+      charger is an option.
+  # "verso l / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  a123cfbd-49f5-4bdf-9a28-dcdc6a6e9fd7:
+    duplicate_of: a08c3a34-ff8d-4485-a237-a3b1ec021bc1
+  # "verso m / 50kwh" 2021, 46.3 kWh, 46.3 kW
+  f252e1c0-63d7-4c97-9905-e6a141801137:
+    model: Proace Verso Electric
+    variant: M 50 kWh
+    usable_kwh: 46.3
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery. The 11 kW
+      charger is an option.
+  # "PROACE Verso M 50 kWh" 2024, 50 kWh, 101 kW
+  663e27df-6505-480a-ac25-c277b9686d38:
+    model: Proace Verso Electric
+    variant: M 50 kWh
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery.
+  # "PROACE Shuttle L 75 kWh" 2021, 75 kWh, 100 kW
+  c26a55f4-0199-4220-8a22-fc5f26a761a7:
+    model: Proace Verso Electric
+    variant: Shuttle L 75 kWh
+    usable_kwh: 68
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      68 kWh usable is the figure of Peugeot UK for the same battery; Toyota UK gives
+      69. The 11 kW charger is an option.
+  # "shuttle l / 75kwh" 2021, 68 kWh, 68 kW
+  491ff515-dcba-4df0-a7b9-b1f808484d18:
+    duplicate_of: c26a55f4-0199-4220-8a22-fc5f26a761a7
+  # "PROACE Shuttle M 75 kWh" 2021, 75 kWh, 100 kW
+  a150970e-8631-4d63-b696-4619b5d42cf0:
+    model: Proace Verso Electric
+    variant: Shuttle M 75 kWh
+    usable_kwh: 68
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      68 kWh usable is the figure of Peugeot UK for the same battery; Toyota UK gives
+      69. The 11 kW charger is an option.
+  # "shuttle m / 75kwh" 2021, 68 kWh, 68 kW
+  d3d59eb6-6d28-42fc-8ddc-c6dfd2143ced:
+    duplicate_of: a150970e-8631-4d63-b696-4619b5d42cf0
+  # "verso l / 75kwh" 2021, 68 kWh, 68 kW
+  19cd9f2b-a057-4575-b45b-ef665967b133:
+    model: Proace Verso Electric
+    variant: L 75 kWh
+    usable_kwh: 68
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      68 kWh usable is the figure of Peugeot UK for the same battery; Toyota UK gives
+      69. The 11 kW charger is an option.
+  # "verso m / 75kwh" 2021, 68 kWh, 68 kW
+  1776a776-f853-429f-99c3-0159a4246524:
+    model: Proace Verso Electric
+    variant: M 75 kWh
+    usable_kwh: 68
+    obc_kw: 7.4
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      68 kWh usable is the figure of Peugeot UK for the same battery; Toyota UK gives
+      69. The 11 kW charger is an option.
+  # "PROACE Verso L 75 kWh" 2024, 75 kWh, 100 kW
+  8b3bb451-585e-49f4-9709-8e3122a61279:
+    model: Proace Verso Electric
+    variant: L 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.toyota.co.uk/new-cars/proace-verso/specifications
+    retrieved: 2026-12-24
+    notes: >
+      68 kWh usable is the figure of Peugeot UK for the same battery; Toyota UK gives
+      69.
+  # "PROACE Verso M 75 kWh" 2024, 75 kWh, 100 kW
+  34e18fa6-10a4-436c-a527-2765067e3019:
+    model: Proace Verso Electric
+    variant: M 75 kWh
+    usable_kwh: 68
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 35acc9cb-95e7-b6de-5f64-a35089e3315a
+    charge_time: {from: 0, to: 80, minutes: 45}
+    source_url: https://www.toyota.co.uk/new-cars/proace-verso/specifications
+    retrieved: 2026-12-24
+    notes: >
+      68 kWh usable is the figure of Peugeot UK for the same battery; Toyota UK gives
+      69.
+  # "ProAce Electric / 50 kWh" 2021, 45 kWh, 100 kW
+  26c992bd-03f9-46d7-5bc4-7e478c23aa47:
+    model: Proace Electric
+    variant: "50 kWh"
+    usable_kwh: 46.3
+    source_url: https://newsroom.toyota.eu/toyota-further-expands-electric-line-up-choice-with-new-proace-verso-electric/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery. The measured
+      curve of the source stays: it agrees with the official 100 kW and 30 minutes.
+  # "ProAce City Electric / 50 kWh" 2021, 45 kWh, 100 kW
+  dbb8a458-92bd-84df-a3a6-34606b2dab50:
+    model: Proace City Electric
+    variant: "50 kWh"
+    usable_kwh: 46.3
+    source_url: https://newsroom.toyota.eu/toyota-proace-and-proace-city-raise-their-game-with-all-round-enhancements/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery. The measured
+      curve of the source stays: it agrees with the official 100 kW and 30 minutes.
+  # "city verso electric l1 / 50kwh" 2022, 46.3 kWh, 46.3 kW
+  811c0a0e-e11d-46a3-bbc4-9798a36c8b8d:
+    model: Proace City Verso Electric
+    variant: L1
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://newsroom.toyota.eu/toyota-proace-and-proace-city-raise-their-game-with-all-round-enhancements/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery.
+  # "city verso electric l2 / 50kwh" 2022, 46.3 kWh, 46.3 kW
+  9524db32-2456-48ee-903c-d4f007609272:
+    model: Proace City Verso Electric
+    variant: L2
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://newsroom.toyota.eu/toyota-proace-and-proace-city-raise-their-game-with-all-round-enhancements/
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery.
+  # "Proace City Verso Electric L1 50 kWh" 2024, 50 kWh, 100 kW
+  d8e39465-cb9a-4153-aa4a-ba09378836aa:
+    model: Proace City Verso Electric
+    variant: L1
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/240916-Proace-City-Verso-Tech-Specs.pdf
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery.
+  # "Proace City Verso Electric L2 50 kWh" 2024, 50 kWh, 100 kW
+  a4714fdf-79d8-46a6-9e69-054d0af9ba36:
+    model: Proace City Verso Electric
+    variant: L2
+    usable_kwh: 46.3
+    dc_max_kw: 100
+    dc_curve_basis: twin
+    dc_curve_from: 0079aec6-e65f-be1a-9a15-cb28ff6a2edd
+    charge_time: {from: 0, to: 80, minutes: 30}
+    source_url: https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/240916-Proace-City-Verso-Tech-Specs.pdf
+    retrieved: 2026-12-24
+    notes: >
+      46.3 kWh usable is the figure of Peugeot UK for the same battery.
+  # --- Lexus ---
+  # "RZ 450e" 2022, 71.4 kWh, 150 kW
+  ed264f4c-a42d-3d6e-bc8f-c098261d4721:
+    model: RZ 450e
+    variant: null
+    usable_kwh: 64
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.lexus.co.uk/content/dam/lexus/nmsc/united-kingdom/brochure/rz.pdf
+    retrieved: 2026-12-24
+    notes: >
+      71.4 kWh is the whole battery; 64 is its usable part, as in the Toyota bZ4X.
+  # "450e" 2023, 64 kWh, 64 kW
+  b3c5efc5-3380-4547-9280-1c69a8c16147:
+    model: RZ 450e
+    variant: null
+    obc_kw: 11
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.lexus.co.uk/content/dam/lexus/nmsc/united-kingdom/brochure/rz.pdf
+    retrieved: 2026-12-24
+  # "RZ 300e" 2023, 64 kWh, 147 kW
+  0ff167bc-3131-4bd7-88d1-161c76a6c473:
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 30}
+    source_url: https://www.lexus.co.uk/content/dam/lexus/nmsc/united-kingdom/brochure/rz.pdf
+    retrieved: 2026-12-24
+  # "300e" 2020, 45 kWh, 45 kW
+  c75ccd49-e38c-4211-af0d-c6b590b543a4:
+    model: UX 300e
+    variant: null
+    obc_kw: 6.6
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 0, to: 80, minutes: 50}
+    source_url: https://newsroom.lexus.eu/ux-300e-press-kit/
+    retrieved: 2026-12-24
+    notes: >
+      The kit gives the whole battery, 54.3 kWh.
+  # "UX 300e" 2023, 64 kWh, 50 kW
+  c2a863f0-c68e-48d1-bde8-cfe5a097113a:
+    obc_kw: 6.6
+    dc_max_kw: 50
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 80}
+    source_url: https://newsroom.lexus.eu/upgrades-improve-the-all-electric-lexus-ux-300e-compact-luxury-suv/
+    retrieved: 2026-12-24
+    notes: >
+      80 minutes at 125 A at most. The curve of the source took 63.
+  # "300e" 2023, 64 kWh, 64 kW
+  c745725a-c3f0-4f60-8e7c-227fd14a6a54:
+    duplicate_of: c2a863f0-c68e-48d1-bde8-cfe5a097113a
+  # --- Subaru ---
+  # "Solterra / AWD" 2022, 64 kWh, 150 kW
+  70b58a2f-76e8-fcb9-a2f9-638914d7f429:
+    dc_max_kw: 150
+    dc_curve_basis: fitted
+    charge_time: {from: 20, to: 80, minutes: 30}
+    source_url: https://subaru.co.uk/overview/solterra
+    retrieved: 2026-12-24
+    notes: >
+      The curve of the source took far less than the 30 minutes that Subaru gives from
+      20 to 80 per cent.
+  # "awd" 2022, 64 kWh, 64 kW
+  1a1dee6f-b8cc-434d-9e29-d49d30444927:
+    duplicate_of: 70b58a2f-76e8-fcb9-a2f9-638914d7f429
+  # --- Honda ---
+  # "advance" 2020, 28.5 kWh, 28.5 kW
+  f5ae893b-28dc-4302-8f18-57cdbc4dbf8e:
+    model: e
+    variant: Advance
+    obc_kw: 6.6
+    dc_max_kw: 50
+    dc_curve_basis: scaled
+    source_url: https://hondanews.eu/gb/en/cars/media/documenttext/199613/2020-honda-e-press-kit-1
+    retrieved: 2026-12-24
+    notes: >
+      Honda gives no peak: 31 minutes to 80 per cent at a 50 kW charger and 30 at one of
+      100 kW, both from the low charge light. So the car takes about 50 kW.
+  # "e:Ny1" 2023, 61.9 kWh, 61.9 kW
+  89ef5a3e-dd5c-af06-ada1-50a5d1abdada:
+    dc_max_kw: 78
+    dc_curve_basis: fitted
+    charge_time: {from: 10, to: 80, minutes: 45}
+    source_url: https://hondanews.eu/at/de/cars/media/pressreleases/443702/honda-eny1-2023-pressemappe
+    retrieved: 2026-12-24
+    notes: >
+      The kit gives the whole battery, 68.8 kWh.

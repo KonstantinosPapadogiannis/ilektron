@@ -62,7 +62,14 @@ Approved on 24/12/2026:
 | Polestar | 11 | Done: 12 rows corrected, 7 copies hidden |
 | Lotus | 2 | Done: 6 rows corrected, 1 copy hidden |
 | Zeekr | 3 | Done: 8 rows corrected, 3 copies hidden |
-| Ford 10, MG 10, BYD 9, the other 18 brands | 77 | Not started |
+| Ford | 10 | Done: 32 rows corrected (1 of them without DC), 3 copies hidden |
+| MG | 10 | Done: 17 rows corrected, 16 copies hidden |
+| Maxus | 1 | Done: 1 row corrected, 1 copy hidden, the EV80 not confirmed |
+| Toyota | 4 | Done: 19 rows corrected, 6 copies hidden |
+| Lexus | 3 | Done: 5 rows corrected, 1 copy hidden |
+| Subaru | 1 | Done: 1 row corrected, 1 copy hidden |
+| Honda | 2 | Done: 2 rows corrected, no copies; the second Honda e is pending in the source |
+| BYD 9, NIO 6, the other 12 brands | 46 | Not started |
 | Corsa-e, Mokka-e (pending in the source) | - | Not started |
 | The 12 rows of `vehicles_extra.yaml` without a curve | - | Not started |
 
@@ -476,3 +483,37 @@ sheet and the Swiss Zoe price list (410). `nissannews.com` gives only its menus 
 **Refused or gone:** the specification tables of Volvo's old newsroom now lead to the list of press
 releases; the archived Belgian table is used. The Polestar 2 page of 2023 comes from the archive too.
 One hidden row was not a kW = kWh copy: `a746d26e`, the XC40 P8 of 2020 again.
+
+## Ford, MG, Maxus, Toyota, Lexus, Subaru, Honda
+
+- **No official curve.** All give a peak and a time, except for the first MG ZS EV and the Honda e (time only).
+- **Measured curves that go, because the maker's own time is much longer:** the Mustang Mach-E
+  Extended Range and GT of 2022 (30 minutes from 10 to 80 per cent, Ford says 45), the UX 300e of
+  2023 (63, Lexus says 80), the Solterra.
+- **Measured curves that stay:** the Mach-E Standard Range of 2022, the MG5 of 2020, the ZS EV of 2022
+  and its Standard Range, the Proace and the Proace City.
+- The Mach-E of 2024 takes 150 kW with the Standard Range too, and needs 32 to 36 minutes.
+- The Focus Electric of 2013 has no DC charging. Ford calls it new for the car of 2017.
+- The British ZS EV takes 76 kW DC and 7 kW AC, the European one 92 and 11. Both are kept.
+- The ZS EV Long Range and Standard Range of the source move to 2021, the year of the renewed car; the
+  MG5 with 61.1 kWh too.
+- The Proace and Proace City with 50 kWh have 46.3 kWh usable, like the Peugeots with the same battery.
+- 71.4 kWh is the whole battery of the bZ4X, the RZ and the Solterra; 64 is the usable part.
+
+**Not confirmed:**
+
+| What | Rows |
+|---|---|
+| 10 to 80 per cent of the bZ4X: Toyota UK gives 30, 45 and 35 minutes in three press packs; the latest is used | `32d73f44`, `0ba6ae1c` |
+| Usable kWh of the Mach-E Extended Range: 88 in the sheets of 2020 and 2024, 91 in the price list of 2023; each row keeps its own | Mach-E |
+| Mach-E Standard Range of 2024: only the sheet of model year 2025 was found | `13eb81e6`, `00ad1272` |
+| Peak of the first ZS EV: MG gives none; 50 kW is what its 40 minutes need | `4d83b382` |
+| Peak of the MG5 of July 2021: that of the same battery in the European car | `e129a076` |
+| kW and time of the ZS EV Standard Range: nothing published for it was found | `8b0195b6` |
+| Peak of the Honda e: Honda gives 31 minutes at a 50 kW charger and 30 at 100 kW, so 50 kW is used | `f5ae893b` |
+| EV80: no page of the maker was found; the row stays as it was | `2ae110f8` |
+
+**Refused or gone:** `media.ford.com` is retired, so its sheets come from the archive; a support page
+of ford.com answered 403 and is not used. The brochures of `mg.co.uk` lead to its media centre and
+the EV80 page of `maxus.se` is gone. Hidden rows that were not kW = kWh copies: `95f31d11`,
+`19a3be79`, `648346fc`, `87057bdd`, `10efce79`, `188ee036`.
