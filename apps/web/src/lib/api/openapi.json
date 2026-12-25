@@ -1429,7 +1429,8 @@
           "start_at": {
             "type": "string",
             "format": "date-time",
-            "title": "Start At"
+            "title": "Start At",
+            "description": "When charging starts. Time-of-day tariffs are read on the station's clock, its time zone in the registry, Europe/Athens when it names none or an unknown one: a time with an offset or Z is converted to that zone, a time without one is taken as the station's local time."
           },
           "parking_minutes": {
             "type": "integer",

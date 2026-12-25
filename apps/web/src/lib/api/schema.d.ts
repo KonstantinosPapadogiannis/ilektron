@@ -574,6 +574,7 @@ export interface components {
             /**
              * Start At
              * Format: date-time
+             * @description When charging starts. Time-of-day tariffs are read on the station's clock, its time zone in the registry, Europe/Athens when it names none or an unknown one: a time with an offset or Z is converted to that zone, a time without one is taken as the station's local time.
              */
             start_at: string;
             /**

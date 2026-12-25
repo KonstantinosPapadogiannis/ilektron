@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from zoneinfo import ZoneInfo
 
@@ -82,6 +82,48 @@ def test_time_of_use_splits_the_session_at_the_tariff_change() -> None:
     )
     assert result.net == Decimal("7.00")
     assert result.total == Decimal("7.42")
+
+
+def test_time_of_use_reads_the_wall_clock_of_a_fixed_offset_start() -> None:
+    """The API's ``start_at`` arrives with a fixed offset (pydantic's ``+02:00``), not a
+    named zone; its time of day still compares with the elements' local times."""
+    tariff = _tariff(
+        [
+            _energy_element("0.40", "6", start_time="07:00", end_time="23:00"),
+            _energy_element("0.30", "6", start_time="23:00", end_time="07:00"),
+        ]
+    )
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(
+            kwh=Decimal("20"),
+            minutes=60,
+            start_at=datetime(2026, 12, 17, 22, 30, tzinfo=timezone(timedelta(hours=2))),
+        ),
+    )
+    assert result.total == Decimal("7.42")
+
+
+def test_a_night_flat_fee_applies_at_a_fixed_offset_start() -> None:
+    tariff = _tariff(
+        [
+            {
+                "price_components": [{"type": "FLAT", "price": "1.00", "vat": "6"}],
+                "restrictions": {"start_time": "23:00", "end_time": "07:00"},
+            },
+            _energy_element("0.40", "6"),
+        ]
+    )
+    result = estimate_session_cost(
+        tariff,
+        SessionInput(
+            kwh=Decimal("10"),
+            minutes=30,
+            start_at=datetime(2026, 12, 17, 23, 30, tzinfo=timezone(timedelta(hours=2))),
+        ),
+    )
+    assert result.net == Decimal("5.00")
+    assert result.total == Decimal("5.30")
 
 
 def test_empty_vat_gives_net_amount_and_not_declared_flag() -> None:

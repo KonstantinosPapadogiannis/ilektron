@@ -9,11 +9,18 @@ instead of silently picking one. The top-level fields still describe the first t
 by ``connector_tariffs.position``, so a client reading only ``net``/``total`` keeps
 working. A connector with no current tariff is ``404 tariff_not_found``: the API never
 guesses a price.
+
+A tariff's time-of-day restrictions (``start_time``/``end_time``) are on the station's
+clock (OCPI), so ``start_at`` is moved to the station's zone, ``locations.time_zone``,
+before the engine reads its time of day: a time with an offset is converted, one
+without is taken as the station's wall-clock time. A station that names no zone, or
+one we do not know, is read in Europe/Athens (ADR 0013).
 """
 
 from __future__ import annotations
 
 from collections.abc import AsyncIterator
+from datetime import datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Request
@@ -26,6 +33,7 @@ from ilektron_api.cost.schemas import (
     CostEstimateOut,
     CostEstimateRequest,
 )
+from ilektron_api.domain.ranking.hours import zone_of
 from ilektron_api.domain.tariffs.engine import estimate_session_cost
 from ilektron_api.domain.tariffs.model import SessionEstimate, SessionInput
 from ilektron_common.problem import ProblemError
@@ -49,6 +57,13 @@ def _estimate(row: Any, session_input: SessionInput) -> SessionEstimate:
     return estimate_session_cost(tariff, session_input)
 
 
+def _on_station_clock(start_at: datetime, time_zone: str | None) -> datetime:
+    zone = zone_of(time_zone)
+    if start_at.tzinfo is None:
+        return start_at.replace(tzinfo=zone)
+    return start_at.astimezone(zone)
+
+
 @router.post("/estimate", response_model=CostEstimateOut)
 async def estimate(
     body: CostEstimateRequest, session: Annotated[AsyncSession, Depends(get_session)]
@@ -57,10 +72,12 @@ async def estimate(
         await session.execute(
             text(
                 """
-                SELECT t.id, t.currency, t.type, t.elements, t.raw
+                SELECT t.id, t.currency, t.type, t.elements, t.raw, l.time_zone
                 FROM connector_tariffs ct
                 JOIN tariffs t ON t.id = ct.tariff_id
                 JOIN connectors c ON c.id = ct.connector_id
+                JOIN evses e ON e.id = c.evse_id
+                JOIN locations l ON l.id = e.location_id
                 WHERE ct.connector_id = :connector_id AND c.removed_at IS NULL
                 ORDER BY ct.position
                 """
@@ -79,7 +96,7 @@ async def estimate(
     session_input = SessionInput(
         kwh=body.kwh,
         minutes=body.minutes,
-        start_at=body.start_at,
+        start_at=_on_station_clock(body.start_at, rows[0].time_zone),
         parking_minutes=body.parking_minutes,
     )
     estimates = [(row, _estimate(row, session_input)) for row in rows]

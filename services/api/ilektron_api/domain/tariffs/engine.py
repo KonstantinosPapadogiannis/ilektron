@@ -14,6 +14,10 @@ total is rounded; never per period. VAT is per component. Every amount is worked
 exactly, as a ``Fraction``, and only what the engine returns is rounded half up to the
 cent (ADR 0030): the net, the total, the VAT as their difference, and breakdown lines
 that add up to the net.
+
+Time-of-day restrictions are read on the clock ``start_at`` carries: the callers hand it
+over in the station's zone (the cost router, the ranking), and the engine compares its
+wall-clock time, whatever kind of ``tzinfo`` it has.
 """
 
 from __future__ import annotations
@@ -81,14 +85,14 @@ def _split_into_periods(
     elapsed = 0
     while elapsed < total_minutes:
         instant = start_at + timedelta(minutes=elapsed)
-        element = _active_element(elements, component_type, instant.timetz())
+        element = _active_element(elements, component_type, instant.time())
         if element is None:
             elapsed += 1
             continue
         run = 1
         while elapsed + run < total_minutes:
             next_instant = start_at + timedelta(minutes=elapsed + run)
-            if _active_element(elements, component_type, next_instant.timetz()) is not element:
+            if _active_element(elements, component_type, next_instant.time()) is not element:
                 break
             run += 1
         periods.append(_Period(start_at=instant, minutes=run, element=element))
@@ -280,7 +284,7 @@ def estimate_session_cost(tariff: dict[str, Any], session: SessionInput) -> Sess
     if parking_line is not None:
         lines.append(parking_line)
 
-    flat_element = _active_element(elements, "FLAT", session.start_at.timetz())
+    flat_element = _active_element(elements, "FLAT", session.start_at.time())
     if flat_element is not None:
         component = _component(flat_element, "FLAT")
         lines.append(

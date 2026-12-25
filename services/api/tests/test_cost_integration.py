@@ -39,10 +39,13 @@ async def engine(migrated_db: Settings) -> AsyncIterator[AsyncEngine]:
     await eng.dispose()
 
 
-async def _seed_connector_with_tariffs(engine: AsyncEngine, *, tariffs: list[dict]) -> int:
+async def _seed_connector_with_tariffs(
+    engine: AsyncEngine, *, tariffs: list[dict], time_zone: str | None = None
+) -> int:
     """Seeds one connector with one or more current tariffs (``position`` 0, 1, ...).
     Each ``tariffs`` entry is ``{"elements": [...], "min_price": {...}, "max_price": {...}}``
-    (the latter two optional) -- the raw OCPI tariff object shape (ADR 0014)."""
+    (the latter two optional) -- the raw OCPI tariff object shape (ADR 0014).
+    ``time_zone`` is the location's IANA zone, as the registry gives it (or not)."""
     import hashlib
     import json
 
@@ -55,14 +58,15 @@ async def _seed_connector_with_tariffs(engine: AsyncEngine, *, tariffs: list[dic
             """
             INSERT INTO locations (
                 id, country_code, party_id, operator_id, name, address, city, postal_code,
-                country, geom, publish, is_test, last_updated
+                country, geom, publish, is_test, last_updated, time_zone
             ) VALUES (
                 'GR-COST-1', 'GR', 'PPC', $1, 'Σταθμός δοκιμής', 'Οδός 1', 'Αθήνα', '12345', 'GRC',
-                ST_SetSRID(ST_MakePoint(23.73, 37.98), 4326)::geography, true, false, $2
+                ST_SetSRID(ST_MakePoint(23.73, 37.98), 4326)::geography, true, false, $2, $3
             )
             """,
             operator_id,
             NOW,
+            time_zone,
         )
         evse_id = await conn.fetchval(
             """
@@ -110,8 +114,27 @@ async def _seed_connector_with_tariffs(engine: AsyncEngine, *, tariffs: list[dic
         return connector_id
 
 
-async def _seed_connector_with_tariff(engine: AsyncEngine, *, elements: list[dict]) -> int:
-    return await _seed_connector_with_tariffs(engine, tariffs=[{"elements": elements}])
+async def _seed_connector_with_tariff(
+    engine: AsyncEngine, *, elements: list[dict], time_zone: str | None = None
+) -> int:
+    return await _seed_connector_with_tariffs(
+        engine, tariffs=[{"elements": elements}], time_zone=time_zone
+    )
+
+
+# The brief's time-of-use case (features.md §M1): 0.40 €/kWh 07:00-23:00, 0.30 €/kWh
+# 23:00-07:00, VAT 6 %. 20 kWh over 60 minutes from 22:30 local bill 10 kWh at each
+# rate, 7.00 € net and 7.42 € with VAT; all 20 at the day rate would be 8.48 €.
+DAY_NIGHT = [
+    {
+        "price_components": [{"type": "ENERGY", "price": "0.40", "vat": "6"}],
+        "restrictions": {"start_time": "07:00", "end_time": "23:00"},
+    },
+    {
+        "price_components": [{"type": "ENERGY", "price": "0.30", "vat": "6"}],
+        "restrictions": {"start_time": "23:00", "end_time": "07:00"},
+    },
+]
 
 
 @pytest.fixture
@@ -211,3 +234,88 @@ async def test_single_tariff_connector_has_no_range(
     assert body["multiple_tariffs"] is False
     assert body["range_net"] is None
     assert body["alternatives"] == []
+
+
+async def _day_night_total(
+    engine: AsyncEngine, client: AsyncClient, start_at: str, time_zone: str | None
+) -> str:
+    connector_id = await _seed_connector_with_tariff(
+        engine, elements=DAY_NIGHT, time_zone=time_zone
+    )
+    r = await client.post(
+        "/v1/cost/estimate",
+        json={"connector_id": connector_id, "kwh": "20", "minutes": 60, "start_at": start_at},
+    )
+    assert r.status_code == 200, r.text
+    return r.json()["total"]
+
+
+async def test_day_night_tariff_with_an_athens_offset(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    """The fixed offset pydantic parses ``+02:00`` into used to reach the engine's
+    time-of-day comparison as an aware time: a TypeError, then a 500."""
+    total = await _day_night_total(engine, client, "2026-12-17T22:30:00+02:00", "Europe/Athens")
+    assert total == "7.42"
+
+
+async def test_day_night_tariff_reads_a_utc_start_in_the_station_zone(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # 20:30Z is 22:30 in Athens in winter; read as 20:30 it would all be day rate, 8.48 €.
+    total = await _day_night_total(engine, client, "2026-12-17T20:30:00Z", "Europe/Athens")
+    assert total == "7.42"
+
+
+async def test_day_night_tariff_follows_summer_time(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # Athens is UTC+3 in July: 19:30Z is 22:30 there.
+    total = await _day_night_total(engine, client, "2027-07-15T19:30:00Z", "Europe/Athens")
+    assert total == "7.42"
+
+
+async def test_day_night_tariff_in_a_registry_zone_other_than_athens(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # The registry gives some Greek stations Europe/Sofia, whose rules are Athens' own.
+    total = await _day_night_total(engine, client, "2026-12-17T20:30:00Z", "Europe/Sofia")
+    assert total == "7.42"
+
+
+async def test_day_night_tariff_uses_the_station_zone_not_a_fixed_one(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # 20:30Z is 20:30 in London in December: the whole hour at the day rate.
+    total = await _day_night_total(engine, client, "2026-12-17T20:30:00Z", "Europe/London")
+    assert total == "8.48"
+
+
+async def test_day_night_tariff_without_a_station_zone_falls_back_to_athens(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    total = await _day_night_total(engine, client, "2026-12-17T20:30:00Z", None)
+    assert total == "7.42"
+
+
+async def test_day_night_tariff_with_an_unknown_station_zone_falls_back_to_athens(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    total = await _day_night_total(engine, client, "2026-12-17T20:30:00Z", "Mars/Olympus")
+    assert total == "7.42"
+
+
+async def test_day_night_tariff_reads_a_naive_start_as_station_wall_time(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    total = await _day_night_total(engine, client, "2026-12-17T22:30:00", "Europe/Athens")
+    assert total == "7.42"
+
+
+async def test_day_night_tariff_reads_a_naive_start_on_a_station_clock_of_its_own(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    """22:30 on a London station's clock, not the machine's: with the Athens case above,
+    a naive time read in the process's own zone fails one of the two wherever it runs."""
+    total = await _day_night_total(engine, client, "2026-12-17T22:30:00", "Europe/London")
+    assert total == "7.42"

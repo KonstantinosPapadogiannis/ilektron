@@ -12,7 +12,14 @@ class CostEstimateRequest(BaseModel):
     connector_id: int
     kwh: Decimal = Field(ge=0)
     minutes: int = Field(ge=0)
-    start_at: datetime
+    start_at: datetime = Field(
+        description=(
+            "When charging starts. Time-of-day tariffs are read on the station's clock, "
+            "its time zone in the registry, Europe/Athens when it names none or an "
+            "unknown one: a time with an offset or Z is converted to that zone, a time "
+            "without one is taken as the station's local time."
+        )
+    )
     parking_minutes: int = Field(default=0, ge=0)
 
 
