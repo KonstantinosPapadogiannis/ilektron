@@ -1,0 +1,39 @@
+services/worker/tests/test_position_doubts.py::test_the_repo_file_holds_the_four_checked_stations PASSED
+services/worker/tests/test_position_doubts.py::test_an_entry_is_read_as_written PASSED
+services/worker/tests/test_position_doubts.py::test_no_entries_doubt_nothing[empty file] PASSED
+services/worker/tests/test_position_doubts.py::test_no_entries_doubt_nothing[empty list] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[unknown kind] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[empty id] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[checked not a date] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[lat outside Greece] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[lon not a number] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[city not text] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[empty reason] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[unknown key] PASSED
+services/worker/tests/test_position_doubts.py::test_bad_entries_are_refused[missing name] PASSED
+services/worker/tests/test_position_doubts.py::test_a_repeated_id_is_refused PASSED
+services/worker/tests/test_position_doubts.py::test_the_doubt_holds_while_the_feed_gives_the_checked_values PASSED
+services/worker/tests/test_position_doubts.py::test_spaces_and_case_are_not_a_change PASSED
+services/worker/tests/test_position_doubts.py::test_a_point_moved_by_more_than_a_metre_ends_it PASSED
+services/worker/tests/test_position_doubts.py::test_a_new_address_or_town_ends_it[address] PASSED
+services/worker/tests/test_position_doubts.py::test_a_new_address_or_town_ends_it[city] PASSED
+services/worker/tests/test_position_doubts.py::test_a_station_the_database_does_not_hold_ends_it PASSED
+services/worker/tests/test_position_doubts_integration.py::test_each_held_doubt_opens_one_issue PASSED
+services/worker/tests/test_position_doubts_integration.py::test_a_second_run_keeps_the_same_issue PASSED
+services/worker/tests/test_position_doubts_integration.py::test_a_moved_point_closes_it_and_says_why PASSED
+services/worker/tests/test_position_doubts_integration.py::test_a_new_town_closes_an_address_doubt PASSED
+services/worker/tests/test_position_doubts_integration.py::test_an_entry_taken_off_the_list_is_closed PASSED
+services/worker/tests/test_position_doubts_integration.py::test_a_changed_kind_closes_the_old_issue_and_opens_the_new PASSED
+services/worker/tests/test_position_doubts_integration.py::test_a_station_back_to_the_checked_values_opens_a_new_issue PASSED
+services/worker/tests/test_position_doubts_integration.py::test_a_station_not_in_the_database_opens_nothing PASSED
+services/worker/tests/test_position_doubts_integration.py::test_other_kinds_of_issue_are_left_alone PASSED
+services/worker/tests/test_scheduler.py::test_register_jobs_adds_heartbeat PASSED
+services/worker/tests/test_scheduler.py::test_heartbeat_sets_gauge PASSED
+services/worker/tests/test_scheduler.py::test_the_static_job_carries_the_position_doubts PASSED
+services/worker/tests/test_scheduler.py::test_every_static_sync_is_followed_by_the_doubts PASSED
+services/worker/tests/test_scheduler.py::test_a_dynamic_sync_leaves_the_doubts_alone PASSED
+services/worker/tests/test_scheduler.py::test_a_failed_reconcile_is_not_fatal PASSED
+services/api/tests/domain/test_ranking_rank.py::test_a_station_whose_point_is_in_doubt_is_left_out_and_counted PASSED
+services/api/tests/domain/test_ranking_rank.py::test_a_doubtful_point_is_counted_only_where_the_car_could_have_charged PASSED
+services/api/tests/domain/test_ranking_rank.py::test_a_station_whose_address_is_in_doubt_is_ranked_as_usual PASSED
+====================== 38 passed, 32 deselected in 1.92s =======================

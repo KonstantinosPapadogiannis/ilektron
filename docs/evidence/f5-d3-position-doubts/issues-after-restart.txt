@@ -1,0 +1,7 @@
+      kind      | severity |                  entity_id                   |      name_in_feed      |  checked   |         first_seen_at         | resolved_at
+----------------+----------+----------------------------------------------+------------------------+------------+-------------------------------+-------------
+ position_doubt | warning  | GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd | Kokkonis Mercedes Benz | 2026-12-25 | 2026-12-25 10:26:33.565882+00 |
+ address_doubt  | info     | GR-PPC-Scs40832-L                            | VW Kapageridis         | 2026-12-25 | 2026-12-25 10:26:33.565882+00 |
+ address_doubt  | info     | GR-PPC-Scs42080-L                            | ROLOI CAFEE, ARGOS     | 2026-12-25 | 2026-12-25 10:26:33.565882+00 |
+ address_doubt  | info     | GR-PPC-Scs32731-L                            | G065 AB Melissia       | 2026-12-25 | 2026-12-25 10:26:33.565882+00 |
+(4 rows)

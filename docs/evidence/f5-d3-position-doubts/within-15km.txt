@@ -1,0 +1,6 @@
+                      id                      |    slug     |  km
+----------------------------------------------+-------------+-------
+ GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd | her-airport | 14.74
+ GR-PPC-Scs32731-L                            | larissis    | 11.69
+ GR-PPC-Scs32731-L                            | syntagma    | 11.88
+(3 rows)

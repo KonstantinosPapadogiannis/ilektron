@@ -1,0 +1,11 @@
+services/api/tests/test_stations_integration.py::test_a_hand_checked_doubt_is_on_the_list_and_the_station_page PASSED
+services/api/tests/test_search_integration.py::test_a_hand_checked_doubt_travels_with_the_result PASSED
+services/api/tests/test_rank_integration.py::test_an_option_says_where_on_what_when_and_for_how_much PASSED
+services/api/tests/test_rank_integration.py::test_the_stations_that_drop_out_are_counted_by_their_stage PASSED
+services/api/tests/test_rank_integration.py::test_only_the_stations_worth_driving_to_are_routed PASSED
+services/api/tests/test_rank_integration.py::test_an_address_in_doubt_ranks_as_usual_and_carries_its_note PASSED
+services/api/tests/test_rank_integration.py::test_with_nothing_worth_driving_to_the_roads_are_not_asked PASSED
+services/api/tests/test_rank_integration.py::test_a_plan_leaves_out_a_station_whose_point_is_in_doubt PASSED
+services/api/tests/test_fit_integration.py::test_a_stop_whose_point_is_in_doubt_is_left_out PASSED
+services/api/tests/test_handover_integration.py::test_a_station_whose_point_is_in_doubt_is_not_counted PASSED
+====================== 10 passed, 183 deselected in 6.98s ======================

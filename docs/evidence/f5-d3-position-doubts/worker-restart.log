@@ -1,0 +1,3 @@
+{"ts": "2026-12-25T10:26:33.565+00:00", "level": "info", "logger": "ilektron_worker", "msg": "sync run", "feed": "static", "outcome": "not_modified", "run_id": 926}
+{"ts": "2026-12-25T10:26:33.581+00:00", "level": "info", "logger": "ilektron_worker", "msg": "position doubts", "held": 4, "opened": 4, "closed": 0, "not_held": 0}
+{"ts": "2026-12-25T10:26:35.372+00:00", "level": "info", "logger": "ilektron_worker", "msg": "worker started", "jobs": ["heartbeat", "sync-dynamic", "sync-static", "retention"]}

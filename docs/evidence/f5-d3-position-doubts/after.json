@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-25T10:27:55Z",
+  "stations": [
+    {
+      "id": "GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd",
+      "name": "Kokkonis Mercedes Benz",
+      "address": "6ο χιλιόμετρο Σερρών-Θεσσαλονίκης, Σερρών",
+      "city": "Λευκώνας",
+      "lat": "35.3326",
+      "lon": "25.336047",
+      "doubt": "position",
+      "search_doubt": "position"
+    },
+    {
+      "id": "GR-PPC-Scs40832-L",
+      "name": "VW Kapageridis",
+      "address": "ΔΕΗ blue - ΔΕΘ (private) ",
+      "city": "Athina",
+      "lat": "37.93361",
+      "lon": "22.90916",
+      "doubt": "address",
+      "search_doubt": "address"
+    },
+    {
+      "id": "GR-PPC-Scs42080-L",
+      "name": "ROLOI CAFEE, ARGOS",
+      "address": "Stock ABB - Test ",
+      "city": "Metamorfosi",
+      "lat": "37.649622",
+      "lon": "22.729332",
+      "doubt": "address",
+      "search_doubt": "address"
+    },
+    {
+      "id": "GR-PPC-Scs32731-L",
+      "name": "G065 AB Melissia",
+      "address": "AB  Melissia ",
+      "city": "Chalkida",
+      "lat": "38.051594",
+      "lon": "23.830796",
+      "doubt": "address",
+      "search_doubt": "address"
+    }
+  ],
+  "handover_points_15km": [
+    {
+      "id": "ath-airport",
+      "stations": 203,
+      "dc_stations": 52,
+      "dc_50kw_plus": 36
+    },
+    {
+      "id": "piraeus-port",
+      "stations": 525,
+      "dc_stations": 161,
+      "dc_50kw_plus": 101
+    },
+    {
+      "id": "rafina-port",
+      "stations": 135,
+      "dc_stations": 40,
+      "dc_50kw_plus": 28
+    },
+    {
+      "id": "larissis",
+      "stations": 773,
+      "dc_stations": 234,
+      "dc_50kw_plus": 154
+    },
+    {
+      "id": "syntagma",
+      "stations": 790,
+      "dc_stations": 237,
+      "dc_50kw_plus": 156
+    },
+    {
+      "id": "glyfada",
+      "stations": 445,
+      "dc_stations": 117,
+      "dc_50kw_plus": 73
+    },
+    {
+      "id": "skg-airport",
+      "stations": 156,
+      "dc_stations": 45,
+      "dc_50kw_plus": 29
+    },
+    {
+      "id": "her-airport",
+      "stations": 90,
+      "dc_stations": 25,
+      "dc_50kw_plus": 19
+    },
+    {
+      "id": "cha-airport",
+      "stations": 49,
+      "dc_stations": 18,
+      "dc_50kw_plus": 13
+    },
+    {
+      "id": "rho-airport",
+      "stations": 73,
+      "dc_stations": 18,
+      "dc_50kw_plus": 15
+    }
+  ],
+  "plan_her_airport_15km": {
+    "stations_considered": 91,
+    "excluded": {
+      "incompatible": 0,
+      "out_of_service": 7,
+      "restricted": 0,
+      "position_doubt": 1,
+      "unreachable": 0,
+      "closed": 0
+    },
+    "options": [
+      {
+        "rank": 1,
+        "id": "GR-HEC-SR162",
+        "name": "BP Kalypso R162 - Heraklion",
+        "doubt": null
+      },
+      {
+        "rank": 2,
+        "id": "GR-HEC-SR290",
+        "name": "EKO Kalypso R290 - Heraklion Crete",
+        "doubt": null
+      },
+      {
+        "rank": 3,
+        "id": "GR-PPC-Scs42398-L",
+        "name": "Top Parks Irakleio",
+        "doubt": null
+      },
+      {
+        "rank": 4,
+        "id": "GR-HEC-SR085",
+        "name": "EKO Kalypso R085 - Heraklion Crete",
+        "doubt": null
+      },
+      {
+        "rank": 5,
+        "id": "GR-PPC-Scs42869-L",
+        "name": "CHANGAN - VELMAR IRAKLEIO",
+        "doubt": null
+      },
+      {
+        "rank": 6,
+        "id": "GR-NRG-S46",
+        "name": "Shell 124",
+        "doubt": null
+      }
+    ],
+    "kokkonis_offered": false
+  }
+}
