@@ -1,0 +1,63 @@
+# Stations whose position or address, as the operator states it in the MYFAH feed, was
+# checked by hand and found wrong (decision 3 of Φ5-T1, ADR 0033). Kept by hand: add an
+# entry only with the evidence behind it.
+#
+# kind: position  the point is far from the place the address names. The station keeps its
+#                 pin and its page, with a note, and is left out of every automatic pick
+#                 (rank, handover plan, route, handover point counts).
+# kind: address   the point is right, the address or town is not. The station stays
+#                 everywhere, with a softer note.
+#
+# lat, lon, address and city are the values the feed gave on the day of the check, copied
+# exactly, spaces included. The doubt holds while the feed still gives them: a point that
+# moves by more than 1 m, or an address or town that changes (beyond spaces and case),
+# closes it by itself, and the worker logs a warning so the entry can be checked again.
+# The worker reads this file at startup: restart it after an edit.
+position_doubts:
+  - id: GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd
+    kind: position
+    name_in_feed: "Kokkonis Mercedes Benz"
+    checked: 2026-12-25
+    lat: 35.3326
+    lon: 25.336047
+    address: "6ο χιλιόμετρο Σερρών-Θεσσαλονίκης, Σερρών"
+    city: "Λευκώνας"
+    reason: >-
+      The point is Stella Fitness Park's charger in Ανάληψη, Crete, to the metre; the
+      address, and the workshop's own site, put it on the Σέρρες–Θεσσαλονίκη road by Serres.
+    evidence: docs/evidence/f5-d3-position-doubts/review.md
+  - id: GR-PPC-Scs40832-L
+    kind: address
+    name_in_feed: "VW Kapageridis"
+    checked: 2026-12-25
+    lat: 37.93361
+    lon: 22.90916
+    address: "ΔΕΗ blue - ΔΕΘ (private) "
+    city: "Athina"
+    reason: >-
+      The point is on Πατρών, Κόρινθος, where the dealer is; the address is an internal
+      label and the town is Athina.
+    evidence: docs/evidence/f5-d3-position-doubts/review.md
+  - id: GR-PPC-Scs42080-L
+    kind: address
+    name_in_feed: "ROLOI CAFEE, ARGOS"
+    checked: 2026-12-25
+    lat: 37.649622
+    lon: 22.729332
+    address: "Stock ABB - Test "
+    city: "Metamorfosi"
+    reason: >-
+      The point is on Κορίνθου–Άργους, Άργος, as the name says; the address is an internal
+      label and the town is Metamorfosi.
+    evidence: docs/evidence/f5-d3-position-doubts/review.md
+  - id: GR-PPC-Scs32731-L
+    kind: address
+    name_in_feed: "G065 AB Melissia"
+    checked: 2026-12-25
+    lat: 38.051594
+    lon: 23.830796
+    address: "AB  Melissia "
+    city: "Chalkida"
+    reason: >-
+      The point is in Μελίσσια, Attica, as the name says; the town is Chalkida, in Evia.
+    evidence: docs/evidence/f5-d3-position-doubts/review.md

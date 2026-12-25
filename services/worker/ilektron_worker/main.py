@@ -7,7 +7,10 @@ the daily ``status_events`` partition maintenance of Φ1-T4 (decision 12). The v
 catalogue (Φ4-T1, ADR 0022) is imported once on startup, after both feeds; its source is
 frozen, so it has no interval job, and a failure leaves the rows as they were. The handover
 points (Φ4-T2, ADR 0025) are loaded from ``config/handover_points.yaml`` first of all, the
-same way: once, and never fatal. Each job has
+same way: once, and never fatal. The hand-checked position doubts of
+``config/position_doubts.yaml`` (ADR 0033) are reconciled after every static sync, whatever
+its outcome, since only that sync changes a location's point or address; a bad file stops
+the worker at startup, a failed reconcile does not. Each job has
 ``max_instances=1``, so a slow run is skipped rather than overlapped (the swap's own
 advisory lock would also serialize the sync jobs, but skipping avoids a backlog of
 waiting GETs); ``coalesce=True`` collapses any missed firings into one.
@@ -36,6 +39,11 @@ from ilektron_worker.collector.sync import sync_feed
 from ilektron_worker.exclusions import load_test_location_ids
 from ilektron_worker.handover_points import load_handover_points, write_handover_points
 from ilektron_worker.ocpi.parse import FeedKind
+from ilektron_worker.position_doubts import (
+    PositionDoubt,
+    load_position_doubts,
+    reconcile_position_doubts,
+)
 from ilektron_worker.vehicles_import import import_vehicles
 
 log = logging.getLogger("ilektron_worker")
@@ -53,6 +61,7 @@ async def _run_sync(
     feed: FeedKind,
     test_location_ids: frozenset[str],
     brand_rules: tuple[BrandRule, ...] = (),
+    position_doubts: tuple[PositionDoubt, ...] = (),
 ) -> None:
     result = await sync_feed(
         engine, client, feed, test_location_ids=test_location_ids, brand_rules=brand_rules
@@ -61,6 +70,18 @@ async def _run_sync(
         "sync run",
         extra={"feed": feed, "outcome": result.outcome, "run_id": result.run_id},
     )
+    if feed == "static":
+        await _run_position_doubts(engine, position_doubts)
+
+
+async def _run_position_doubts(engine: AsyncEngine, doubts: tuple[PositionDoubt, ...]) -> None:
+    try:
+        counts = await reconcile_position_doubts(engine, doubts, now=datetime.now(UTC))
+    except Exception:
+        # Never fatal: the open issues stay as they were until the next static sync.
+        log.exception("position doubts reconcile failed")
+        return
+    log.info("position doubts", extra=counts)
 
 
 async def _run_handover_points(engine: AsyncEngine, config_dir: Path) -> None:
@@ -103,6 +124,7 @@ def register_jobs(
     client: httpx.AsyncClient | None = None,
     test_location_ids: frozenset[str] = frozenset(),
     brand_rules: tuple[BrandRule, ...] = (),
+    position_doubts: tuple[PositionDoubt, ...] = (),
 ) -> None:
     scheduler.add_job(_heartbeat, "interval", seconds=30, id="heartbeat")
     if engine is None or client is None:
@@ -116,7 +138,7 @@ def register_jobs(
         "interval",
         seconds=300,
         id="sync-dynamic",
-        args=(engine, client, "dynamic", test_location_ids, brand_rules),
+        args=(engine, client, "dynamic", test_location_ids, brand_rules, ()),
         max_instances=1,
         coalesce=True,
     )
@@ -125,7 +147,7 @@ def register_jobs(
         "interval",
         hours=1,
         id="sync-static",
-        args=(engine, client, "static", test_location_ids, brand_rules),
+        args=(engine, client, "static", test_location_ids, brand_rules, position_doubts),
         max_instances=1,
         coalesce=True,
     )
@@ -149,6 +171,7 @@ async def main() -> None:
     client = httpx.AsyncClient()
     test_location_ids = load_test_location_ids(settings.config_dir / "exclusions.yaml")
     brand_rules = load_brand_rules(settings.config_dir / "brands.yaml")
+    position_doubts = load_position_doubts(settings.config_dir / "position_doubts.yaml")
 
     scheduler = AsyncIOScheduler(timezone="UTC")
     register_jobs(
@@ -157,6 +180,7 @@ async def main() -> None:
         client=client,
         test_location_ids=test_location_ids,
         brand_rules=brand_rules,
+        position_doubts=position_doubts,
     )
     _heartbeat()
     # Both feeds once before the scheduler starts (ADR 0006: static on startup; dynamic
@@ -164,7 +188,7 @@ async def main() -> None:
     # The interval jobs then fire for the first time one full period after this. The
     # handover points go first: a local file, written in milliseconds.
     await _run_handover_points(engine, settings.config_dir)
-    await _run_sync(engine, client, "static", test_location_ids, brand_rules)
+    await _run_sync(engine, client, "static", test_location_ids, brand_rules, position_doubts)
     await _run_sync(engine, client, "dynamic", test_location_ids, brand_rules)
     await _run_vehicles_import(engine, client, settings.config_dir)
     scheduler.start()
