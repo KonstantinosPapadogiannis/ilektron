@@ -1,7 +1,7 @@
 // /stations/:id. The figures come from GET /v1/stations/{id} and /tariffs, the cost of a charge from
 // POST /v1/cost/estimate, asked once per kind of connector and energy when the fixtures were saved.
 import { createMap, groundNote } from './basemap.js';
-import { DOUBTS, META, addressOf, ageOf, availability, blank, connectorsOf, country, directions, directionsHref, done, esc, far, fixture, freeFigure, ghostRows, kindsOf, km, kwText, lang, mark, netMark, num, plugName, priceWords, query, readStation, shell, stamp, stationRow, statusKey, t, tn, weekGroups, when } from './common.js';
+import { META, addressOf, ageOf, availability, blank, connectorsOf, country, directions, directionsHref, done, doubtNote, esc, far, fixture, freeFigure, ghostRows, kindsOf, km, kwText, lang, mark, netMark, num, plugName, priceWords, query, readStation, shell, stamp, stationRow, statusKey, t, tn, weekGroups, when } from './common.js';
 
 const state = query.get('state') || 'ready';
 const cases = META.cases; // which real station shows which state, chosen when the fixtures were saved
@@ -114,7 +114,7 @@ function page() {
         ${s.brand ? `<div class="pp__net">${netMark(s.brand)}</div>` : ''}
         <h1 class="pp__title">${esc(s.name)}</h1>
         <p class="pp__counts">${addressOf(s).map(esc).join(', ')}</p>
-        ${DOUBTS[s.id] ? `<p class="sr__doubt">${t('station.doubt')}</p>` : ''}
+        ${doubtNote(s)}
         ${s.extra.twentyfourseven ? `<p class="tags"><span class="tag">${t('slip.open247')}</span></p>` : ''}
         <p class="pp__do"><a class="btn btn--signal" href="${directionsHref(s)}" aria-label="${esc(t('slip.directionsLabel', { name: s.name }))}">${t('slip.directions')}</a><a class="btn btn--line" href="map.html?lang=${lang}&view=map&station=${encodeURIComponent(id)}">${t('map.show')}</a></p>
       </div>

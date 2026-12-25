@@ -42,8 +42,14 @@ export async function country() {
   }));
 }
 export const META = await fixture('meta');
-/** Stations whose declared position contradicts their address (design/tools/check-positions.py). */
+/** Stations whose position or address was checked by hand and found wrong (ADR 0033): the API's `doubt`. */
 export const DOUBTS = (await fixture('position-doubts')).stations;
+/** The note under a doubtful station's name. A wrong point weighs more than a wrong address, and looks it. */
+export const doubtNote = (s) => {
+  const d = DOUBTS[s.id];
+  if (!d) return '';
+  return d.kind === 'address' ? `<p class="sr__doubt sr__doubt--address">${t('station.doubtAddress')}</p>` : `<p class="sr__doubt">${t('station.doubt')}</p>`;
+};
 export const NOT_IN_API = await fixture('not-in-api');
 const NOW = new Date(META.now);
 
@@ -237,7 +243,7 @@ export function stationRow(s, { distance, showButton = false, match = null, leve
       <${level} class="sr__name"><a href="${esc(stationHref(s))}">${esc(s.name)}</a></${level}>
       <p class="sr__meta">${place}</p>
       <p class="tags">${tagsOf(connectors)}${s.extra.twentyfourseven ? `<span class="tag">${t('slip.open247')}</span>` : ''}</p>
-      ${DOUBTS[s.id] ? `<p class="sr__doubt">${t('station.doubt')}</p>` : ''}
+      ${doubtNote(s)}
       <p class="sr__price${price ? '' : ' is-none'}">${price || t('price.none')}</p>
       <p class="sr__do">${directions(s)}${showButton ? `<button type="button" class="linkish" data-show="${esc(s.id)}" aria-label="${esc(t('map.showLabel', { name: s.name }))}">${t('map.show')}</button>` : ''}</p>
     </div>

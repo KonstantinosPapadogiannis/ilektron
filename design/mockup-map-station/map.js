@@ -1,7 +1,7 @@
 // /map. The filters, the view, the order and the selected station live in the address, so a link
 // carries them: ?kw=50&plug=T2_COMBO&net=deiblue&free=1&max=0.60&open=1&sort=price&view=map&station=ID
 import { createMap, boundsOf, circle, groundNote } from './basemap.js';
-import { DOUBTS, META, blank, connectorsOf, country, directions, done, esc, far, fixture, freeFigure, ghostRows, isFree, km, lowestGross, netMark, netSlug, num, plugName, PLUG_ORDER, query, rowPrice, shell, stamp, stationHref, stationRow, t, tagsOf, tn, topKw } from './common.js';
+import { META, blank, connectorsOf, country, directions, done, doubtNote, esc, far, fixture, freeFigure, ghostRows, isFree, km, lowestGross, netMark, netSlug, num, plugName, PLUG_ORDER, query, rowPrice, shell, stamp, stationHref, stationRow, t, tagsOf, tn, topKw } from './common.js';
 
 const STATES = [['ready', 'Έτοιμος'], ['filtered', 'Με φίλτρα', { kw: '50', free: '1' }], ['loading', 'Φορτώνει'], ['empty', 'Κανένας με αυτά τα φίλτρα'], ['nowhere', 'Κενή περιοχή'], ['error', 'Σφάλμα']];
 const state = query.get('state') || 'ready';
@@ -195,7 +195,7 @@ function render(redraw = true) {
   }
   const s = stations.find((x) => x.id === selected);
   $('#card').innerHTML = s ? `<article class="card" aria-labelledby="card-name"><button type="button" class="card__x" aria-label="${t('map.close')}" data-close></button>
-      <div class="sr__net">${netMark(s.brand)}</div><h3 id="card-name" class="sr__name">${esc(s.name)}</h3><p class="sr__meta">${[s.city, away(s)].filter(Boolean).map(esc).join(', ')}</p>${DOUBTS[s.id] ? `<p class="sr__doubt">${t('station.doubt')}</p>` : ''}
+      <div class="sr__net">${netMark(s.brand)}</div><h3 id="card-name" class="sr__name">${esc(s.name)}</h3><p class="sr__meta">${[s.city, away(s)].filter(Boolean).map(esc).join(', ')}</p>${doubtNote(s)}
       <p class="tags">${tagsOf(connectorsOf(s))}</p><p class="sr__price${rowPrice(connectorsOf(s)) ? '' : ' is-none'}">${rowPrice(connectorsOf(s)) || t('price.none')}</p>${freeFigure(s.chargers)}
       <p class="card__do"><a class="btn btn--signal" href="${esc(stationHref(s))}">${t('map.open')}</a>${directions(s)}</p></article>` : '';
   if (spot) {

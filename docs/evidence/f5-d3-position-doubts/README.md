@@ -12,7 +12,8 @@ it works:
 
 - `d253b24`: the worker keeps `config/position_doubts.yaml` as open `data_quality_issues`;
 - `6d9376b`: the API shows `doubt` and leaves a doubtful point out;
-- ADR 0033 records the design.
+- ADR 0033 records the design;
+- the map and station mockup shows both notes (`design/mockup-map-station/`).
 
 Everything below ran on 25/12/2026 between 10:20Z and 10:35Z against the dev stack: the API
 (uvicorn `--reload` on the working tree, through Caddy at `:8740/api`) and the dev
@@ -29,6 +30,7 @@ database fed by the collector from the live MYFAH feed.
 | `after.json` | `live.sh after`, taken more than 60 s later, once the points' cache had expired |
 | `within-15km.txt` | Which of the four stations lie within 15 km of a handover point |
 | `tests-worker-and-domain.txt`, `tests-api.txt` | The tests for this decision, verbose |
+| `mockup/*.png`, `mockup/mockup-notes.txt` | The two notes in the mockup, and the check of each shot (`design/tools/shot-doubts.cjs`) |
 
 ## What the live stack shows
 
@@ -94,6 +96,20 @@ deliberate breakages, undone afterwards and checked with `cmp`, failed at least 
 | API: a resolved doubt still counts | 3 (stations, rank, handover points) |
 | API: an address doubt also leaves the point counts | 1 (handover points) |
 
+## In the mockup
+
+The mockup reads the four from `fixtures/position-doubts.json`, because its saved API pages
+are from 24/12, before the field `doubt` existed. The note sits in three places: under the
+address on the station's page, on the map's card, and in a row of «Κοντινοί σταθμοί» on a
+neighbour's page. Kokkonis shows the first note, with the same yellow bar and weight as
+before. Melissia shows the second, which is quieter: regular weight and a thin grey bar,
+because that station is still used as usual.
+
+`mockup-notes.txt` lists the 24 shots: 2 kinds, 3 places, el and en, 1440 and 390 px. In each
+one the shot holds exactly one note, with the text and style of its kind. Nothing
+overflows, the console is clean, and axe 4.14.1 finds nothing (WCAG 2.0, 2.1 A and AA, 2.2
+AA). 24 shots, 0 bad.
+
 ## Not proven here
 
 - **A doubt closing by itself on the live feed.** The feed did not change any of the four
@@ -105,8 +121,8 @@ deliberate breakages, undone afterwards and checked with `cmp`, failed at least 
   rank, plan and itinerary integration tests (`GR-DOUBT`, `GR-B`).
 - **The itinerary fit on the live stack.** It runs through the same screen as the rank and
   is covered by `test_a_stop_whose_point_is_in_doubt_is_left_out`.
-- **The note on screen.** The Φ5 UI is not built. The two texts are approved and live in
-  the mockup's copy only.
+- **The note in the app.** The Φ5 UI is not built. The two texts are approved, and only the
+  mockup shows them.
 - **The points' cache.** For up to 60 s after the worker opens or closes a doubt, the
   handover points' list may still show the old counts (ADR 0015). That is why `after.json`
   was taken more than 60 s after the restart.
@@ -127,3 +143,9 @@ $d/live.sh after
 Once the doubts are open, a second run of `live.sh before` gives the after state. To see the
 before state again, take the entries out of `config/position_doubts.yaml` and restart the
 worker. That closes them with `removed_from_list`.
+
+The mockup's shots, with the two servers of `design/mockup-map-station/README.md` up:
+
+```sh
+AXE=…/axe-core/axe.min.js node design/tools/shot-doubts.cjs docs/evidence/f5-d3-position-doubts/mockup
+```

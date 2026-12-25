@@ -160,6 +160,7 @@ export const COPY = {
   'station.hours': ['Ωράριο', 'Opening hours'],
   'station.hoursNone': ['Δεν δηλώνεται', 'Not stated'],
   'station.doubt': ['Η θέση που δηλώνει ο φορέας δεν ταιριάζει με τη διεύθυνση.', 'The position the operator states doesn’t match the address.'],
+  'station.doubtAddress': ['Η διεύθυνση που δηλώνει ο φορέας δεν φαίνεται σωστή.', 'The address the operator states doesn’t look right.'],
   'station.everyDay': ['Κάθε μέρα', 'Every day'],
   'station.network': ['Δίκτυο', 'Network'],
   'station.nearby': ['Κοντινοί σταθμοί', 'Nearby stations'],

@@ -1,8 +1,22 @@
 {
-  "checked": "2026-12-24",
-  "how": "design/tools/check-positions.py: the declared position is far from every other station of the same city and postal area, and the rest of the address was read by eye",
+  "checked": "2026-12-25",
+  "how": "Checked by hand (docs/evidence/f5-d3-position-doubts/review.md) and kept in config/position_doubts.yaml. Since 6d9376b the API gives the same as `doubt` on each station; all.json.gz was saved before that, so the mockup reads it from here.",
   "stations": {
-    "GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd": "address on the Serres–Thessaloniki road, 62100; position in Heraklion, Crete, 654 km from the nearest station of that postal area",
-    "GR-PPC-Scs40832-L": "city Athens, 15351; position on the coast of Corinth, 79 km from the nearest station of that postal area"
+    "GR-BLK-Sa6bc8a43-cf2a-49cc-8b79-445bd25068cd": {
+      "kind": "position",
+      "why": "The point is Stella Fitness Park's charger in Ανάληψη, Crete, to the metre; the address, and the workshop's own site, put it on the Σέρρες–Θεσσαλονίκη road by Serres."
+    },
+    "GR-PPC-Scs40832-L": {
+      "kind": "address",
+      "why": "The point is on Πατρών, Κόρινθος, where the dealer is; the address is an internal label and the town is Athina."
+    },
+    "GR-PPC-Scs42080-L": {
+      "kind": "address",
+      "why": "The point is on Κορίνθου–Άργους, Άργος, as the name says; the address is an internal label and the town is Metamorfosi."
+    },
+    "GR-PPC-Scs32731-L": {
+      "kind": "address",
+      "why": "The point is in Μελίσσια, Attica, as the name says; the town is Chalkida, in Evia."
+    }
   }
 }

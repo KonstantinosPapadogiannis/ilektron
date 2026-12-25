@@ -30,7 +30,7 @@ Everything on the pages is an answer of our own API, saved by `../tools/capture-
 | `stations`, `tariffs`, `estimates`, `nearby`, `neighbours` | The five saved station pages, word for word, with `POST /v1/cost/estimate` per kind of connector at 10, 30 and 50 kWh |
 | `area`, `point-*`, `points`, `networks`, `sync`, `*-missing` | The handover point, the stations within 10 km of it, and the two real 404 answers |
 | `not-in-api` | Opening hours and the operator's website, read from our database: the API doesn't give them yet |
-| `position-doubts` | Two stations whose declared position contradicts their address (see «Accuracy») |
+| `position-doubts` | The four stations whose point or address was checked by hand and found wrong, with which of the two (see «Accuracy»). The API gives it as `doubt` since 6d9376b; the saved pages are older |
 | `weather` | The four states of the approved M19 mockup. **Hot, 41 °C, is a test value**; cold is a real forecast step for 29/12; mild is the real plan-1 answer |
 
 Any station opens, not only the five: `station.html?id=…`, or from the map. Those outside the five have
@@ -55,9 +55,12 @@ Checked by `../tools/check-positions.py` and `../tools/check-map-complete.cjs`; 
 - The map holds every one of them exactly once at every zoom level. A pin's tip is within 1 px of the
   coordinates. Groups open until only pins are left; stations that share a spot (27 places) open as a list.
 - None is outside Greece. Three are more than 5 m into the water, and they are the docks of Astir Marina.
-- Two are declared in the wrong place **by their operators**: Kokkonis Mercedes Benz has a Serres address
-  and stands in Heraklion, and VW Kapageridis has an Athens postcode and stands by Corinth. We don't move
-  a station by guess: the row, the card and the page say that the position doesn't match the address.
+- Four were checked by hand and found wrong **by their operators** (ADR 0033). Kokkonis Mercedes Benz has a
+  Serres address and its point is another station's charger in Crete: the point is wrong. VW Kapageridis
+  (Corinth, town «Athina»), ROLOI CAFEE (Argos, town «Metamorfosi») and G065 AB Melissia (Attica, town
+  «Chalkida») stand where they are, and only their address or town is wrong. We don't move a station or
+  rewrite an address by guess: the row, the card and the page carry one of two notes, and a wrong point is
+  left out of every automatic pick.
 - 17 stations are declared to 100 m or worse (three decimals or fewer).
 
 ## Why it looks like this
@@ -101,6 +104,9 @@ Checked by `../tools/check-positions.py` and `../tools/check-map-complete.cjs`; 
    **Resolved 25/12/2026:** option A approved and done in cfcd013 (ADR 0031, `docs/evidence/f5-d2-night-stale/`).
 3. **Wrong positions.** Do we show «η θέση δεν ταιριάζει με τη διεύθυνση» (proposed), and do we tell the
    operators or MYFAH? It needs a hand-kept list in `config/`, like `exclusions.yaml`.
+   **Resolved 25/12/2026:** option A approved without the emails, and done in d253b24, 6d9376b and fdd3a68:
+   `config/position_doubts.yaml` holds the four, each with one of two notes (ADR 0033,
+   `docs/evidence/f5-d3-position-doubts/`).
 4. **«111 φορτιστές σε ακτίνα 10 χλμ.»** counts stations; they have about 300 chargers. The text is approved,
    and next to «14/14» it misleads. Proposal: «111 σταθμοί».
 
@@ -236,6 +242,7 @@ Checked by `../tools/check-positions.py` and `../tools/check-map-complete.cjs`; 
 | `station.hours` | Ωράριο | Opening hours |
 | `station.hoursNone` | Δεν δηλώνεται | Not stated |
 | `station.doubt` | Η θέση που δηλώνει ο φορέας δεν ταιριάζει με τη διεύθυνση. | The position the operator states doesn’t match the address. |
+| `station.doubtAddress` | Η διεύθυνση που δηλώνει ο φορέας δεν φαίνεται σωστή. | The address the operator states doesn’t look right. |
 | `station.everyDay` | Κάθε μέρα | Every day |
 | `station.network` | Δίκτυο | Network |
 | `station.nearby` | Κοντινοί σταθμοί | Nearby stations |

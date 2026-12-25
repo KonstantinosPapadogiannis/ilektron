@@ -157,6 +157,8 @@ html:has(.page-map) { scroll-padding-top: 146px; }
 .card .sr__net { grid-column: 1; min-height: 28px; }
 .card .fig { grid-column: 2; grid-row: 3 / span 4; align-self: center; }
 .sr__doubt { padding-left: 10px; border-left: 4px solid var(--signal); font-size: 13.5px; font-weight: 560; line-height: 1.4; }
+/* The point is right and only the address is not: the station is used as usual, so the note is quieter. */
+.sr__doubt--address { padding-left: 12px; border-left: 2px solid var(--kerb); font-weight: 400; }
 .card__spot { list-style: none; margin: 6px 0 0; padding: 0; grid-column: 1 / -1; max-height: 260px; overflow: auto; }
 .card__spot button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; align-items: center; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 560 15px/1.3 var(--text, inherit); text-align: left; cursor: pointer; }
 .card__spot button:hover { text-decoration: underline; }
