@@ -1,0 +1,12 @@
+POST /v1/cost/estimate over HTTP (after the fix); database ilektron_tou_test, not ilektron
+tariff: 0.40 EUR/kWh 07:00-23:00, 0.30 EUR/kWh 23:00-07:00, VAT 6 %; kwh=20, minutes=60
+
+station zone   start_at                   HTTP           total  expected  case / error
+Europe/Athens  2026-12-17T22:30:00+02:00   200            7.42      7.42  ok Athens offset, winter
+Europe/Athens  2026-12-17T20:30:00Z        200            7.42      7.42  ok UTC; 8.48 if read as 20:30
+Europe/Athens  2027-07-15T19:30:00Z        200            7.42      7.42  ok UTC, summer (UTC+3)
+Europe/Athens  2026-12-17T22:30:00         200            7.42      7.42  ok naive: station wall time
+Europe/Sofia   2026-12-17T20:30:00Z        200            7.42      7.42  ok registry zone Europe/Sofia
+NULL           2026-12-17T20:30:00Z        200            7.42      7.42  ok time_zone NULL: Athens
+Mars/Olympus   2026-12-17T20:30:00Z        200            7.42      7.42  ok unknown zone: Athens
+Europe/London  2026-12-17T20:30:00Z        200            8.48      8.48  ok London: 20:30, all day rate

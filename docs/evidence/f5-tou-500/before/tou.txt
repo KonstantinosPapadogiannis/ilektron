@@ -1,0 +1,12 @@
+POST /v1/cost/estimate over HTTP (before the fix); database ilektron_tou_test, not ilektron
+tariff: 0.40 EUR/kWh 07:00-23:00, 0.30 EUR/kWh 23:00-07:00, VAT 6 %; kwh=20, minutes=60
+
+station zone   start_at                   HTTP           total  expected  case / error
+Europe/Athens  2026-12-17T22:30:00+02:00   500  internal_error      7.42  -- Athens offset, winter; logged TypeError: can't compare offset-naive and offset-aware times
+Europe/Athens  2026-12-17T20:30:00Z        500  internal_error      7.42  -- UTC; 8.48 if read as 20:30; logged TypeError: can't compare offset-naive and offset-aware times
+Europe/Athens  2027-07-15T19:30:00Z        500  internal_error      7.42  -- UTC, summer (UTC+3); logged TypeError: can't compare offset-naive and offset-aware times
+Europe/Athens  2026-12-17T22:30:00         200            7.42      7.42  ok naive: station wall time
+Europe/Sofia   2026-12-17T20:30:00Z        500  internal_error      7.42  -- registry zone Europe/Sofia; logged TypeError: can't compare offset-naive and offset-aware times
+NULL           2026-12-17T20:30:00Z        500  internal_error      7.42  -- time_zone NULL: Athens; logged TypeError: can't compare offset-naive and offset-aware times
+Mars/Olympus   2026-12-17T20:30:00Z        500  internal_error      7.42  -- unknown zone: Athens; logged TypeError: can't compare offset-naive and offset-aware times
+Europe/London  2026-12-17T20:30:00Z        500  internal_error      8.48  -- London: 20:30, all day rate; logged TypeError: can't compare offset-naive and offset-aware times

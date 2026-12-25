@@ -1,0 +1,15 @@
+dev API before the fix: 2026-12-25T08:33:19Z (25/12 10:33 Athens)
+the code the container runs:
+  cost/router.py converts start_at to the station zone: False
+  engine.py compares .timetz(): True
+last dynamic sync: 899 2026-12-25T08:31:28Z
+
+connector start_at                   HTTP     net   total  breakdown
+1         2026-12-17T22:30:00+02:00   200    8.49    9.00  ENERGY=8.49
+1         2026-12-17T20:30:00Z        200    8.49    9.00  ENERGY=8.49
+1753      2026-12-17T22:30:00+02:00   200   10.80   11.45  ENERGY=10.80 TIME=0.00 PARKING_TIME=0.00 FLAT=0.00
+1753      2026-12-17T20:30:00Z        200   10.80   11.45  ENERGY=10.80 TIME=0.00 PARKING_TIME=0.00 FLAT=0.00
+2773      2026-12-17T22:30:00+02:00   200    9.54    9.54  ENERGY=7.42 FLAT=2.12
+2773      2026-12-17T20:30:00Z        200    9.54    9.54  ENERGY=7.42 FLAT=2.12
+2768      2026-12-17T22:30:00+02:00   200    3.55    3.55  TIME=2.54 FLAT=1.01
+2768      2026-12-17T20:30:00Z        200    3.55    3.55  TIME=2.54 FLAT=1.01

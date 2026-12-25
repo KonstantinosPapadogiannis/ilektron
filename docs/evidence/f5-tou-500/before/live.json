@@ -1,0 +1,310 @@
+[
+ {
+  "request": {
+   "connector_id": 1,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T22:30:00+02:00"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 1,
+   "tariff_id": 1,
+   "net": "8.49",
+   "vat": "0.51",
+   "total": "9.00",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "8.49",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ },
+ {
+  "request": {
+   "connector_id": 1,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 1,
+   "tariff_id": 1,
+   "net": "8.49",
+   "vat": "0.51",
+   "total": "9.00",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "8.49",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ },
+ {
+  "request": {
+   "connector_id": 1753,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T22:30:00+02:00"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 1753,
+   "tariff_id": 6,
+   "net": "10.80",
+   "vat": "0.65",
+   "total": "11.45",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "10.80",
+     "vat_rate": "6",
+     "vat_declared": true
+    },
+    {
+     "type": "TIME",
+     "amount": "0.00",
+     "vat_rate": "24",
+     "vat_declared": true
+    },
+    {
+     "type": "PARKING_TIME",
+     "amount": "0.00",
+     "vat_rate": "24",
+     "vat_declared": true
+    },
+    {
+     "type": "FLAT",
+     "amount": "0.00",
+     "vat_rate": "24",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ },
+ {
+  "request": {
+   "connector_id": 1753,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 1753,
+   "tariff_id": 6,
+   "net": "10.80",
+   "vat": "0.65",
+   "total": "11.45",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "10.80",
+     "vat_rate": "6",
+     "vat_declared": true
+    },
+    {
+     "type": "TIME",
+     "amount": "0.00",
+     "vat_rate": "24",
+     "vat_declared": true
+    },
+    {
+     "type": "PARKING_TIME",
+     "amount": "0.00",
+     "vat_rate": "24",
+     "vat_declared": true
+    },
+    {
+     "type": "FLAT",
+     "amount": "0.00",
+     "vat_rate": "24",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ },
+ {
+  "request": {
+   "connector_id": 2773,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T22:30:00+02:00"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 2773,
+   "tariff_id": 9,
+   "net": "9.54",
+   "vat": "0.00",
+   "total": "9.54",
+   "vat_declared": false,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.42",
+     "vat_rate": null,
+     "vat_declared": false
+    },
+    {
+     "type": "FLAT",
+     "amount": "2.12",
+     "vat_rate": null,
+     "vat_declared": false
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ },
+ {
+  "request": {
+   "connector_id": 2773,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 2773,
+   "tariff_id": 9,
+   "net": "9.54",
+   "vat": "0.00",
+   "total": "9.54",
+   "vat_declared": false,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.42",
+     "vat_rate": null,
+     "vat_declared": false
+    },
+    {
+     "type": "FLAT",
+     "amount": "2.12",
+     "vat_rate": null,
+     "vat_declared": false
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ },
+ {
+  "request": {
+   "connector_id": 2768,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T22:30:00+02:00"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 2768,
+   "tariff_id": 8,
+   "net": "3.55",
+   "vat": "0.00",
+   "total": "3.55",
+   "vat_declared": false,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "TIME",
+     "amount": "2.54",
+     "vat_rate": null,
+     "vat_declared": false
+    },
+    {
+     "type": "FLAT",
+     "amount": "1.01",
+     "vat_rate": null,
+     "vat_declared": false
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ },
+ {
+  "request": {
+   "connector_id": 2768,
+   "kwh": "20",
+   "minutes": 60,
+   "parking_minutes": 15,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "body": {
+   "connector_id": 2768,
+   "tariff_id": 8,
+   "net": "3.55",
+   "vat": "0.00",
+   "total": "3.55",
+   "vat_declared": false,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "TIME",
+     "amount": "2.54",
+     "vat_rate": null,
+     "vat_declared": false
+    },
+    {
+     "type": "FLAT",
+     "amount": "1.01",
+     "vat_rate": null,
+     "vat_declared": false
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ }
+]

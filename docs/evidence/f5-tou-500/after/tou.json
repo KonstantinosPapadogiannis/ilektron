@@ -1,0 +1,274 @@
+[
+ {
+  "station_time_zone": "Europe/Athens",
+  "request": {
+   "connector_id": 1,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2026-12-17T22:30:00+02:00"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 1,
+   "tariff_id": 1,
+   "net": "7.00",
+   "vat": "0.42",
+   "total": "7.42",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "7.42",
+  "logged_error": null
+ },
+ {
+  "station_time_zone": "Europe/Athens",
+  "request": {
+   "connector_id": 1,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 1,
+   "tariff_id": 1,
+   "net": "7.00",
+   "vat": "0.42",
+   "total": "7.42",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "7.42",
+  "logged_error": null
+ },
+ {
+  "station_time_zone": "Europe/Athens",
+  "request": {
+   "connector_id": 1,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2027-07-15T19:30:00Z"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 1,
+   "tariff_id": 1,
+   "net": "7.00",
+   "vat": "0.42",
+   "total": "7.42",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "7.42",
+  "logged_error": null
+ },
+ {
+  "station_time_zone": "Europe/Athens",
+  "request": {
+   "connector_id": 1,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2026-12-17T22:30:00"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 1,
+   "tariff_id": 1,
+   "net": "7.00",
+   "vat": "0.42",
+   "total": "7.42",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "7.42",
+  "logged_error": null
+ },
+ {
+  "station_time_zone": "Europe/Sofia",
+  "request": {
+   "connector_id": 2,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 2,
+   "tariff_id": 1,
+   "net": "7.00",
+   "vat": "0.42",
+   "total": "7.42",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "7.42",
+  "logged_error": null
+ },
+ {
+  "station_time_zone": null,
+  "request": {
+   "connector_id": 3,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 3,
+   "tariff_id": 1,
+   "net": "7.00",
+   "vat": "0.42",
+   "total": "7.42",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "7.42",
+  "logged_error": null
+ },
+ {
+  "station_time_zone": "Mars/Olympus",
+  "request": {
+   "connector_id": 4,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 4,
+   "tariff_id": 1,
+   "net": "7.00",
+   "vat": "0.42",
+   "total": "7.42",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "7.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "7.42",
+  "logged_error": null
+ },
+ {
+  "station_time_zone": "Europe/London",
+  "request": {
+   "connector_id": 5,
+   "kwh": "20",
+   "minutes": 60,
+   "start_at": "2026-12-17T20:30:00Z"
+  },
+  "status": 200,
+  "content_type": "application/json",
+  "body": {
+   "connector_id": 5,
+   "tariff_id": 1,
+   "net": "8.00",
+   "vat": "0.48",
+   "total": "8.48",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "8.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  },
+  "expected_total": "8.48",
+  "logged_error": null
+ }
+]

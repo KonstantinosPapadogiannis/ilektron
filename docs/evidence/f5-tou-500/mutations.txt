@@ -1,0 +1,29 @@
+baseline (the fix as committed): 33 passed in 2.25s
+
+mutation: the router passes start_at on unconverted (router.py: start_at=_on_station_clock(body.start_at, rows[0].time_zone), -> start_at=body.start_at,)
+  5 failed, 28 passed in 2.27s; caught
+  failed: test_day_night_tariff_follows_summer_time
+  failed: test_day_night_tariff_in_a_registry_zone_other_than_athens
+  failed: test_day_night_tariff_reads_a_utc_start_in_the_station_zone
+  failed: test_day_night_tariff_with_an_unknown_station_zone_falls_back_to_athens
+  failed: test_day_night_tariff_without_a_station_zone_falls_back_to_athens
+
+mutation: the router ignores the station zone (always Athens) (router.py: zone = zone_of(time_zone) -> zone = zone_of(None))
+  1 failed, 32 passed in 2.27s; caught
+  failed: test_day_night_tariff_uses_the_station_zone_not_a_fixed_one
+
+mutation: a naive start_at goes through astimezone (the process's zone) (router.py: return start_at.replace(tzinfo=zone) -> return start_at.astimezone(zone))
+  1 failed, 32 passed in 2.31s; caught
+  failed: test_day_night_tariff_reads_a_naive_start_on_a_station_clock_of_its_own
+
+mutation: the periods still compare timetz() (engine.py: instant.time() -> instant.timetz())
+  2 failed, 31 passed in 2.29s; caught
+  failed: test_a_night_flat_fee_applies_at_a_fixed_offset_start
+  failed: test_time_of_use_reads_the_wall_clock_of_a_fixed_offset_start
+
+mutation: FLAT still compares timetz() (engine.py: session.start_at.time() -> session.start_at.timetz())
+  2 failed, 31 passed in 2.28s; caught
+  failed: test_a_night_flat_fee_applies_at_a_fixed_offset_start
+  failed: test_time_of_use_reads_the_wall_clock_of_a_fixed_offset_start
+
+after restoring every file: 33 passed in 2.29s
