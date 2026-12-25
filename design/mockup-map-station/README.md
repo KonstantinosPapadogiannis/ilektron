@@ -93,6 +93,8 @@ Checked by `../tools/check-positions.py` and `../tools/check-map-complete.cjs`; 
    Sentido Unique Blue (GR-FRZ-S157889) states 2.544 €/h and 1.01 € to start, and the API answers 153.65 €
    for one hour instead of 3.55 €. 34 stations have an hourly price and 32 an idle fee; the ranking pushes the
    first ones down. Proposal: fix it before Φ5's code, with a golden test taken from the spec.
+   **Resolved 25/12/2026:** approved and done in a51d144, 5457ad6 and d72c51a (ADRs 0008, 0013, 0014 and 0030,
+   `docs/evidence/f5-d1-time-charge/`).
 2. **At night, silent operators look free.** N1 stops at 23:00, so at 23:17 there were 332 chargers of
    operators that had been silent since before 21:00 reading as free (246 of Blink, silent since 16/12). Proposal:
    whoever is stale at 23:00 stays stale through the night, until they send a change.

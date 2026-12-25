@@ -81,6 +81,10 @@ reports `tariffs: 3` for two prices at AIA HUB, its first option for the Model Y
 Nothing is changed here. Both bear on how the API and the station page show a connector
 with two tariffs (N3), which is for the owner to decide.
 
+**Resolved 25/12/2026:** the owner approved option A, done in `1b5780b`. The estimate puts
+the dearest tariff on top and the collector links a repeated tariff once (ADR 0032,
+`docs/evidence/f5-multi-tariff/`).
+
 ## Not proven here
 
 - That the prices match the operators' official price lists (decision 12,
