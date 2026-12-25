@@ -88,6 +88,35 @@ Only two pairs have addresses in different postal areas (first two digits):
 The two rules together give a short list of candidates for a person to check, not a
 verdict. An automatic public warning would still have been wrong on five of eight.
 
+## Beyond the three: the whole dataset
+
+The owner asked whether every other station is right. It is not. The dev database on
+2026-12-25 (4,390 active stations, 42 operators) shows the following.
+
+| What | Stations | Mostly from | Does a driver see it? |
+|---|---|---|---|
+| Postal code missing, «0» or not five digits | 68 | BLINK: 59 of its 307 give «0» | No: the API does not serve postal codes |
+| City given as «Greece» | 26 | EV Loader, of its 245 | Yes, as the town on the card and page |
+| No address at all | 3 | EV Loader, ERMIS, EKO | Yes, an empty address line |
+| Point given to 100 m or worse (three decimals or fewer) | 17 | DEI Blue 9 | Only on the spot: the pin can be a block away |
+| Postal area unlike every neighbour within 8 km (at least 3 neighbours) | 35 | DEI Blue 13, ERMIS 9 | Only where the town is wrong too |
+
+The last check is a candidate list and has not been read one by one. At a first look it
+mixes three things:
+
+- Plain postal typos, with the pin and town right: «Masoutis - Katerini» 61100 for 601 00,
+  «elin Stathmoi - Irakleio» 14564 (a Kifisia code), «Chargespot - Autoline» in Thessaloniki
+  with 11851. DEI Blue repeats 14452 and 14564 at stations far from Attica.
+- Correct codes on an area border: «University of Crete Iraklio» 70013 is the Voutes campus.
+- A wrong town that a driver does see: VW Kapageridis («Athina»), ROLOI CAFEE («Metamorfosi»)
+  and «G065 AB Melissia», whose pin is in Melissia, Attica, and whose town reads «Chalkida»,
+  34100.
+
+What no check on the data can find: a pin that is right to the street but 20 to 200 m off,
+on the wrong side of a road, at the middle of a building and not at its car park. Only
+someone on the spot sees that: a photo, a driver's report or a visit. That is the reason
+every product above has a report button.
+
 ## What follows for us
 
 1. **Detect automatically, decide by hand.** A check proposes candidates, a person checks
