@@ -1,0 +1,10 @@
+uv run ruff check .
+All checks passed!
+uv run ruff format --check .
+280 files already formatted
+uv run mypy
+Success: no issues found in 29 source files
+pnpm --dir apps/web typecheck
+$ tsc --noEmit
+make lint exit 0
+make api-types-check exit 0

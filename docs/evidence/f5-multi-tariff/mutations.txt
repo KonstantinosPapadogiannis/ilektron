@@ -1,0 +1,64 @@
+baseline (the change as committed): 40 passed in 10.17s
+
+mutation: the router keeps the feed's order (the code before the change) (router.py)
+  'ORDER BY t.id'
+    -> 'ORDER BY ct.position'
+  'estimates = _dearest_first(['
+    -> 'estimates = (['
+  4 failed, 36 passed in 10.23s; caught
+  failed: test_alternatives_run_from_the_cheapest
+  failed: test_dual_tariff_connector_returns_the_dearest_with_a_range_and_the_other[1]
+  failed: test_equal_totals_put_the_lower_tariff_id_on_top
+  failed: test_the_dearest_is_the_dearest_for_this_session
+
+mutation: the router puts the cheapest on top (router.py)
+  'dearest = max('
+    -> 'dearest = min('
+  5 failed, 35 passed in 10.20s; caught
+  failed: test_alternatives_run_from_the_cheapest
+  failed: test_dual_tariff_connector_returns_the_dearest_with_a_range_and_the_other[0]
+  failed: test_dual_tariff_connector_returns_the_dearest_with_a_range_and_the_other[1]
+  failed: test_equal_totals_put_the_lower_tariff_id_on_top
+  failed: test_the_dearest_is_the_dearest_for_this_session
+
+mutation: a tie puts the higher tariff id on top (router.py)
+  '(pair[1].total, -pair[0].id)'
+    -> '(pair[1].total, pair[0].id)'
+  1 failed, 39 passed in 10.34s; caught
+  failed: test_equal_totals_put_the_lower_tariff_id_on_top
+
+mutation: the alternatives keep the tariff id order (router.py)
+  'key=lambda pair: (pair[1].total, pair[0].id),'
+    -> 'key=lambda pair: pair[0].id,'
+  1 failed, 39 passed in 10.26s; caught
+  failed: test_alternatives_run_from_the_cheapest
+
+mutation: the worker links every position the feed lists (the code before the change) (swap.py)
+  'for tariff in c.tariffs:'
+    -> 'for position, tariff in enumerate(c.tariffs):'
+  'if digest in linked:\n                        counts["tariff_links_duplicates"] += 1\n                        continue\n                    links.append((loc.id, evse.uid, c.id, len(linked), digest))'
+    -> 'links.append((loc.id, evse.uid, c.id, position, digest))'
+  4 failed, 36 passed in 10.50s; caught
+  failed: test_a_link_repeated_by_an_earlier_sync_goes_at_the_next
+  failed: test_a_tariff_listed_twice_on_a_connector_is_linked_once
+  failed: test_dynamic_updates_known_pairs_only
+  failed: test_full_files_match_the_parser_summary
+
+mutation: the worker keeps the feed's position of each tariff (gaps after a repeat) (swap.py)
+  'for tariff in c.tariffs:'
+    -> 'for position, tariff in enumerate(c.tariffs):'
+  'c.id, len(linked), digest'
+    -> 'c.id, position, digest'
+  2 failed, 38 passed in 10.29s; caught
+  failed: test_a_link_repeated_by_an_earlier_sync_goes_at_the_next
+  failed: test_a_tariff_listed_twice_on_a_connector_is_linked_once
+
+mutation: the worker does not count the repeats (swap.py)
+  'counts["tariff_links_duplicates"] += 1'
+    -> 'counts["tariff_links_duplicates"] += 0'
+  3 failed, 37 passed in 10.37s; caught
+  failed: test_a_tariff_listed_twice_on_a_connector_is_linked_once
+  failed: test_dynamic_updates_known_pairs_only
+  failed: test_full_files_match_the_parser_summary
+
+after restoring every file: 40 passed in 10.31s

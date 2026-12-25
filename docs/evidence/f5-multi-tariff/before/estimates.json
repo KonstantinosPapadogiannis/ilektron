@@ -1,0 +1,595 @@
+[
+ {
+  "request": {
+   "connector_id": 72,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{2,3}",
+  "status": 200,
+  "body": {
+   "connector_id": 72,
+   "tariff_id": 2,
+   "net": "18.11",
+   "vat": "1.09",
+   "total": "19.20",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "18.11",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "16.13",
+    "18.11"
+   ],
+   "range_total": [
+    "17.10",
+    "19.20"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 3,
+     "net": "16.13",
+     "vat": "0.97",
+     "total": "17.10",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "16.13",
+       "vat_rate": "6",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 145,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{3,2}",
+  "status": 200,
+  "body": {
+   "connector_id": 145,
+   "tariff_id": 3,
+   "net": "16.13",
+   "vat": "0.97",
+   "total": "17.10",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "16.13",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "16.13",
+    "18.11"
+   ],
+   "range_total": [
+    "17.10",
+    "19.20"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 2,
+     "net": "18.11",
+     "vat": "1.09",
+     "total": "19.20",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "18.11",
+       "vat_rate": "6",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 6229,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{87,32}",
+  "status": 200,
+  "body": {
+   "connector_id": 6229,
+   "tariff_id": 87,
+   "net": "18.17",
+   "vat": "0.73",
+   "total": "18.90",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "18.17",
+     "vat_rate": "4",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "16.16",
+    "18.17"
+   ],
+   "range_total": [
+    "16.80",
+    "18.90"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 32,
+     "net": "16.16",
+     "vat": "0.64",
+     "total": "16.80",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "16.16",
+       "vat_rate": "4",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 6230,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{32,87}",
+  "status": 200,
+  "body": {
+   "connector_id": 6230,
+   "tariff_id": 32,
+   "net": "16.16",
+   "vat": "0.64",
+   "total": "16.80",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "16.16",
+     "vat_rate": "4",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "16.16",
+    "18.17"
+   ],
+   "range_total": [
+    "16.80",
+    "18.90"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 87,
+     "net": "18.17",
+     "vat": "0.73",
+     "total": "18.90",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "18.17",
+       "vat_rate": "4",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 6530,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{90,89,90}",
+  "status": 200,
+  "body": {
+   "connector_id": 6530,
+   "tariff_id": 90,
+   "net": "13.31",
+   "vat": "3.19",
+   "total": "16.50",
+   "vat_declared": true,
+   "high_vat_energy_flag": true,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "13.31",
+     "vat_rate": "24",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "12.82",
+    "13.31"
+   ],
+   "range_total": [
+    "15.90",
+    "16.50"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 89,
+     "net": "12.82",
+     "vat": "3.08",
+     "total": "15.90",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "12.82",
+       "vat_rate": "24",
+       "vat_declared": true
+      }
+     ]
+    },
+    {
+     "tariff_id": 90,
+     "net": "13.31",
+     "vat": "3.19",
+     "total": "16.50",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "13.31",
+       "vat_rate": "24",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 6532,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{89,90,90}",
+  "status": 200,
+  "body": {
+   "connector_id": 6532,
+   "tariff_id": 89,
+   "net": "12.82",
+   "vat": "3.08",
+   "total": "15.90",
+   "vat_declared": true,
+   "high_vat_energy_flag": true,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "12.82",
+     "vat_rate": "24",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "12.82",
+    "13.31"
+   ],
+   "range_total": [
+    "15.90",
+    "16.50"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 90,
+     "net": "13.31",
+     "vat": "3.19",
+     "total": "16.50",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "13.31",
+       "vat_rate": "24",
+       "vat_declared": true
+      }
+     ]
+    },
+    {
+     "tariff_id": 90,
+     "net": "13.31",
+     "vat": "3.19",
+     "total": "16.50",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "13.31",
+       "vat_rate": "24",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 6539,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{90,90,89}",
+  "status": 200,
+  "body": {
+   "connector_id": 6539,
+   "tariff_id": 90,
+   "net": "13.31",
+   "vat": "3.19",
+   "total": "16.50",
+   "vat_declared": true,
+   "high_vat_energy_flag": true,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "13.31",
+     "vat_rate": "24",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "12.82",
+    "13.31"
+   ],
+   "range_total": [
+    "15.90",
+    "16.50"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 90,
+     "net": "13.31",
+     "vat": "3.19",
+     "total": "16.50",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "13.31",
+       "vat_rate": "24",
+       "vat_declared": true
+      }
+     ]
+    },
+    {
+     "tariff_id": 89,
+     "net": "12.82",
+     "vat": "3.08",
+     "total": "15.90",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "12.82",
+       "vat_rate": "24",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 4671,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{37,36}",
+  "status": 200,
+  "body": {
+   "connector_id": 4671,
+   "tariff_id": 37,
+   "net": "15.00",
+   "vat": "0.90",
+   "total": "15.90",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "15.00",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "12.30",
+    "15.00"
+   ],
+   "range_total": [
+    "13.04",
+    "15.90"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 36,
+     "net": "12.30",
+     "vat": "0.74",
+     "total": "13.04",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "12.30",
+       "vat_rate": "6",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 4717,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{36,37}",
+  "status": 200,
+  "body": {
+   "connector_id": 4717,
+   "tariff_id": 36,
+   "net": "12.30",
+   "vat": "0.74",
+   "total": "13.04",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "12.30",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "12.30",
+    "15.00"
+   ],
+   "range_total": [
+    "13.04",
+    "15.90"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 37,
+     "net": "15.00",
+     "vat": "0.90",
+     "total": "15.90",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "15.00",
+       "vat_rate": "6",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 9525,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{26,27}",
+  "status": 200,
+  "body": {
+   "connector_id": 9525,
+   "tariff_id": 26,
+   "net": "13.50",
+   "vat": "0.00",
+   "total": "13.50",
+   "vat_declared": false,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "13.50",
+     "vat_rate": null,
+     "vat_declared": false
+    }
+   ],
+   "multiple_tariffs": true,
+   "range_net": [
+    "13.50",
+    "14.15"
+   ],
+   "range_total": [
+    "13.50",
+    "15.00"
+   ],
+   "alternatives": [
+    {
+     "tariff_id": 27,
+     "net": "14.15",
+     "vat": "0.85",
+     "total": "15.00",
+     "breakdown": [
+      {
+       "type": "ENERGY",
+       "amount": "14.15",
+       "vat_rate": "6",
+       "vat_declared": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "request": {
+   "connector_id": 1,
+   "kwh": "30",
+   "minutes": 45,
+   "start_at": "2026-12-28T12:00:00+02:00"
+  },
+  "links": "{1}",
+  "status": 200,
+  "body": {
+   "connector_id": 1,
+   "tariff_id": 1,
+   "net": "12.74",
+   "vat": "0.76",
+   "total": "13.50",
+   "vat_declared": true,
+   "high_vat_energy_flag": false,
+   "breakdown": [
+    {
+     "type": "ENERGY",
+     "amount": "12.74",
+     "vat_rate": "6",
+     "vat_declared": true
+    }
+   ],
+   "multiple_tariffs": false,
+   "range_net": null,
+   "range_total": null,
+   "alternatives": []
+  }
+ }
+]
