@@ -23,7 +23,13 @@ from ilektron_api.stations.router import SUMMARY_CACHE
 from ilektron_common.settings import Settings
 from ilektron_common.staleness import ATHENS
 from ilektron_db.session import driver_connection, make_engine
-from ilektron_db.testing import DATA_TABLES, alembic, make_test_settings, recreate_database
+from ilektron_db.testing import (
+    DATA_TABLES,
+    alembic,
+    make_test_settings,
+    recreate_database,
+    seed_doubt,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -606,3 +612,29 @@ async def test_list_radius_is_a_whole_number_of_km_up_to_fifty(
     r = await client.get("/v1/stations", params={"near": SEED, "radius_km": radius_km})
     assert r.status_code == 422
     assert r.json()["code"] == "validation_failed"
+
+
+async def test_a_hand_checked_doubt_is_on_the_list_and_the_station_page(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # ADR 0033: a position doubt wins over an address doubt; a resolved one is gone.
+    for n in (1, 2, 3, 4):
+        await _seed_station(engine, location_id=f"GR-TEST-{n}", operator_last_change_at=FRESH)
+    await seed_doubt(engine, "GR-TEST-1", "position_doubt")
+    await seed_doubt(engine, "GR-TEST-1", "address_doubt")
+    await seed_doubt(engine, "GR-TEST-2", "address_doubt")
+    await seed_doubt(engine, "GR-TEST-3", "position_doubt", resolved=True)
+    await seed_doubt(engine, "GR-TEST-4", "vat_on_energy")
+
+    r = await client.get("/v1/stations")
+    assert r.status_code == 200
+    assert {s["id"]: s["doubt"] for s in r.json()["items"]} == {
+        "GR-TEST-1": "position",
+        "GR-TEST-2": "address",
+        "GR-TEST-3": None,
+        "GR-TEST-4": None,
+    }
+    for station_id, doubt in (("GR-TEST-1", "position"), ("GR-TEST-3", None)):
+        r = await client.get(f"/v1/stations/{station_id}")
+        assert r.status_code == 200
+        assert r.json()["doubt"] == doubt

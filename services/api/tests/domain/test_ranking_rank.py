@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from decimal import Decimal
-from typing import Any
+from typing import Any, Literal
 
 import pytest
 
@@ -111,6 +111,7 @@ def site(
     hours: Mapping[str, Any] | None = ALWAYS,
     zone: str | None = "Europe/Athens",
     name: str | None = None,
+    doubt: Literal["position", "address"] | None = None,
 ) -> Site:
     return Site(
         id=site_id,
@@ -123,6 +124,7 @@ def site(
         time_zone=zone,
         opening_times=hours,
         plugs=plugs or (plug(),),
+        doubt=doubt,
     )
 
 
@@ -244,6 +246,35 @@ def test_a_station_without_opening_hours_is_kept_and_flagged() -> None:
     ranking = run([site("S1", hours=None)])
 
     assert ranking.options[0].opening == "unknown"
+
+
+def test_a_station_whose_point_is_in_doubt_is_left_out_and_counted() -> None:
+    # Its pin is somewhere else (ADR 0033): a road to it would lead to the wrong place.
+    sites = [site("S1"), site("S2", doubt="position")]
+
+    screened = screen(sites, query())
+    ranking = run(sites)
+
+    assert [c.site.id for c in screened.candidates] == ["S1"]
+    assert ids(ranking) == ["S1"]
+    assert excluded(ranking) == {"position_doubt": 1}
+
+
+def test_a_doubtful_point_is_counted_only_where_the_car_could_have_charged() -> None:
+    sites = [
+        site("S1", plug(standard=CHADEMO), doubt="position"),
+        site("S2", plug(status="OUTOFORDER"), doubt="position"),
+        site("S3", plug(parking=["MOTORCYCLES"]), doubt="position"),
+    ]
+
+    assert excluded(run(sites)) == {"incompatible": 1, "out_of_service": 1, "restricted": 1}
+
+
+def test_a_station_whose_address_is_in_doubt_is_ranked_as_usual() -> None:
+    ranking = run([site("S1", doubt="address")])
+
+    assert ids(ranking) == ["S1"]
+    assert excluded(ranking) == {}
 
 
 def test_screening_only_keeps_the_stations_worth_routing_to() -> None:

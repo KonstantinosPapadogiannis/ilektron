@@ -14,6 +14,11 @@ from ilektron_db.models.network import Timestamp
 
 SEVERITIES = ("info", "warning", "error")
 
+# The hand-checked doubts the worker keeps from config/position_doubts.yaml and the API
+# reads (ADR 0033): the station's pin is not where it is, or its address or town is wrong.
+POSITION_DOUBT = "position_doubt"
+ADDRESS_DOUBT = "address_doubt"
+
 
 class DataQualityIssue(Base):
     """One open or resolved issue. A rule that finds the same issue again moves

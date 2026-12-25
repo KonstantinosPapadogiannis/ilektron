@@ -36,7 +36,8 @@ class HandoverPointOut(BaseModel):
     )
     stations: int = Field(
         description="Charging stations within radius_km of the point: visible locations"
-        " with a live EVSE."
+        " with a live EVSE, leaving out those whose point was found by hand not to be"
+        " where the station is (ADR 0033)."
     )
     dc_stations: int = Field(description="Of those, the ones with a live DC connector.")
     dc_50kw_plus: int = Field(

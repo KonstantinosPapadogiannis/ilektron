@@ -17,6 +17,7 @@ def test_station_out_never_serializes_owner_name() -> None:
         lon=Decimal("23.73"),
         brand=None,
         operator_name=None,
+        doubt=None,
         evses=[
             EvseOut(
                 id=1,

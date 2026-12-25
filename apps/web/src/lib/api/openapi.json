@@ -1702,6 +1702,10 @@
             "type": "integer",
             "title": "Restricted"
           },
+          "position_doubt": {
+            "type": "integer",
+            "title": "Position Doubt"
+          },
           "unreachable": {
             "type": "integer",
             "title": "Unreachable"
@@ -1716,11 +1720,12 @@
           "incompatible",
           "out_of_service",
           "restricted",
+          "position_doubt",
           "unreachable",
           "closed"
         ],
         "title": "ExcludedOut",
-        "description": "Stations within the radius left out, each counted once, at the furthest stage one\nof its connectors reached: no connector the car can use, none in service, none open\nto the driver, no road to it, closed while it would charge."
+        "description": "Stations within the radius left out, each counted once, at the furthest stage one\nof its connectors reached: no connector the car can use, none in service, none open\nto the driver, its point found by hand not to be where the station is (ADR 0033), no\nroad to it, closed while it would charge. A station with a doubtful point is counted\nthere only when the car could have charged at it; otherwise at the earlier stage."
       },
       "ExplanationOut": {
         "properties": {
@@ -2431,7 +2436,7 @@
           "stations": {
             "type": "integer",
             "title": "Stations",
-            "description": "Charging stations within radius_km of the point: visible locations with a live EVSE."
+            "description": "Charging stations within radius_km of the point: visible locations with a live EVSE, leaving out those whose point was found by hand not to be where the station is (ADR 0033)."
           },
           "dc_stations": {
             "type": "integer",
@@ -3406,6 +3411,19 @@
               }
             ],
             "description": "Null when the registry gives no week, or one with a period that cannot be read: a day left out of a list of hours reads as a closed day."
+          },
+          "doubt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "address"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doubt",
+            "description": "address: the point is right but the address or the town the operator states is not (ADR 0033). A station whose point is in doubt is never an option."
           }
         },
         "type": "object",
@@ -3417,7 +3435,8 @@
           "city",
           "lat",
           "lon",
-          "hours"
+          "hours",
+          "doubt"
         ],
         "title": "RankStationOut"
       },
@@ -3638,6 +3657,22 @@
           "lon": {
             "type": "string",
             "title": "Lon"
+          },
+          "doubt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "position",
+                  "address"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doubt",
+            "description": "A hand-checked doubt on what the operator states (ADR 0033). position: the point is not where the station is, so the station is left out of automatic picks. address: the point is right but the address or the town is not. Null when there is none; position wins when both are open."
           }
         },
         "type": "object",
@@ -3648,7 +3683,8 @@
           "city",
           "brand",
           "lat",
-          "lon"
+          "lon",
+          "doubt"
         ],
         "title": "SearchResultOut"
       },
@@ -3818,6 +3854,22 @@
             ],
             "title": "Operator Name"
           },
+          "doubt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "position",
+                  "address"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doubt",
+            "description": "A hand-checked doubt on what the operator states (ADR 0033). position: the point is not where the station is, so the station is left out of automatic picks. address: the point is right but the address or the town is not. Null when there is none; position wins when both are open."
+          },
           "evses": {
             "items": {
               "$ref": "#/components/schemas/EvseOut"
@@ -3837,6 +3889,7 @@
           "lon",
           "brand",
           "operator_name",
+          "doubt",
           "evses"
         ],
         "title": "StationOut"

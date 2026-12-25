@@ -11,7 +11,9 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from ilektron_api.doubts import DOUBT_DESCRIPTION, Doubt
 
 
 class ConnectorOut(BaseModel):
@@ -40,6 +42,7 @@ class StationOut(BaseModel):
     lon: Decimal
     brand: str | None
     operator_name: str | None
+    doubt: Doubt | None = Field(description=DOUBT_DESCRIPTION)
     evses: list[EvseOut]
 
 

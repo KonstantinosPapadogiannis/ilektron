@@ -35,6 +35,7 @@ from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from ilektron_api.doubts import doubt_column
 from ilektron_api.search.schemas import SearchResultOut, SearchResults
 from ilektron_db.session import session_scope
 
@@ -53,7 +54,8 @@ SEARCH_SQL = text(
         FROM (SELECT search_canon(search_fold(:q)) AS q) AS folded
     )
     SELECT l.id, l.name, l.address, l.city, b.display_name AS brand,
-           ST_Y(l.geom::geometry) AS lat, ST_X(l.geom::geometry) AS lon
+           ST_Y(l.geom::geometry) AS lat, ST_X(l.geom::geometry) AS lon,
+           {doubt} AS doubt
     FROM k, locations l
     LEFT JOIN brands b ON b.id = l.brand_id
     WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
@@ -64,7 +66,7 @@ SEARCH_SQL = text(
              word_similarity(k.q, l.search_text) DESC,
              l.id
     LIMIT :limit
-    """
+    """.replace("{doubt}", doubt_column("l.id"))
 )
 
 
@@ -91,6 +93,7 @@ async def search(
                 brand=r.brand,
                 lat=r.lat,
                 lon=r.lon,
+                doubt=r.doubt,
             )
             for r in rows
         ]

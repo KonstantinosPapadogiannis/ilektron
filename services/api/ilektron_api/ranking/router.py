@@ -42,6 +42,7 @@ from ilektron_api.domain.ranking.rank import (
     rank,
     screen,
 )
+from ilektron_api.doubts import doubt_column
 from ilektron_api.ranking.config import RankingConfig
 from ilektron_api.ranking.roads import Place, RoadRouter, RoadsUnavailable
 from ilektron_api.ranking.schemas import (
@@ -105,7 +106,8 @@ _RANK_SQL = """
         SELECT l.id, l.name, l.address, l.city,
                ST_Y(l.geom::geometry) AS lat, ST_X(l.geom::geometry) AS lon,
                b.display_name AS brand, l.time_zone, l.opening_times,
-               oh.last_change_at AS operator_last_change_at
+               oh.last_change_at AS operator_last_change_at,
+               {doubt} AS doubt
         FROM locations l
         CROSS JOIN origin o
         LEFT JOIN brands b ON b.id = l.brand_id
@@ -158,9 +160,10 @@ ALONG_LINE = (
     "SELECT ST_SetSRID(ST_GeomFromGeoJSON(:line), 4326)::geography AS g,"
     " ST_SetSRID(ST_MakePoint(:lon, :lat), 4326)::geography AS at"
 )
-RANK_SQL = text(_RANK_SQL.replace("{origin}", AT_COORDINATES))
-RANK_FROM_POINT_SQL = text(_RANK_SQL.replace("{origin}", AT_POINT))
-RANK_ALONG_SQL = text(_RANK_SQL.replace("{origin}", ALONG_LINE))
+_WITH_DOUBT = _RANK_SQL.replace("{doubt}", doubt_column("l.id"))
+RANK_SQL = text(_WITH_DOUBT.replace("{origin}", AT_COORDINATES))
+RANK_FROM_POINT_SQL = text(_WITH_DOUBT.replace("{origin}", AT_POINT))
+RANK_ALONG_SQL = text(_WITH_DOUBT.replace("{origin}", ALONG_LINE))
 
 
 @dataclass(frozen=True)
@@ -268,6 +271,7 @@ def _sites(
             time_zone=r["time_zone"],
             opening_times=r["opening_times"],
             plugs=tuple(by_site[r["id"]]),
+            doubt=r["doubt"],
         )
         for r in rows
     ]
@@ -321,6 +325,8 @@ def _option(position: int, option: Option) -> RankOptionOut:
             lat=site.lat,
             lon=site.lon,
             hours=_hours(weekly_hours(site.opening_times)),
+            # The screen leaves every station whose point is in doubt out of the options.
+            doubt="address" if site.doubt == "address" else None,
         ),
         connector=RankConnectorOut(
             id=plug.connector_id,
@@ -480,6 +486,7 @@ async def rank_from(
             incompatible=excluded["incompatible"],
             out_of_service=excluded["out_of_service"],
             restricted=excluded["restricted"],
+            position_doubt=excluded["position_doubt"],
             unreachable=excluded["unreachable"],
             closed=excluded["closed"],
         ),

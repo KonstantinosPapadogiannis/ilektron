@@ -28,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ilektron_api.bounds import MAX_LAT, MAX_LON, MIN_LAT, MIN_LON
 from ilektron_api.cache import ResponseCache
 from ilektron_api.clock import Now
+from ilektron_api.doubts import doubt_column
 from ilektron_api.etag import etag_of, none_match
 from ilektron_api.stations.cursor import (
     InvalidCursor,
@@ -86,10 +87,10 @@ SOCKET_LABELS: dict[str, str] = {
     "DOMESTIC_F": "DOMESTIC_F",
 }
 
-_STATION_COLUMNS = """
+_STATION_COLUMNS = f"""
     l.id, l.name, l.address, l.city, l.country,
     ST_Y(l.geom::geometry) AS lat, ST_X(l.geom::geometry) AS lon,
-    b.display_name AS brand, l.last_updated,
+    b.display_name AS brand, l.last_updated, {doubt_column("l.id")} AS doubt,
     e.id AS evse_id, e.status AS evse_status, e.last_updated AS evse_last_updated,
     oh.last_change_at AS operator_last_change_at,
     c.id AS connector_id, c.standard, c.power_type, c.kw
@@ -131,6 +132,7 @@ def _rows_to_stations(rows: Sequence[Row[Any]], now: datetime) -> list[StationOu
                 lon=row.lon,
                 brand=row.brand,
                 operator_name=None,
+                doubt=row.doubt,
                 evses=[],
             )
             stations[row.id] = station

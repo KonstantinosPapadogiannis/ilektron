@@ -36,7 +36,13 @@ from ilektron_common.problem import PROBLEM_MEDIA_TYPE
 from ilektron_common.settings import Settings
 from ilektron_common.staleness import ATHENS
 from ilektron_db.session import driver_connection, make_engine
-from ilektron_db.testing import DATA_TABLES, alembic, make_test_settings, recreate_database
+from ilektron_db.testing import (
+    DATA_TABLES,
+    alembic,
+    make_test_settings,
+    recreate_database,
+    seed_doubt,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -429,6 +435,7 @@ async def test_an_option_says_where_on_what_when_and_for_how_much(
             "lat": pytest.approx(ORIGIN_LAT - 8 / KM_PER_DEGREE_LAT, abs=1e-9),
             "lon": pytest.approx(ORIGIN_LON, abs=1e-9),
             "hours": {"always": True, "regular": []},
+            "doubt": None,
         },
         "connector": {
             "id": connector_id,
@@ -622,6 +629,9 @@ async def _every_stage(engine: AsyncEngine, roads: FakeRoads) -> None:
     await _station(engine, "GR-INC", 2, evse(dc(50, fee, standard=CHADEMO)))
     await _station(engine, "GR-OOS", 3, evse(dc(50, fee), status="OUTOFORDER"))
     await _station(engine, "GR-RES", 4, evse(dc(50, fee), parking=("CUSTOMERS",)))
+    # Its pin was found by hand to be somewhere else (ADR 0033).
+    await _station(engine, "GR-DOUBT", 4.5, evse(dc(50, fee)))
+    await seed_doubt(engine, "GR-DOUBT", "position_doubt")
     await _station(engine, "GR-UNR", 5, evse(dc(50, fee)))
     await _station(engine, "GR-CLO", 6, evse(dc(50, fee)), opening_times=MONDAY_MORNINGS)
     await _station(engine, "GR-OK", 7, evse(dc(50, fee)), opening_times=None)
@@ -641,11 +651,12 @@ async def test_the_stations_that_drop_out_are_counted_by_their_stage(
 
     assert _ids(answer) == ["GR-OK"]
     assert answer["options"][0]["opening"] == "unknown"
-    assert answer["stations_considered"] == 6
+    assert answer["stations_considered"] == 7
     assert answer["excluded"] == {
         "incompatible": 1,
         "out_of_service": 1,
         "restricted": 1,
+        "position_doubt": 1,
         "unreachable": 1,
         "closed": 1,
     }
@@ -663,6 +674,24 @@ async def test_only_the_stations_worth_driving_to_are_routed(
     assert sorted(stops) == ["GR-CLO", "GR-OK", "GR-UNR"]
     assert stops["GR-OK"].lat == pytest.approx(ORIGIN_LAT - 7 / KM_PER_DEGREE_LAT, abs=1e-9)
     assert stops["GR-OK"].lon == pytest.approx(ORIGIN_LON, abs=1e-9)
+
+
+async def test_an_address_in_doubt_ranks_as_usual_and_carries_its_note(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _station(engine, "GR-ADDR", 4, evse(dc(50, flat("10.00"))))
+    await _station(engine, "GR-CLEARED", 6, evse(dc(50, flat("10.00"))))
+    await seed_doubt(engine, "GR-ADDR", "address_doubt")
+    await seed_doubt(engine, "GR-CLEARED", "position_doubt", resolved=True)
+    roads.roads = {"GR-ADDR": road(10, 6.5), "GR-CLEARED": road(12, 8)}
+
+    answer = await _rank(client)
+
+    assert {o["station"]["id"]: o["station"]["doubt"] for o in answer["options"]} == {
+        "GR-ADDR": "address",
+        "GR-CLEARED": None,
+    }
+    assert answer["excluded"]["position_doubt"] == 0
 
 
 async def test_a_station_for_customers_only_is_kept_when_asked(
@@ -864,6 +893,23 @@ async def _plan_problem(client: AsyncClient, status: int, **changes: Any) -> dic
     assert r.headers["content-type"].startswith(PROBLEM_MEDIA_TYPE)
     problem: dict[str, Any] = r.json()
     return problem
+
+
+async def test_a_plan_leaves_out_a_station_whose_point_is_in_doubt(
+    engine: AsyncEngine, client: AsyncClient, roads: FakeRoads
+) -> None:
+    await _point(engine)
+    await _station(engine, "GR-NEAR", POINT_KM_SOUTH + 2, evse(dc(50, flat("10.00"))))
+    await _station(engine, "GR-DOUBT", POINT_KM_SOUTH + 1, evse(dc(50, flat("10.00"))))
+    await seed_doubt(engine, "GR-DOUBT", "position_doubt")
+    roads.roads = {"GR-NEAR": road(4, 2.5), "GR-DOUBT": road(2, 1.2)}
+
+    answer = await _plan(client)
+
+    assert _ids(answer) == ["GR-NEAR"]
+    assert answer["excluded"]["position_doubt"] == 1
+    ((_, stops),) = roads.asked
+    assert sorted(stops) == ["GR-NEAR"]
 
 
 async def test_a_plan_from_a_point_ranks_the_chargers_around_the_point(

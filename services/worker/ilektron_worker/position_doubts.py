@@ -28,6 +28,7 @@ from typing import Any, Literal
 import yaml
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from ilektron_db.models.quality import ADDRESS_DOUBT, POSITION_DOUBT
 from ilektron_db.session import driver_connection
 
 log = logging.getLogger(__name__)
@@ -39,8 +40,8 @@ Kind = Literal["position", "address"]
 # The issue kind and severity each doubt is written as. A wrong point sends a driver to
 # the wrong place, so it is a warning; a wrong address next to a right point is a note.
 ISSUES: dict[str, tuple[str, str]] = {
-    "position": ("position_doubt", "warning"),
-    "address": ("address_doubt", "info"),
+    "position": (POSITION_DOUBT, "warning"),
+    "address": (ADDRESS_DOUBT, "info"),
 }
 KEYS = frozenset(
     {"id", "kind", "name_in_feed", "checked", "lat", "lon", "address", "city", "reason", "evidence"}

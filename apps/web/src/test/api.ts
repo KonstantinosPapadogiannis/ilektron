@@ -95,7 +95,18 @@ export type OptionChanges = Partial<Omit<PlanOption, "station" | "connector" | "
 export function testOption({ station, connector, drive, charge, ...over }: OptionChanges = {}): PlanOption {
   return {
     rank: 1,
-    station: { id: "GR-TEST-1", name: null, brand: null, address: "", city: "", lat: 0, lon: 0, hours: null, ...station },
+    station: {
+      id: "GR-TEST-1",
+      name: null,
+      brand: null,
+      address: "",
+      city: "",
+      lat: 0,
+      lon: 0,
+      hours: null,
+      doubt: null,
+      ...station,
+    },
     connector: {
       id: 1,
       evse_id: 1,
@@ -133,7 +144,7 @@ export function testPlan(over: Partial<HandoverPlan> = {}): HandoverPlan {
     plans: { ac: null, dc: null },
     weights: { vot_eur_h: "20", detour_eur_km: "0" },
     stations_considered: 0,
-    excluded: { incompatible: 0, out_of_service: 0, restricted: 0, unreachable: 0, closed: 0 },
+    excluded: { incompatible: 0, out_of_service: 0, restricted: 0, position_doubt: 0, unreachable: 0, closed: 0 },
     options: [],
     explanation: null,
     assumptions: [],

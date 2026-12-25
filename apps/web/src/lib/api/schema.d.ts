@@ -687,7 +687,9 @@ export interface components {
          * ExcludedOut
          * @description Stations within the radius left out, each counted once, at the furthest stage one
          *     of its connectors reached: no connector the car can use, none in service, none open
-         *     to the driver, no road to it, closed while it would charge.
+         *     to the driver, its point found by hand not to be where the station is (ADR 0033), no
+         *     road to it, closed while it would charge. A station with a doubtful point is counted
+         *     there only when the car could have charged at it; otherwise at the earlier stage.
          */
         ExcludedOut: {
             /** Incompatible */
@@ -696,6 +698,8 @@ export interface components {
             out_of_service: number;
             /** Restricted */
             restricted: number;
+            /** Position Doubt */
+            position_doubt: number;
             /** Unreachable */
             unreachable: number;
             /** Closed */
@@ -990,7 +994,7 @@ export interface components {
             source: string;
             /**
              * Stations
-             * @description Charging stations within radius_km of the point: visible locations with a live EVSE.
+             * @description Charging stations within radius_km of the point: visible locations with a live EVSE, leaving out those whose point was found by hand not to be where the station is (ADR 0033).
              */
             stations: number;
             /**
@@ -1407,6 +1411,11 @@ export interface components {
             lon: number;
             /** @description Null when the registry gives no week, or one with a period that cannot be read: a day left out of a list of hours reads as a closed day. */
             hours: components["schemas"]["StationHoursOut"] | null;
+            /**
+             * Doubt
+             * @description address: the point is right but the address or the town the operator states is not (ADR 0033). A station whose point is in doubt is never an option.
+             */
+            doubt: "address" | null;
         };
         /** RankVehicleOut */
         RankVehicleOut: {
@@ -1499,6 +1508,11 @@ export interface components {
             lat: string;
             /** Lon */
             lon: string;
+            /**
+             * Doubt
+             * @description A hand-checked doubt on what the operator states (ADR 0033). position: the point is not where the station is, so the station is left out of automatic picks. address: the point is right but the address or the town is not. Null when there is none; position wins when both are open.
+             */
+            doubt: ("position" | "address") | null;
         };
         /** SearchResults */
         SearchResults: {
@@ -1562,6 +1576,11 @@ export interface components {
             brand: string | null;
             /** Operator Name */
             operator_name: string | null;
+            /**
+             * Doubt
+             * @description A hand-checked doubt on what the operator states (ADR 0033). position: the point is not where the station is, so the station is left out of automatic picks. address: the point is right but the address or the town is not. Null when there is none; position wins when both are open.
+             */
+            doubt: ("position" | "address") | null;
             /** Evses */
             evses: components["schemas"]["EvseOut"][];
         };

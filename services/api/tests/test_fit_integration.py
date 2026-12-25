@@ -48,6 +48,7 @@ from ilektron_api.weather.service import WeatherService, get_weather
 from ilektron_common.problem import PROBLEM_MEDIA_TYPE
 from ilektron_common.settings import Settings
 from ilektron_db.session import driver_connection
+from ilektron_db.testing import seed_doubt
 
 pytestmark = pytest.mark.integration
 __all__ = ["clock", "engine", "migrated_db"]  # fixtures, used by name
@@ -235,6 +236,20 @@ async def test_short_of_energy_ranks_the_stops_in_reach(
     assert a["charge"]["kwh_billed"] == pytest.approx(42 / 0.9, abs=0.001)
     assert "stop_charge_from_soc_min" in answer["assumptions"]
     assert "reliability_not_priced" in answer["assumptions"]
+
+
+async def test_a_stop_whose_point_is_in_doubt_is_left_out(
+    client: AsyncClient, engine: AsyncEngine, osrm: FakeOsrm
+) -> None:
+    await _corridor(engine, osrm)
+    await seed_doubt(engine, "GR-B", "position_doubt")
+
+    answer = await _fit(client, vehicle_id=str(CAR), soc_from=50)
+
+    assert [s["station"]["id"] for s in answer["stops"]] == ["GR-A"]
+    assert answer["stations_considered"] == 3
+    assert answer["excluded"]["position_doubt"] == 1
+    assert answer["excluded"]["unreachable"] == 1
 
 
 async def test_the_corridor_width_is_the_radius_around_the_line(

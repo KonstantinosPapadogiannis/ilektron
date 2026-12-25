@@ -10,8 +10,10 @@ arithmetic adds up to the cent.
 
 Two steps, so that only stations worth driving to are routed. ``screen`` keeps the
 stations with a connector the car can charge on, that is in service and that the request
-may use; ``rank`` takes the roads to them, prices each connector with the M1 engine and
-puts each station's best connector in order. Unknowns are never priced in: a busy or
+may use, and leaves out a station whose point was found by hand to be somewhere else
+(ADR 0033): a road to it would end at the wrong place. ``rank`` takes the roads to the
+rest, prices each connector with the M1 engine and puts each station's best connector
+in order. Unknowns are never priced in: a busy or
 unknown connector's wait and a connector without a tariff's price stay unknown, and such
 options rank after every option that has them (the tiers of the order key).
 """
@@ -31,15 +33,21 @@ from ilektron_api.domain.ranking.hours import OpeningStatus, opening_status, zon
 from ilektron_api.domain.tariffs.engine import estimate_session_cost
 from ilektron_api.domain.tariffs.model import SessionEstimate, SessionInput
 
-Stage = Literal["incompatible", "out_of_service", "restricted", "unreachable", "closed"]
-# In the order a station goes through them; it is counted at the first one it fails.
+Stage = Literal[
+    "incompatible", "out_of_service", "restricted", "position_doubt", "unreachable", "closed"
+]
+# In the order a station goes through them; it is counted at the first one it fails. A
+# doubtful point comes after the connectors, so that it counts only the stations the car
+# could have charged at.
 STAGES: tuple[Stage, ...] = (
     "incompatible",
     "out_of_service",
     "restricted",
+    "position_doubt",
     "unreachable",
     "closed",
 )
+Doubt = Literal["position", "address"]
 
 # Effective statuses (N1): these cannot charge at all. AVAILABLE waits nothing; any other
 # (CHARGING, BLOCKED, RESERVED, UNKNOWN, a stale operator's included) waits an unknown time.
@@ -80,6 +88,9 @@ class Site:
     time_zone: str | None
     opening_times: Mapping[str, Any] | None
     plugs: tuple[Plug, ...]
+    # An open position or address doubt on the station (ADR 0033); a position doubt leaves
+    # it out, an address doubt only travels with it to the answer.
+    doubt: Doubt | None = None
 
 
 @dataclass(frozen=True)
@@ -197,10 +208,12 @@ def screen(sites: Sequence[Site], query: Query) -> Screen:
             if parking & NOT_FOR_CARS or (query.public_only and parking & NOT_PUBLIC):
                 continue
             usable.append((plug, planned))
-        if usable:
-            candidates.append(Candidate(site, tuple(usable)))
-        else:
+        if not usable:
             excluded[STAGES[reached]] += 1
+        elif site.doubt == "position":
+            excluded["position_doubt"] += 1
+        else:
+            candidates.append(Candidate(site, tuple(usable)))
     return Screen(considered=len(sites), candidates=tuple(candidates), excluded=excluded)
 
 

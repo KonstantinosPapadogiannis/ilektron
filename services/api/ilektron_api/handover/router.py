@@ -5,7 +5,9 @@ into ``handover_points``, in the file's order. Each one carries the stations wit
 ``radius_km`` of it, counted as the home page's summary counts them: a station is a
 visible location with a live EVSE, DC means a live DC connector, and 50 kW or more is
 the strongest live DC connector's power, so a connector of unknown power is DC but not
-50 kW. Distances are on the WGS84 spheroid (``ST_DWithin`` on geography), so the GiST
+50 kW. One thing the summary counts and this does not: a station whose point was found
+by hand not to be where it is (ADR 0033), since it is not within the radius at all.
+Distances are on the WGS84 spheroid (``ST_DWithin`` on geography), so the GiST
 index on ``locations.geom`` does the work.
 
 Each request is one statement (ADR 0019). The list is the same for every visitor, so it
@@ -26,6 +28,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ilektron_api.cache import ResponseCache
 from ilektron_api.clock import Now
+from ilektron_api.doubts import no_position_doubt
 from ilektron_api.handover.schemas import (
     POINT_ID,
     POINT_ID_MAX,
@@ -54,7 +57,7 @@ RadiusKm = Annotated[
 
 # One row per point. The lateral subquery is an aggregate without GROUP BY, so a point
 # with no station near it still gets its row, with zeros.
-_POINTS_SQL = """
+_POINTS_SQL = f"""
     SELECT p.slug, p.name_el, p.name_en, p.kind, p.source,
            ST_Y(p.geom::geometry) AS lat, ST_X(p.geom::geometry) AS lon,
            s.stations, s.dc_stations, s.dc_50kw_plus
@@ -71,12 +74,13 @@ _POINTS_SQL = """
             LEFT JOIN connectors c ON c.evse_id = e.id AND c.removed_at IS NULL
             WHERE l.publish AND NOT l.is_test AND l.removed_at IS NULL
               AND ST_DWithin(l.geom, p.geom, :radius_m)
+              AND {no_position_doubt("l.id")}
             GROUP BY l.id
         ) st
     ) s
-    {where}
+    {{where}}
     ORDER BY p.position
-"""
+"""  # noqa: S608 (a fixed fragment; the values are bound)
 ALL_POINTS = text(_POINTS_SQL.format(where=""))
 ONE_POINT = text(_POINTS_SQL.format(where="WHERE p.slug = :slug"))
 

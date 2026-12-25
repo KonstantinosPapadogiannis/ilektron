@@ -114,11 +114,14 @@ class WeightsOut(BaseModel):
 class ExcludedOut(BaseModel):
     """Stations within the radius left out, each counted once, at the furthest stage one
     of its connectors reached: no connector the car can use, none in service, none open
-    to the driver, no road to it, closed while it would charge."""
+    to the driver, its point found by hand not to be where the station is (ADR 0033), no
+    road to it, closed while it would charge. A station with a doubtful point is counted
+    there only when the car could have charged at it; otherwise at the earlier stage."""
 
     incompatible: int
     out_of_service: int
     restricted: int
+    position_doubt: int
     unreachable: int
     closed: int
 
@@ -150,6 +153,10 @@ class RankStationOut(BaseModel):
     hours: StationHoursOut | None = Field(
         description="Null when the registry gives no week, or one with a period that cannot"
         " be read: a day left out of a list of hours reads as a closed day."
+    )
+    doubt: Literal["address"] | None = Field(
+        description="address: the point is right but the address or the town the operator"
+        " states is not (ADR 0033). A station whose point is in doubt is never an option."
     )
 
 

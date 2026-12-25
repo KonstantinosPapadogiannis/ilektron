@@ -14,6 +14,7 @@ const station = (over: Partial<PlanStation> = {}): PlanStation => ({
   lat: 37.9328,
   lon: 23.9361,
   hours: { always: true, regular: [] },
+  doubt: null,
   ...over,
 });
 

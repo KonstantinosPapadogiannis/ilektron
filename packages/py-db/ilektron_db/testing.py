@@ -13,8 +13,11 @@ import sys
 from pathlib import Path
 
 import asyncpg
+from sqlalchemy.ext.asyncio import AsyncEngine
 
 from ilektron_common.settings import Settings
+from ilektron_db.models.quality import POSITION_DOUBT
+from ilektron_db.session import driver_connection
 
 TEST_DATABASE = "ilektron_test"
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
@@ -75,3 +78,19 @@ def alembic(settings: Settings, *args: str) -> subprocess.CompletedProcess[str]:
         text=True,
         check=True,
     )
+
+
+async def seed_doubt(
+    engine: AsyncEngine, location_id: str, kind: str = POSITION_DOUBT, *, resolved: bool = False
+) -> None:
+    """A hand-checked doubt on a location, open or resolved, as the worker writes it from
+    ``config/position_doubts.yaml`` (ADR 0033)."""
+    async with driver_connection(engine) as conn:
+        await conn.execute(
+            "INSERT INTO data_quality_issues (kind, severity, entity_type, entity_id, resolved_at)"
+            " VALUES ($1, $2, 'location', $3, CASE WHEN $4 THEN now() END)",
+            kind,
+            "warning" if kind == POSITION_DOUBT else "info",
+            location_id,
+            resolved,
+        )

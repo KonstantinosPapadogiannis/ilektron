@@ -23,7 +23,13 @@ from ilektron_common.problem import PROBLEM_MEDIA_TYPE
 from ilektron_common.settings import Settings
 from ilektron_common.staleness import ATHENS
 from ilektron_db.session import driver_connection, make_engine
-from ilektron_db.testing import DATA_TABLES, alembic, make_test_settings, recreate_database
+from ilektron_db.testing import (
+    DATA_TABLES,
+    alembic,
+    make_test_settings,
+    recreate_database,
+    seed_doubt,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -231,6 +237,20 @@ async def test_only_visible_locations_with_a_live_evse_count(
     await _station(engine, "GR-AC-LEFT", 1.0, [AC_22, Plug("DC", 150.0, removed=True)])
     syntagma = (await _points(client))[0]
     assert _counts(syntagma) == (1, 0, 0)
+
+
+async def test_a_station_whose_point_is_in_doubt_is_not_counted(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    # Its pin is not where the station is (ADR 0033); an address doubt still counts.
+    await _station(engine, "GR-POSITION", 1.0, [DC_50])
+    await _station(engine, "GR-ADDRESS", 2.0, [DC_50])
+    await _station(engine, "GR-CLEARED", 3.0, [AC_22])
+    await seed_doubt(engine, "GR-POSITION", "position_doubt")
+    await seed_doubt(engine, "GR-ADDRESS", "address_doubt")
+    await seed_doubt(engine, "GR-CLEARED", "position_doubt", resolved=True)
+    syntagma = (await _points(client))[0]
+    assert _counts(syntagma) == (2, 1, 1)
 
 
 async def test_the_radius_decides_which_stations_count(

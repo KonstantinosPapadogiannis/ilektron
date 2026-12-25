@@ -24,7 +24,13 @@ from ilektron_api.search.router import SEARCH_SQL
 from ilektron_common.problem import PROBLEM_MEDIA_TYPE
 from ilektron_common.settings import Settings
 from ilektron_db.session import driver_connection, make_engine
-from ilektron_db.testing import DATA_TABLES, alembic, make_test_settings, recreate_database
+from ilektron_db.testing import (
+    DATA_TABLES,
+    alembic,
+    make_test_settings,
+    recreate_database,
+    seed_doubt,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -445,3 +451,17 @@ async def test_q_takes_up_to_100_characters(client: AsyncClient) -> None:
     r = await client.get("/v1/search", params={"q": "α" * 101})
     assert r.status_code == 422
     assert r.json()["code"] == "validation_failed"
+
+
+async def test_a_hand_checked_doubt_travels_with_the_result(
+    seeded: AsyncEngine, client: AsyncClient
+) -> None:
+    # ADR 0033: a station whose position is in doubt is still found, with its note.
+    await seed_doubt(seeded, _id(CHANIA), "position_doubt")
+    await seed_doubt(seeded, _id(HERSONISSOS), "address_doubt")
+
+    for row, doubt in ((CHANIA, "position"), (HERSONISSOS, "address"), (IRAKLEITSA, None)):
+        r = await client.get("/v1/search", params={"q": row[1]})
+        assert r.status_code == 200, r.text
+        (item,) = [i for i in r.json()["items"] if i["id"] == _id(row)]
+        assert item["doubt"] == doubt
