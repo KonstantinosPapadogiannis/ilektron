@@ -1,0 +1,18 @@
+# Decision 2 of Φ5, live checks (day), 2026-12-25T08:19:18Z (25/12 10:19 Athens), through Caddy :8740/api
+
+## the code ilektron-api-1 runs
+  /app/packages/py-common/ilektron_common/staleness.py
+  night rule present (last_window_end): True
+  is_stale(None, 25/12 23:30 Athens) = True (the old rule said False)
+
+## GET /v1/stations/summary
+  HTTP 200  0.003339s
+  total_stations 4349 | total_evses 10211 | evses_by_effective_status {'AVAILABLE': 8038, 'CHARGING': 304, 'INOPERATIVE': 526, 'UNKNOWN': 1116, 'OUTOFORDER': 227}
+
+## GET /v1/stations?status=available, every page
+  44 pages, 3374 stations (3374 distinct) | AVAILABLE EVSEs on them 8038 | stale EVSEs on them 0
+  BLINK stations listed: 0
+
+## GET /v1/networks/blink
+  HTTP 200  0.013211s
+  BLINK: 307 stations, 500 EVSEs | evses_by_effective_status {'UNKNOWN': 500}

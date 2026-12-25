@@ -1,0 +1,1 @@
+{"slug":"blink","display_name":"BLINK","station_count":307,"evse_count":500,"evses_by_effective_status":{"UNKNOWN":500},"dc_station_count":4,"max_dc_kw":"50.0","sockets":[{"socket":"T2","count":620},{"socket":"T2_COMBO","count":5},{"socket":"CHADEMO","count":3}],"connector_count":628,"connectors_with_tariff":0}

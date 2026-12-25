@@ -1,0 +1,393 @@
+# The N1 rule before (5163a92) and after (cfcd013), on snapshot.json
+snapshot taken 2026-12-25T08:19:18Z (25/12 10:19 Athens)
+status_events: 24609 rows, 17/12 23:48 to 25/12 10:11
+collector hole: last read 17/12 14:38, next 17/12 15:25, 1 failed attempts in between, the last at 17/12 15:25
+collector hole: last read 18/12 01:28, next 23/12 11:40, 156 failed attempts in between, the last at 18/12 22:22
+collector hole: last read 25/12 04:27, next 25/12 09:56, 7 failed attempts in between, the last at 25/12 09:51
+rebuilt last_change_at at snapshot time = operator_heartbeats.last_change_at for 45 of 45 operators
+
+## rebuilt from status_events, 2026-12-23 22:59  (Wed 23/12 22:59 Athens, 20:59Z)
+  visible EVSEs 10176 | AVAILABLE by the feed 8188 EVSEs on 3580 stations
+  hidden, old rule: 459 AVAILABLE EVSEs, 336 stations  ->  summary AVAILABLE 7729, ?status=available 3244 stations
+  hidden, new rule: 459 AVAILABLE EVSEs, 336 stations  ->  summary AVAILABLE 7729, ?status=available 3244 stations
+    of which never changed: 439 EVSEs, 328 stations (22 operators); changed but quiet: 20 EVSEs, 8 stations (4 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  hide hide
+  EVZIIIN                            GR-EVZ        never     89    66  hide hide
+  ChargePlus                         GR-7X3        never     46    31  hide hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  hide hide
+  DALAST                             GR-B41  23/12 19:34      8     4  hide hide
+  DALAST Α.Ε.                        GR-B41  23/12 19:31      7     2  hide hide
+  EcoCharge                          GR-FI9        never      7     6  hide hide
+  GR-FRZ                             GR-FRZ        never      6     4  hide hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  hide hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  hide hide
+  Thomas                             GR-BW2        never      3     1  hide hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  23/12 15:30      3     1  hide hide
+  CEV IKE                            GR-Z0L        never      2     1  hide hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  hide hide
+  ENGAIA S.A.                        GR-ZJ0  23/12 20:52      2     1  hide hide
+  EV PLUS                            GR-95T        never      2     1  hide hide
+  Joltie                             GR-JLT        never      2     2  hide hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  hide hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  hide hide
+  Hyperinso                          GR-DS6        never      1     1  hide hide
+  Joule S.A.                         GR-JLE        never      1     1  hide hide
+  Olia Seaside Residence             GR-OZN        never      1     1  hide hide
+  Smile Energy                       GR-TC0        never      1     1  hide hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  hide hide
+
+## rebuilt from status_events, 2026-12-23 23:00  (Wed 23/12 23:00 Athens, 21:00Z)
+  visible EVSEs 10176 | AVAILABLE by the feed 8188 EVSEs on 3580 stations
+  hidden, old rule: 459 AVAILABLE EVSEs, 336 stations  ->  summary AVAILABLE 7729, ?status=available 3244 stations
+  hidden, new rule: 459 AVAILABLE EVSEs, 336 stations  ->  summary AVAILABLE 7729, ?status=available 3244 stations
+    of which never changed: 439 EVSEs, 328 stations (22 operators); changed but quiet: 20 EVSEs, 8 stations (4 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  hide hide
+  EVZIIIN                            GR-EVZ        never     89    66  hide hide
+  ChargePlus                         GR-7X3        never     46    31  hide hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  hide hide
+  DALAST                             GR-B41  23/12 19:34      8     4  hide hide
+  DALAST Α.Ε.                        GR-B41  23/12 19:31      7     2  hide hide
+  EcoCharge                          GR-FI9        never      7     6  hide hide
+  GR-FRZ                             GR-FRZ        never      6     4  hide hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  hide hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  hide hide
+  Thomas                             GR-BW2        never      3     1  hide hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  23/12 15:30      3     1  hide hide
+  CEV IKE                            GR-Z0L        never      2     1  hide hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  hide hide
+  ENGAIA S.A.                        GR-ZJ0  23/12 20:52      2     1  hide hide
+  EV PLUS                            GR-95T        never      2     1  hide hide
+  Joltie                             GR-JLT        never      2     2  hide hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  hide hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  hide hide
+  Hyperinso                          GR-DS6        never      1     1  hide hide
+  Joule S.A.                         GR-JLE        never      1     1  hide hide
+  Olia Seaside Residence             GR-OZN        never      1     1  hide hide
+  Smile Energy                       GR-TC0        never      1     1  hide hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  hide hide
+
+## rebuilt from status_events, 2026-12-23 23:30  (Wed 23/12 23:30 Athens, 21:30Z)
+  visible EVSEs 10176 | AVAILABLE by the feed 8210 EVSEs on 3581 stations
+  hidden, old rule: 0 AVAILABLE EVSEs, 0 stations  ->  summary AVAILABLE 8210, ?status=available 3581 stations
+  hidden, new rule: 459 AVAILABLE EVSEs, 336 stations  ->  summary AVAILABLE 7751, ?status=available 3245 stations
+    of which never changed: 439 EVSEs, 328 stations (22 operators); changed but quiet: 20 EVSEs, 8 stations (4 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  -    hide
+  EVZIIIN                            GR-EVZ        never     89    66  -    hide
+  ChargePlus                         GR-7X3        never     46    31  -    hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  -    hide
+  DALAST                             GR-B41  23/12 19:34      8     4  -    hide
+  DALAST Α.Ε.                        GR-B41  23/12 19:31      7     2  -    hide
+  EcoCharge                          GR-FI9        never      7     6  -    hide
+  GR-FRZ                             GR-FRZ        never      6     4  -    hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  -    hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  -    hide
+  Thomas                             GR-BW2        never      3     1  -    hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  23/12 15:30      3     1  -    hide
+  CEV IKE                            GR-Z0L        never      2     1  -    hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  -    hide
+  ENGAIA S.A.                        GR-ZJ0  23/12 20:52      2     1  -    hide
+  EV PLUS                            GR-95T        never      2     1  -    hide
+  Joltie                             GR-JLT        never      2     2  -    hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  -    hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  -    hide
+  Hyperinso                          GR-DS6        never      1     1  -    hide
+  Joule S.A.                         GR-JLE        never      1     1  -    hide
+  Olia Seaside Residence             GR-OZN        never      1     1  -    hide
+  Smile Energy                       GR-TC0        never      1     1  -    hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  -    hide
+
+## rebuilt from status_events, 2026-12-24 02:30  (Thu 24/12 02:30 Athens, 00:30Z)
+  visible EVSEs 10176 | AVAILABLE by the feed 8249 EVSEs on 3596 stations
+  hidden, old rule: 0 AVAILABLE EVSEs, 0 stations  ->  summary AVAILABLE 8249, ?status=available 3596 stations
+  hidden, new rule: 456 AVAILABLE EVSEs, 335 stations  ->  summary AVAILABLE 7793, ?status=available 3261 stations
+    of which never changed: 439 EVSEs, 328 stations (22 operators); changed but quiet: 17 EVSEs, 7 stations (3 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  -    hide
+  EVZIIIN                            GR-EVZ        never     89    66  -    hide
+  ChargePlus                         GR-7X3        never     46    31  -    hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  -    hide
+  DALAST                             GR-B41  23/12 19:34      8     4  -    hide
+  DALAST Α.Ε.                        GR-B41  23/12 19:31      7     2  -    hide
+  EcoCharge                          GR-FI9        never      7     6  -    hide
+  GR-FRZ                             GR-FRZ        never      6     4  -    hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  -    hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  -    hide
+  Thomas                             GR-BW2        never      3     1  -    hide
+  CEV IKE                            GR-Z0L        never      2     1  -    hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  -    hide
+  ENGAIA S.A.                        GR-ZJ0  23/12 20:52      2     1  -    hide
+  EV PLUS                            GR-95T        never      2     1  -    hide
+  Joltie                             GR-JLT        never      2     2  -    hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  -    hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  -    hide
+  Hyperinso                          GR-DS6        never      1     1  -    hide
+  Joule S.A.                         GR-JLE        never      1     1  -    hide
+  Olia Seaside Residence             GR-OZN        never      1     1  -    hide
+  Smile Energy                       GR-TC0        never      1     1  -    hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  -    hide
+
+## rebuilt from status_events, 2026-12-24 06:59  (Thu 24/12 06:59 Athens, 04:59Z)
+  visible EVSEs 10195 | AVAILABLE by the feed 8382 EVSEs on 3660 stations
+  hidden, old rule: 0 AVAILABLE EVSEs, 0 stations  ->  summary AVAILABLE 8382, ?status=available 3660 stations
+  hidden, new rule: 456 AVAILABLE EVSEs, 335 stations  ->  summary AVAILABLE 7926, ?status=available 3325 stations
+    of which never changed: 439 EVSEs, 328 stations (22 operators); changed but quiet: 17 EVSEs, 7 stations (3 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  -    hide
+  EVZIIIN                            GR-EVZ        never     89    66  -    hide
+  ChargePlus                         GR-7X3        never     46    31  -    hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  -    hide
+  DALAST                             GR-B41  23/12 19:34      8     4  -    hide
+  DALAST Α.Ε.                        GR-B41  23/12 19:31      7     2  -    hide
+  EcoCharge                          GR-FI9        never      7     6  -    hide
+  GR-FRZ                             GR-FRZ        never      6     4  -    hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  -    hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  -    hide
+  Thomas                             GR-BW2        never      3     1  -    hide
+  CEV IKE                            GR-Z0L        never      2     1  -    hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  -    hide
+  ENGAIA S.A.                        GR-ZJ0  23/12 20:52      2     1  -    hide
+  EV PLUS                            GR-95T        never      2     1  -    hide
+  Joltie                             GR-JLT        never      2     2  -    hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  -    hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  -    hide
+  Hyperinso                          GR-DS6        never      1     1  -    hide
+  Joule S.A.                         GR-JLE        never      1     1  -    hide
+  Olia Seaside Residence             GR-OZN        never      1     1  -    hide
+  Smile Energy                       GR-TC0        never      1     1  -    hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  -    hide
+
+## rebuilt from status_events, 2026-12-24 07:00  (Thu 24/12 07:00 Athens, 05:00Z)
+  visible EVSEs 10195 | AVAILABLE by the feed 8382 EVSEs on 3660 stations
+  hidden, old rule: 708 AVAILABLE EVSEs, 366 stations  ->  summary AVAILABLE 7674, ?status=available 3294 stations
+  hidden, new rule: 708 AVAILABLE EVSEs, 366 stations  ->  summary AVAILABLE 7674, ?status=available 3294 stations
+    of which never changed: 439 EVSEs, 328 stations (22 operators); changed but quiet: 269 EVSEs, 38 stations (8 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  hide hide
+  PlugQ Roaming                      GR-EVR  24/12 04:24    190    21  hide hide
+  EVZIIIN                            GR-EVZ        never     89    66  hide hide
+  ChargePlus                         GR-7X3        never     46    31  hide hide
+  FYSIKO AERIO ELLADOS               GR-FYS  23/12 23:58     46     1  hide hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  hide hide
+  AcroVolt                           GR-BLL  23/12 21:19      9     6  hide hide
+  DALAST                             GR-B41  23/12 19:34      8     4  hide hide
+  DALAST Α.Ε.                        GR-B41  23/12 19:31      7     2  hide hide
+  EcoCharge                          GR-FI9        never      7     6  hide hide
+  GR-FRZ                             GR-FRZ        never      6     4  hide hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  hide hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  hide hide
+  GR-LDL                             GR-LDL  23/12 23:30      4     2  hide hide
+  Thomas                             GR-BW2        never      3     1  hide hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  24/12 01:12      3     1  hide hide
+  CEV IKE                            GR-Z0L        never      2     1  hide hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  hide hide
+  ENGAIA S.A.                        GR-ZJ0  23/12 20:52      2     1  hide hide
+  EV PLUS                            GR-95T        never      2     1  hide hide
+  Joltie                             GR-JLT        never      2     2  hide hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  hide hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  hide hide
+  Hyperinso                          GR-DS6        never      1     1  hide hide
+  Joule S.A.                         GR-JLE        never      1     1  hide hide
+  Olia Seaside Residence             GR-OZN        never      1     1  hide hide
+  Smile Energy                       GR-TC0        never      1     1  hide hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  hide hide
+
+## rebuilt from status_events, 2026-12-24 22:59  (Thu 24/12 22:59 Athens, 20:59Z)
+  visible EVSEs 10195 | AVAILABLE by the feed 8241 EVSEs on 3591 stations
+  hidden, old rule: 505 AVAILABLE EVSEs, 360 stations  ->  summary AVAILABLE 7736, ?status=available 3231 stations
+  hidden, new rule: 505 AVAILABLE EVSEs, 360 stations  ->  summary AVAILABLE 7736, ?status=available 3231 stations
+    of which never changed: 437 EVSEs, 327 stations (21 operators); changed but quiet: 68 EVSEs, 33 stations (6 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  hide hide
+  EVZIIIN                            GR-EVZ        never     89    66  hide hide
+  ChargePlus                         GR-7X3        never     46    31  hide hide
+  Open Mobility                      GR-OPM  24/12 13:11     44    20  hide hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  hide hide
+  AcroVolt                           GR-BLL  24/12 17:33      9     6  hide hide
+  DALAST                             GR-B41  24/12 12:55      8     4  hide hide
+  EcoCharge                          GR-FI9        never      7     6  hide hide
+  GR-FRZ                             GR-FRZ        never      6     4  hide hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  hide hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  hide hide
+  Thomas                             GR-BW2        never      3     1  hide hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  24/12 01:12      3     1  hide hide
+  CEV IKE                            GR-Z0L  24/12 16:09      2     1  hide hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  hide hide
+  ENGAIA S.A.                        GR-ZJ0  24/12 18:59      2     1  hide hide
+  EV PLUS                            GR-95T        never      2     1  hide hide
+  Joltie                             GR-JLT        never      2     2  hide hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  hide hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  hide hide
+  Hyperinso                          GR-DS6        never      1     1  hide hide
+  Joule S.A.                         GR-JLE        never      1     1  hide hide
+  Olia Seaside Residence             GR-OZN        never      1     1  hide hide
+  Smile Energy                       GR-TC0        never      1     1  hide hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  hide hide
+
+## rebuilt from status_events, 2026-12-24 23:00  (Thu 24/12 23:00 Athens, 21:00Z)
+  visible EVSEs 10195 | AVAILABLE by the feed 8241 EVSEs on 3591 stations
+  hidden, old rule: 505 AVAILABLE EVSEs, 360 stations  ->  summary AVAILABLE 7736, ?status=available 3231 stations
+  hidden, new rule: 505 AVAILABLE EVSEs, 360 stations  ->  summary AVAILABLE 7736, ?status=available 3231 stations
+    of which never changed: 437 EVSEs, 327 stations (21 operators); changed but quiet: 68 EVSEs, 33 stations (6 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  hide hide
+  EVZIIIN                            GR-EVZ        never     89    66  hide hide
+  ChargePlus                         GR-7X3        never     46    31  hide hide
+  Open Mobility                      GR-OPM  24/12 13:11     44    20  hide hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  hide hide
+  AcroVolt                           GR-BLL  24/12 17:33      9     6  hide hide
+  DALAST                             GR-B41  24/12 12:55      8     4  hide hide
+  EcoCharge                          GR-FI9        never      7     6  hide hide
+  GR-FRZ                             GR-FRZ        never      6     4  hide hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  hide hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  hide hide
+  Thomas                             GR-BW2        never      3     1  hide hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  24/12 01:12      3     1  hide hide
+  CEV IKE                            GR-Z0L  24/12 16:09      2     1  hide hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  hide hide
+  ENGAIA S.A.                        GR-ZJ0  24/12 18:59      2     1  hide hide
+  EV PLUS                            GR-95T        never      2     1  hide hide
+  Joltie                             GR-JLT        never      2     2  hide hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  hide hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  hide hide
+  Hyperinso                          GR-DS6        never      1     1  hide hide
+  Joule S.A.                         GR-JLE        never      1     1  hide hide
+  Olia Seaside Residence             GR-OZN        never      1     1  hide hide
+  Smile Energy                       GR-TC0        never      1     1  hide hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  hide hide
+
+## rebuilt from status_events, 2026-12-24 23:30  (Thu 24/12 23:30 Athens, 21:30Z)
+  visible EVSEs 10195 | AVAILABLE by the feed 8251 EVSEs on 3586 stations
+  hidden, old rule: 0 AVAILABLE EVSEs, 0 stations  ->  summary AVAILABLE 8251, ?status=available 3586 stations
+  hidden, new rule: 505 AVAILABLE EVSEs, 360 stations  ->  summary AVAILABLE 7746, ?status=available 3226 stations
+    of which never changed: 437 EVSEs, 327 stations (21 operators); changed but quiet: 68 EVSEs, 33 stations (6 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  -    hide
+  EVZIIIN                            GR-EVZ        never     89    66  -    hide
+  ChargePlus                         GR-7X3        never     46    31  -    hide
+  Open Mobility                      GR-OPM  24/12 13:11     44    20  -    hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  -    hide
+  AcroVolt                           GR-BLL  24/12 17:33      9     6  -    hide
+  DALAST                             GR-B41  24/12 12:55      8     4  -    hide
+  EcoCharge                          GR-FI9        never      7     6  -    hide
+  GR-FRZ                             GR-FRZ        never      6     4  -    hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  -    hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  -    hide
+  Thomas                             GR-BW2        never      3     1  -    hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  24/12 01:12      3     1  -    hide
+  CEV IKE                            GR-Z0L  24/12 16:09      2     1  -    hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  -    hide
+  ENGAIA S.A.                        GR-ZJ0  24/12 18:59      2     1  -    hide
+  EV PLUS                            GR-95T        never      2     1  -    hide
+  Joltie                             GR-JLT        never      2     2  -    hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  -    hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  -    hide
+  Hyperinso                          GR-DS6        never      1     1  -    hide
+  Joule S.A.                         GR-JLE        never      1     1  -    hide
+  Olia Seaside Residence             GR-OZN        never      1     1  -    hide
+  Smile Energy                       GR-TC0        never      1     1  -    hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  -    hide
+
+## rebuilt from status_events, 2026-12-25 02:30  (Fri 25/12 02:30 Athens, 00:30Z)
+  visible EVSEs 10195 | AVAILABLE by the feed 8250 EVSEs on 3591 stations
+  hidden, old rule: 0 AVAILABLE EVSEs, 0 stations  ->  summary AVAILABLE 8250, ?status=available 3591 stations
+  hidden, new rule: 461 AVAILABLE EVSEs, 340 stations  ->  summary AVAILABLE 7789, ?status=available 3251 stations
+    of which never changed: 437 EVSEs, 327 stations (21 operators); changed but quiet: 24 EVSEs, 13 stations (5 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  -    hide
+  EVZIIIN                            GR-EVZ        never     89    66  -    hide
+  ChargePlus                         GR-7X3        never     46    31  -    hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  -    hide
+  AcroVolt                           GR-BLL  24/12 17:33      9     6  -    hide
+  DALAST                             GR-B41  24/12 12:55      8     4  -    hide
+  EcoCharge                          GR-FI9        never      7     6  -    hide
+  GR-FRZ                             GR-FRZ        never      6     4  -    hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  -    hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  -    hide
+  Thomas                             GR-BW2        never      3     1  -    hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  24/12 01:12      3     1  -    hide
+  CEV IKE                            GR-Z0L  24/12 16:09      2     1  -    hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  -    hide
+  ENGAIA S.A.                        GR-ZJ0  24/12 18:59      2     1  -    hide
+  EV PLUS                            GR-95T        never      2     1  -    hide
+  Joltie                             GR-JLT        never      2     2  -    hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  -    hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  -    hide
+  Hyperinso                          GR-DS6        never      1     1  -    hide
+  Joule S.A.                         GR-JLE        never      1     1  -    hide
+  Olia Seaside Residence             GR-OZN        never      1     1  -    hide
+  Smile Energy                       GR-TC0        never      1     1  -    hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  -    hide
+
+## rebuilt from status_events, 2026-12-25 02:36  (Fri 25/12 02:36 Athens, 00:36Z)
+  visible EVSEs 10195 | AVAILABLE by the feed 8250 EVSEs on 3591 stations
+  hidden, old rule: 0 AVAILABLE EVSEs, 0 stations  ->  summary AVAILABLE 8250, ?status=available 3591 stations
+  hidden, new rule: 461 AVAILABLE EVSEs, 340 stations  ->  summary AVAILABLE 7789, ?status=available 3251 stations
+    of which never changed: 437 EVSEs, 327 stations (21 operators); changed but quiet: 24 EVSEs, 13 stations (5 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  -    hide
+  EVZIIIN                            GR-EVZ        never     89    66  -    hide
+  ChargePlus                         GR-7X3        never     46    31  -    hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  -    hide
+  AcroVolt                           GR-BLL  24/12 17:33      9     6  -    hide
+  DALAST                             GR-B41  24/12 12:55      8     4  -    hide
+  EcoCharge                          GR-FI9        never      7     6  -    hide
+  GR-FRZ                             GR-FRZ        never      6     4  -    hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  -    hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  -    hide
+  Thomas                             GR-BW2        never      3     1  -    hide
+  ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ     GR-TM0  24/12 01:12      3     1  -    hide
+  CEV IKE                            GR-Z0L  24/12 16:09      2     1  -    hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  -    hide
+  ENGAIA S.A.                        GR-ZJ0  24/12 18:59      2     1  -    hide
+  EV PLUS                            GR-95T        never      2     1  -    hide
+  Joltie                             GR-JLT        never      2     2  -    hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  -    hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  -    hide
+  Hyperinso                          GR-DS6        never      1     1  -    hide
+  Joule S.A.                         GR-JLE        never      1     1  -    hide
+  Olia Seaside Residence             GR-OZN        never      1     1  -    hide
+  Smile Energy                       GR-TC0        never      1     1  -    hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  -    hide
+
+## the live tables at snapshot time  (Fri 25/12 10:19 Athens, 08:19Z)
+  visible EVSEs 10211 | AVAILABLE by the feed 8572 EVSEs on 3737 stations
+  hidden, old rule: 534 AVAILABLE EVSEs, 363 stations  ->  summary AVAILABLE 8038, ?status=available 3374 stations
+  hidden, new rule: 534 AVAILABLE EVSEs, 363 stations  ->  summary AVAILABLE 8038, ?status=available 3374 stations
+    of which never changed: 437 EVSEs, 327 stations (21 operators); changed but quiet: 97 EVSEs, 36 stations (5 operators)
+  operator                           party   last change  AVAIL  stns  old  new
+  BLINK                              GR-BLK        never    246   192  hide hide
+  EVZIIIN                            GR-EVZ        never     89    66  hide hide
+  ChargePlus                         GR-7X3        never     46    31  hide hide
+  Open Mobility                      GR-OPM  25/12 04:08     44    20  hide hide
+  ZAP Taxi Club                      GR-ZAP  25/12 03:07     28     4  hide hide
+  TOTAL ENERGIES GREECE              GR-TOT        never     17    10  hide hide
+  AcroVolt                           GR-BLL  25/12 08:17     10     6  hide hide
+  DALAST                             GR-B41  24/12 12:55      8     4  hide hide
+  DALAST Α.Ε.                        GR-B41  24/12 22:09      7     2  hide hide
+  EcoCharge                          GR-FI9        never      7     6  hide hide
+  GR-FRZ                             GR-FRZ        never      6     4  hide hide
+  OTO Parking S.A.                   GR-BCN        never      5     4  hide hide
+  Aegean Melathron Hotel             GR-LUP        never      4     2  hide hide
+  Thomas                             GR-BW2        never      3     1  hide hide
+  Chrousso Village Hotel             GR-5W3        never      2     1  hide hide
+  EV PLUS                            GR-95T        never      2     1  hide hide
+  Joltie                             GR-JLT        never      2     2  hide hide
+  PLATON DIAGNOSIS                   GR-DNN        never      2     1  hide hide
+  GROUPAMA Asfalistiki               GR-FRZ        never      1     1  hide hide
+  Hyperinso                          GR-DS6        never      1     1  hide hide
+  Joule S.A.                         GR-JLE        never      1     1  hide hide
+  Olia Seaside Residence             GR-OZN        never      1     1  hide hide
+  Smile Energy                       GR-TC0        never      1     1  hide hide
+  Νίκος Καλλίγερος                   GR-WOR        never      1     1  hide hide
+
+## the rebuild at 08:19Z against the live tables: same operators, last changes and EVSE counts
+
+## the snapshot against what the API served (day/)
+  summary total_evses: snapshot 10211 | API 10211 | same
+  summary evses_by_effective_status: snapshot {'UNKNOWN': 1116, 'CHARGING': 304, 'AVAILABLE': 8038, 'INOPERATIVE': 526, 'OUTOFORDER': 227} | API {'AVAILABLE': 8038, 'CHARGING': 304, 'INOPERATIVE': 526, 'UNKNOWN': 1116, 'OUTOFORDER': 227} | same
+  ?status=available stations: snapshot 3374 | API 3374 | same
+  ?status=available AVAILABLE EVSEs: snapshot 8038 | API 8038 | same
+  /v1/networks/blink evse_count: snapshot 500 | API 500 | same

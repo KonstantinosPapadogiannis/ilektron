@@ -1,0 +1,8332 @@
+{
+ "now": [
+  {
+   "evses": {
+    "UNKNOWN": 2,
+    "CHARGING": 13,
+    "AVAILABLE": 21
+   },
+   "party": "GR-2E4",
+   "operator": "DAEM SA",
+   "stations": {
+    "UNKNOWN": 1,
+    "CHARGING": 10,
+    "AVAILABLE": 15
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 1,
+   "last_change_at": "2026-12-25T08:03:37.803+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 2
+   },
+   "party": "GR-5W3",
+   "operator": "Chrousso Village Hotel",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 2,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 46,
+    "INOPERATIVE": 4
+   },
+   "party": "GR-7X3",
+   "operator": "ChargePlus",
+   "stations": {
+    "AVAILABLE": 31,
+    "INOPERATIVE": 2
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 3,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 2
+   },
+   "party": "GR-95T",
+   "operator": "EV PLUS",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 4,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 8
+   },
+   "party": "GR-B41",
+   "operator": "DALAST",
+   "stations": {
+    "AVAILABLE": 4
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 5,
+   "last_change_at": "2026-12-24T10:55:05+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 7
+   },
+   "party": "GR-B41",
+   "operator": "DALAST Α.Ε.",
+   "stations": {
+    "AVAILABLE": 2
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 6,
+   "last_change_at": "2026-12-24T20:09:06.36+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 5
+   },
+   "party": "GR-BCN",
+   "operator": "OTO Parking S.A.",
+   "stations": {
+    "AVAILABLE": 4
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 7,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "BLOCKED": 16,
+    "UNKNOWN": 14,
+    "CHARGING": 174,
+    "AVAILABLE": 246,
+    "OUTOFORDER": 25,
+    "INOPERATIVE": 25
+   },
+   "party": "GR-BLK",
+   "operator": "BLINK",
+   "stations": {
+    "BLOCKED": 14,
+    "UNKNOWN": 10,
+    "CHARGING": 93,
+    "AVAILABLE": 192,
+    "OUTOFORDER": 25,
+    "INOPERATIVE": 25
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 8,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 10,
+    "INOPERATIVE": 3
+   },
+   "party": "GR-BLL",
+   "operator": "AcroVolt",
+   "stations": {
+    "AVAILABLE": 6,
+    "INOPERATIVE": 3
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 9,
+   "last_change_at": "2026-12-25T06:17:30.583+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 3
+   },
+   "party": "GR-BW2",
+   "operator": "Thomas",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 10,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 2
+   },
+   "party": "GR-DNN",
+   "operator": "PLATON DIAGNOSIS",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 11,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 1
+   },
+   "party": "GR-DS6",
+   "operator": "Hyperinso",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 12,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "UNKNOWN": 6,
+    "CHARGING": 3,
+    "AVAILABLE": 202
+   },
+   "party": "GR-ELE",
+   "operator": "Electrip Hellas",
+   "stations": {
+    "UNKNOWN": 4,
+    "CHARGING": 3,
+    "AVAILABLE": 80
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 13,
+   "last_change_at": "2026-12-25T08:00:19.913+00:00"
+  },
+  {
+   "evses": {
+    "CHARGING": 2,
+    "AVAILABLE": 217,
+    "INOPERATIVE": 101
+   },
+   "party": "GR-EMU",
+   "operator": "EV Loader",
+   "stations": {
+    "CHARGING": 2,
+    "AVAILABLE": 157,
+    "INOPERATIVE": 78
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 14,
+   "last_change_at": "2026-12-25T07:57:16.077+00:00"
+  },
+  {
+   "evses": {
+    "UNKNOWN": 3,
+    "CHARGING": 7,
+    "AVAILABLE": 189,
+    "OUTOFORDER": 7,
+    "INOPERATIVE": 8
+   },
+   "party": "GR-EVR",
+   "operator": "PlugQ Roaming",
+   "stations": {
+    "UNKNOWN": 2,
+    "CHARGING": 3,
+    "AVAILABLE": 21,
+    "OUTOFORDER": 6,
+    "INOPERATIVE": 3
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 15,
+   "last_change_at": "2026-12-25T07:39:16+00:00"
+  },
+  {
+   "evses": {
+    "UNKNOWN": 4,
+    "CHARGING": 2,
+    "AVAILABLE": 89,
+    "OUTOFORDER": 3
+   },
+   "party": "GR-EVZ",
+   "operator": "EVZIIIN",
+   "stations": {
+    "UNKNOWN": 4,
+    "CHARGING": 2,
+    "AVAILABLE": 66,
+    "OUTOFORDER": 3
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 16,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 7,
+    "OUTOFORDER": 2
+   },
+   "party": "GR-FI9",
+   "operator": "EcoCharge",
+   "stations": {
+    "AVAILABLE": 6,
+    "OUTOFORDER": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 17,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "UNKNOWN": 15,
+    "CHARGING": 6,
+    "AVAILABLE": 105,
+    "OUTOFORDER": 6
+   },
+   "party": "GR-FRZ",
+   "operator": "Fortisis",
+   "stations": {
+    "UNKNOWN": 11,
+    "CHARGING": 5,
+    "AVAILABLE": 49,
+    "OUTOFORDER": 3
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 18,
+   "last_change_at": "2026-12-25T08:03:59+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 1
+   },
+   "party": "GR-FRZ",
+   "operator": "GROUPAMA Asfalistiki",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 19,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 6
+   },
+   "party": "GR-FRZ",
+   "operator": "GR-FRZ",
+   "stations": {
+    "AVAILABLE": 4
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 20,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "UNKNOWN": 1,
+    "CHARGING": 3,
+    "AVAILABLE": 45,
+    "INOPERATIVE": 1
+   },
+   "party": "GR-FYS",
+   "operator": "FYSIKO AERIO ELLADOS",
+   "stations": {
+    "UNKNOWN": 1,
+    "CHARGING": 1,
+    "AVAILABLE": 1,
+    "INOPERATIVE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 21,
+   "last_change_at": "2026-12-25T06:35:58+00:00"
+  },
+  {
+   "evses": {
+    "UNKNOWN": 30,
+    "CHARGING": 20,
+    "AVAILABLE": 456,
+    "OUTOFORDER": 38
+   },
+   "party": "GR-HEC",
+   "operator": "EKO Charge&Go",
+   "stations": {
+    "UNKNOWN": 16,
+    "CHARGING": 19,
+    "AVAILABLE": 195,
+    "OUTOFORDER": 23
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 22,
+   "last_change_at": "2026-12-25T08:06:26+00:00"
+  },
+  {
+   "evses": {
+    "UNKNOWN": 18,
+    "CHARGING": 8,
+    "AVAILABLE": 157
+   },
+   "party": "GR-HEC",
+   "operator": "ElpeFuture",
+   "stations": {
+    "UNKNOWN": 13,
+    "CHARGING": 5,
+    "AVAILABLE": 74
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 23,
+   "last_change_at": "2026-12-25T07:45:34+00:00"
+  },
+  {
+   "evses": {
+    "UNKNOWN": 6
+   },
+   "party": "GR-HRN",
+   "operator": "HERON",
+   "stations": {
+    "UNKNOWN": 2
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 24,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 1,
+    "INOPERATIVE": 3
+   },
+   "party": "GR-JLE",
+   "operator": "Joule S.A.",
+   "stations": {
+    "AVAILABLE": 1,
+    "INOPERATIVE": 3
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 25,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 2
+   },
+   "party": "GR-JLT",
+   "operator": "Joltie",
+   "stations": {
+    "AVAILABLE": 2
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 26,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "UNKNOWN": 35,
+    "CHARGING": 7,
+    "AVAILABLE": 485,
+    "INOPERATIVE": 94
+   },
+   "party": "GR-JLT",
+   "operator": "Joltie Greece",
+   "stations": {
+    "UNKNOWN": 26,
+    "CHARGING": 6,
+    "AVAILABLE": 334,
+    "INOPERATIVE": 63
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 27,
+   "last_change_at": "2026-12-25T07:39:45+00:00"
+  },
+  {
+   "evses": {
+    "CHARGING": 8,
+    "AVAILABLE": 213,
+    "OUTOFORDER": 3,
+    "INOPERATIVE": 19
+   },
+   "party": "GR-LDL",
+   "operator": "GR-LDL",
+   "stations": {
+    "CHARGING": 8,
+    "AVAILABLE": 87,
+    "OUTOFORDER": 3,
+    "INOPERATIVE": 11
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 29,
+   "last_change_at": "2026-12-25T08:05:04+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 4
+   },
+   "party": "GR-LUP",
+   "operator": "Aegean Melathron Hotel",
+   "stations": {
+    "AVAILABLE": 2
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 30,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "UNKNOWN": 39,
+    "CHARGING": 83,
+    "AVAILABLE": 1826,
+    "OUTOFORDER": 62,
+    "INOPERATIVE": 197
+   },
+   "party": "GR-NRG",
+   "operator": "ERMIS A.E.M.E.E.",
+   "stations": {
+    "UNKNOWN": 33,
+    "CHARGING": 77,
+    "AVAILABLE": 893,
+    "OUTOFORDER": 46,
+    "INOPERATIVE": 125
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 31,
+   "last_change_at": "2026-12-25T08:06:36.09+00:00"
+  },
+  {
+   "evses": {
+    "UNKNOWN": 12,
+    "AVAILABLE": 44
+   },
+   "party": "GR-OPM",
+   "operator": "Open Mobility",
+   "stations": {
+    "UNKNOWN": 6,
+    "AVAILABLE": 20
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 32,
+   "last_change_at": "2026-12-25T02:08:57+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 1
+   },
+   "party": "GR-OZN",
+   "operator": "Olia Seaside Residence",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 33,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "UNKNOWN": 110,
+    "CHARGING": 118,
+    "AVAILABLE": 3335,
+    "OUTOFORDER": 99
+   },
+   "party": "GR-PPC",
+   "operator": "DEI Blue",
+   "stations": {
+    "UNKNOWN": 54,
+    "CHARGING": 98,
+    "AVAILABLE": 1022,
+    "OUTOFORDER": 74
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 34,
+   "last_change_at": "2026-12-25T08:05:54+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 1
+   },
+   "party": "GR-TC0",
+   "operator": "Smile Energy",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 35,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "CHARGING": 1,
+    "AVAILABLE": 2
+   },
+   "party": "GR-TM0",
+   "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+   "stations": {
+    "CHARGING": 1,
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 36,
+   "last_change_at": "2026-12-25T07:50:16.947+00:00"
+  },
+  {
+   "evses": {
+    "CHARGING": 1,
+    "AVAILABLE": 17
+   },
+   "party": "GR-TOT",
+   "operator": "TOTAL ENERGIES GREECE",
+   "stations": {
+    "CHARGING": 1,
+    "AVAILABLE": 10
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 37,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "UNKNOWN": 26,
+    "CHARGING": 24,
+    "AVAILABLE": 782,
+    "OUTOFORDER": 12,
+    "INOPERATIVE": 106
+   },
+   "party": "GR-WAV",
+   "operator": "Protergia",
+   "stations": {
+    "UNKNOWN": 16,
+    "CHARGING": 23,
+    "AVAILABLE": 443,
+    "OUTOFORDER": 10,
+    "INOPERATIVE": 62
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 39,
+   "last_change_at": "2026-12-25T08:05:26+00:00"
+  },
+  {
+   "evses": {
+    "AVAILABLE": 1
+   },
+   "party": "GR-WOR",
+   "operator": "Νίκος Καλλίγερος",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 42,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "INOPERATIVE": 1
+   },
+   "party": "GR-Z0L",
+   "operator": "AIGLI SKALA MARIES Deluxe",
+   "stations": {
+    "INOPERATIVE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 43,
+   "last_change_at": null
+  },
+  {
+   "evses": {
+    "AVAILABLE": 2
+   },
+   "party": "GR-Z0L",
+   "operator": "CEV IKE",
+   "stations": {
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 44,
+   "last_change_at": "2026-12-25T08:04:59.993+00:00"
+  },
+  {
+   "evses": {
+    "UNKNOWN": 2,
+    "AVAILABLE": 28
+   },
+   "party": "GR-ZAP",
+   "operator": "ZAP Taxi Club",
+   "stations": {
+    "UNKNOWN": 1,
+    "AVAILABLE": 4
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 45,
+   "last_change_at": "2026-12-25T01:07:37+00:00"
+  },
+  {
+   "evses": {
+    "CHARGING": 1,
+    "AVAILABLE": 1
+   },
+   "party": "GR-ZJ0",
+   "operator": "ENGAIA S.A.",
+   "stations": {
+    "CHARGING": 1,
+    "AVAILABLE": 1
+   },
+   "checked_at": "2026-12-25T08:11:28.055334+00:00",
+   "operator_id": 46,
+   "last_change_at": "2026-12-25T07:55:26.033+00:00"
+  }
+ ],
+ "source": "dev database (ilektron-db-1): evses, locations, operators, operator_heartbeats, status_events, sync_runs",
+ "instants": [
+  {
+   "at": "2026-12-23T20:59:00+00:00",
+   "label": "2026-12-23 22:59",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 16,
+      "AVAILABLE": 18
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 13,
+      "AVAILABLE": 14
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-23T20:53:37.83+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-23T17:34:51+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-23T17:31:52.277+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-23T19:19:12.593+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 7,
+      "AVAILABLE": 198
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 7,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-23T20:40:06.29+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 8,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 93
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 7,
+      "AVAILABLE": 159,
+      "INOPERATIVE": 72
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-23T20:46:35.007+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 12,
+      "AVAILABLE": 184,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-23T20:52:49+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 7,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 7,
+      "AVAILABLE": 50,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-23T20:21:58+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 6,
+      "AVAILABLE": 42,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-23T20:50:40+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 30,
+      "CHARGING": 18,
+      "AVAILABLE": 354,
+      "OUTOFORDER": 142
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 16,
+      "CHARGING": 14,
+      "AVAILABLE": 142,
+      "OUTOFORDER": 75
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-23T20:53:41+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 16,
+      "CHARGING": 10,
+      "AVAILABLE": 131,
+      "OUTOFORDER": 26
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 12,
+      "CHARGING": 8,
+      "AVAILABLE": 62,
+      "OUTOFORDER": 13
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-23T20:49:07+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 1,
+      "AVAILABLE": 491,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 96
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 1,
+      "AVAILABLE": 339,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 64
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-23T20:51:49+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 3,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-23T20:55:04+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 45,
+      "CHARGING": 83,
+      "AVAILABLE": 1824,
+      "OUTOFORDER": 58,
+      "INOPERATIVE": 196
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 38,
+      "CHARGING": 78,
+      "AVAILABLE": 893,
+      "OUTOFORDER": 42,
+      "INOPERATIVE": 126
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-23T20:55:02.35+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 10,
+      "AVAILABLE": 46
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 5,
+      "AVAILABLE": 21
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-23T20:01:13+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 89,
+      "CHARGING": 132,
+      "AVAILABLE": 3309,
+      "OUTOFORDER": 100
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 43,
+      "CHARGING": 106,
+      "AVAILABLE": 1017,
+      "OUTOFORDER": 76
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-23T20:55:52+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T13:30:52.243+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 34,
+      "CHARGING": 25,
+      "AVAILABLE": 773,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 23,
+      "AVAILABLE": 433,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-23T20:43:00+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 3,
+      "AVAILABLE": 25
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-23T20:51:55+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-23T18:52:41.733+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-23T21:00:00+00:00",
+   "label": "2026-12-23 23:00",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 16,
+      "AVAILABLE": 18
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 13,
+      "AVAILABLE": 14
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-23T20:53:37.83+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-23T17:34:51+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-23T17:31:52.277+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-23T19:19:12.593+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 7,
+      "AVAILABLE": 198
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 7,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-23T20:40:06.29+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 8,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 93
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 7,
+      "AVAILABLE": 159,
+      "INOPERATIVE": 72
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-23T20:46:35.007+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 12,
+      "AVAILABLE": 184,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-23T20:52:49+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 7,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 7,
+      "AVAILABLE": 50,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-23T20:21:58+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 6,
+      "AVAILABLE": 42,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-23T20:50:40+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 30,
+      "CHARGING": 18,
+      "AVAILABLE": 354,
+      "OUTOFORDER": 142
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 16,
+      "CHARGING": 14,
+      "AVAILABLE": 142,
+      "OUTOFORDER": 75
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-23T20:53:41+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 16,
+      "CHARGING": 10,
+      "AVAILABLE": 131,
+      "OUTOFORDER": 26
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 12,
+      "CHARGING": 8,
+      "AVAILABLE": 62,
+      "OUTOFORDER": 13
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-23T20:49:07+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 1,
+      "AVAILABLE": 491,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 96
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 1,
+      "AVAILABLE": 339,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 64
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-23T20:51:49+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 3,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-23T20:55:04+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 45,
+      "CHARGING": 83,
+      "AVAILABLE": 1824,
+      "OUTOFORDER": 58,
+      "INOPERATIVE": 196
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 38,
+      "CHARGING": 78,
+      "AVAILABLE": 893,
+      "OUTOFORDER": 42,
+      "INOPERATIVE": 126
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-23T20:55:02.35+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 10,
+      "AVAILABLE": 46
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 5,
+      "AVAILABLE": 21
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-23T20:01:13+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 89,
+      "CHARGING": 132,
+      "AVAILABLE": 3309,
+      "OUTOFORDER": 100
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 43,
+      "CHARGING": 106,
+      "AVAILABLE": 1017,
+      "OUTOFORDER": 76
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-23T20:55:52+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T13:30:52.243+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 34,
+      "CHARGING": 25,
+      "AVAILABLE": 773,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 23,
+      "AVAILABLE": 433,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-23T20:43:00+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 3,
+      "AVAILABLE": 25
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-23T20:51:55+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-23T18:52:41.733+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-23T21:30:00+00:00",
+   "label": "2026-12-23 23:30",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 14,
+      "AVAILABLE": 20
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 12,
+      "AVAILABLE": 15
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-23T21:23:37.967+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-23T17:34:51+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-23T17:31:52.277+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-23T19:19:12.593+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 5,
+      "AVAILABLE": 200
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 5,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-23T21:10:18.193+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 8,
+      "AVAILABLE": 216,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 7,
+      "AVAILABLE": 158,
+      "INOPERATIVE": 73
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-23T21:20:44.06+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 10,
+      "AVAILABLE": 186,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-23T21:08:01+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 7,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 7,
+      "AVAILABLE": 50,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-23T20:21:58+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 4,
+      "AVAILABLE": 44,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-23T21:08:18+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 30,
+      "CHARGING": 17,
+      "AVAILABLE": 351,
+      "OUTOFORDER": 146
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 16,
+      "CHARGING": 15,
+      "AVAILABLE": 139,
+      "OUTOFORDER": 77
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-23T21:23:31+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 16,
+      "CHARGING": 10,
+      "AVAILABLE": 131,
+      "OUTOFORDER": 26
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 12,
+      "CHARGING": 8,
+      "AVAILABLE": 62,
+      "OUTOFORDER": 13
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-23T20:49:07+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 1,
+      "AVAILABLE": 491,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 96
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 1,
+      "AVAILABLE": 339,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 64
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-23T20:51:49+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 3,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-23T20:55:04+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 45,
+      "CHARGING": 80,
+      "AVAILABLE": 1828,
+      "OUTOFORDER": 58,
+      "INOPERATIVE": 195
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 38,
+      "CHARGING": 75,
+      "AVAILABLE": 894,
+      "OUTOFORDER": 42,
+      "INOPERATIVE": 125
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-23T21:23:31.727+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 10,
+      "AVAILABLE": 46
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 5,
+      "AVAILABLE": 21
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-23T20:01:13+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 93,
+      "CHARGING": 116,
+      "AVAILABLE": 3320,
+      "OUTOFORDER": 101
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 45,
+      "CHARGING": 90,
+      "AVAILABLE": 1018,
+      "OUTOFORDER": 77
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-23T21:23:26+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T13:30:52.243+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 36,
+      "CHARGING": 23,
+      "AVAILABLE": 773,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 25,
+      "CHARGING": 20,
+      "AVAILABLE": 435,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-23T21:23:14+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "AVAILABLE": 28
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-23T21:17:04+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-23T18:52:41.733+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T00:30:00+00:00",
+   "label": "2026-12-24 02:30",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 11,
+      "AVAILABLE": 23
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 9,
+      "AVAILABLE": 16
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-23T23:58:37.713+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-23T17:34:51+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-23T17:31:52.277+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-23T19:19:12.593+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 4,
+      "AVAILABLE": 201
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 4,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T00:20:10.953+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 7,
+      "AVAILABLE": 216,
+      "INOPERATIVE": 95
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 6,
+      "AVAILABLE": 157,
+      "INOPERATIVE": 73
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-24T00:23:45.67+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 7,
+      "AVAILABLE": 189,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-23T23:14:51+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 8,
+      "AVAILABLE": 104,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 6,
+      "AVAILABLE": 48,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-23T23:30:50+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-23T21:58:46+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 30,
+      "CHARGING": 7,
+      "AVAILABLE": 315,
+      "OUTOFORDER": 192
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 16,
+      "CHARGING": 7,
+      "AVAILABLE": 133,
+      "OUTOFORDER": 81
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-24T00:16:06+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 16,
+      "CHARGING": 8,
+      "AVAILABLE": 131,
+      "OUTOFORDER": 28
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 12,
+      "CHARGING": 6,
+      "AVAILABLE": 61,
+      "OUTOFORDER": 14
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-23T22:40:57+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 2,
+      "AVAILABLE": 490,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 96
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 2,
+      "AVAILABLE": 338,
+      "OUTOFORDER": 1,
+      "INOPERATIVE": 64
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-24T00:19:37+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-23T21:30:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 44,
+      "CHARGING": 68,
+      "AVAILABLE": 1839,
+      "OUTOFORDER": 60,
+      "INOPERATIVE": 195
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 37,
+      "CHARGING": 64,
+      "AVAILABLE": 900,
+      "OUTOFORDER": 44,
+      "INOPERATIVE": 125
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-24T00:19:21.923+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 10,
+      "CHARGING": 1,
+      "AVAILABLE": 45
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 5,
+      "CHARGING": 1,
+      "AVAILABLE": 21
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-23T22:27:50+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 92,
+      "CHARGING": 71,
+      "AVAILABLE": 3367,
+      "OUTOFORDER": 100
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 45,
+      "CHARGING": 59,
+      "AVAILABLE": 1032,
+      "OUTOFORDER": 76
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-24T00:23:20+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 15,
+      "AVAILABLE": 783,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 108
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 23,
+      "CHARGING": 14,
+      "AVAILABLE": 440,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 64
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-24T00:22:27+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "AVAILABLE": 28
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-23T22:16:17+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-23T18:52:41.733+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T04:59:00+00:00",
+   "label": "2026-12-24 06:59",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 11,
+      "AVAILABLE": 22,
+      "OUTOFORDER": 1
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 9,
+      "AVAILABLE": 15,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-24T03:48:37.79+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-23T17:34:51+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-23T17:31:52.277+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-23T19:19:12.593+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 5,
+      "AVAILABLE": 200
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 5,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T04:50:15.783+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 4,
+      "AVAILABLE": 219,
+      "INOPERATIVE": 95
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 4,
+      "AVAILABLE": 158,
+      "INOPERATIVE": 73
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-24T04:47:22.833+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 6,
+      "AVAILABLE": 190,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-24T02:24:03+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 7,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 6,
+      "AVAILABLE": 49,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-24T04:30:32+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-23T21:58:46+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 9,
+      "AVAILABLE": 402,
+      "OUTOFORDER": 101
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 9,
+      "AVAILABLE": 184,
+      "OUTOFORDER": 29
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-24T04:55:15+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 16,
+      "CHARGING": 8,
+      "AVAILABLE": 159
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 12,
+      "CHARGING": 6,
+      "AVAILABLE": 75
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-24T04:00:03+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 31,
+      "CHARGING": 4,
+      "AVAILABLE": 487,
+      "OUTOFORDER": 3,
+      "INOPERATIVE": 96
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 4,
+      "AVAILABLE": 336,
+      "OUTOFORDER": 2,
+      "INOPERATIVE": 64
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-24T04:34:33+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-23T21:30:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 43,
+      "CHARGING": 69,
+      "AVAILABLE": 1840,
+      "OUTOFORDER": 62,
+      "INOPERATIVE": 193
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 36,
+      "CHARGING": 64,
+      "AVAILABLE": 903,
+      "OUTOFORDER": 45,
+      "INOPERATIVE": 124
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-24T04:55:02.063+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 10,
+      "AVAILABLE": 46
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 5,
+      "AVAILABLE": 21
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-24T03:29:59+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 92,
+      "CHARGING": 68,
+      "AVAILABLE": 3387,
+      "OUTOFORDER": 103
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 45,
+      "CHARGING": 57,
+      "AVAILABLE": 1030,
+      "OUTOFORDER": 78
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-24T04:55:07+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 37,
+      "CHARGING": 13,
+      "AVAILABLE": 779,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 107
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 25,
+      "CHARGING": 13,
+      "AVAILABLE": 439,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-24T04:50:15+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "AVAILABLE": 28
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-24T04:44:32+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-23T18:52:41.733+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T05:00:00+00:00",
+   "label": "2026-12-24 07:00",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 11,
+      "AVAILABLE": 22,
+      "OUTOFORDER": 1
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 9,
+      "AVAILABLE": 15,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-24T03:48:37.79+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-23T17:34:51+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-23T17:31:52.277+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-23T19:19:12.593+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 5,
+      "AVAILABLE": 200
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 5,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T04:50:15.783+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 4,
+      "AVAILABLE": 219,
+      "INOPERATIVE": 95
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 4,
+      "AVAILABLE": 158,
+      "INOPERATIVE": 73
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-24T04:47:22.833+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 6,
+      "AVAILABLE": 190,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-24T02:24:03+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 7,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 6,
+      "AVAILABLE": 49,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-24T04:30:32+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-23T21:58:46+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 9,
+      "AVAILABLE": 402,
+      "OUTOFORDER": 101
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 9,
+      "AVAILABLE": 184,
+      "OUTOFORDER": 29
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-24T04:55:15+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 16,
+      "CHARGING": 8,
+      "AVAILABLE": 159
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 12,
+      "CHARGING": 6,
+      "AVAILABLE": 75
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-24T04:00:03+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 31,
+      "CHARGING": 4,
+      "AVAILABLE": 487,
+      "OUTOFORDER": 3,
+      "INOPERATIVE": 96
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 4,
+      "AVAILABLE": 336,
+      "OUTOFORDER": 2,
+      "INOPERATIVE": 64
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-24T04:34:33+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-23T21:30:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 43,
+      "CHARGING": 69,
+      "AVAILABLE": 1840,
+      "OUTOFORDER": 62,
+      "INOPERATIVE": 193
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 36,
+      "CHARGING": 64,
+      "AVAILABLE": 903,
+      "OUTOFORDER": 45,
+      "INOPERATIVE": 124
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-24T04:55:02.063+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 10,
+      "AVAILABLE": 46
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 5,
+      "AVAILABLE": 21
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-24T03:29:59+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 92,
+      "CHARGING": 68,
+      "AVAILABLE": 3387,
+      "OUTOFORDER": 103
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 45,
+      "CHARGING": 57,
+      "AVAILABLE": 1030,
+      "OUTOFORDER": 78
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-24T04:55:07+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 37,
+      "CHARGING": 13,
+      "AVAILABLE": 779,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 107
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 25,
+      "CHARGING": 13,
+      "AVAILABLE": 439,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-24T04:50:15+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "AVAILABLE": 28
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-24T04:44:32+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-23T18:52:41.733+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T20:59:00+00:00",
+   "label": "2026-12-24 22:59",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 13,
+      "AVAILABLE": 21
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 10,
+      "AVAILABLE": 15
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-24T20:48:37.767+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-24T10:55:05+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-24T20:09:06.36+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-24T15:33:09.86+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 7,
+      "AVAILABLE": 198
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 7,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T20:50:14.993+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 7,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 6,
+      "AVAILABLE": 159,
+      "INOPERATIVE": 73
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-24T20:42:38.413+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 10,
+      "AVAILABLE": 186,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 6,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-24T20:38:09+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 8,
+      "AVAILABLE": 104,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 5,
+      "AVAILABLE": 48,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-24T20:39:46+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-24T19:39:23+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 15,
+      "AVAILABLE": 354,
+      "OUTOFORDER": 143
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 11,
+      "AVAILABLE": 140,
+      "OUTOFORDER": 76
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-24T20:52:35+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 18,
+      "CHARGING": 7,
+      "AVAILABLE": 132,
+      "OUTOFORDER": 26
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 13,
+      "CHARGING": 5,
+      "AVAILABLE": 61,
+      "OUTOFORDER": 13
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-24T20:37:33+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 5,
+      "AVAILABLE": 490,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 5,
+      "AVAILABLE": 337,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-24T20:41:06+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-24T19:05:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 39,
+      "CHARGING": 76,
+      "AVAILABLE": 1836,
+      "OUTOFORDER": 60,
+      "INOPERATIVE": 196
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 33,
+      "CHARGING": 72,
+      "AVAILABLE": 894,
+      "OUTOFORDER": 44,
+      "INOPERATIVE": 124
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-24T20:55:47.82+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 12,
+      "AVAILABLE": 44
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 6,
+      "AVAILABLE": 20
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-24T11:11:58+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 100,
+      "CHARGING": 100,
+      "RESERVED": 1,
+      "AVAILABLE": 3340,
+      "OUTOFORDER": 109
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 49,
+      "CHARGING": 83,
+      "RESERVED": 1,
+      "AVAILABLE": 1029,
+      "OUTOFORDER": 84
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-24T20:55:55+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 30,
+      "CHARGING": 25,
+      "AVAILABLE": 774,
+      "OUTOFORDER": 13,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 18,
+      "CHARGING": 22,
+      "AVAILABLE": 438,
+      "OUTOFORDER": 11,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-24T20:54:34+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": "2026-12-24T14:09:30.797+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 1,
+      "AVAILABLE": 27
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-24T20:34:44+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-24T16:59:56.167+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T21:00:00+00:00",
+   "label": "2026-12-24 23:00",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 13,
+      "AVAILABLE": 21
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 10,
+      "AVAILABLE": 15
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-24T20:48:37.767+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-24T10:55:05+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-24T20:09:06.36+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-24T15:33:09.86+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 7,
+      "AVAILABLE": 198
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 7,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T20:50:14.993+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 7,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 6,
+      "AVAILABLE": 159,
+      "INOPERATIVE": 73
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-24T20:42:38.413+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 10,
+      "AVAILABLE": 186,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 6,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-24T20:38:09+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 8,
+      "AVAILABLE": 104,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 5,
+      "AVAILABLE": 48,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-24T20:39:46+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-24T19:39:23+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 15,
+      "AVAILABLE": 354,
+      "OUTOFORDER": 143
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 11,
+      "AVAILABLE": 140,
+      "OUTOFORDER": 76
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-24T20:52:35+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 18,
+      "CHARGING": 7,
+      "AVAILABLE": 132,
+      "OUTOFORDER": 26
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 13,
+      "CHARGING": 5,
+      "AVAILABLE": 61,
+      "OUTOFORDER": 13
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-24T20:37:33+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 5,
+      "AVAILABLE": 490,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 5,
+      "AVAILABLE": 337,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-24T20:41:06+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-24T19:05:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 39,
+      "CHARGING": 76,
+      "AVAILABLE": 1836,
+      "OUTOFORDER": 60,
+      "INOPERATIVE": 196
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 33,
+      "CHARGING": 72,
+      "AVAILABLE": 894,
+      "OUTOFORDER": 44,
+      "INOPERATIVE": 124
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-24T20:55:47.82+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 12,
+      "AVAILABLE": 44
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 6,
+      "AVAILABLE": 20
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-24T11:11:58+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 100,
+      "CHARGING": 100,
+      "RESERVED": 1,
+      "AVAILABLE": 3340,
+      "OUTOFORDER": 109
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 49,
+      "CHARGING": 83,
+      "RESERVED": 1,
+      "AVAILABLE": 1029,
+      "OUTOFORDER": 84
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-24T20:55:55+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 30,
+      "CHARGING": 25,
+      "AVAILABLE": 774,
+      "OUTOFORDER": 13,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 18,
+      "CHARGING": 22,
+      "AVAILABLE": 438,
+      "OUTOFORDER": 11,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-24T20:54:34+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": "2026-12-24T14:09:30.797+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 1,
+      "AVAILABLE": 27
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-24T20:34:44+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-24T16:59:56.167+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-24T21:30:00+00:00",
+   "label": "2026-12-24 23:30",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 11,
+      "AVAILABLE": 23
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 10,
+      "AVAILABLE": 17
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-24T21:23:37.97+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-24T10:55:05+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-24T20:09:06.36+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-24T15:33:09.86+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 3,
+      "AVAILABLE": 202
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 3,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T21:20:03.483+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 5,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 96
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 4,
+      "AVAILABLE": 159,
+      "INOPERATIVE": 75
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-24T21:23:55.303+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 10,
+      "AVAILABLE": 186,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 6,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-24T20:38:09+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 9,
+      "AVAILABLE": 103,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 5,
+      "AVAILABLE": 47,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-24T20:58:38+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-24T19:39:23+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 12,
+      "AVAILABLE": 352,
+      "OUTOFORDER": 148
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 9,
+      "AVAILABLE": 138,
+      "OUTOFORDER": 78
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-24T21:05:14+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 18,
+      "CHARGING": 7,
+      "AVAILABLE": 132,
+      "OUTOFORDER": 26
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 13,
+      "CHARGING": 5,
+      "AVAILABLE": 61,
+      "OUTOFORDER": 13
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-24T20:37:33+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 6,
+      "AVAILABLE": 489,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 5,
+      "AVAILABLE": 336,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-24T21:13:37+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4,
+      "INOPERATIVE": 239
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 91
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-24T19:05:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 39,
+      "CHARGING": 71,
+      "AVAILABLE": 1841,
+      "OUTOFORDER": 61,
+      "INOPERATIVE": 195
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 33,
+      "CHARGING": 67,
+      "AVAILABLE": 895,
+      "OUTOFORDER": 45,
+      "INOPERATIVE": 123
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-24T21:23:46.437+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 12,
+      "AVAILABLE": 44
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 6,
+      "AVAILABLE": 20
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-24T11:11:58+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 100,
+      "CHARGING": 96,
+      "AVAILABLE": 3345,
+      "OUTOFORDER": 109
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 49,
+      "CHARGING": 80,
+      "AVAILABLE": 1025,
+      "OUTOFORDER": 83
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-24T21:23:14+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 28,
+      "CHARGING": 28,
+      "AVAILABLE": 773,
+      "OUTOFORDER": 13,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 25,
+      "AVAILABLE": 438,
+      "OUTOFORDER": 11,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-24T21:13:51+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": "2026-12-24T14:09:30.797+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 2,
+      "AVAILABLE": 26
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-24T21:08:23+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-24T16:59:56.167+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T00:30:00+00:00",
+   "label": "2026-12-25 02:30",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 9,
+      "AVAILABLE": 25
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 7,
+      "AVAILABLE": 16
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-25T00:13:37.663+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-24T10:55:05+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-24T20:09:06.36+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-24T15:33:09.86+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 1,
+      "AVAILABLE": 204
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 1,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T22:10:05.207+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 4,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 97
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 4,
+      "AVAILABLE": 159,
+      "INOPERATIVE": 75
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-25T00:06:47.467+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 9,
+      "AVAILABLE": 187,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-25T00:02:40+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 7,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 6,
+      "AVAILABLE": 50,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-24T23:44:30+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-24T19:39:23+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 7,
+      "AVAILABLE": 314,
+      "OUTOFORDER": 191
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 7,
+      "AVAILABLE": 135,
+      "OUTOFORDER": 81
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-25T00:10:20+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 18,
+      "CHARGING": 8,
+      "AVAILABLE": 129,
+      "OUTOFORDER": 28
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 13,
+      "CHARGING": 5,
+      "AVAILABLE": 60,
+      "OUTOFORDER": 14
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-24T23:22:44+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 5,
+      "AVAILABLE": 490,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 5,
+      "AVAILABLE": 337,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-25T00:20:49+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3,
+      "INOPERATIVE": 240
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 92
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-24T21:30:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 40,
+      "CHARGING": 65,
+      "AVAILABLE": 1843,
+      "OUTOFORDER": 64,
+      "INOPERATIVE": 195
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 34,
+      "CHARGING": 61,
+      "AVAILABLE": 894,
+      "OUTOFORDER": 46,
+      "INOPERATIVE": 123
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-25T00:23:36.49+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 12,
+      "CHARGING": 1,
+      "AVAILABLE": 43
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 6,
+      "CHARGING": 1,
+      "AVAILABLE": 20
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-24T22:18:43+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 97,
+      "CHARGING": 70,
+      "AVAILABLE": 3375,
+      "OUTOFORDER": 108
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 48,
+      "CHARGING": 62,
+      "AVAILABLE": 1030,
+      "OUTOFORDER": 82
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-25T00:19:10+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 29,
+      "CHARGING": 27,
+      "AVAILABLE": 774,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 18,
+      "CHARGING": 26,
+      "AVAILABLE": 440,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-25T00:19:33+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": "2026-12-24T14:09:30.797+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 1,
+      "AVAILABLE": 27
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-25T00:11:12+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-24T16:59:56.167+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T00:36:00+00:00",
+   "label": "2026-12-25 02:36",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 9,
+      "AVAILABLE": 25
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 7,
+      "AVAILABLE": 16
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-25T00:13:37.663+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-24T10:55:05+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-24T20:09:06.36+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 9,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 4
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-24T15:33:09.86+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 1,
+      "AVAILABLE": 204
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 1,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-24T22:10:05.207+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 4,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 97
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 4,
+      "AVAILABLE": 159,
+      "INOPERATIVE": 75
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-25T00:06:47.467+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 9,
+      "AVAILABLE": 187,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 4,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-25T00:02:40+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 7,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 5
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 6,
+      "AVAILABLE": 50,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-24T23:44:30+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 2,
+      "AVAILABLE": 46,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-24T19:39:23+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 7,
+      "AVAILABLE": 314,
+      "OUTOFORDER": 191
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 17,
+      "CHARGING": 7,
+      "AVAILABLE": 135,
+      "OUTOFORDER": 81
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-25T00:10:20+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 18,
+      "CHARGING": 8,
+      "AVAILABLE": 129,
+      "OUTOFORDER": 28
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 13,
+      "CHARGING": 5,
+      "AVAILABLE": 60,
+      "OUTOFORDER": 14
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-24T23:22:44+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 32,
+      "CHARGING": 5,
+      "AVAILABLE": 490,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 24,
+      "CHARGING": 5,
+      "AVAILABLE": 337,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-25T00:20:49+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3,
+      "INOPERATIVE": 240
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "AVAILABLE": 2,
+      "INOPERATIVE": 92
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-24T21:30:03+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 40,
+      "CHARGING": 65,
+      "AVAILABLE": 1843,
+      "OUTOFORDER": 64,
+      "INOPERATIVE": 195
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 34,
+      "CHARGING": 61,
+      "AVAILABLE": 894,
+      "OUTOFORDER": 46,
+      "INOPERATIVE": 123
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-25T00:23:36.49+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 12,
+      "CHARGING": 1,
+      "AVAILABLE": 43
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 6,
+      "CHARGING": 1,
+      "AVAILABLE": 20
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-24T22:18:43+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 97,
+      "CHARGING": 70,
+      "AVAILABLE": 3375,
+      "OUTOFORDER": 108
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 48,
+      "CHARGING": 62,
+      "AVAILABLE": 1030,
+      "OUTOFORDER": 82
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-25T00:19:10+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-23T23:12:41.917+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 29,
+      "CHARGING": 27,
+      "AVAILABLE": 774,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 18,
+      "CHARGING": 26,
+      "AVAILABLE": 440,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-25T00:19:33+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": "2026-12-24T14:09:30.797+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 1,
+      "AVAILABLE": 27
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-25T00:11:12+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-24T16:59:56.167+00:00"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-25T08:19:00+00:00",
+   "label": "now",
+   "operators": [
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "CHARGING": 13,
+      "AVAILABLE": 21
+     },
+     "party": "GR-2E4",
+     "operator": "DAEM SA",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 10,
+      "AVAILABLE": 15
+     },
+     "operator_id": 1,
+     "last_change_at": "2026-12-25T08:03:37.803+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-5W3",
+     "operator": "Chrousso Village Hotel",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 2,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 46,
+      "INOPERATIVE": 4
+     },
+     "party": "GR-7X3",
+     "operator": "ChargePlus",
+     "stations": {
+      "AVAILABLE": 31,
+      "INOPERATIVE": 2
+     },
+     "operator_id": 3,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-95T",
+     "operator": "EV PLUS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 4,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 8
+     },
+     "party": "GR-B41",
+     "operator": "DALAST",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 5,
+     "last_change_at": "2026-12-24T10:55:05+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7
+     },
+     "party": "GR-B41",
+     "operator": "DALAST Α.Ε.",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 6,
+     "last_change_at": "2026-12-24T20:09:06.36+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 5
+     },
+     "party": "GR-BCN",
+     "operator": "OTO Parking S.A.",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 7,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "BLOCKED": 16,
+      "UNKNOWN": 14,
+      "CHARGING": 174,
+      "AVAILABLE": 246,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "party": "GR-BLK",
+     "operator": "BLINK",
+     "stations": {
+      "BLOCKED": 14,
+      "UNKNOWN": 10,
+      "CHARGING": 93,
+      "AVAILABLE": 192,
+      "OUTOFORDER": 25,
+      "INOPERATIVE": 25
+     },
+     "operator_id": 8,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 10,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-BLL",
+     "operator": "AcroVolt",
+     "stations": {
+      "AVAILABLE": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 9,
+     "last_change_at": "2026-12-25T06:17:30.583+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 3
+     },
+     "party": "GR-BW2",
+     "operator": "Thomas",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 10,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-DNN",
+     "operator": "PLATON DIAGNOSIS",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 11,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-DS6",
+     "operator": "Hyperinso",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 12,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6,
+      "CHARGING": 3,
+      "AVAILABLE": 202
+     },
+     "party": "GR-ELE",
+     "operator": "Electrip Hellas",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 3,
+      "AVAILABLE": 80
+     },
+     "operator_id": 13,
+     "last_change_at": "2026-12-25T08:00:19.913+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 2,
+      "AVAILABLE": 217,
+      "INOPERATIVE": 101
+     },
+     "party": "GR-EMU",
+     "operator": "EV Loader",
+     "stations": {
+      "CHARGING": 2,
+      "AVAILABLE": 157,
+      "INOPERATIVE": 78
+     },
+     "operator_id": 14,
+     "last_change_at": "2026-12-25T07:57:16.077+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 3,
+      "CHARGING": 7,
+      "AVAILABLE": 189,
+      "OUTOFORDER": 7,
+      "INOPERATIVE": 8
+     },
+     "party": "GR-EVR",
+     "operator": "PlugQ Roaming",
+     "stations": {
+      "UNKNOWN": 2,
+      "CHARGING": 3,
+      "AVAILABLE": 21,
+      "OUTOFORDER": 6,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 15,
+     "last_change_at": "2026-12-25T07:39:16+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 89,
+      "OUTOFORDER": 3
+     },
+     "party": "GR-EVZ",
+     "operator": "EVZIIIN",
+     "stations": {
+      "UNKNOWN": 4,
+      "CHARGING": 2,
+      "AVAILABLE": 66,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 16,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 7,
+      "OUTOFORDER": 2
+     },
+     "party": "GR-FI9",
+     "operator": "EcoCharge",
+     "stations": {
+      "AVAILABLE": 6,
+      "OUTOFORDER": 1
+     },
+     "operator_id": 17,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 15,
+      "CHARGING": 6,
+      "AVAILABLE": 105,
+      "OUTOFORDER": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "Fortisis",
+     "stations": {
+      "UNKNOWN": 11,
+      "CHARGING": 5,
+      "AVAILABLE": 49,
+      "OUTOFORDER": 3
+     },
+     "operator_id": 18,
+     "last_change_at": "2026-12-25T08:03:59+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-FRZ",
+     "operator": "GROUPAMA Asfalistiki",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 19,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 6
+     },
+     "party": "GR-FRZ",
+     "operator": "GR-FRZ",
+     "stations": {
+      "AVAILABLE": 4
+     },
+     "operator_id": 20,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 1,
+      "CHARGING": 3,
+      "AVAILABLE": 45,
+      "INOPERATIVE": 1
+     },
+     "party": "GR-FYS",
+     "operator": "FYSIKO AERIO ELLADOS",
+     "stations": {
+      "UNKNOWN": 1,
+      "CHARGING": 1,
+      "AVAILABLE": 1,
+      "INOPERATIVE": 1
+     },
+     "operator_id": 21,
+     "last_change_at": "2026-12-25T06:35:58+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 30,
+      "CHARGING": 20,
+      "AVAILABLE": 456,
+      "OUTOFORDER": 38
+     },
+     "party": "GR-HEC",
+     "operator": "EKO Charge&Go",
+     "stations": {
+      "UNKNOWN": 16,
+      "CHARGING": 19,
+      "AVAILABLE": 195,
+      "OUTOFORDER": 23
+     },
+     "operator_id": 22,
+     "last_change_at": "2026-12-25T08:06:26+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 18,
+      "CHARGING": 8,
+      "AVAILABLE": 157
+     },
+     "party": "GR-HEC",
+     "operator": "ElpeFuture",
+     "stations": {
+      "UNKNOWN": 13,
+      "CHARGING": 5,
+      "AVAILABLE": 74
+     },
+     "operator_id": 23,
+     "last_change_at": "2026-12-25T07:45:34+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 6
+     },
+     "party": "GR-HRN",
+     "operator": "HERON",
+     "stations": {
+      "UNKNOWN": 2
+     },
+     "operator_id": 24,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "party": "GR-JLE",
+     "operator": "Joule S.A.",
+     "stations": {
+      "AVAILABLE": 1,
+      "INOPERATIVE": 3
+     },
+     "operator_id": 25,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 26,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 35,
+      "CHARGING": 7,
+      "AVAILABLE": 485,
+      "INOPERATIVE": 94
+     },
+     "party": "GR-JLT",
+     "operator": "Joltie Greece",
+     "stations": {
+      "UNKNOWN": 26,
+      "CHARGING": 6,
+      "AVAILABLE": 334,
+      "INOPERATIVE": 63
+     },
+     "operator_id": 27,
+     "last_change_at": "2026-12-25T07:39:45+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 8,
+      "AVAILABLE": 213,
+      "OUTOFORDER": 3,
+      "INOPERATIVE": 19
+     },
+     "party": "GR-LDL",
+     "operator": "GR-LDL",
+     "stations": {
+      "CHARGING": 8,
+      "AVAILABLE": 87,
+      "OUTOFORDER": 3,
+      "INOPERATIVE": 11
+     },
+     "operator_id": 29,
+     "last_change_at": "2026-12-25T08:05:04+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 4
+     },
+     "party": "GR-LUP",
+     "operator": "Aegean Melathron Hotel",
+     "stations": {
+      "AVAILABLE": 2
+     },
+     "operator_id": 30,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 39,
+      "CHARGING": 83,
+      "AVAILABLE": 1826,
+      "OUTOFORDER": 62,
+      "INOPERATIVE": 197
+     },
+     "party": "GR-NRG",
+     "operator": "ERMIS A.E.M.E.E.",
+     "stations": {
+      "UNKNOWN": 33,
+      "CHARGING": 77,
+      "AVAILABLE": 893,
+      "OUTOFORDER": 46,
+      "INOPERATIVE": 125
+     },
+     "operator_id": 31,
+     "last_change_at": "2026-12-25T08:06:36.09+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 12,
+      "AVAILABLE": 44
+     },
+     "party": "GR-OPM",
+     "operator": "Open Mobility",
+     "stations": {
+      "UNKNOWN": 6,
+      "AVAILABLE": 20
+     },
+     "operator_id": 32,
+     "last_change_at": "2026-12-25T02:08:57+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-OZN",
+     "operator": "Olia Seaside Residence",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 33,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 110,
+      "CHARGING": 118,
+      "AVAILABLE": 3335,
+      "OUTOFORDER": 99
+     },
+     "party": "GR-PPC",
+     "operator": "DEI Blue",
+     "stations": {
+      "UNKNOWN": 54,
+      "CHARGING": 98,
+      "AVAILABLE": 1022,
+      "OUTOFORDER": 74
+     },
+     "operator_id": 34,
+     "last_change_at": "2026-12-25T08:05:54+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-TC0",
+     "operator": "Smile Energy",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 35,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 2
+     },
+     "party": "GR-TM0",
+     "operator": "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 1
+     },
+     "operator_id": 36,
+     "last_change_at": "2026-12-25T07:50:16.947+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 17
+     },
+     "party": "GR-TOT",
+     "operator": "TOTAL ENERGIES GREECE",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 10
+     },
+     "operator_id": 37,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "UNKNOWN": 26,
+      "CHARGING": 24,
+      "AVAILABLE": 782,
+      "OUTOFORDER": 12,
+      "INOPERATIVE": 106
+     },
+     "party": "GR-WAV",
+     "operator": "Protergia",
+     "stations": {
+      "UNKNOWN": 16,
+      "CHARGING": 23,
+      "AVAILABLE": 443,
+      "OUTOFORDER": 10,
+      "INOPERATIVE": 62
+     },
+     "operator_id": 39,
+     "last_change_at": "2026-12-25T08:05:26+00:00"
+    },
+    {
+     "evses": {
+      "AVAILABLE": 1
+     },
+     "party": "GR-WOR",
+     "operator": "Νίκος Καλλίγερος",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 42,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "INOPERATIVE": 1
+     },
+     "party": "GR-Z0L",
+     "operator": "AIGLI SKALA MARIES Deluxe",
+     "stations": {
+      "INOPERATIVE": 1
+     },
+     "operator_id": 43,
+     "last_change_at": null
+    },
+    {
+     "evses": {
+      "AVAILABLE": 2
+     },
+     "party": "GR-Z0L",
+     "operator": "CEV IKE",
+     "stations": {
+      "AVAILABLE": 1
+     },
+     "operator_id": 44,
+     "last_change_at": "2026-12-25T08:04:59.993+00:00"
+    },
+    {
+     "evses": {
+      "UNKNOWN": 2,
+      "AVAILABLE": 28
+     },
+     "party": "GR-ZAP",
+     "operator": "ZAP Taxi Club",
+     "stations": {
+      "UNKNOWN": 1,
+      "AVAILABLE": 4
+     },
+     "operator_id": 45,
+     "last_change_at": "2026-12-25T01:07:37+00:00"
+    },
+    {
+     "evses": {
+      "CHARGING": 1,
+      "AVAILABLE": 1
+     },
+     "party": "GR-ZJ0",
+     "operator": "ENGAIA S.A.",
+     "stations": {
+      "CHARGING": 1,
+      "AVAILABLE": 1
+     },
+     "operator_id": 46,
+     "last_change_at": "2026-12-25T07:55:26.033+00:00"
+    }
+   ]
+  }
+ ],
+ "snapshot_at": "2026-12-25T08:19:18Z",
+ "status_events": {
+  "last": "2026-12-25T08:11:28.055334+00:00",
+  "rows": 24609,
+  "first": "2026-12-17T21:48:24.363629+00:00"
+ },
+ "collector_gaps": [
+  {
+   "failed_inside": 1,
+   "first_read_after": "2026-12-17T13:25:53.999943+00:00",
+   "last_read_before": "2026-12-17T12:38:15.803455+00:00",
+   "last_attempt_inside": "2026-12-17T13:25:23.960663+00:00"
+  },
+  {
+   "failed_inside": 156,
+   "first_read_after": "2026-12-23T09:40:00.18184+00:00",
+   "last_read_before": "2026-12-17T23:28:24.101372+00:00",
+   "last_attempt_inside": "2026-12-18T20:22:33.551862+00:00"
+  },
+  {
+   "failed_inside": 7,
+   "first_read_after": "2026-12-25T07:56:30.675712+00:00",
+   "last_read_before": "2026-12-25T02:27:46.391393+00:00",
+   "last_attempt_inside": "2026-12-25T07:51:41.249779+00:00"
+  }
+ ],
+ "heartbeats_now": [
+  {
+   "rebuilt": "2026-12-25T08:03:37.803+00:00",
+   "operator_id": 1,
+   "last_change_at": "2026-12-25T08:03:37.803+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 2,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 3,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 4,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-24T10:55:05+00:00",
+   "operator_id": 5,
+   "last_change_at": "2026-12-24T10:55:05+00:00"
+  },
+  {
+   "rebuilt": "2026-12-24T20:09:06.36+00:00",
+   "operator_id": 6,
+   "last_change_at": "2026-12-24T20:09:06.36+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 7,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 8,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T06:17:30.583+00:00",
+   "operator_id": 9,
+   "last_change_at": "2026-12-25T06:17:30.583+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 10,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 11,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 12,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T08:00:19.913+00:00",
+   "operator_id": 13,
+   "last_change_at": "2026-12-25T08:00:19.913+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T07:57:16.077+00:00",
+   "operator_id": 14,
+   "last_change_at": "2026-12-25T07:57:16.077+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T07:39:16+00:00",
+   "operator_id": 15,
+   "last_change_at": "2026-12-25T07:39:16+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 16,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 17,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T08:03:59+00:00",
+   "operator_id": 18,
+   "last_change_at": "2026-12-25T08:03:59+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 19,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 20,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T06:35:58+00:00",
+   "operator_id": 21,
+   "last_change_at": "2026-12-25T06:35:58+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T08:06:26+00:00",
+   "operator_id": 22,
+   "last_change_at": "2026-12-25T08:06:26+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T07:45:34+00:00",
+   "operator_id": 23,
+   "last_change_at": "2026-12-25T07:45:34+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 24,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 25,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 26,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T07:39:45+00:00",
+   "operator_id": 27,
+   "last_change_at": "2026-12-25T07:39:45+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T08:05:04+00:00",
+   "operator_id": 29,
+   "last_change_at": "2026-12-25T08:05:04+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 30,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T08:06:36.09+00:00",
+   "operator_id": 31,
+   "last_change_at": "2026-12-25T08:06:36.09+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T02:08:57+00:00",
+   "operator_id": 32,
+   "last_change_at": "2026-12-25T02:08:57+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 33,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T08:05:54+00:00",
+   "operator_id": 34,
+   "last_change_at": "2026-12-25T08:05:54+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 35,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T07:50:16.947+00:00",
+   "operator_id": 36,
+   "last_change_at": "2026-12-25T07:50:16.947+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 37,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 38,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T08:05:26+00:00",
+   "operator_id": 39,
+   "last_change_at": "2026-12-25T08:05:26+00:00"
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 40,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 41,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 42,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": null,
+   "operator_id": 43,
+   "last_change_at": null
+  },
+  {
+   "rebuilt": "2026-12-25T08:04:59.993+00:00",
+   "operator_id": 44,
+   "last_change_at": "2026-12-25T08:04:59.993+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T01:07:37+00:00",
+   "operator_id": 45,
+   "last_change_at": "2026-12-25T01:07:37+00:00"
+  },
+  {
+   "rebuilt": "2026-12-25T07:55:26.033+00:00",
+   "operator_id": 46,
+   "last_change_at": "2026-12-25T07:55:26.033+00:00"
+  }
+ ]
+}
