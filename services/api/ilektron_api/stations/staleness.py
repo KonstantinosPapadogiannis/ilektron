@@ -1,7 +1,8 @@
 """The N1 stale rule's one consumer on the read path (ADR 0012).
 
 An EVSE's raw OCPI ``status`` is never shown as-is: it is masked to ``UNKNOWN``
-whenever ``is_stale()`` says its operator has gone quiet during the check window.
+whenever ``is_stale()`` says its operator has gone quiet (by day, or since before 21:00
+at night, ADR 0031).
 """
 
 from __future__ import annotations

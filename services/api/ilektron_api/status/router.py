@@ -3,8 +3,9 @@ one request, for the frontend's polling.
 
 The frontend asks again every 60 s with ``If-None-Match`` (plan §2.1) and an unchanged
 answer costs a 304. The body depends on the clock as well as the rows -- the N1 rule
-masks a quiet operator from 07:00 and unmasks it at 23:00 without any row changing -- so
-the ETag is taken over the body itself, after ``effective_status``, not over the rows.
+masks an operator at 07:00, or once it passes two quiet hours by day, without any row
+changing (ADR 0031) -- so the ETag is taken over the body itself, after
+``effective_status``, not over the rows.
 """
 
 from __future__ import annotations

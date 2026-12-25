@@ -71,8 +71,9 @@ DC_150KW = 150
 
 # The home page's numbers are the same for every visitor, so they are computed at most
 # once a minute (ADR 0015). They count effective_status as of when they were computed:
-# after 07:00 or 23:00, or once an operator goes quiet, the summary can trail N1 by up
-# to that minute. The station endpoints themselves are never cached.
+# after 07:00, or once an operator passes two quiet hours by day, the summary can trail
+# N1 by up to that minute (nothing changes at 23:00, ADR 0031). The station endpoints
+# themselves are never cached.
 SUMMARY_CACHE = ResponseCache("cache:stations:summary", SummaryOut, ttl=timedelta(seconds=60))
 
 # OCPI 2.2 Annex connector `standard` values -> the frontend's SocketCode literal.

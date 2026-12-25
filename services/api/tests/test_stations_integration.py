@@ -27,9 +27,10 @@ from ilektron_db.testing import DATA_TABLES, alembic, make_test_settings, recrea
 
 pytestmark = pytest.mark.integration
 
-# The N1 rule masks a quiet operator only during 07:00-23:00 Athens, so the app's clock
-# is pinned (``get_now`` overridden) instead of read: DAY and NIGHT sit on either side
-# of that window, and the suite gives the same result whatever hour it runs at.
+# The N1 rule depends on the clock (two quiet hours by day, 07:00-23:00 Athens; by night
+# a change since 21:00, ADR 0031), so the app's clock is pinned (``get_now`` overridden)
+# instead of read: DAY and NIGHT sit on either side of 23:00, and the suite gives the
+# same result whatever hour it runs at.
 DAY = datetime(2026, 12, 17, 12, 0, tzinfo=ATHENS)
 NIGHT = datetime(2026, 12, 17, 23, 30, tzinfo=ATHENS)
 NOW = DAY
@@ -187,7 +188,7 @@ async def test_stale_operator_masks_status_as_unknown(
     assert body["evses"][0]["stale"] is True
 
 
-async def test_quiet_operator_keeps_real_status_outside_the_window(
+async def test_operator_quiet_since_before_21_00_stays_masked_at_night(
     engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
 ) -> None:
     clock.now = NIGHT
@@ -197,8 +198,8 @@ async def test_quiet_operator_keeps_real_status_outside_the_window(
     r = await client.get("/v1/stations/GR-NIGHT")
     assert r.status_code == 200
     body = r.json()
-    assert body["evses"][0]["effective_status"] == "AVAILABLE"
-    assert body["evses"][0]["stale"] is False
+    assert body["evses"][0]["effective_status"] == "UNKNOWN"
+    assert body["evses"][0]["stale"] is True
 
 
 async def test_unknown_station_is_404_problem_json(client: AsyncClient) -> None:
@@ -218,7 +219,7 @@ async def test_available_filter_excludes_stale_operators(
     assert ids == ["GR-FRESH"]
 
 
-async def test_available_filter_keeps_quiet_operators_outside_the_window(
+async def test_available_filter_leaves_out_operators_quiet_since_before_21_00_at_night(
     engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
 ) -> None:
     clock.now = NIGHT
@@ -231,15 +232,15 @@ async def test_available_filter_keeps_quiet_operators_outside_the_window(
     r = await client.get("/v1/stations", params={"status": "available"})
     assert r.status_code == 200
     ids = {item["id"] for item in r.json()["items"]}
-    assert ids == {"GR-FRESH", "GR-QUIET"}
+    assert ids == {"GR-FRESH"}
 
 
 @pytest.mark.parametrize(
     ("now", "expected"),
-    [(DAY, {"AVAILABLE": 1, "UNKNOWN": 1}), (NIGHT, {"AVAILABLE": 2})],
-    ids=["inside-window", "outside-window"],
+    [(DAY, {"AVAILABLE": 1, "UNKNOWN": 1}), (NIGHT, {"AVAILABLE": 1, "UNKNOWN": 1})],
+    ids=["day", "night"],
 )
-async def test_summary_counts_a_quiet_operator_as_unknown_only_inside_the_window(
+async def test_summary_counts_a_quiet_operator_as_unknown_by_day_and_by_night(
     engine: AsyncEngine,
     client: AsyncClient,
     clock: FrozenClock,
@@ -284,12 +285,13 @@ async def test_summary_is_cached_for_one_minute(
     assert recomputed.json()["total_stations"] == 2
 
 
-async def test_cached_summary_follows_the_end_of_the_n1_window_within_a_minute(
+async def test_cached_summary_masks_a_quiet_operator_within_a_minute_of_07_00(
     engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
 ) -> None:
-    # Computed 30 s before the window closes at 23:00, the masking may outlive the
-    # window by less than the cache's minute, never by more.
-    computed_at = datetime(2026, 12, 17, 22, 59, 30, tzinfo=ATHENS)
+    # The quiet operator last changed at 22:00, after 21:00, so the night leaves it
+    # unmasked until 07:00. Computed 30 s before 07:00, the summary may trail the day
+    # rule by less than the cache's minute, never by more.
+    computed_at = datetime(2026, 12, 18, 6, 59, 30, tzinfo=ATHENS)
     clock.now = computed_at
     await _seed_station(
         engine,
@@ -299,19 +301,19 @@ async def test_cached_summary_follows_the_end_of_the_n1_window_within_a_minute(
     await _seed_station(
         engine,
         location_id="GR-EDGE-QUIET",
-        operator_last_change_at=computed_at - timedelta(hours=3),
+        operator_last_change_at=datetime(2026, 12, 17, 22, 0, tzinfo=ATHENS),
     )
-    masked = {"AVAILABLE": 1, "UNKNOWN": 1}
+    unmasked = {"AVAILABLE": 2}
     r = await client.get("/v1/stations/summary")
-    assert r.json()["evses_by_effective_status"] == masked
+    assert r.json()["evses_by_effective_status"] == unmasked
 
     clock.now = computed_at + timedelta(seconds=59)
     r = await client.get("/v1/stations/summary")
-    assert r.json()["evses_by_effective_status"] == masked
+    assert r.json()["evses_by_effective_status"] == unmasked
 
     clock.now = computed_at + timedelta(seconds=60)
     r = await client.get("/v1/stations/summary")
-    assert r.json()["evses_by_effective_status"] == {"AVAILABLE": 2}
+    assert r.json()["evses_by_effective_status"] == {"AVAILABLE": 1, "UNKNOWN": 1}
 
 
 async def test_summary_cached_ahead_of_the_clock_is_recomputed(

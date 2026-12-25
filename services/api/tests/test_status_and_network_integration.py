@@ -2,8 +2,9 @@
 schema (``make up``, Postgres on :5442, Redis db 15).
 
 Both report ``effective_status``, so the clock is pinned (``get_now`` overridden) the
-same way as in ``test_stations_integration.py``: DAY is inside the N1 window, NIGHT
-outside it. The seeding helper is this file's own, so it stays runnable on its own.
+same way as in ``test_stations_integration.py``: DAY is inside N1's day window, NIGHT
+after 23:00, under the night rule (ADR 0031). The seeding helper is this file's own, so
+it stays runnable on its own.
 """
 
 from __future__ import annotations
@@ -319,21 +320,27 @@ async def test_status_etag_changes_when_an_evse_changes_status(
     assert r.json()["items"][0]["evses"][0]["effective_status"] == "CHARGING"
 
 
-async def test_status_etag_changes_when_the_n1_window_opens_without_a_row_changing(
+async def test_status_etag_changes_at_07_00_without_a_row_changing(
     engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
 ) -> None:
     # The body depends on the clock as well as the rows, so the ETag is taken over the
     # body: a fingerprint of the rows alone would answer 304 at 07:00 and keep showing
-    # a quiet operator's last status as live.
-    await _seed_station(engine, location_id="GR-ST-0700", operator_last_change_at=STALE)
-    clock.now = NIGHT
+    # a quiet operator's last status as live. The operator was fresh at 23:00 (a change
+    # at 22:30), so the night left it unmasked; at 07:00 the day rule masks it.
+    await _seed_station(
+        engine,
+        location_id="GR-ST-0700",
+        operator_last_change_at=datetime(2026, 12, 17, 22, 30, tzinfo=ATHENS),
+    )
+    clock.now = datetime(2026, 12, 18, 6, 59, tzinfo=ATHENS)
     night = await client.get("/v1/status", params=_ids("GR-ST-0700"))
     assert night.json()["items"][0]["evses"][0]["effective_status"] == "AVAILABLE"
-    clock.now = DAY + timedelta(days=1)
+    clock.now = datetime(2026, 12, 18, 7, 0, tzinfo=ATHENS)
     r = await client.get(
         "/v1/status", params=_ids("GR-ST-0700"), headers={"if-none-match": night.headers["etag"]}
     )
     assert r.status_code == 200
+    assert r.headers["etag"] != night.headers["etag"]
     assert r.json()["items"][0]["evses"][0]["effective_status"] == "UNKNOWN"
 
 
@@ -360,7 +367,7 @@ async def test_network_counts_its_stations_evses_and_dc(
     assert body["sockets"] == [{"socket": "T2", "count": 2}, {"socket": "T2_COMBO", "count": 1}]
 
 
-async def test_network_counts_a_quiet_operator_as_unknown_only_inside_the_n1_window(
+async def test_network_counts_quiet_operators_as_unknown_by_day_and_through_the_night(
     engine: AsyncEngine, client: AsyncClient, clock: FrozenClock
 ) -> None:
     blink = ("blink", "BLINK")
@@ -375,7 +382,8 @@ async def test_network_counts_a_quiet_operator_as_unknown_only_inside_the_n1_win
     assert day["evses_by_effective_status"] == {"AVAILABLE": 1, "UNKNOWN": 2}
     clock.now = NIGHT
     night = (await client.get("/v1/networks/blink")).json()
-    assert night["evses_by_effective_status"] == {"AVAILABLE": 3}
+    # By 23:30 even GR-NW-FRESH (last change 11:55) is quiet since before 21:00.
+    assert night["evses_by_effective_status"] == {"UNKNOWN": 3}
 
 
 async def test_network_counts_the_connectors_with_a_published_tariff(
