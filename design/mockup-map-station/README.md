@@ -42,7 +42,8 @@ their cost worked out in the page from the same prices, and the grey bar says so
 | `/stations/:id` | full (AIA Short Term 1 Parking), idle fee (Polis Park Rizari), a price missing (My market Λούτσα), VAT and power not stated (Andriopoulos Meat Market), no recent update (AVIS Airport), loading, 404, error |
 | `/handover/:point` | cold, hot, mild, weather unavailable, loading, no station, 404, error |
 
-«No recent update» was asked with the API's clock at 22:59, because rule N1 doesn't apply after 23:00.
+«No recent update» was asked with the API's clock at 22:59, because rule N1 didn't apply after 23:00. Since decision 2
+below (ADR 0031) it does.
 
 ## Accuracy
 
@@ -95,6 +96,7 @@ Checked by `../tools/check-positions.py` and `../tools/check-map-complete.cjs`; 
 2. **At night, silent operators look free.** N1 stops at 23:00, so at 23:17 there were 332 chargers of
    operators that had been silent since before 21:00 reading as free (246 of Blink, silent since 16/12). Proposal:
    whoever is stale at 23:00 stays stale through the night, until they send a change.
+   **Resolved 25/12/2026:** option A approved and done in cfcd013 (ADR 0031, `docs/evidence/f5-d2-night-stale/`).
 3. **Wrong positions.** Do we show «η θέση δεν ταιριάζει με τη διεύθυνση» (proposed), and do we tell the
    operators or MYFAH? It needs a hand-kept list in `config/`, like `exclusions.yaml`.
 4. **«111 φορτιστές σε ακτίνα 10 χλμ.»** counts stations; they have about 300 chargers. The text is approved,

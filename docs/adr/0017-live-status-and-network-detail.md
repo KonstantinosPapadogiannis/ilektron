@@ -1,6 +1,7 @@
 # 0017. Live status for many stations, and the network detail
 
-Status: Accepted. Implemented in Φ3-T6.
+Status: Accepted. Implemented in Φ3-T6. Amended 25/12/2026: N1 holds through the night,
+so the ETag no longer changes at 23:00 (ADR 0031).
 
 ## Context
 The plan lists `GET /api/v1/status?ids=` and `GET /api/v1/networks/{slug}` (§2.4). The
@@ -25,8 +26,8 @@ asked id with nothing to show: unknown, removed, not published, test, or without
 EVSE. The frontend then drops it from its view instead of retrying it.
 
 **The ETag is taken over the body**, the SHA-256 of the serialized response, not over
-the rows. The N1 rule masks a quiet operator from 07:00 and unmasks it at 23:00 Athens
-(ADR 0012) without any row changing; an ETag over `last_updated` would hand out a 304
+the rows. The N1 rule masks a quiet operator without any row changing: at 07:00 Athens,
+and by day once it passes two quiet hours (ADRs 0012 and 0031); an ETag over `last_updated` would hand out a 304
 for a body that is no longer true. The cost is one serialization per request, which the
 200 needs anyway.
 
@@ -59,8 +60,9 @@ so a network of 3,630 EVSEs comes back as a handful of groups instead of 3,630 r
 `/status` is one query too. Φ3-T8 will assert this for every endpoint.
 
 ## Consequences
-- During the day an operator's quiet spell turns all its EVSEs to `UNKNOWN` at once; one
-  poll after 07:00 or 23:00 gets a new ETag and a 200 even if nothing in the feed changed.
+- An operator's quiet spell turns all its EVSEs to `UNKNOWN` at once. The first poll after
+  07:00, or after an operator passes two quiet hours by day, gets a new ETag and a 200
+  even if nothing in the feed changed. 23:00 changes nothing (ADR 0031).
 - A station whose EVSEs were all removed moves from `items` to `missing`; the frontend
   must treat that as "no live data", not as a client error.
 - The 304's ETag differs from the 200's by Caddy's suffix. Browsers and `fetch` keep the

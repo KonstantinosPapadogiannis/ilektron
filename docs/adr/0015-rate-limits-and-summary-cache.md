@@ -1,6 +1,7 @@
 # 0015. Rate limits and the summary cache in Redis
 
-Status: Accepted. Implemented in Φ3-T4; the values approved on 23/12/2026.
+Status: Accepted. Implemented in Φ3-T4; the values approved on 23/12/2026. Amended
+25/12/2026: N1 holds through the night, so nothing changes at 23:00 (ADR 0031).
 
 ## Context
 The plan asks for rate limits in Redis on the public API (Φ3): per IP and per user,
@@ -11,8 +12,9 @@ home page's numbers: four queries over every station, with the same answer for e
 visitor.
 
 Two facts shape both. The summary counts `effective_status`, which depends on the
-clock through N1: an operator with no change for more than two hours between 07:00
-and 23:00 shows as stale. The API reads the clock only through `Now` (Φ3-T3), which
+clock through N1: by day, 07:00 to 23:00, an operator with no change for more than
+two hours shows as stale, and by night one with no change since before 21:00 stays
+stale (ADR 0031). The API reads the clock only through `Now` (Φ3-T3), which
 tests pin. And the API sits behind Caddy, which runs on the host network and reaches
 it through the published port `127.0.0.1:8710`.
 
@@ -95,7 +97,8 @@ with `SET … EX 60`. Freshness is judged on the `Now` clock, not by Redis's TTL
 
 A hit carries `Age` in whole seconds (RFC 9111 §5.1). The summary counts
 `effective_status` as of `computed_at`, so the home page can trail N1 by up to a
-minute: after 07:00, after 23:00, and when an operator passes two quiet hours. The
+minute: after 07:00, and when an operator passes two quiet hours by day. Nothing changes
+at 23:00 (ADR 0031). The
 station endpoints are not cached, because they show the status a driver acts on.
 
 ## Consequences
