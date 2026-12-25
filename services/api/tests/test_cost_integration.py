@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
+from typing import Any
 
 import pytest
 from httpx import ASGITransport, AsyncClient
@@ -40,9 +41,14 @@ async def engine(migrated_db: Settings) -> AsyncIterator[AsyncEngine]:
 
 
 async def _seed_connector_with_tariffs(
-    engine: AsyncEngine, *, tariffs: list[dict], time_zone: str | None = None
+    engine: AsyncEngine,
+    *,
+    tariffs: list[dict],
+    time_zone: str | None = None,
+    positions: list[int] | None = None,
 ) -> int:
-    """Seeds one connector with one or more current tariffs (``position`` 0, 1, ...).
+    """Seeds one connector with one or more current tariffs, inserted in list order (so
+    their ids rise with it) at ``positions``, by default 0, 1, ... .
     Each ``tariffs`` entry is ``{"elements": [...], "min_price": {...}, "max_price": {...}}``
     (the latter two optional) -- the raw OCPI tariff object shape (ADR 0014).
     ``time_zone`` is the location's IANA zone, as the registry gives it (or not)."""
@@ -86,7 +92,7 @@ async def _seed_connector_with_tariffs(
             evse_id,
             NOW,
         )
-        for position, raw_tariff in enumerate(tariffs):
+        for position, raw_tariff in zip(positions or range(len(tariffs)), tariffs, strict=True):
             elements = raw_tariff["elements"]
             full = {
                 "currency": "EUR",
@@ -120,6 +126,42 @@ async def _seed_connector_with_tariff(
     return await _seed_connector_with_tariffs(
         engine, tariffs=[{"elements": elements}], time_zone=time_zone
     )
+
+
+async def _tariff_ids(engine: AsyncEngine, connector_id: int) -> list[int]:
+    """The connector's tariff ids in the order they were seeded."""
+    async with driver_connection(engine) as conn:
+        rows = await conn.fetch(
+            "SELECT tariff_id FROM connector_tariffs WHERE connector_id = $1 ORDER BY tariff_id",
+            connector_id,
+        )
+    return [r["tariff_id"] for r in rows]
+
+
+def _energy(price: str, **extra: Any) -> dict:
+    """A tariff of one ENERGY component at ``price`` €/kWh before VAT of 6 %."""
+    return {
+        "elements": [{"price_components": [{"type": "ENERGY", "price": price, "vat": "6"} | extra]}]
+    }
+
+
+async def _estimate(client: AsyncClient, connector_id: int, kwh: str = "30") -> dict:
+    r = await client.post(
+        "/v1/cost/estimate",
+        json={
+            "connector_id": connector_id,
+            "kwh": kwh,
+            "minutes": 30,
+            "start_at": "2026-12-17T18:00:00+02:00",
+        },
+    )
+    assert r.status_code == 200, r.text
+    body: dict = r.json()
+    return body
+
+
+def _alternatives(body: dict) -> list[tuple[int, str]]:
+    return [(a["tariff_id"], a["total"]) for a in body["alternatives"]]
 
 
 # The brief's time-of-use case (features.md §M1): 0.40 €/kWh 07:00-23:00, 0.30 €/kWh
@@ -184,34 +226,77 @@ async def test_unknown_connector_is_404_problem_json(client: AsyncClient) -> Non
     assert r.json()["code"] == "tariff_not_found"
 
 
-async def test_dual_tariff_connector_returns_a_range_and_alternatives(
-    engine: AsyncEngine, client: AsyncClient
+@pytest.mark.parametrize("dearest_at", [0, 1])
+async def test_dual_tariff_connector_returns_the_dearest_with_a_range_and_the_other(
+    engine: AsyncEngine, client: AsyncClient, dearest_at: int
 ) -> None:
     """DEI Blue case (decision N3): a connector with two current tariffs prices both
-    and returns a "from-to" range instead of silently picking one."""
+    and returns a "from-to" range instead of silently picking one. The estimate itself
+    is the dearest, wherever the feed lists it: DEI Blue's order changes between syncs
+    (ADR 0032)."""
     connector_id = await _seed_connector_with_tariffs(
         engine,
-        tariffs=[
-            {"elements": [{"price_components": [{"type": "ENERGY", "price": "0.40", "vat": "6"}]}]},
-            {"elements": [{"price_components": [{"type": "ENERGY", "price": "0.50", "vat": "6"}]}]},
-        ],
+        tariffs=[_energy("0.40"), _energy("0.50")],
+        positions=[1 - dearest_at, dearest_at],
     )
-    r = await client.post(
-        "/v1/cost/estimate",
-        json={
-            "connector_id": connector_id,
-            "kwh": "30",
-            "minutes": 30,
-            "start_at": "2026-12-17T18:00:00+02:00",
-        },
-    )
-    assert r.status_code == 200
-    body = r.json()
+    cheaper, dearer = await _tariff_ids(engine, connector_id)
+    body = await _estimate(client, connector_id)
     assert body["multiple_tariffs"] is True
     assert body["range_net"] == ["12.00", "15.00"]
     assert body["range_total"] == ["12.72", "15.90"]
-    assert len(body["alternatives"]) == 1
-    assert body["alternatives"][0]["total"] == "15.90"
+    assert (body["tariff_id"], body["net"], body["total"]) == (dearer, "15.00", "15.90")
+    assert _alternatives(body) == [(cheaper, "12.72")]
+
+
+async def test_alternatives_run_from_the_cheapest(engine: AsyncEngine, client: AsyncClient) -> None:
+    connector_id = await _seed_connector_with_tariffs(
+        engine, tariffs=[_energy("0.45"), _energy("0.50"), _energy("0.40")]
+    )
+    middle, dearest, cheapest = await _tariff_ids(engine, connector_id)
+    body = await _estimate(client, connector_id)
+    assert (body["tariff_id"], body["total"]) == (dearest, "15.90")
+    assert _alternatives(body) == [(cheapest, "12.72"), (middle, "14.31")]
+
+
+async def test_equal_totals_put_the_lower_tariff_id_on_top(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    """Two contents with one price (the second states its step size): the lower id is
+    the estimate, whatever position the feed gives it."""
+    connector_id = await _seed_connector_with_tariffs(
+        engine, tariffs=[_energy("0.40"), _energy("0.40", step_size=1)], positions=[1, 0]
+    )
+    lower, higher = await _tariff_ids(engine, connector_id)
+    body = await _estimate(client, connector_id)
+    assert (body["tariff_id"], body["total"]) == (lower, "12.72")
+    assert _alternatives(body) == [(higher, "12.72")]
+
+
+async def test_the_dearest_is_the_dearest_for_this_session(
+    engine: AsyncEngine, client: AsyncClient
+) -> None:
+    """A tariff with a start fee is the dearer for a short charge and the cheaper for a
+    long one: 2.00 + 0.30/kWh against 0.40/kWh, both before VAT of 6 %."""
+    with_fee = {
+        "elements": [
+            {
+                "price_components": [
+                    {"type": "FLAT", "price": "2.00", "vat": "6"},
+                    {"type": "ENERGY", "price": "0.30", "vat": "6"},
+                ]
+            }
+        ]
+    }
+    connector_id = await _seed_connector_with_tariffs(engine, tariffs=[_energy("0.40"), with_fee])
+    energy_only, fee = await _tariff_ids(engine, connector_id)
+
+    short = await _estimate(client, connector_id, kwh="10")
+    assert (short["tariff_id"], short["total"]) == (fee, "5.30")
+    assert _alternatives(short) == [(energy_only, "4.24")]
+
+    long = await _estimate(client, connector_id, kwh="40")
+    assert (long["tariff_id"], long["total"]) == (energy_only, "16.96")
+    assert _alternatives(long) == [(fee, "14.84")]
 
 
 async def test_single_tariff_connector_has_no_range(

@@ -119,6 +119,20 @@ def _assert_ok(result: SwapResult) -> dict[str, int]:
     return result.counts
 
 
+def _distinct_tariffs(connector: Any) -> int:
+    return len({t.content_hash for t in connector.tariffs})
+
+
+def _repeated_tariffs(feed: Any) -> int:
+    """Links the feed gives a tariff a connector already lists (ZAP Taxi Club's hubs)."""
+    return sum(
+        len(c.tariffs) - _distinct_tariffs(c)
+        for loc in feed.locations
+        for e in loc.evses
+        for c in e.connectors
+    )
+
+
 # --- static -----------------------------------------------------------------------------
 
 
@@ -448,14 +462,17 @@ async def test_dynamic_updates_known_pairs_only(engine: AsyncEngine) -> None:
     stored = {(r["location_id"], r["ocpi_uid"]): r["status"] for r in rows}
     assert {k: stored[k] for k in expected} == expected
 
-    # One link per (known connector, tariff position); NUMERIC prices.
+    # One link per (known connector, distinct tariff); NUMERIC prices. The cut file has
+    # ZAP Taxi Club connectors that list one tariff twice: linked once, and counted.
     links = sum(
-        len(c.tariffs)
+        _distinct_tariffs(c)
         for loc in feed.locations
         if loc.id != DYNAMIC_ONLY
         for e in loc.evses
         for c in e.connectors
     )
+    assert _repeated_tariffs(feed) > 0
+    assert counts["tariff_links_duplicates"] == _repeated_tariffs(feed)
     assert counts["tariff_links"] == links
     assert await _val(engine, "SELECT count(*) FROM connector_tariffs") == links
     assert await _val(engine, "SELECT count(*) FROM tariffs") == summary["distinct_tariffs"]
@@ -657,6 +674,91 @@ async def test_a_price_change_adds_a_tariff_and_moves_the_link(engine: AsyncEngi
     assert counts["tariffs_new"] == 0
 
 
+async def _links(engine: AsyncEngine, location_id: str, evse_uid: str, ocpi_id: str) -> list:
+    """(position, first price) of one connector's links, in position order."""
+    rows = await _fetch(
+        engine,
+        """
+        SELECT ct.position, p.price FROM connector_tariffs ct
+        JOIN connectors c ON c.id = ct.connector_id JOIN evses e ON e.id = c.evse_id
+        JOIN tariff_price_components p ON p.tariff_id = ct.tariff_id
+        WHERE e.location_id = $1 AND e.ocpi_uid = $2 AND c.ocpi_id = $3
+          AND p.element_index = 0 AND p.component_index = 0
+        ORDER BY ct.position
+        """,
+        location_id,
+        evse_uid,
+        ocpi_id,
+    )
+    return [(r["position"], r["price"]) for r in rows]
+
+
+def _listed_twice(doc: dict[str, Any]) -> tuple[str, str, Decimal]:
+    """Gives PLAIN's first connector ZAP Taxi Club's shape, one tariff twice and another
+    after them, {90, 90, 89}; returns the EVSE, the connector and the first tariff's price."""
+    evse = _location(doc, PLAIN)["evses"][0]
+    connector = evse["connectors"][0]
+    first = connector["_openapiTariffs"][0]
+    other = copy.deepcopy(first)
+    other["elements"][0]["price_components"][0]["price"] = "0.987"
+    connector["_openapiTariffs"] = [first, copy.deepcopy(first), other]
+    price = Decimal(str(first["elements"][0]["price_components"][0]["price"]))
+    return evse["uid"], connector["id"], price
+
+
+async def test_a_tariff_listed_twice_on_a_connector_is_linked_once(engine: AsyncEngine) -> None:
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    doc = _doc(RAW_DYNAMIC)
+    evse_uid, ocpi_id, price = _listed_twice(doc)
+    counts = _assert_ok(await _dynamic(engine, doc))
+
+    # Each tariff once, at positions 0, 1, ... in the order the feed first lists them.
+    assert await _links(engine, PLAIN, evse_uid, ocpi_id) == [(0, price), (1, Decimal("0.987"))]
+    assert counts["tariff_links_duplicates"] == _repeated_tariffs(parse_dynamic(_bytes(doc)))
+
+
+async def test_a_link_repeated_by_an_earlier_sync_goes_at_the_next(engine: AsyncEngine) -> None:
+    """The collector linked a repeated tariff at every position it was listed at until
+    25/12/2026; the first sync after the change takes the repeat away."""
+    _assert_ok(await _static(engine, _doc(RAW_STATIC)))
+    doc = _doc(RAW_DYNAMIC)
+    evse_uid, ocpi_id, price = _listed_twice(doc)
+    _assert_ok(await _dynamic(engine, doc))
+    # What the collector wrote before: {90, 90, 89} at positions 0, 1, 2.
+    async with driver_connection(engine) as conn:
+        connector_id = await conn.fetchval(
+            "SELECT c.id FROM connectors c JOIN evses e ON e.id = c.evse_id"
+            " WHERE e.location_id = $1 AND e.ocpi_uid = $2 AND c.ocpi_id = $3",
+            PLAIN,
+            evse_uid,
+            ocpi_id,
+        )
+        first, other = [
+            r["tariff_id"]
+            for r in await conn.fetch(
+                "SELECT tariff_id FROM connector_tariffs WHERE connector_id = $1"
+                " GROUP BY tariff_id ORDER BY min(position)",
+                connector_id,
+            )
+        ]
+        await conn.execute("DELETE FROM connector_tariffs WHERE connector_id = $1", connector_id)
+        await conn.executemany(
+            "INSERT INTO connector_tariffs (connector_id, position, tariff_id) VALUES ($1, $2, $3)",
+            [(connector_id, 0, first), (connector_id, 1, first), (connector_id, 2, other)],
+        )
+    assert await _links(engine, PLAIN, evse_uid, ocpi_id) == [
+        (0, price),
+        (1, price),
+        (2, Decimal("0.987")),
+    ]
+
+    counts = _assert_ok(await _dynamic(engine, doc))
+
+    assert await _links(engine, PLAIN, evse_uid, ocpi_id) == [(0, price), (1, Decimal("0.987"))]
+    assert counts["tariff_links_removed"] == 2
+    assert counts["tariff_links_added"] == 1
+
+
 # --- the full downloads ---------------------------------------------------------------------
 
 
@@ -691,12 +793,13 @@ async def test_full_files_match_the_parser_summary(engine: AsyncEngine) -> None:
     s_conns = {(x.id, e.uid, c.id) for x in static.locations for e in x.evses for c in e.connectors}
     d_evses = Counter((x.id, e.uid) in s_evses for x in dynamic.locations for e in x.evses)
     d_links = sum(
-        len(c.tariffs)
+        _distinct_tariffs(c)
         for x in dynamic.locations
         for e in x.evses
         for c in e.connectors
         if (x.id, e.uid, c.id) in s_conns
     )
+    assert d_counts["tariff_links_duplicates"] == _repeated_tariffs(dynamic)
     assert d_counts["locations_unknown"] == len({x.id for x in dynamic.locations} - s_locs)
     assert d_counts["evses_known"] == d_evses[True]
     assert d_counts["evses_unknown"] == d_evses[False]

@@ -41,9 +41,11 @@ class CostEstimateAlternative(BaseModel):
 class CostEstimateOut(BaseModel):
     """A single-tariff estimate. ``alternatives`` (N3) carries the other tariffs
     found on this connector when it has more than one current one (the DEI Blue
-    dual-tariff case) -- this estimate's own fields keep using the first tariff by
-    ``connector_tariffs.position`` for backward compatibility, and ``range_net``/
-    ``range_total`` give the "from-to" span across this tariff plus ``alternatives``."""
+    dual-tariff case). This estimate's own fields are then the dearest tariff for this
+    session, the lower ``tariff_id`` on a tie, as the ranking prices it, and
+    ``alternatives`` run from the cheapest; ``range_net``/``range_total`` give the
+    "from-to" span across this tariff plus ``alternatives``. The data does not say which
+    of the tariffs applies."""
 
     connector_id: int
     tariff_id: int

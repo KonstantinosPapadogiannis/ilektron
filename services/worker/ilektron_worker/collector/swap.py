@@ -608,14 +608,22 @@ async def _apply_dynamic(
     links: list[tuple[Any, ...]] = []
     tariffs: dict[str, tuple[Any, ...]] = {}
     components: list[tuple[Any, ...]] = []
+    counts["tariff_links_duplicates"] = 0
     for loc in feed.locations:
         for evse in loc.evses:
             evses.append((loc.id, evse.uid, evse.status.value, evse.last_updated))
             for c in evse.connectors:
                 connectors.append((loc.id, evse.uid, c.id))
-                for position, tariff in enumerate(c.tariffs):
+                # A connector links a tariff once, at positions 0, 1, ... in the order the
+                # feed first lists them: ZAP Taxi Club lists one tariff twice (ADR 0032).
+                linked: set[str] = set()
+                for tariff in c.tariffs:
                     digest = tariff.content_hash
-                    links.append((loc.id, evse.uid, c.id, position, digest))
+                    if digest in linked:
+                        counts["tariff_links_duplicates"] += 1
+                        continue
+                    links.append((loc.id, evse.uid, c.id, len(linked), digest))
+                    linked.add(digest)
                     if digest not in tariffs:
                         tariffs[digest], parts = _tariff_rows(tariff, digest)
                         components.extend(parts)

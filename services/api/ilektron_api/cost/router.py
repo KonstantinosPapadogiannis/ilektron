@@ -5,9 +5,11 @@ A connector can carry more than one current tariff (``connector_tariffs`` has no
 entry does not distinguish which of its two tariffs on a connector actually applies.
 Per N3 the engine prices *all* of them and the response carries a "from-to" range
 (``range_net``/``range_total``) plus each tariff's own estimate in ``alternatives``,
-instead of silently picking one. The top-level fields still describe the first tariff
-by ``connector_tariffs.position``, so a client reading only ``net``/``total`` keeps
-working. A connector with no current tariff is ``404 tariff_not_found``: the API never
+instead of silently picking one. The top-level fields are the dearest tariff for this
+session, the lower tariff id on a tie, and ``alternatives`` run from the cheapest: the
+feed's order says nothing and changes between syncs, so a client reading only
+``net``/``total`` gets the price the ranking ranks by, which never understates the cost
+(ADR 0032). A connector with no current tariff is ``404 tariff_not_found``: the API never
 guesses a price.
 
 A tariff's time-of-day restrictions (``start_time``/``end_time``) are on the station's
@@ -57,6 +59,19 @@ def _estimate(row: Any, session_input: SessionInput) -> SessionEstimate:
     return estimate_session_cost(tariff, session_input)
 
 
+def _dearest_first(
+    estimates: list[tuple[Any, SessionEstimate]],
+) -> list[tuple[Any, SessionEstimate]]:
+    """The dearest total first, the lower tariff id on a tie; then the others from the
+    cheapest, the lower id first on a tie."""
+    dearest = max(estimates, key=lambda pair: (pair[1].total, -pair[0].id))
+    others = sorted(
+        (pair for pair in estimates if pair is not dearest),
+        key=lambda pair: (pair[1].total, pair[0].id),
+    )
+    return [dearest, *others]
+
+
 def _on_station_clock(start_at: datetime, time_zone: str | None) -> datetime:
     zone = zone_of(time_zone)
     if start_at.tzinfo is None:
@@ -79,7 +94,7 @@ async def estimate(
                 JOIN evses e ON e.id = c.evse_id
                 JOIN locations l ON l.id = e.location_id
                 WHERE ct.connector_id = :connector_id AND c.removed_at IS NULL
-                ORDER BY ct.position
+                ORDER BY t.id
                 """
             ),
             {"connector_id": body.connector_id},
@@ -99,7 +114,7 @@ async def estimate(
         start_at=_on_station_clock(body.start_at, rows[0].time_zone),
         parking_minutes=body.parking_minutes,
     )
-    estimates = [(row, _estimate(row, session_input)) for row in rows]
+    estimates = _dearest_first([(row, _estimate(row, session_input)) for row in rows])
     primary_row, primary = estimates[0]
 
     out = CostEstimateOut(
