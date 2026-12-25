@@ -1,0 +1,1 @@
+{"connector_id":2819,"tariff_id":13,"net":"9.22","vat":"0.00","total":"9.22","vat_declared":false,"high_vat_energy_flag":false,"breakdown":[{"type":"TIME","amount":"7.20","vat_rate":null,"vat_declared":false},{"type":"FLAT","amount":"2.02","vat_rate":null,"vat_declared":false}],"multiple_tariffs":false,"range_net":null,"range_total":null,"alternatives":[]}

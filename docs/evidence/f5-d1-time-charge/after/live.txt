@@ -1,0 +1,309 @@
+# Decision 1 of Φ5, live checks (after), 2026-12-25T00:03:48Z, through Caddy :8740/api
+
+## 1. POST /v1/cost/estimate, start 2026-12-28T12:00:00+02:00: the session alone, then with 20 minutes parked
+
+### connector 2796, tariff 8: Sentido Unique Blue, Heraklion (Fortisis, AC 22 kW); 10 kWh in 60 min
+  HTTP 200  0.005279s
+  tariff 8: net 3.55 | vat 0.00 | total 3.55 | vat_declared False | breakdown TIME 2.54, FLAT 1.01
+  + parking_minutes 20
+  HTTP 200  0.004705s
+  tariff 8: net 3.55 | vat 0.00 | total 3.55 | vat_declared False | breakdown TIME 2.54, FLAT 1.01
+
+### connector 2768, tariff 8: Metropolitan Expo - Airport Athens, Spata (Fortisis, AC 22 kW); 10 kWh in 60 min
+  HTTP 200  0.004181s
+  tariff 8: net 3.55 | vat 0.00 | total 3.55 | vat_declared False | breakdown TIME 2.54, FLAT 1.01
+  + parking_minutes 20
+  HTTP 200  0.004674s
+  tariff 8: net 3.55 | vat 0.00 | total 3.55 | vat_declared False | breakdown TIME 2.54, FLAT 1.01
+
+### connector 2779, tariff 10: Marina Rethymnou (Fortisis, AC 22 kW); 10 kWh in 60 min
+  HTTP 200  0.004296s
+  tariff 10: net 0.05 | vat 0.00 | total 0.05 | vat_declared False | breakdown TIME 0.05
+  + parking_minutes 20
+  HTTP 200  0.004447s
+  tariff 10: net 0.05 | vat 0.00 | total 0.05 | vat_declared False | breakdown TIME 0.05
+
+### connector 2808, tariff 11: Cityzen Marousi KRONOS (Fortisis, AC 22 kW); 10 kWh in 60 min
+  HTTP 200  0.004412s
+  tariff 11: net 4.54 | vat 0.00 | total 4.54 | vat_declared False | breakdown TIME 2.54, FLAT 2.00
+  + parking_minutes 20
+  HTTP 200  0.004743s
+  tariff 11: net 4.54 | vat 0.00 | total 4.54 | vat_declared False | breakdown TIME 2.54, FLAT 2.00
+
+### connector 2819, tariff 13: TZOURAMANIS BMW-MINI, Patra (Fortisis, DC 40 kW); 30 kWh in 30 min
+  HTTP 200  0.004231s
+  tariff 13: net 9.22 | vat 0.00 | total 9.22 | vat_declared False | breakdown TIME 7.20, FLAT 2.02
+  + parking_minutes 20
+  HTTP 200  0.004219s
+  tariff 13: net 9.22 | vat 0.00 | total 9.22 | vat_declared False | breakdown TIME 7.20, FLAT 2.02
+
+### connector 8995, tariff 106: Cafe Halfman, Marousi (Joltie, AC 22 kW); 10 kWh in 60 min
+  HTTP 200  0.004869s
+  tariff 106: net 2.17 | vat 0.13 | total 2.30 | vat_declared True | breakdown ENERGY 1.60, TIME 0.57
+  + parking_minutes 20
+  HTTP 200  0.004702s
+  tariff 106: net 2.17 | vat 0.13 | total 2.30 | vat_declared True | breakdown ENERGY 1.60, TIME 0.57, PARKING_TIME 0.00
+
+### connector 8786, tariff 106: The Fixers, Agios Dimitrios (Joltie, DC 47 kW); 30 kWh in 30 min
+  HTTP 200  0.004425s
+  tariff 106: net 5.09 | vat 0.30 | total 5.39 | vat_declared True | breakdown ENERGY 4.80, TIME 0.29
+  + parking_minutes 20
+  HTTP 200  0.004348s
+  tariff 106: net 5.09 | vat 0.30 | total 5.39 | vat_declared True | breakdown ENERGY 4.80, TIME 0.29, PARKING_TIME 0.00
+
+### connector 4662, tariff 37: Polis Park Rizari (PlugQ, AC 22 kW): paid parking in a second element; 10 kWh in 60 min
+  HTTP 200  0.004858s
+  tariff 37: net 5.00 | vat 0.30 | total 5.30 | vat_declared True | breakdown ENERGY 5.00
+  + parking_minutes 20
+  HTTP 200  0.004506s
+  tariff 37: net 5.00 | vat 0.30 | total 5.30 | vat_declared True | breakdown ENERGY 5.00, PARKING_TIME 0.00
+
+### connector 4672, tariff 38: Polis Park Rizari (PlugQ, DC 50 kW): paid parking in a second element; 30 kWh in 30 min
+  HTTP 200  0.004432s
+  tariff 38: net 19.50 | vat 1.17 | total 20.67 | vat_declared True | breakdown ENERGY 19.50
+  + parking_minutes 20
+  HTTP 200  0.004304s
+  tariff 38: net 19.50 | vat 1.17 | total 20.67 | vat_declared True | breakdown ENERGY 19.50, PARKING_TIME 0.00
+
+### connector 1755, tariff 7: Shell 191 (ERMIS, AC 22 kW): TIME and PARKING_TIME at 0; 10 kWh in 60 min
+  HTTP 200  0.004252s
+  tariff 7: net 4.20 | vat 0.25 | total 4.45 | vat_declared True | breakdown ENERGY 4.20, TIME 0.00, FLAT 0.00
+  + parking_minutes 20
+  HTTP 200  0.004862s
+  tariff 7: net 4.20 | vat 0.25 | total 4.45 | vat_declared True | breakdown ENERGY 4.20, TIME 0.00, PARKING_TIME 0.00, FLAT 0.00
+
+### connector 1753, tariff 6: Shell 206 (ERMIS, DC 180 kW): TIME and PARKING_TIME at 0; 30 kWh in 30 min
+  HTTP 200  0.004464s
+  tariff 6: net 16.20 | vat 0.97 | total 17.17 | vat_declared True | breakdown ENERGY 16.20, TIME 0.00, FLAT 0.00
+  + parking_minutes 20
+  HTTP 200  0.004963s
+  tariff 6: net 16.20 | vat 0.97 | total 17.17 | vat_declared True | breakdown ENERGY 16.20, TIME 0.00, PARKING_TIME 0.00, FLAT 0.00
+
+### connector 7296, tariff 1: AIA Short Term 1 Parking (DEI Blue, AC 22 kW): energy only; 10 kWh in 60 min
+  HTTP 200  0.004334s
+  tariff 1: net 4.25 | vat 0.25 | total 4.50 | vat_declared True | breakdown ENERGY 4.25
+  + parking_minutes 20
+  HTTP 200  0.004277s
+  tariff 1: net 4.25 | vat 0.25 | total 4.50 | vat_declared True | breakdown ENERGY 4.25
+
+### connector 7304, tariff 2: AIA Short Term 1 Parking (DEI Blue, DC 160 kW): energy only; 30 kWh in 30 min
+  HTTP 200  0.003824s
+  tariff 2: net 18.11 | vat 1.09 | total 19.20 | vat_declared True | breakdown ENERGY 18.11
+  + parking_minutes 20
+  HTTP 200  0.004518s
+  tariff 2: net 18.11 | vat 1.09 | total 19.20 | vat_declared True | breakdown ENERGY 18.11
+
+### connector 7307, tariff 3: AIA Short Term 1 Parking (DEI Blue, DC 50 kW): two tariffs; 30 kWh in 30 min
+  HTTP 200  0.004880s
+  tariff 2: net 18.11 | vat 1.09 | total 19.20 | vat_declared True | breakdown ENERGY 18.11
+  range_net ['16.13', '18.11'] | range_total ['17.10', '19.20']
+  alternative tariff 3: net 16.13 | total 17.10
+  + parking_minutes 20
+  HTTP 200  0.004936s
+  tariff 2: net 18.11 | vat 1.09 | total 19.20 | vat_declared True | breakdown ENERGY 18.11
+  range_net ['16.13', '18.11'] | range_total ['17.10', '19.20']
+  alternative tariff 3: net 16.13 | total 17.10
+
+## 2. POST /v1/stations/rank, 20 -> 80 %, radius 10 km, limit 20 (the most it gives)
+
+### marousi (38.0478, 23.8045), b250e
+  HTTP 200  0.136053s
+  departure_at 2026-12-25T00:03:49.746596Z | considered 458 | excluded {'incompatible': 61, 'out_of_service': 41, 'restricted': 1, 'unreachable': 0, 'closed': 71}
+  #1 Kotronakis Group - Kamatero (Kamatero) [GR-EMU-S2442284375871072397295404-L] | T2 22.0 kW AVAILABLE | drive 13 min | charge 99 min, 18.065 kWh | price 0.00-0.00 EUR | C 37.33 | opening open
+  #2 Cafe Halfman (Marousi, Athens) [GR-JLT-S350] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 4.06-4.06 EUR | C 38.06 | opening open
+  #3 Parity Platform Office (Athens) [GR-EMU-S5721861176845717934021946-L] | T2 22.0 kW AVAILABLE | drive 1 min | charge 99 min, 18.065 kWh | price 7.95-7.95 EUR | C 41.28 | opening open
+  #4 Ford Velmar Kifisias (Marousi) [GR-7X3-SFORDVELMARKIFISIAS-L] | T2 22.1 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 7.63-7.63 EUR | C 41.63 | opening open
+  #5 Charge&Drive Nea Filadelfia 1 (Nea Filadelfia) [GR-FRZ-S76691] | T2 22.0 kW AVAILABLE | drive 11 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 41.88 | opening open
+  #6 Chargespot - Speedy Car Wash (Marousi) [GR-WAV-S206] | T2 22.0 kW AVAILABLE | drive 2 min | charge 99 min, 18.065 kWh | price 8.43-8.43 EUR | C 42.10 | opening open
+  #7 My market - Μαρούσι Β. Ηπείρου (ΜΑΡΟΥΣΙ) [GR-NRG-S497] | T2 22.0 kW AVAILABLE | drive 2 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 42.13 | opening open
+  #8 Karenta VW Marousi (Marousi) [GR-PPC-Scs33270-L] | T2 43.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.13 | opening open
+  #9 131 Sklavenitis Cheimarras (Marousi) [GR-PPC-Scs34748-L] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.13 | opening open
+  #10 EKO Kalypso R027 - Marousi (Maroussi) [GR-HEC-SR027] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.13 | opening open
+  #11 Karenta Audi Marousi (Marousi) [GR-PPC-Scs32703-L] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.13 | opening open
+  #12 McDonald's Marousi (Marousi) [GR-PPC-Scs34215-L] | T2 43.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.13 | opening open
+  #13 nrg store (ΜΑΡΟΥΣΙ) [GR-NRG-S7] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 42.46 | opening open
+  #14 Miele Experience Center Athens (ΜΑΡΟΥΣΙ) [GR-NRG-S396] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 42.46 | opening open
+  #15 Chargespot - IASO (Marousi) [GR-WAV-S44976] | T2 22.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 8.43-8.43 EUR | C 42.76 | opening open
+  #16 G075 AB Neo Irakleio (Neo Irakleio) [GR-PPC-Scs34224-L] | T2 22.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.80 | opening open
+  #17 453 Sklavenitis Chalandri (Chalandri) [GR-PPC-Scs38797-L] | T2 22.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.80 | opening open
+  #18 College President (Psychiko) [GR-EMU-S2039514133794826844673804-L] | T2 22.0 kW AVAILABLE | drive 8 min | charge 99 min, 18.065 kWh | price 7.23-7.23 EUR | C 42.90 | opening open
+  #19 Chargespot - Parking Skoumpouris Apostolos (Kifisia) [GR-WAV-S7782] | T2 22.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 8.43-8.43 EUR | C 43.10 | opening open
+  #20 Chargespot - Mitera Hospital (Marousi) [GR-WAV-S154] | T2 22.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 8.43-8.43 EUR | C 43.10 | opening open
+  explanation: {'el': 'Ο σταθμός «Kotronakis Group - Kamatero» κοστίζει 4,06 € λιγότερο αν και αργεί 10 λεπτά· με αξία χρόνου 20 €/ώρα κερδίζει κατά 0,73 €.', 'en': 'Kotronakis Group - Kamatero costs €4.06 less though it takes 10 minutes longer; with time valued at €20/hour, it comes out €0.73 ahead.'}
+
+### marousi (38.0478, 23.8045), modely
+  HTTP 200  0.136588s
+  departure_at 2026-12-25T00:03:49.906570Z | considered 458 | excluded {'incompatible': 4, 'out_of_service': 57, 'restricted': 1, 'unreachable': 0, 'closed': 82}
+  #1 OAKA Hub (Marousi) [GR-ZAP-S1] | T2_COMBO 300.0 kW AVAILABLE | drive 7 min | charge 16 min, 50.0 kWh | price 26.50-27.50 EUR | C 35.17 | opening open
+  #2 Optima bank - Marousi (ΜΑΡΟΥΣΙ) [GR-NRG-S1060] | T2_COMBO 480.0 kW AVAILABLE | drive 6 min | charge 16 min, 50.0 kWh | price 28.62-28.62 EUR | C 35.95 | opening open
+  #3 ΚΟΝΚΑΤ Α.Τ.Ε. (ΜΑΡΟΥΣΙ) [GR-NRG-S1054] | T2_COMBO 180.0 kW AVAILABLE | drive 5 min | charge 19 min, 50.0 kWh | price 28.62-28.62 EUR | C 36.62 | opening open
+  #4 Shell 204 (ΒΡΙΛΗΣΣΙΑ) [GR-NRG-S9] | T2_COMBO 180.0 kW AVAILABLE | drive 7 min | charge 19 min, 50.0 kWh | price 28.62-28.62 EUR | C 37.29 | opening open
+  #5 Shell 394 (ΚΗΦΙΣΙΑ) [GR-NRG-S64] | T2_COMBO 180.0 kW AVAILABLE | drive 10 min | charge 19 min, 50.0 kWh | price 28.62-28.62 EUR | C 38.29 | opening open
+  #6 EKO Kalypso R132 - Chalandri (Chalandri) [GR-HEC-SR132] | T2_COMBO 120.0 kW AVAILABLE | drive 6 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 38.67 | opening open
+  #7 BP Chalandri R065 (Chalandri) [GR-HEC-SR065] | T2_COMBO 120.0 kW AVAILABLE | drive 7 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 39.00 | opening open
+  #8 Karenta Audi Marousi (Marousi) [GR-PPC-Scs32703-L] | T2_COMBO 180.0 kW AVAILABLE | drive 3 min | charge 19 min, 50.0 kWh | price 32.00-32.00 EUR | C 39.33 | opening open
+  #9 BP Kalypso R066 - Chalandri (Chalandri) [GR-HEC-SR066] | T2_COMBO 120.0 kW AVAILABLE | drive 8 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 39.33 | opening open
+  #10 BP Kalypso R067 - Metamorphosis (Metamorfosi) [GR-HEC-SR067] | T2_COMBO 120.0 kW AVAILABLE | drive 9 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 39.67 | opening open
+  #11 EKO Kalypso R035 - Kifissia (Kifissia) [GR-HEC-SR035] | T2_COMBO 360.0 kW AVAILABLE | drive 6 min | charge 16 min, 50.0 kWh | price 32.50-32.50 EUR | C 39.83 | opening open
+  #12 BP Kalypso R106 - Katehaki (Athens) [GR-HEC-SR106] | T2_COMBO 120.0 kW AVAILABLE | drive 11 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 40.33 | opening open
+  #13 EKO K. Kaiseroglou - Nea Philadelphia (Nea Filadelfia) [GR-HEC-SE212] | T2_COMBO 120.0 kW AVAILABLE | drive 11 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 40.33 | opening open
+  #14 EKO Kalypso R051 - Gerakas (Gerakas) [GR-HEC-SR051] | T2_COMBO 120.0 kW AVAILABLE | drive 11 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 40.33 | opening open
+  #15 DEI Blue HQ (Chalandri) [GR-PPC-Scs32637-L] | T2_COMBO 120.0 kW AVAILABLE | drive 10 min | charge 26 min, 50.0 kWh | price 28.50-28.50 EUR | C 40.50 | opening open
+  #16 BP Papadopoulos - Pallini (Pallini) [GR-HEC-SG779] | T2_COMBO 120.0 kW AVAILABLE | drive 13 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 41.00 | opening open
+  #17 G016 AB 20o km E.O. Athinon-Lamias (Nea Erythraia) [GR-PPC-Scs32676-L] | T2_COMBO 300.0 kW AVAILABLE | drive 14 min | charge 16 min, 50.0 kWh | price 32.00-32.00 EUR | C 42.00 | opening open
+  #18 The Dukes of Plakendia (Αγία Παρασκευή) [GR-EVR-S18] | T2_COMBO 120.0 kW AVAILABLE | drive 8 min | charge 26 min, 50.0 kWh | price 34.45-34.45 EUR | C 45.78 | opening open
+  #19 Technomat Nea Erythraia (Vorios Tomeas Athinon) [GR-EMU-S8273523698459752271167139-L] | T2_COMBO 60.0 kW AVAILABLE | drive 14 min | charge 50 min, 50.0 kWh | price 24.50-24.50 EUR | C 45.83 | opening open
+  #20 AVIN 4006 (ΜΑΡΟΥΣΙ) [GR-NRG-S938] | T2_COMBO 60.0 kW AVAILABLE | drive 5 min | charge 50 min, 50.0 kWh | price 28.62-28.62 EUR | C 46.95 | opening open
+  explanation: {'el': 'Ο σταθμός «OAKA Hub» κοστίζει 1,12 € λιγότερο αν και αργεί 1 λεπτό· με αξία χρόνου 20 €/ώρα κερδίζει κατά 0,79 €.', 'en': 'OAKA Hub costs €1.12 less though it takes 1 minute longer; with time valued at €20/hour, it comes out €0.79 ahead.'}
+
+### heraklion (35.3387, 25.1442), b250e
+  HTTP 200  0.033455s
+  departure_at 2026-12-25T00:03:50.068467Z | considered 80 | excluded {'incompatible': 11, 'out_of_service': 8, 'restricted': 0, 'unreachable': 0, 'closed': 11}
+  #1 Super Market Chalkiadakis Max Nea Alikarnassos (Heraklion) [GR-FRZ-S173926] | T2 22.1 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 39.21 | opening open
+  #2 Hellenic Mediterranean University / Ελληνικό Μεσογειακό Πανεπιστήμιο (Heraklion) [GR-FRZ-S361247] | T2 22.1 kW AVAILABLE | drive 9 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 41.21 | opening open
+  #3 Sentido Unique Blue (Heraklion) [GR-FRZ-S157889] | T2 22.0 kW AVAILABLE | drive 9 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 41.21 | opening open
+  #4 elin Stathmoi - Irakleio (Irakleio) [GR-PPC-Scs40516-L] | T2 22.0 kW AVAILABLE | drive 1 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 41.46 | opening open
+  #5 McDonald's Irakleio Kritis (Irakleio) [GR-PPC-Scs40693-L] | T2 43.0 kW AVAILABLE | drive 1 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 41.46 | opening open
+  #6 Acrovolt Kritikos Heraklion Leof. Papanastasiou (Iraklio) [GR-EMU-S1809084710892315927493235-L] | T2 11.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 7.23-7.23 EUR | C 41.56 | opening open
+  #7 G474 AB Alikarnassos (Alikarnassos) [GR-PPC-Scs32648-L] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.13 | opening open
+  #8 Kotsovolos Irakleio (Irakleio) [GR-PPC-Scs32672-L] | T2 22.0 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.13 | opening open
+  #9 Chalkiadakis Pateles (Irakleio) [GR-PPC-Scs36405-L] | T2 22.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.46 | opening open
+  #10 Chalkiadakis Irakli & E. Pappa (Irakleio) [GR-PPC-Scs32629-L] | T2 22.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.46 | opening open
+  #11 Top Parks Irakleio (Nea Alikarnassos) [GR-PPC-Scs42398-L] | T2 22.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.46 | opening open
+  #12 Shell 456 (ΗΡΑΚΛΕΙΟ ΚΡΗΤΗΣ) [GR-NRG-S176] | T2 22.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 42.79 | opening open
+  #13 METRO Cash & Carry - Ηράκλειο (ΝΕΑ ΑΛΙΚΑΡΝΑΣΣΟΣ) [GR-NRG-S252] | T2 22.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 42.79 | opening open
+  #14 Sport Point (ΗΡΑΚΛΕΙΟ) [GR-NRG-S960] | T2 22.0 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 42.79 | opening open
+  #15 Chalkiadakis Nikou Krasadaki (Irakleio) [GR-PPC-Scs32739-L] | T2 22.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 42.80 | opening open
+  #16 Ford Velmar Heraklion Crete (Iraklio) [GR-7X3-SFORDVELMARHERAKLIONCRETE-L] | T2 22.1 kW AVAILABLE | drive 7 min | charge 99 min, 18.065 kWh | price 7.63-7.63 EUR | C 42.96 | opening open
+  #17 Chargespot - SYN.KA Herakleio (Heraklion) [GR-WAV-S26141] | T2 22.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 8.43-8.43 EUR | C 43.10 | opening open
+  #18 Ace Tennis & Padel Academy (Herakleion) [GR-HEC-SE079] | T2 22.0 kW AVAILABLE | drive 6 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 43.13 | opening open
+  #19 SMASH Tennis and Padel (Herakleion) [GR-HEC-SE068] | T2 43.0 kW AVAILABLE | drive 6 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 43.13 | opening open
+  #20 DELTA KTEO (ΝΕΑ ΑΛΙΚΑΡΝΑΣΣΟΣ) [GR-NRG-S601] | T2 22.0 kW AVAILABLE | drive 6 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 43.46 | opening open
+  explanation: {'el': 'Ο σταθμός «Super Market Chalkiadakis Max Nea Alikarnassos» κοστίζει το ίδιο και γλιτώνει 6 λεπτά.', 'en': 'Super Market Chalkiadakis Max Nea Alikarnassos costs the same and saves 6 minutes.'}
+
+### heraklion (35.3387, 25.1442), modely
+  HTTP 200  0.039993s
+  departure_at 2026-12-25T00:03:50.125861Z | considered 80 | excluded {'incompatible': 0, 'out_of_service': 11, 'restricted': 0, 'unreachable': 0, 'closed': 13}
+  #1 EKO Kalypso R290 - Heraklion Crete (Irakleio) [GR-HEC-SR290] | T2_COMBO 120.0 kW AVAILABLE | drive 5 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 38.33 | opening open
+  #2 Top Parks Irakleio (Nea Alikarnassos) [GR-PPC-Scs42398-L] | T2_COMBO 360.0 kW AVAILABLE | drive 4 min | charge 16 min, 50.0 kWh | price 32.00-32.00 EUR | C 38.67 | opening open
+  #3 CHANGAN - VELMAR IRAKLEIO (Irakleio) [GR-PPC-Scs42869-L] | T2_COMBO 120.0 kW AVAILABLE | drive 6 min | charge 26 min, 50.0 kWh | price 28.50-32.00 EUR | C 42.67 | opening open
+  #4 Shell 456 (ΗΡΑΚΛΕΙΟ ΚΡΗΤΗΣ) [GR-NRG-S176] | T2_COMBO 60.0 kW AVAILABLE | drive 4 min | charge 50 min, 50.0 kWh | price 28.62-28.62 EUR | C 46.62 | opening open
+  #5 AVIN 4182 (ΚΑΡΤΕΡΟΣ) [GR-NRG-S770] | T2_COMBO 60.0 kW AVAILABLE | drive 7 min | charge 50 min, 50.0 kWh | price 28.62-28.62 EUR | C 47.62 | opening open
+  #6 SMASH Tennis and Padel (Herakleion) [GR-HEC-SE068] | T2_COMBO 50.0 kW AVAILABLE | drive 6 min | charge 60 min, 50.0 kWh | price 28.00-28.00 EUR | C 50.00 | opening open
+  #7 031 Sklavenitis Irakleio Amoudara (Gazi) [GR-PPC-Scs34899-L] | T2_COMBO 60.0 kW AVAILABLE | drive 7 min | charge 50 min, 50.0 kWh | price 28.50-32.00 EUR | C 51.00 | opening open
+  #8 Karenta Heraklion (Irakleio) [GR-PPC-Scs42359-L] | T2_COMBO 60.0 kW AVAILABLE | drive 10 min | charge 50 min, 50.0 kWh | price 28.50-32.00 EUR | C 52.00 | opening open
+  #9 VW PapakaliatisGo, Heraklion (Irakleio) [GR-PPC-Scs42946-L] | T2_COMBO 60.0 kW AVAILABLE | drive 10 min | charge 50 min, 50.0 kWh | price 28.50-32.00 EUR | C 52.00 | opening open
+  #10 McDonald's Irakleio Kritis (Irakleio) [GR-PPC-Scs40693-L] | T2_COMBO 50.0 kW AVAILABLE | drive 1 min | charge 60 min, 50.0 kWh | price 28.50-32.00 EUR | C 52.33 | opening open
+  #11 Chalkiadakis Heraklion (IRAKLEIO) [GR-PPC-Scs42388-L] | T2_COMBO 47.0 kW AVAILABLE | drive 3 min | charge 64 min, 50.0 kWh | price 28.50-32.00 EUR | C 54.33 | opening open
+  #12 Super Market Chalkiadakis Max Nea Alikarnassos (Heraklion) [GR-FRZ-S173926] | T2 22.1 kW AVAILABLE | drive 3 min | charge 264 min, 48.387 kWh | price 12.20-12.20 EUR | C 101.20 | opening open
+  #13 Hellenic Mediterranean University / Ελληνικό Μεσογειακό Πανεπιστήμιο (Heraklion) [GR-FRZ-S361247] | T2 22.1 kW AVAILABLE | drive 9 min | charge 264 min, 48.387 kWh | price 12.20-12.20 EUR | C 103.20 | opening open
+  #14 Sentido Unique Blue (Heraklion) [GR-FRZ-S157889] | T2 22.0 kW AVAILABLE | drive 9 min | charge 264 min, 48.387 kWh | price 12.20-12.20 EUR | C 103.20 | opening open
+  #15 Acrovolt Kritikos Heraklion Leof. Papanastasiou (Iraklio) [GR-EMU-S1809084710892315927493235-L] | T2 11.0 kW AVAILABLE | drive 4 min | charge 264 min, 48.387 kWh | price 19.36-19.36 EUR | C 108.69 | opening open
+  #16 Ford Velmar Heraklion Crete (Iraklio) [GR-7X3-SFORDVELMARHERAKLIONCRETE-L] | T2 22.1 kW AVAILABLE | drive 7 min | charge 264 min, 48.387 kWh | price 19.76-19.76 EUR | C 110.09 | opening open
+  #17 elin Stathmoi - Irakleio (Irakleio) [GR-PPC-Scs40516-L] | T2 22.0 kW AVAILABLE | drive 1 min | charge 264 min, 48.387 kWh | price 21.77-21.77 EUR | C 110.10 | opening open
+  #18 G474 AB Alikarnassos (Alikarnassos) [GR-PPC-Scs32648-L] | T2 22.0 kW AVAILABLE | drive 3 min | charge 264 min, 48.387 kWh | price 21.77-21.77 EUR | C 110.77 | opening open
+  #19 Kotsovolos Irakleio (Irakleio) [GR-PPC-Scs32672-L] | T2 22.0 kW AVAILABLE | drive 3 min | charge 264 min, 48.387 kWh | price 21.77-21.77 EUR | C 110.77 | opening open
+  #20 Chalkiadakis Pateles (Irakleio) [GR-PPC-Scs36405-L] | T2 22.0 kW AVAILABLE | drive 4 min | charge 264 min, 48.387 kWh | price 21.77-21.77 EUR | C 111.10 | opening open
+  explanation: {'el': 'Ο σταθμός «EKO Kalypso R290 - Heraklion Crete» κοστίζει 4,00 € λιγότερο αν και αργεί 11 λεπτά· με αξία χρόνου 20 €/ώρα κερδίζει κατά 0,33 €.', 'en': 'EKO Kalypso R290 - Heraklion Crete costs €4.00 less though it takes 11 minutes longer; with time valued at €20/hour, it comes out €0.33 ahead.'}
+
+### athens (37.9800, 23.7300), b250e
+  HTTP 200  0.140080s
+  departure_at 2026-12-25T00:03:50.193141Z | considered 551 | excluded {'incompatible': 75, 'out_of_service': 39, 'restricted': 1, 'unreachable': 0, 'closed': 99}
+  #1 Kotronakis Group - Kamatero (Kamatero) [GR-EMU-S2442284375871072397295404-L] | T2 22.0 kW AVAILABLE | drive 15 min | charge 99 min, 18.065 kWh | price 0.00-0.00 EUR | C 38.00 | opening open
+  #2 Radisson Blu Park Hotel (Athens) [GR-FRZ-S756020] | T2 22.1 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 39.88 | opening open
+  #3 Αθηνάς (Αθήνα) [GR-2E4-S67e0373a0b-L] | T2 22.0 kW AVAILABLE | drive 2 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 40.70 | opening open
+  #4 Serafeio Athletic Complex (Athina) [GR-EMU-S2218531038739812654650119-L] | T2 11.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 6.32-6.32 EUR | C 40.99 | opening open
+  #5 Πλατεία Ελευθερίας (Αθήνα) [GR-2E4-S0eb5b75743-L] | T2 15.9 kW AVAILABLE | drive 3 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 41.03 | opening open
+  #6 Λιοσίων (Αθήνα) [GR-2E4-S8e7f572032-L] | T2 22.1 kW AVAILABLE | drive 4 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 41.36 | opening open
+  #7 ELECTROPOLIS / ΗΛΕΚΤΡΟΠΟΛΙΣ (Egaleo) [GR-FRZ-S918444] | T2 22.1 kW AVAILABLE | drive 10 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 41.54 | opening open
+  #8 Λουκιανού (Αθήνα) [GR-2E4-S8f1942ded4-L] | T2 22.1 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 41.70 | opening open
+  #9 Ηρακλειδών (Αθήνα) [GR-2E4-S2592c3071a-L] | T2 15.9 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 41.70 | opening open
+  #10 Σεράφειο #1 (Αθήνα) [GR-2E4-S1aebf45f8d-L] | T2 22.0 kW AVAILABLE | drive 5 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 41.70 | opening open
+  #11 Varvakeios Municipal Parking 1 (ΑΘΗΝΑ) [GR-NRG-S902] | T2 22.0 kW AVAILABLE | drive 1 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 41.79 | opening open
+  #12 Charge&Drive Nea Filadelfia 1 (Nea Filadelfia) [GR-FRZ-S76691] | T2 22.0 kW AVAILABLE | drive 11 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 41.88 | opening open
+  #13 Ηρώδου Αττικού (Αθήνα) [GR-2E4-S49651b3a14-L] | T2 22.0 kW AVAILABLE | drive 6 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 42.03 | opening open
+  #14 Αναπαύσεως (Αθήνα) [GR-2E4-Sf1f2e7714f-L] | T2 11.0 kW AVAILABLE | drive 6 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 42.03 | opening open
+  #15 Πλατεία Αργεντινής Δημοκρατίας (Αθήνα) [GR-2E4-S60ddf76cac-L] | T2 15.9 kW AVAILABLE | drive 7 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 42.36 | opening open
+  #16 Μιχαλακοπούλου (Αθήνα) [GR-2E4-Sa0712c4edc-L] | T2 15.9 kW AVAILABLE | drive 7 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 42.36 | opening open
+  #17 Χρήστου Μάντικα (Αθήνα) [GR-2E4-Sf076b4a1a2-L] | T2 15.9 kW AVAILABLE | drive 7 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 42.36 | opening open
+  #18 Καφαντάρη (Αθήνα) [GR-2E4-S69cf812db6-L] | T2 15.9 kW AVAILABLE | drive 7 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 42.36 | opening open
+  #19 Πλατεία Μαβίλη (Αθήνα) [GR-2E4-S4400a450db-L] | T2 22.1 kW AVAILABLE | drive 7 min | charge 99 min, 18.065 kWh | price 7.03-7.03 EUR | C 42.36 | opening open
+  #20 Cafe Halfman (Marousi, Athens) [GR-JLT-S350] | T2 22.0 kW AVAILABLE | drive 16 min | charge 99 min, 18.065 kWh | price 4.06-4.06 EUR | C 42.39 | opening open
+  explanation: {'el': 'Ο σταθμός «Kotronakis Group - Kamatero» κοστίζει 5,21 € λιγότερο αν και αργεί 10 λεπτά· με αξία χρόνου 20 €/ώρα κερδίζει κατά 1,88 €.', 'en': 'Kotronakis Group - Kamatero costs €5.21 less though it takes 10 minutes longer; with time valued at €20/hour, it comes out €1.88 ahead.'}
+
+### athens (37.9800, 23.7300), modely
+  HTTP 200  0.175571s
+  departure_at 2026-12-25T00:03:50.360175Z | considered 551 | excluded {'incompatible': 4, 'out_of_service': 53, 'restricted': 1, 'unreachable': 0, 'closed': 111}
+  #1 The Fixers (Agios Dimitrios, Athens) [GR-JLT-S234] | T2_COMBO 47.0 kW AVAILABLE | drive 13 min | charge 64 min, 50.0 kWh | price 9.12-9.12 EUR | C 34.79 | opening open
+  #2 Village Rentis HUB (Agios Ioannis Rentis) [GR-ZAP-S3] | T2_COMBO 320.0 kW AVAILABLE | drive 10 min | charge 16 min, 50.0 kWh | price 26.50-27.50 EUR | C 36.17 | opening open
+  #3 BP Albetrol - Athina (Athens) [GR-HEC-SG067] | T2_COMBO 120.0 kW AVAILABLE | drive 4 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 38.00 | opening open
+  #4 Shell 108 (ΧΑΙΔΑΡΙ) [GR-NRG-S61] | T2_COMBO 360.0 kW AVAILABLE | drive 13 min | charge 16 min, 50.0 kWh | price 28.62-28.62 EUR | C 38.29 | opening open
+  #5 PPA Hub (Piraeus) [GR-ZAP-S2] | T2_COMBO 300.0 kW AVAILABLE | drive 17 min | charge 16 min, 50.0 kWh | price 26.50-27.50 EUR | C 38.50 | opening open
+  #6 OAKA Hub (Marousi) [GR-ZAP-S1] | T2_COMBO 300.0 kW AVAILABLE | drive 18 min | charge 16 min, 50.0 kWh | price 26.50-27.50 EUR | C 38.83 | opening open
+  #7 BP Kalypso R249 - Peristeri (Peristeri) [GR-HEC-SR249] | T2_COMBO 120.0 kW AVAILABLE | drive 8 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 39.33 | opening open
+  #8 BP Kalypso R106 - Katehaki (Athens) [GR-HEC-SR106] | T2_COMBO 120.0 kW AVAILABLE | drive 9 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 39.67 | opening open
+  #9 EKO Georgopoulos - P.Faliro (Palaio Faliro) [GR-HEC-S6216] | T2_COMBO 250.0 kW AVAILABLE | drive 14 min | charge 16 min, 50.0 kWh | price 30.00-30.00 EUR | C 40.00 | opening open
+  #10 EKO K. Kaiseroglou - Nea Philadelphia (Nea Filadelfia) [GR-HEC-SE212] | T2_COMBO 120.0 kW AVAILABLE | drive 11 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 40.33 | opening open
+  #11 BP Kalypso R066 - Chalandri (Chalandri) [GR-HEC-SR066] | T2_COMBO 120.0 kW AVAILABLE | drive 12 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 40.67 | opening open
+  #12 Sfakianakis BYD - Aigaleo (Aigaleo) [GR-PPC-Scs42339-L] | T2_COMBO 180.0 kW AVAILABLE | drive 8 min | charge 19 min, 50.0 kWh | price 32.00-32.00 EUR | C 41.00 | opening open
+  #13 BP Chalandri R065 (Chalandri) [GR-HEC-SR065] | T2_COMBO 120.0 kW AVAILABLE | drive 14 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 41.33 | opening open
+  #14 EKO Kalypso R132 - Chalandri (Chalandri) [GR-HEC-SR132] | T2_COMBO 120.0 kW AVAILABLE | drive 14 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 41.33 | opening open
+  #15 BP Kalypso R067 - Metamorphosis (Metamorfosi) [GR-HEC-SR067] | T2_COMBO 120.0 kW AVAILABLE | drive 14 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 41.33 | opening open
+  #16 Top Parks Piraeus (Peiraias) [GR-PPC-Scs32667-L] | T2_COMBO 300.0 kW AVAILABLE | drive 13 min | charge 16 min, 50.0 kWh | price 32.00-32.00 EUR | C 41.67 | opening open
+  #17 DEI Blue HQ (Chalandri) [GR-PPC-Scs32637-L] | T2_COMBO 120.0 kW AVAILABLE | drive 14 min | charge 26 min, 50.0 kWh | price 28.50-28.50 EUR | C 41.83 | opening open
+  #18 Chargespot - Marina Flisvou Dioikitirio (Athens) [GR-WAV-S26257] | T2_COMBO 150.0 kW AVAILABLE | drive 12 min | charge 21 min, 50.0 kWh | price 32.33-32.33 EUR | C 43.33 | opening open
+  #19 Karenta Audi Marousi (Marousi) [GR-PPC-Scs32703-L] | T2_COMBO 180.0 kW AVAILABLE | drive 17 min | charge 19 min, 50.0 kWh | price 32.00-32.00 EUR | C 44.00 | opening open
+  #20 Marina Zeas (Peiraias) [GR-PPC-Scs38299-L] | T2_COMBO 150.0 kW AVAILABLE | drive 19 min | charge 21 min, 50.0 kWh | price 32.00-32.00 EUR | C 45.33 | opening open
+  explanation: {'el': 'Ο σταθμός «The Fixers» κοστίζει 18,38 € λιγότερο αν και αργεί 51 λεπτά· με αξία χρόνου 20 €/ώρα κερδίζει κατά 1,38 €.', 'en': 'The Fixers costs €18.38 less though it takes 51 minutes longer; with time valued at €20/hour, it comes out €1.38 ahead.'}
+
+## 3. POST /v1/handover/plan from ath-airport, 20 -> 80 %, limit 20
+
+### ath-airport, modely
+  HTTP 200  0.087491s
+  departure_at 2026-12-25T00:03:50.570586Z | considered 203 | excluded {'incompatible': 2, 'out_of_service': 21, 'restricted': 1, 'unreachable': 0, 'closed': 29}
+  #1 AIA HUB (Athina) [GR-ZAP-S4] | T2_COMBO 300.0 kW AVAILABLE | drive 7 min | charge 16 min, 50.0 kWh | price 26.50-27.50 EUR | C 35.17 | opening open
+  #2 My market - Σπάτα (ΣΠΑΤΑ) [GR-NRG-S215] | T2_COMBO 150.0 kW AVAILABLE | drive 14 min | charge 21 min, 50.0 kWh | price 28.62-28.62 EUR | C 40.29 | opening open
+  #3 Shell 483 (ΚΟΡΩΠΙ) [GR-NRG-S29] | T2_COMBO 180.0 kW AVAILABLE | drive 16 min | charge 19 min, 50.0 kWh | price 28.62-28.62 EUR | C 40.29 | opening open
+  #4 AIA Shopping Area Factory outlet (Spata) [GR-PPC-Scs43256-L] | T2_COMBO 480.0 kW AVAILABLE | drive 9 min | charge 16 min, 50.0 kWh | price 32.00-32.00 EUR | C 40.33 | opening open
+  #5 AVIN 4100 (ΠΟΡΤΟ ΡΑΦΤΗ) [GR-NRG-S40] | T2_COMBO 180.0 kW AVAILABLE | drive 17 min | charge 19 min, 50.0 kWh | price 28.62-28.62 EUR | C 40.62 | opening open
+  #6 AIA Short Term 1 Parking B (Spata) [GR-PPC-Scs43113-L] | T2_COMBO 180.0 kW AVAILABLE | drive 9 min | charge 19 min, 50.0 kWh | price 32.00-32.00 EUR | C 41.33 | opening open
+  #7 AIA Short Term 1 Parking (Spata) [GR-PPC-Scs42364-L] | T2_COMBO 160.0 kW AVAILABLE | drive 9 min | charge 20 min, 50.0 kWh | price 32.00-32.00 EUR | C 41.67 | opening open
+  #8 Shell 118 (ΣΠΑΤΑ) [GR-NRG-S1171] | T2_COMBO 90.0 kW AVAILABLE | drive 7 min | charge 34 min, 50.0 kWh | price 28.62-28.62 EUR | C 42.29 | opening open
+  #9 EKO Kalypso R051 - Gerakas (Gerakas) [GR-HEC-SR051] | T2_COMBO 120.0 kW AVAILABLE | drive 22 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 44.00 | opening open
+  #10 BP Papadopoulos - Pallini (Pallini) [GR-HEC-SG779] | T2_COMBO 120.0 kW AVAILABLE | drive 22 min | charge 26 min, 50.0 kWh | price 28.00-28.00 EUR | C 44.00 | opening open
+  #11 Sklavenitis Rafina (Rafina) [GR-PPC-Scs42408-L] | T2_COMBO 120.0 kW AVAILABLE | drive 24 min | charge 26 min, 50.0 kWh | price 28.50-32.00 EUR | C 48.67 | opening open
+  #12 The Dukes of Plakendia (Αγία Παρασκευή) [GR-EVR-S18] | T2_COMBO 120.0 kW AVAILABLE | drive 23 min | charge 26 min, 50.0 kWh | price 34.45-34.45 EUR | C 50.78 | opening open
+  #13 MEC Παιανίας (ΠΑΙΑΝΙΑ) [GR-NRG-S949] | T2_COMBO 60.0 kW AVAILABLE | drive 21 min | charge 50 min, 50.0 kWh | price 28.62-28.62 EUR | C 52.29 | opening open
+  #14 149_ΜΥRΤΕΑ (ΓΕΡΑΚΑΣ) [GR-NRG-S880] | T2_COMBO 60.0 kW AVAILABLE | drive 23 min | charge 50 min, 50.0 kWh | price 28.62-28.62 EUR | C 52.95 | opening open
+  #15 AVIN 4172 (ΠΑΛΛΗΝΗ) [GR-NRG-S18] | T2_COMBO 50.0 kW AVAILABLE | drive 21 min | charge 60 min, 50.0 kWh | price 28.62-28.62 EUR | C 55.62 | opening open
+  #16 Cholargos - 17th Noemvriou (Cholargos) [GR-HEC-SE038] | T2_COMBO 50.0 kW AVAILABLE | drive 27 min | charge 60 min, 50.0 kWh | price 28.00-28.00 EUR | C 57.00 | opening open
+  #17 Rafina Town Hall (Rafina) [GR-PPC-Scs42473-L] | T2_COMBO 60.0 kW AVAILABLE | drive 26 min | charge 50 min, 50.0 kWh | price 28.50-32.00 EUR | C 57.33 | opening open
+  #18 464 Sklavenitis Markopoulo (Markopoulo) [GR-PPC-Scs34237-L] | T2_COMBO 50.0 kW AVAILABLE | drive 17 min | charge 60 min, 50.0 kWh | price 28.50-32.00 EUR | C 57.67 | opening open
+  #19 Cholargos - Town Hall (Cholargos) [GR-HEC-SE052] | T2_COMBO 50.0 kW AVAILABLE | drive 30 min | charge 60 min, 50.0 kWh | price 28.00-28.00 EUR | C 58.00 | opening open
+  #20 G05 Sklavenitis Markopoulo (Porto Rafti) [GR-PPC-Scs38790-L] | T2_COMBO 50.0 kW AVAILABLE | drive 25 min | charge 60 min, 50.0 kWh | price 28.50-32.00 EUR | C 60.33 | opening open
+  explanation: {'el': 'Ο σταθμός «AIA HUB» κοστίζει 1,12 € λιγότερο και γλιτώνει 12 λεπτά.', 'en': 'AIA HUB costs €1.12 less and saves 12 minutes.'}
+
+### ath-airport, b250e
+  HTTP 200  0.357089s
+  departure_at 2026-12-25T00:03:50.676223Z | considered 203 | excluded {'incompatible': 26, 'out_of_service': 18, 'restricted': 1, 'unreachable': 0, 'closed': 25}
+  #1 Metropolitan Expo - Airport Athens (Spata) [GR-FRZ-S48] | T2 22.1 kW AVAILABLE | drive 7 min | charge 99 min, 18.065 kWh | price 5.21-5.21 EUR | C 40.54 | opening open
+  #2 AIA Short Term 1 Parking (Spata) [GR-PPC-Scs42364-L] | T2 22.0 kW AVAILABLE | drive 9 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 44.13 | opening open
+  #3 AIA Short Term 1 Parking B (Spata) [GR-PPC-Scs43113-L] | T2 22.0 kW AVAILABLE | drive 9 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 44.13 | opening open
+  #4 AIA Shopping Area Factory outlet (Spata) [GR-PPC-Scs43256-L] | T2 22.0 kW AVAILABLE | drive 9 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 44.13 | opening open
+  #5 Chargespot - Athens FastPark (Koropi) [GR-WAV-S328] | T2 22.0 kW AVAILABLE | drive 10 min | charge 99 min, 18.065 kWh | price 8.43-8.43 EUR | C 44.76 | opening open
+  #6 Volta 4U Parking (ΠΑΤΗΜΑ) [GR-NRG-S977] | T2 22.0 kW AVAILABLE | drive 10 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 44.79 | opening open
+  #7 G092 AB Spata (Spata) [GR-PPC-Scs32700-L] | T2 22.0 kW AVAILABLE | drive 11 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 44.80 | opening open
+  #8 Crossroad Car Park (ΚΟΡΩΠΙ) [GR-NRG-S314] | T2 22.0 kW AVAILABLE | drive 11 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 45.13 | opening open
+  #9 G02 Sklavenitis Spata (Spata) [GR-PPC-Scs40008-L] | T2 22.0 kW AVAILABLE | drive 12 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 45.13 | opening open
+  #10 Happy Dog (Markopoulo) [GR-PPC-Scs41558-L] | T2 11.0 kW AVAILABLE | drive 13 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 45.46 | opening open
+  #11 AV VIP Parking, Aerodromio (Koropi) [GR-PPC-Scs43016-L] | T2 22.0 kW AVAILABLE | drive 13 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 45.46 | opening open
+  #12 Chargespot - AirTravel Parking (Koropi) [GR-WAV-S253] | T2 22.0 kW AVAILABLE | drive 13 min | charge 99 min, 18.065 kWh | price 8.43-8.43 EUR | C 45.76 | opening open
+  #13 SEM Estate & Mobility (Artemis) [GR-EMU-S2196219676667569508456936-L] | T2 22.0 kW AVAILABLE | drive 12 min | charge 99 min, 18.065 kWh | price 9.03-9.03 EUR | C 46.03 | opening open
+  #14 My market - Σπάτα (ΣΠΑΤΑ) [GR-NRG-S215] | T2 22.0 kW AVAILABLE | drive 14 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 46.13 | opening open
+  #15 5 STAR PARKING (ΜΑΡΚΟΠΟΥΛΟ) [GR-NRG-S1078] | T2 22.0 kW AVAILABLE | drive 14 min | charge 99 min, 18.065 kWh | price 8.46-8.46 EUR | C 46.13 | opening open
+  #16 191 Sklavenitis Loutsa (Artemis) [GR-PPC-Scs38695-L] | T2 22.0 kW AVAILABLE | drive 15 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 46.13 | opening open
+  #17 G137 AB Koropi (Koropi) [GR-PPC-Scs32642-L] | T2 22.0 kW AVAILABLE | drive 15 min | charge 99 min, 18.065 kWh | price 8.13-8.13 EUR | C 46.13 | opening open
+  #18 Acrovolt Kritikos Markopoulo (Markopoulo Mesogeas) [GR-EMU-S8007672756005750862858713-L] | T2 22.0 kW AVAILABLE | drive 18 min | charge 99 min, 18.065 kWh | price 7.23-7.23 EUR | C 46.23 | opening open
+  #19 Latseio (Leontario) [GR-EMU-S2848988855036586709926384-L] | T2 22.0 kW AVAILABLE | drive 18 min | charge 99 min, 18.065 kWh | price 7.23-7.23 EUR | C 46.23 | opening open
+  #20 AIR POINT PARKING & STAY (KOPOPI) [GR-EMU-S1339566754597501505949984-L] | T2 22.0 kW AVAILABLE | drive 13 min | charge 99 min, 18.065 kWh | price 9.03-9.03 EUR | C 46.36 | opening open
+  explanation: {'el': 'Ο σταθμός «Metropolitan Expo - Airport Athens» κοστίζει 2,92 € λιγότερο και γλιτώνει 2 λεπτά.', 'en': 'Metropolitan Expo - Airport Athens costs €2.92 less and saves 2 minutes.'}

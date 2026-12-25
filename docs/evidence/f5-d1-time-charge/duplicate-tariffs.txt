@@ -1,0 +1,25 @@
+# Decision 1 of Φ5, side finding: one tariff listed twice on a connector, 2026-12-25T00:20:27Z
+
+## Connectors that list a tariff at two positions, by location (name | city | operator | connectors)
+AIA HUB | Athina | ZAP ZAP Taxi Club | 10
+OAKA Hub | Marousi | ZAP ZAP Taxi Club | 8
+PPA Hub | Piraeus | ZAP ZAP Taxi Club | 6
+Village Rentis HUB | Agios Ioannis Rentis | ZAP ZAP Taxi Club | 6
+
+## Their tariff lists, by position (tariff ids | connectors)
+{89,90,90} | 12
+{90,90,89} | 11
+{90,89,90} | 7
+
+## The tariffs in those lists (id | elements)
+89 | [{"restrictions": null, "price_components": [{"vat": "24", "type": "ENERGY", "price": "0.4274", "step_size": 1}]}]
+90 | [{"restrictions": null, "price_components": [{"vat": "24", "type": "ENERGY", "price": "0.4435", "step_size": 1}]}]
+
+## POST /v1/cost/estimate, connector 6530, 30 kWh in 30 min from Monday 28/12/2026 12:00
+  tariff 89: total 15.90; multiple_tariffs True; range_total ['15.90', '16.50']
+  alternative tariff 90: total 16.50
+  alternative tariff 90: total 16.50
+
+## POST /v1/handover/plan from ath-airport, Model Y, 20 -> 80 %: options at those connectors
+  #1 AIA HUB, connector 8258: price 26.50-27.50, tariffs 3; different tariffs on the connector: 2
+  1 of 20 options on such a connector

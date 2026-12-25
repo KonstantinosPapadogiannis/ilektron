@@ -1,0 +1,1 @@
+{"connector_id":4672,"tariff_id":38,"net":"19.50","vat":"1.17","total":"20.67","vat_declared":true,"high_vat_energy_flag":false,"breakdown":[{"type":"ENERGY","amount":"19.50","vat_rate":"6","vat_declared":true},{"type":"PARKING_TIME","amount":"0.00","vat_rate":"6","vat_declared":true}],"multiple_tariffs":false,"range_net":null,"range_total":null,"alternatives":[]}

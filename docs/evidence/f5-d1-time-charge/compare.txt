@@ -1,0 +1,166 @@
+# Decision 1 of Φ5: the estimates of every live tariff, before and after the fix
+
+snapshot.json: 110 tariffs on connectors of the dev database at 2026-12-24T23:15:01Z, 0 with min_price or max_price; each priced over these sessions, from Monday 28/12/2026, Athens time:
+  ac-60: 10 kWh in 60 min from 12:00
+  ac-180: 30 kWh in 180 min from 09:00
+  dc-30: 30 kWh in 30 min from 12:00
+  dc-30-park-20: 30 kWh in 30 min from 12:00, then 20 min parked
+  night-60: 20 kWh in 60 min from 23:30
+  small-15: 2 kWh in 15 min from 12:00
+
+## 1. Both sweeps made again
+  before.json against the engine of e514412: 660 of 660 estimates the same
+  after.json against the working tree (HEAD d72c51a, no changes under services/api/ilektron_api): 660 of 660 estimates the same
+
+## 2. after.json from before.json: TIME and PARKING_TIME / 60, rounded as ADR 0030
+  660 estimates, 0 differences
+  amounts that 20 places did not read exactly: 0
+
+## 3. Totals that changed
+  30 of 660 totals changed, on tariffs 8, 10, 11, 13, 106. Tariffs whose estimates carry a time charge above zero: 8, 10, 11, 13, 106 (the same).
+  The other 630 totals are the same to the cent.
+
+  tariff 8 (Fortisis, GR-FRZ): 17 visible stations, 26 connectors
+    element 1: FLAT 1.0100 step 1, TIME 2.5440 €/h step 1; VAT not declared
+    ac-60           153.65 ->  3.55   before TIME 152.64, FLAT 1.01; after TIME 2.54, FLAT 1.01, net 3.55, VAT 0.00
+    ac-180          458.93 ->  8.64   before TIME 457.92, FLAT 1.01; after TIME 7.63, FLAT 1.01, net 8.64, VAT 0.00
+    dc-30            77.33 ->  2.28   before TIME 76.32, FLAT 1.01; after TIME 1.27, FLAT 1.01, net 2.28, VAT 0.00
+    dc-30-park-20    77.33 ->  2.28   before TIME 76.32, FLAT 1.01; after TIME 1.27, FLAT 1.01, net 2.28, VAT 0.00
+    night-60        153.65 ->  3.55   before TIME 152.64, FLAT 1.01; after TIME 2.54, FLAT 1.01, net 3.55, VAT 0.00
+    small-15         39.17 ->  1.65   before TIME 38.16, FLAT 1.01; after TIME 0.64, FLAT 1.01, net 1.65, VAT 0.00
+
+  tariff 10 (Fortisis): 4 visible stations, 9 connectors
+    element 1: TIME 0.05 €/h step 1; VAT not declared
+    ac-60             3.00 ->  0.05   before TIME 3; after TIME 0.05, net 0.05, VAT 0.00
+    ac-180            9.00 ->  0.15   before TIME 9; after TIME 0.15, net 0.15, VAT 0.00
+    dc-30             1.50 ->  0.03   before TIME 1.5; after TIME 0.03, net 0.03, VAT 0.00
+    dc-30-park-20     1.50 ->  0.03   before TIME 1.5; after TIME 0.03, net 0.03, VAT 0.00
+    night-60          3.00 ->  0.05   before TIME 3; after TIME 0.05, net 0.05, VAT 0.00
+    small-15          0.75 ->  0.01   before TIME 0.75; after TIME 0.01, net 0.01, VAT 0.00
+
+  tariff 11 (Fortisis): 9 visible stations, 16 connectors
+    element 1: FLAT 2.0000 step 1, TIME 2.5440 €/h step 1; VAT not declared
+    ac-60           154.64 ->  4.54   before TIME 152.64, FLAT 2; after TIME 2.54, FLAT 2.00, net 4.54, VAT 0.00
+    ac-180          459.92 ->  9.63   before TIME 457.92, FLAT 2; after TIME 7.63, FLAT 2.00, net 9.63, VAT 0.00
+    dc-30            78.32 ->  3.27   before TIME 76.32, FLAT 2; after TIME 1.27, FLAT 2.00, net 3.27, VAT 0.00
+    dc-30-park-20    78.32 ->  3.27   before TIME 76.32, FLAT 2; after TIME 1.27, FLAT 2.00, net 3.27, VAT 0.00
+    night-60        154.64 ->  4.54   before TIME 152.64, FLAT 2; after TIME 2.54, FLAT 2.00, net 4.54, VAT 0.00
+    small-15         40.16 ->  2.64   before TIME 38.16, FLAT 2; after TIME 0.64, FLAT 2.00, net 2.64, VAT 0.00
+
+  tariff 13 (Fortisis): 1 visible station, 2 connectors
+    element 1: TIME 14.4000 €/h step 1, FLAT 2.0161 step 1; VAT not declared
+    ac-60           866.02 -> 16.42   before TIME 864, FLAT 2.0161; after TIME 14.40, FLAT 2.02, net 16.42, VAT 0.00
+    ac-180         2594.02 -> 45.22   before TIME 2592, FLAT 2.0161; after TIME 43.20, FLAT 2.02, net 45.22, VAT 0.00
+    dc-30           434.02 ->  9.22   before TIME 432, FLAT 2.0161; after TIME 7.20, FLAT 2.02, net 9.22, VAT 0.00
+    dc-30-park-20   434.02 ->  9.22   before TIME 432, FLAT 2.0161; after TIME 7.20, FLAT 2.02, net 9.22, VAT 0.00
+    night-60        866.02 -> 16.42   before TIME 864, FLAT 2.0161; after TIME 14.40, FLAT 2.02, net 16.42, VAT 0.00
+    small-15        218.02 ->  5.62   before TIME 216, FLAT 2.0161; after TIME 3.60, FLAT 2.02, net 5.62, VAT 0.00
+
+  tariff 106 (Joltie Greece): 4 visible stations, 4 connectors
+    element 1: PARKING_TIME 0 €/h step 1; element 2: TIME 0.57 €/h step 60, PARKING_TIME 6.79 €/h step 60, ENERGY 0.16 step 1; VAT 6 %
+    PARKING_TIME at 6.79 €/h in element 2 never applies: element 1 prices it at 0 at all times
+    ac-60            37.95 ->  2.30   before ENERGY 1.6, TIME 34.2; after ENERGY 1.60, TIME 0.57, net 2.17, VAT 0.13
+    ac-180          113.84 ->  6.90   before ENERGY 4.8, TIME 102.6; after ENERGY 4.80, TIME 1.71, net 6.51, VAT 0.39
+    dc-30            23.21 ->  5.39   before ENERGY 4.8, TIME 17.1; after ENERGY 4.80, TIME 0.29, net 5.09, VAT 0.30
+    dc-30-park-20    23.21 ->  5.39   before ENERGY 4.8, TIME 17.1, PARKING_TIME 0; after ENERGY 4.80, TIME 0.29, PARKING_TIME 0.00, net 5.09, VAT 0.30
+    night-60         39.64 ->  4.00   before ENERGY 3.2, TIME 34.2; after ENERGY 3.20, TIME 0.57, net 3.77, VAT 0.23
+    small-15          9.40 ->  0.49   before ENERGY 0.32, TIME 8.55; after ENERGY 0.32, TIME 0.14, net 0.46, VAT 0.03
+
+  Stations: 35 tariff-station pairs, 34 distinct visible stations
+  tariff 37 (PlugQ Roaming, 21 visible stations) has a time price above zero but no estimate charges it:
+    PARKING_TIME at 1.8 €/h in element 2 never applies: element 1 prices it at 0 at all times
+  tariff 38 (PlugQ Roaming, 11 visible stations) has a time price above zero but no estimate charges it:
+    PARKING_TIME at 12 €/h in element 2 never applies: element 1 prices it at 0 at all times
+
+  Of the 630 unchanged totals, 626 return a net or VAT that is now rounded to the cent, for example:
+    tariff 1 ac-60: net 4.2450 -> 4.25, VAT 0.2547 -> 0.25, total 4.50 -> 4.50
+    tariff 1 ac-180: net 12.7350 -> 12.74, VAT 0.7641 -> 0.76, total 13.50 -> 13.50
+    tariff 1 dc-30: net 12.7350 -> 12.74, VAT 0.7641 -> 0.76, total 13.50 -> 13.50
+
+## 4. The dev API before (2026-12-24T23:17:13Z) and after (2026-12-25T00:03:48Z) the fix, through Caddy (live.sh)
+
+### POST /v1/cost/estimate, 10 or 30 kWh from Monday 28/12/2026 12:00
+  connector 2796, tariff 8, Sentido Unique Blue, Heraklion (Fortisis, AC 22 kW); 10 kWh in 60 min
+    153.65 -> 3.55; then parked 20 min: 153.65 -> 3.55
+  connector 2768, tariff 8, Metropolitan Expo - Airport Athens, Spata (Fortisis, AC 22 kW); 10 kWh in 60 min
+    153.65 -> 3.55; then parked 20 min: 153.65 -> 3.55
+  connector 2779, tariff 10, Marina Rethymnou (Fortisis, AC 22 kW); 10 kWh in 60 min
+    3.00 -> 0.05; then parked 20 min: 3.00 -> 0.05
+  connector 2808, tariff 11, Cityzen Marousi KRONOS (Fortisis, AC 22 kW); 10 kWh in 60 min
+    154.64 -> 4.54; then parked 20 min: 154.64 -> 4.54
+  connector 2819, tariff 13, TZOURAMANIS BMW-MINI, Patra (Fortisis, DC 40 kW); 30 kWh in 30 min
+    434.02 -> 9.22; then parked 20 min: 434.02 -> 9.22
+  connector 8995, tariff 106, Cafe Halfman, Marousi (Joltie, AC 22 kW); 10 kWh in 60 min
+    37.95 -> 2.30; then parked 20 min: 37.95 -> 2.30
+  connector 8786, tariff 106, The Fixers, Agios Dimitrios (Joltie, DC 47 kW); 30 kWh in 30 min
+    23.21 -> 5.39; then parked 20 min: 23.21 -> 5.39
+  connector 4662, tariff 37, Polis Park Rizari (PlugQ, AC 22 kW): paid parking in a second element; 10 kWh in 60 min
+    5.30 -> 5.30; then parked 20 min: 5.30 -> 5.30
+  connector 4672, tariff 38, Polis Park Rizari (PlugQ, DC 50 kW): paid parking in a second element; 30 kWh in 30 min
+    20.67 -> 20.67; then parked 20 min: 20.67 -> 20.67
+  connector 1755, tariff 7, Shell 191 (ERMIS, AC 22 kW): TIME and PARKING_TIME at 0; 10 kWh in 60 min
+    4.45 -> 4.45; then parked 20 min: 4.45 -> 4.45
+  connector 1753, tariff 6, Shell 206 (ERMIS, DC 180 kW): TIME and PARKING_TIME at 0; 30 kWh in 30 min
+    17.17 -> 17.17; then parked 20 min: 17.17 -> 17.17
+  connector 7296, tariff 1, AIA Short Term 1 Parking (DEI Blue, AC 22 kW): energy only; 10 kWh in 60 min
+    4.50 -> 4.50; then parked 20 min: 4.50 -> 4.50
+  connector 7304, tariff 2, AIA Short Term 1 Parking (DEI Blue, DC 160 kW): energy only; 30 kWh in 30 min
+    19.20 -> 19.20; then parked 20 min: 19.20 -> 19.20
+  connector 7307, tariff 3, AIA Short Term 1 Parking (DEI Blue, DC 50 kW): two tariffs; 30 kWh in 30 min
+    tariff 3 first, 17.10 -> tariff 2 first, 19.20; all tariffs 17.10-19.20 -> 17.10-19.20; then parked 20 min: tariff 3 first, 17.10 -> tariff 2 first, 19.20; all tariffs 17.10-19.20 -> 17.10-19.20
+    The feed listed this connector's tariffs in another order between the two runs, and the estimate returns the first as its net and total (tariff-order.txt).
+  30 estimates before the fix (alternative tariffs included), 0 different from the engine of e514412 on the tariff of snapshot.json
+  30 estimates after the fix (alternative tariffs included), 0 different from the engine of the working tree on the tariff of snapshot.json
+
+### POST /v1/stations/rank and POST /v1/handover/plan: the top 20 by C (price plus time at 20 €/h), and where the stations of the changed tariffs stand
+
+  plan-ath-airport-b250e, B 250 e: 203 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 AIA Short Term 1 Parking, C 44.13
+    after  #1 Metropolitan Expo - Airport Athens (tariff 8), 5.21 €, C 40.54. #1 Metropolitan Expo - Airport Athens, C 40.54
+    before explanation: AIA Short Term 1 Parking ties with the second in cost and time.
+    after  explanation: Metropolitan Expo - Airport Athens costs €2.92 less and saves 2 minutes.
+
+  plan-ath-airport-modely, Model Y: 203 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 AIA HUB, C 35.17
+    after  none of these stations in the top 20. #1 AIA HUB, C 35.17
+    before explanation: AIA HUB costs €1.12 less and saves 12 minutes.
+    after  explanation: AIA HUB costs €1.12 less and saves 12 minutes.
+
+  rank-athens-b250e, B 250 e: 551 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 Kotronakis Group - Kamatero, C 38.00
+    after  #2 Radisson Blu Park Hotel (tariff 8), 5.21 €, C 39.88; #7 ELECTROPOLIS / ΗΛΕΚΤΡΟΠΟΛΙΣ (tariff 8), 5.21 €, C 41.54; #12 Charge&Drive Nea Filadelfia 1 (tariff 8), 5.21 €, C 41.88; #20 Cafe Halfman (tariff 106), 4.06 €, C 42.39. #1 Kotronakis Group - Kamatero, C 38.00
+    before explanation: Kotronakis Group - Kamatero costs €7.03 less though it takes 13 minutes longer; with time valued at €20/hour, it comes out €2.70 ahead.
+    after  explanation: Kotronakis Group - Kamatero costs €5.21 less though it takes 10 minutes longer; with time valued at €20/hour, it comes out €1.88 ahead.
+
+  rank-athens-modely, Model Y: 551 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 Village Rentis HUB, C 36.17
+    after  #1 The Fixers (tariff 106), 9.12 €, C 34.79. #1 The Fixers, C 34.79
+    before explanation: Village Rentis HUB costs €0.50 less and saves 4 minutes.
+    after  explanation: The Fixers costs €18.38 less though it takes 51 minutes longer; with time valued at €20/hour, it comes out €1.38 ahead.
+
+  rank-heraklion-b250e, B 250 e: 80 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 elin Stathmoi - Irakleio, C 41.46
+    after  #1 Super Market Chalkiadakis Max Nea Alikarnassos (tariff 8), 5.21 €, C 39.21; #2 Hellenic Mediterranean University / Ελληνικό Μεσογειακό Πανεπιστήμιο (tariff 8), 5.21 €, C 41.21; #3 Sentido Unique Blue (tariff 8), 5.21 €, C 41.21. #1 Super Market Chalkiadakis Max Nea Alikarnassos, C 39.21
+    before explanation: elin Stathmoi - Irakleio ties with the second in cost and time.
+    after  explanation: Super Market Chalkiadakis Max Nea Alikarnassos costs the same and saves 6 minutes.
+
+  rank-heraklion-modely, Model Y: 80 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 EKO Kalypso R290 - Heraklion Crete, C 38.33
+    after  #12 Super Market Chalkiadakis Max Nea Alikarnassos (tariff 8), 12.20 €, C 101.20; #13 Hellenic Mediterranean University / Ελληνικό Μεσογειακό Πανεπιστήμιο (tariff 8), 12.20 €, C 103.20; #14 Sentido Unique Blue (tariff 8), 12.20 €, C 103.20. #1 EKO Kalypso R290 - Heraklion Crete, C 38.33
+    before explanation: EKO Kalypso R290 - Heraklion Crete costs €4.00 less though it takes 11 minutes longer; with time valued at €20/hour, it comes out €0.33 ahead.
+    after  explanation: EKO Kalypso R290 - Heraklion Crete costs €4.00 less though it takes 11 minutes longer; with time valued at €20/hour, it comes out €0.33 ahead.
+
+  rank-marousi-b250e, B 250 e: 458 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 Kotronakis Group - Kamatero, C 37.33
+    after  #2 Cafe Halfman (tariff 106), 4.06 €, C 38.06; #5 Charge&Drive Nea Filadelfia 1 (tariff 8), 5.21 €, C 41.88. #1 Kotronakis Group - Kamatero, C 37.33
+    before explanation: Kotronakis Group - Kamatero costs €7.95 less though it takes 12 minutes longer; with time valued at €20/hour, it comes out €3.95 ahead.
+    after  explanation: Kotronakis Group - Kamatero costs €4.06 less though it takes 10 minutes longer; with time valued at €20/hour, it comes out €0.73 ahead.
+
+  rank-marousi-modely, Model Y: 458 stations considered, exclusions the same both times
+    before none of these stations in the top 20. #1 OAKA Hub, C 35.17
+    after  none of these stations in the top 20. #1 OAKA Hub, C 35.17
+    before explanation: OAKA Hub costs €1.12 less though it takes 1 minute longer; with time valued at €20/hour, it comes out €0.79 ahead.
+    after  explanation: OAKA Hub costs €1.12 less though it takes 1 minute longer; with time valued at €20/hour, it comes out €0.79 ahead.
+
+  14 options at those stations after the fix; 0 with a price other than the engine's on the tariffs of snapshot.json for the same kWh and minutes
+  Every other option found both times with the same connector, kWh and minutes: 143 with the same price, 0 with another

@@ -1,0 +1,5408 @@
+{
+    "source": "dev database (ilektron-db-1), tariffs on connectors that are not removed",
+    "tariffs": [
+        {
+            "id": 1,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4245",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "ChargePlus",
+                "DEI Blue",
+                "EcoCharge",
+                "EV PLUS",
+                "Olia Seaside Residence",
+                "Νίκος Καλλίγερος"
+            ],
+            "paid_time": false,
+            "visible_stations": 863,
+            "visible_connectors": 2735
+        },
+        {
+            "id": 2,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6038",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DEI Blue"
+            ],
+            "paid_time": false,
+            "visible_stations": 383,
+            "visible_connectors": 830
+        },
+        {
+            "id": 3,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5377",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DEI Blue"
+            ],
+            "paid_time": false,
+            "visible_stations": 349,
+            "visible_connectors": 723
+        },
+        {
+            "id": 4,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "4",
+                            "type": "ENERGY",
+                            "price": "0.4231",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DEI Blue"
+            ],
+            "paid_time": false,
+            "visible_stations": 39,
+            "visible_connectors": 91
+        },
+        {
+            "id": 5,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.4",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DEI Blue"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 4
+        },
+        {
+            "id": 6,
+            "type": "AD_HOC_PAYMENT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "24",
+                            "type": "FLAT",
+                            "price": "0",
+                            "step_size": null
+                        },
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5400",
+                            "step_size": 1000
+                        },
+                        {
+                            "vat": "24",
+                            "type": "PARKING_TIME",
+                            "price": "0",
+                            "step_size": 60
+                        },
+                        {
+                            "vat": "24",
+                            "type": "TIME",
+                            "price": "0",
+                            "step_size": 60
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DALAST Α.Ε.",
+                "ENGAIA S.A.",
+                "ERMIS A.E.M.E.E.",
+                "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ"
+            ],
+            "paid_time": false,
+            "visible_stations": 223,
+            "visible_connectors": 513
+        },
+        {
+            "id": 7,
+            "type": "AD_HOC_PAYMENT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "24",
+                            "type": "FLAT",
+                            "price": "0",
+                            "step_size": null
+                        },
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4200",
+                            "step_size": 1000
+                        },
+                        {
+                            "vat": "24",
+                            "type": "PARKING_TIME",
+                            "price": "0",
+                            "step_size": 60
+                        },
+                        {
+                            "vat": "24",
+                            "type": "TIME",
+                            "price": "0",
+                            "step_size": 60
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "ERMIS A.E.M.E.E.",
+                "ΠΑΠΑΔΟΠΟΥΛΟΣ ΚΩΝΝΟΣ ΚΑΙ ΣΙΑ ΟΕ"
+            ],
+            "paid_time": false,
+            "visible_stations": 925,
+            "visible_connectors": 1524
+        },
+        {
+            "id": 8,
+            "type": "DEFAULT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "1.0100",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": null,
+                            "type": "TIME",
+                            "price": "2.5440",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "GR-FRZ-S113528",
+                    "city": "Iraklio",
+                    "name": "Megaro Handax",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2787,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S141867",
+                    "city": "Patras",
+                    "name": "Auto Parking Patras",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2788,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S157240",
+                    "city": "Chania",
+                    "name": "PARKING APOLLON",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2795,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S157889",
+                    "city": "Heraklion",
+                    "name": "Sentido Unique Blue",
+                    "operator": "GR-FRZ",
+                    "connectors": [
+                        {
+                            "id": 2796,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2797,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S161982",
+                    "city": "Skyros",
+                    "name": "Skyros Pegasus",
+                    "operator": "GR-FRZ",
+                    "connectors": [
+                        {
+                            "id": 3743,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S170761",
+                    "city": "Patra",
+                    "name": "ECO PROGRESS",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2812,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S173580",
+                    "city": "Kounoupidiana",
+                    "name": "Super Market Chalkiadakis MAX Kounoupidiana",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2815,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2816,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S173926",
+                    "city": "Heraklion",
+                    "name": "Super Market Chalkiadakis Max Nea Alikarnassos",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 3066,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S361247",
+                    "city": "Heraklion",
+                    "name": "Hellenic Mediterranean University / Ελληνικό Μεσογειακό Πανεπιστήμιο",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2829,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S478",
+                    "city": "Kalamata",
+                    "name": "Pharae Palace",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2774,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S48",
+                    "city": "Spata",
+                    "name": "Metropolitan Expo - Airport Athens",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2768,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2769,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2770,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2771,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S61",
+                    "city": "Acharnes",
+                    "name": "Charge&Drive Acharnes",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2772,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S756020",
+                    "city": "Athens",
+                    "name": "Radisson Blu Park Hotel",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2832,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2833,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2834,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S76691",
+                    "city": "Nea Filadelfia",
+                    "name": "Charge&Drive Nea Filadelfia 1",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2785,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2786,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S843557",
+                    "city": "Nea Kios",
+                    "name": "Roulis  Tavern / Ρούλης Ταβέρνα",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2835,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S918444",
+                    "city": "Egaleo",
+                    "name": "ELECTROPOLIS / ΗΛΕΚΤΡΟΠΟΛΙΣ",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2836,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S926539",
+                    "city": "Pylaia",
+                    "name": "On Board Stores Pylaia",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2839,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2840,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                }
+            ],
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis",
+                "GR-FRZ"
+            ],
+            "paid_time": true,
+            "visible_stations": 17,
+            "visible_connectors": 26
+        },
+        {
+            "id": 9,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "2.1200",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.3710",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": false,
+            "visible_stations": 3,
+            "visible_connectors": 5
+        },
+        {
+            "id": 10,
+            "type": "DEFAULT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "TIME",
+                            "price": "0.05",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "GR-FRZ-S157231",
+                    "city": "Karditsa",
+                    "name": "ΔΗΜΑΡΧΕΙΟ ΚΑΡΔΙΤΣΑΣ / CITY HALL KARDITSA",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2793,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2794,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S266639",
+                    "city": "Aristi",
+                    "name": "Aristi Mountain Resort",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2828,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S58246",
+                    "city": "Rethymno",
+                    "name": "ΜΑΡΙΝΑ ΡΕΘΥΜΝΟΥ / MARINA RETHYMNOU",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2779,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2780,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2781,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2782,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S58248",
+                    "city": "Rethymno",
+                    "name": "ΔΗΜΟΤΙΚΟ PARKING ΡΕΘΥΜΝΟΥ / MUNICIPAL PARKING RETHYMNO",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2783,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2784,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                }
+            ],
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": true,
+            "visible_stations": 4,
+            "visible_connectors": 9
+        },
+        {
+            "id": 11,
+            "type": "DEFAULT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "2.0000",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": null,
+                            "type": "TIME",
+                            "price": "2.5440",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "GR-FRZ-S143379",
+                    "city": "Athens",
+                    "name": "Cityzen Pyrgos",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2789,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2790,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S146360",
+                    "city": "Marousi",
+                    "name": "Parking Aithrio",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2791,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2792,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S154107",
+                    "city": "Marousi",
+                    "name": "Cityzen Fragkokklisias",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 3754,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S162889",
+                    "city": "Athens",
+                    "name": "Cityzen Emmanouil Benaki",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2804,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2807,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S163596",
+                    "city": "Marousi",
+                    "name": "Cityzen Marousi KRONOS",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2808,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2809,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S169894",
+                    "city": "Volos",
+                    "name": "Cityzen Volos Port Customs / Cityzen Λιμένας Βόλου Τελωνείο",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2810,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2811,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S210285",
+                    "city": "Patra",
+                    "name": "TZOURAMANIS BMW-MINI",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2817,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 2818,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S2145005",
+                    "city": "Athens",
+                    "name": "Cityzen Ilisia - Michalakopoulou",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 5153,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5154,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-FRZ-S522766",
+                    "city": "Sykies",
+                    "name": "Cityzen Parking Sykies / Συκιές",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 3970,
+                            "kw": 22.1,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                }
+            ],
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": true,
+            "visible_stations": 9,
+            "visible_connectors": 16
+        },
+        {
+            "id": 12,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "11.7900",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 8
+        },
+        {
+            "id": 13,
+            "type": "DEFAULT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "TIME",
+                            "price": "14.4000",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "2.0161",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "GR-FRZ-S210285",
+                    "city": "Patra",
+                    "name": "TZOURAMANIS BMW-MINI",
+                    "operator": "Fortisis",
+                    "connectors": [
+                        {
+                            "id": 2819,
+                            "kw": 40.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 2820,
+                            "kw": 40.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                }
+            ],
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": true,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 14,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "0.9500",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.3500",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 5
+        },
+        {
+            "id": 15,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "1.0000",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.4000",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 16,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.6900",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 17,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "0.8060",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.4040",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "GR-FRZ"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 18,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.424",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Joltie"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 19,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "24",
+                            "type": "FLAT",
+                            "price": "1.0",
+                            "step_size": null
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Joule S.A."
+            ],
+            "paid_time": false,
+            "visible_stations": 3,
+            "visible_connectors": 4
+        },
+        {
+            "id": 20,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5283",
+                            "step_size": null
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EKO Charge&Go",
+                "ElpeFuture"
+            ],
+            "paid_time": false,
+            "visible_stations": 210,
+            "visible_connectors": 434
+        },
+        {
+            "id": 21,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4245",
+                            "step_size": null
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EKO Charge&Go",
+                "ElpeFuture"
+            ],
+            "paid_time": false,
+            "visible_stations": 122,
+            "visible_connectors": 261
+        },
+        {
+            "id": 22,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6132",
+                            "step_size": null
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EKO Charge&Go"
+            ],
+            "paid_time": false,
+            "visible_stations": 8,
+            "visible_connectors": 32
+        },
+        {
+            "id": 23,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5660",
+                            "step_size": null
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EKO Charge&Go",
+                "ElpeFuture"
+            ],
+            "paid_time": false,
+            "visible_stations": 7,
+            "visible_connectors": 16
+        },
+        {
+            "id": 26,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.45",
+                            "step_size": 1000
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EVZIIIN",
+                "TOTAL ENERGIES GREECE"
+            ],
+            "paid_time": false,
+            "visible_stations": 57,
+            "visible_connectors": 71
+        },
+        {
+            "id": 27,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.471698",
+                            "step_size": 1000
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EVZIIIN"
+            ],
+            "paid_time": false,
+            "visible_stations": 22,
+            "visible_connectors": 39
+        },
+        {
+            "id": 28,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.55",
+                            "step_size": 1000
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EVZIIIN"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 4
+        },
+        {
+            "id": 31,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4717",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "OTO Parking S.A.",
+                "PLATON DIAGNOSIS"
+            ],
+            "paid_time": false,
+            "visible_stations": 5,
+            "visible_connectors": 7
+        },
+        {
+            "id": 32,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "4",
+                            "type": "ENERGY",
+                            "price": "0.5385",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DEI Blue"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 7
+        },
+        {
+            "id": 33,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "24",
+                            "type": "FLAT",
+                            "price": "1.0",
+                            "step_size": null
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Joule S.A."
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 34,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "7.2600",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Fortisis"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 36,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.41",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "PlugQ Roaming"
+            ],
+            "paid_time": false,
+            "visible_stations": 6,
+            "visible_connectors": 100
+        },
+        {
+            "id": 37,
+            "type": "AD_HOC_PAYMENT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "PARKING_TIME",
+                            "price": "0",
+                            "step_size": 1
+                        }
+                    ]
+                },
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "PARKING_TIME",
+                            "price": "1.8",
+                            "step_size": 60
+                        },
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "GR-EVR-S10",
+                    "city": "Νέα Σμύρνη",
+                    "name": "Polis Park N. Smyrni",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4751,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4752,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4753,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4754,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4755,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4756,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4757,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4758,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4759,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4760,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S11",
+                    "city": "Πειραιάς",
+                    "name": "Polis Park Piraeus",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4785,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4786,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4787,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4788,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4789,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4790,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4791,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4792,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4793,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4794,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4795,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4796,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S12",
+                    "city": "Παραλία",
+                    "name": "Mediterranean Village",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 5449,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5450,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5451,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S13",
+                    "city": "Λιτόχωρο",
+                    "name": "Mediterranean Olympus",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 5458,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S14",
+                    "city": "Paralia",
+                    "name": "Mediterranean Princess",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 5459,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S15",
+                    "city": "Πειραιάς",
+                    "name": "Athens Marina",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 5456,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5457,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S16",
+                    "city": "undefined",
+                    "name": "Kouvaras Equestrian Club",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 5447,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5448,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S18",
+                    "city": "Αγία Παρασκευή",
+                    "name": "The Dukes of Plakendia",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 6460,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 6461,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 6462,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 6463,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S21",
+                    "city": "Μαρούσι",
+                    "name": "The Fiction Athens",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 8479,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 8480,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 8481,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S23",
+                    "city": "Αιδηψός",
+                    "name": "Glaros Studios Edipsos",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9411,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 9412,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S26",
+                    "city": "Καραβοστάσης",
+                    "name": "Anemi Hotel Folegandros",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9413,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 9414,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S28",
+                    "city": "Κως",
+                    "name": "Arato Kos",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9721,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 9722,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S29",
+                    "city": "Nikiti",
+                    "name": "Royalty Suites Seaside",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9724,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S30",
+                    "city": "Nikiti",
+                    "name": "Royalty Suites Loft",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9725,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S31",
+                    "city": "Zakynthos",
+                    "name": "Prosilio Olive Tree Houses",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9723,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S32",
+                    "city": "Κηφισιά",
+                    "name": "Semiramis Hotel",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 10496,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S5",
+                    "city": "Βριλήσσια",
+                    "name": "DCC Athens",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 5452,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5453,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5454,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 5455,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S6",
+                    "city": "Αθήνα",
+                    "name": "Polis Park Rizari",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4662,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4663,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4664,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4665,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4666,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4667,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4668,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4669,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4670,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4671,
+                            "kw": 22.0,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S7",
+                    "city": "Αθήνα",
+                    "name": "Polis Park Kaniggos",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4682,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4683,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4684,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4687,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4688,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4689,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4690,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S8",
+                    "city": "Αθήνα",
+                    "name": "Polis Park Nos. Paidon",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4703,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4704,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4705,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4706,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4707,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4708,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4709,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4710,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4711,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4712,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4713,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4714,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4715,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4716,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4717,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4718,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4719,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4720,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4721,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4722,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4723,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4724,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4725,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4726,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4727,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4728,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4729,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4730,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4731,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4732,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4733,
+                            "kw": 7.4,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        },
+                        {
+                            "id": 4734,
+                            "kw": 7.4,
+                            "position": 1,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_1_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S9",
+                    "city": "Αθήνα",
+                    "name": "Polis Park Pl. Aigyptou",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4735,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4736,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4737,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4738,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4739,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4740,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4741,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4742,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        },
+                        {
+                            "id": 4743,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                }
+            ],
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "PlugQ Roaming"
+            ],
+            "paid_time": true,
+            "visible_stations": 21,
+            "visible_connectors": 110
+        },
+        {
+            "id": 38,
+            "type": "AD_HOC_PAYMENT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "PARKING_TIME",
+                            "price": "0",
+                            "step_size": 1
+                        }
+                    ]
+                },
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "PARKING_TIME",
+                            "price": "12",
+                            "step_size": 60
+                        },
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.65",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "GR-EVR-S18",
+                    "city": "Αγία Παρασκευή",
+                    "name": "The Dukes of Plakendia",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 6464,
+                            "kw": 120.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 6465,
+                            "kw": 120.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S19",
+                    "city": "Νέα Σμύρνη",
+                    "name": "Skoda Koilakos",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 6805,
+                            "kw": 30.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S20",
+                    "city": "Λιτόχωρο",
+                    "name": "Jet Oil Litohoro",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 7488,
+                            "kw": 240.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 7489,
+                            "kw": 240.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S22",
+                    "city": "Αποκεντρωμένη Διοίκηση Πελοποννήσου, Δυτικής Ελλάδας και Ιονίου",
+                    "name": "Theodorakakos Estate",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9342,
+                            "kw": 160.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 9343,
+                            "kw": 160.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S24",
+                    "city": "Αποκεντρωμένη Διοίκηση Θεσσαλίας - Στερεάς Ελλάδας",
+                    "name": "BYD Karoutas Trikala",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9382,
+                            "kw": 240.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 9383,
+                            "kw": 240.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S25",
+                    "city": "Άγιος Νικόλαος",
+                    "name": "Peugeot Lasithiou, Ag. Nikolaos Rest Stop",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9384,
+                            "kw": 240.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 9385,
+                            "kw": 240.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S27",
+                    "city": "ΘΗΒΑ",
+                    "name": "Wave Group Thiva",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 9447,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 9448,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S32",
+                    "city": "Κηφισιά",
+                    "name": "Semiramis Hotel",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 10494,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 10495,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S33",
+                    "city": "Livadeia",
+                    "name": "Revoil Dimitriou Bros Livadeia",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 42212,
+                            "kw": 120.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 42213,
+                            "kw": 120.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S6",
+                    "city": "Αθήνα",
+                    "name": "Polis Park Rizari",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4672,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 4673,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-EVR-S7",
+                    "city": "Αθήνα",
+                    "name": "Polis Park Kaniggos",
+                    "operator": "PlugQ Roaming",
+                    "connectors": [
+                        {
+                            "id": 4685,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        },
+                        {
+                            "id": 4686,
+                            "kw": 50.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                }
+            ],
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "PlugQ Roaming"
+            ],
+            "paid_time": true,
+            "visible_stations": 11,
+            "visible_connectors": 21
+        },
+        {
+            "id": 39,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5189",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Aegean Melathron Hotel",
+                "Chrousso Village Hotel",
+                "Smile Energy"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 8
+        },
+        {
+            "id": 40,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4245",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 62,
+            "visible_connectors": 77
+        },
+        {
+            "id": 41,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5189",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 16,
+            "visible_connectors": 19
+        },
+        {
+            "id": 42,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4716981132075471",
+                            "step_size": 10
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 0
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 43,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4717",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 67,
+            "visible_connectors": 96
+        },
+        {
+            "id": 44,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.42452830188679247",
+                            "step_size": 10
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 0
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 45,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4717",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.4717",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 46,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4717",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "1.8868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 4
+        },
+        {
+            "id": 48,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4717",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.9434",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 3
+        },
+        {
+            "id": 49,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4717",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "2.8302",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 50,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5189",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "3.7736",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 3
+        },
+        {
+            "id": 51,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.566",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "1.8868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 52,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4528",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 5,
+            "visible_connectors": 6
+        },
+        {
+            "id": 53,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4245",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.9434",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 54,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6132",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 3
+        },
+        {
+            "id": 55,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3962",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 5
+        },
+        {
+            "id": 57,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5189",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "1.8868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 4
+        },
+        {
+            "id": 58,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4623",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 3,
+            "visible_connectors": 4
+        },
+        {
+            "id": 59,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4151",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "1.8868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 60,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3868",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "1.8868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 62,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3774",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "AcroVolt",
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 22,
+            "visible_connectors": 37
+        },
+        {
+            "id": 63,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.566",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 11,
+            "visible_connectors": 19
+        },
+        {
+            "id": 65,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4623",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.9434",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 66,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6604",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 3
+        },
+        {
+            "id": 67,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.7547",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 68,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4151",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 69,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.2358",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 2
+        },
+        {
+            "id": 70,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4434",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 71,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.7453",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 73,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.59",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 74,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.52",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 75,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4717",
+                            "step_size": null
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EKO Charge&Go",
+                "ElpeFuture"
+            ],
+            "paid_time": false,
+            "visible_stations": 24,
+            "visible_connectors": 35
+        },
+        {
+            "id": 76,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3868",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.3868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 77,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6132",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "2.8302",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 78,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 0
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 79,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6509",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 80,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.0",
+                            "step_size": 10
+                        },
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 0
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 81,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6132",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "2.3585",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 82,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3302",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 4
+        },
+        {
+            "id": 83,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.5",
+                            "step_size": 10
+                        },
+                        {
+                            "vat": null,
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 0
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 84,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4623",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EcoCharge"
+            ],
+            "paid_time": false,
+            "visible_stations": 5,
+            "visible_connectors": 12
+        },
+        {
+            "id": 85,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5566",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 3
+        },
+        {
+            "id": 87,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "4",
+                            "type": "ENERGY",
+                            "price": "0.6058",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DEI Blue"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 4
+        },
+        {
+            "id": 88,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3774",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "FYSIKO AERIO ELLADOS"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 50
+        },
+        {
+            "id": 89,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "24",
+                            "type": "ENERGY",
+                            "price": "0.4274",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "ZAP Taxi Club"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 30
+        },
+        {
+            "id": 90,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "24",
+                            "type": "ENERGY",
+                            "price": "0.4435",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "ZAP Taxi Club"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 30
+        },
+        {
+            "id": 91,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0",
+                            "step_size": 0
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": null,
+            "paid_time": false,
+            "visible_stations": 0,
+            "visible_connectors": 0
+        },
+        {
+            "id": 92,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.3774",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3774",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "ChargePlus"
+            ],
+            "paid_time": false,
+            "visible_stations": 28,
+            "visible_connectors": 51
+        },
+        {
+            "id": 93,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "ChargePlus"
+            ],
+            "paid_time": false,
+            "visible_stations": 4,
+            "visible_connectors": 4
+        },
+        {
+            "id": 94,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5189",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.9434",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 95,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6415",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "3.7736",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 96,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 97,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3585",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 98,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4057",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.9434",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 99,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.36792452830188677",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 100,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.5566",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "2.8302",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 101,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.7075",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 3
+        },
+        {
+            "id": 103,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3302",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Thomas"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 104,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.283",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Thomas"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 105,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3774",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Hyperinso"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 106,
+            "type": "AD_HOC_PAYMENT",
+            "timed": true,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "PARKING_TIME",
+                            "price": "0",
+                            "step_size": 1
+                        }
+                    ]
+                },
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "TIME",
+                            "price": "0.57",
+                            "step_size": 60
+                        },
+                        {
+                            "vat": "6",
+                            "type": "PARKING_TIME",
+                            "price": "6.79",
+                            "step_size": 60
+                        },
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.16",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": [
+                {
+                    "id": "GR-JLT-S234",
+                    "city": "Agios Dimitrios, Athens",
+                    "name": "The Fixers",
+                    "operator": "Joltie Greece",
+                    "connectors": [
+                        {
+                            "id": 8786,
+                            "kw": 47.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2_COMBO",
+                            "power_type": "DC"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-JLT-S350",
+                    "city": "Marousi, Athens",
+                    "name": "Cafe Halfman",
+                    "operator": "Joltie Greece",
+                    "connectors": [
+                        {
+                            "id": 8995,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-JLT-S37",
+                    "city": "Maroussi",
+                    "name": "Caravan Cafe",
+                    "operator": "Joltie Greece",
+                    "connectors": [
+                        {
+                            "id": 8931,
+                            "kw": 5.5,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                },
+                {
+                    "id": "GR-JLT-S75",
+                    "city": "Elefsina",
+                    "name": "Synergeio Koutsodimos",
+                    "operator": "Joltie Greece",
+                    "connectors": [
+                        {
+                            "id": 9030,
+                            "kw": 22.0,
+                            "position": 0,
+                            "standard": "IEC_62196_T2",
+                            "power_type": "AC_3_PHASE"
+                        }
+                    ]
+                }
+            ],
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Joltie Greece"
+            ],
+            "paid_time": true,
+            "visible_stations": 4,
+            "visible_connectors": 4
+        },
+        {
+            "id": 107,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.2736",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 108,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.1415",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 109,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.566038",
+                            "step_size": 1000
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EVZIIIN"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 110,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3679",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EcoCharge"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 2
+        },
+        {
+            "id": 111,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.2547",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 112,
+            "type": "DEFAULT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": null,
+                            "type": "ENERGY",
+                            "price": "0.37",
+                            "step_size": 1000
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DAEM SA"
+            ],
+            "paid_time": false,
+            "visible_stations": 19,
+            "visible_connectors": 36
+        },
+        {
+            "id": 113,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.3679",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 114,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.566",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.9434",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 115,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.6132",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "1.8868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 7384,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.44",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Protergia"
+            ],
+            "paid_time": false,
+            "visible_stations": 480,
+            "visible_connectors": 861
+        },
+        {
+            "id": 7385,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.49",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Protergia"
+            ],
+            "paid_time": false,
+            "visible_stations": 15,
+            "visible_connectors": 15
+        },
+        {
+            "id": 7389,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.57",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Protergia"
+            ],
+            "paid_time": false,
+            "visible_stations": 28,
+            "visible_connectors": 56
+        },
+        {
+            "id": 7390,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.8",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "Protergia"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 7395,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.61",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "DALAST",
+                "Protergia"
+            ],
+            "paid_time": false,
+            "visible_stations": 12,
+            "visible_connectors": 23
+        },
+        {
+            "id": 7415,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "ENERGY",
+                            "price": "0.4623",
+                            "step_size": 1
+                        },
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "1.8868",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 1,
+            "visible_connectors": 1
+        },
+        {
+            "id": 7450,
+            "type": "AD_HOC_PAYMENT",
+            "timed": false,
+            "currency": "EUR",
+            "elements": [
+                {
+                    "restrictions": null,
+                    "price_components": [
+                        {
+                            "vat": "6",
+                            "type": "FLAT",
+                            "price": "0.0",
+                            "step_size": 1
+                        }
+                    ]
+                }
+            ],
+            "stations": null,
+            "max_price": null,
+            "min_price": null,
+            "operators": [
+                "EV Loader"
+            ],
+            "paid_time": false,
+            "visible_stations": 2,
+            "visible_connectors": 2
+        }
+    ],
+    "snapshot_at": "2026-12-24T23:15:01Z"
+}

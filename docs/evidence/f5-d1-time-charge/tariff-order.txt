@@ -1,0 +1,13 @@
+# Decision 1 of Φ5, side finding: the order of a connector's tariffs between two syncs
+
+order saved at 2026-12-25T00:08:27Z, then after dynamic sync 854 (started 2026-12-25T00:17:46Z), which rewrote 592 of 9281 tariff links; saved again at 2026-12-25T00:17:51Z
+connectors in both: 8517; with two or more tariffs: 757, all different tariffs: 727
+  the same tariffs after the sync: 757
+  in another order: 296
+  with another tariff first, the one POST /v1/cost/estimate returns as net and total: 290
+connectors with one tariff that changed tariff: 0
+  connector 234: tariffs [3, 2] -> [2, 3]
+  connector 297: tariffs [3, 2] -> [2, 3]
+  connector 301: tariffs [2, 3] -> [3, 2]
+  connector 302: tariffs [2, 3] -> [3, 2]
+  connector 347: tariffs [3, 2] -> [2, 3]
